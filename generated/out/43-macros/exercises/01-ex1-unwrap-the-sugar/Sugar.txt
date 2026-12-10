@@ -1,0 +1,6 @@
+43-01-ex1  Sugar.lean  (theorem ne_flip, theorem three_not_dvd, theorem clamp_eq_ite)
+elaborated: no errors
+chapters/43-macros/exercises/01-ex1-unwrap-the-sugar/Sugar.lean:18:8: warning: declaration uses `sorry`
+chapters/43-macros/exercises/01-ex1-unwrap-the-sugar/Sugar.lean:27:8: warning: declaration uses `sorry`
+chapters/43-macros/exercises/01-ex1-unwrap-the-sugar/Sugar.lean:33:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry ne_flip three_not_dvd clamp_eq_ite ne_flip_witness); fill the GAP regions next

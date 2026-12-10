@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "audit verdicts with a protected `tag`: each verdict, evidence command and taxonomy tag right (open-CP4-requests §8)"
+item    = "05-06-ex4"
+file    = "VERDICTS.toml"
+command = "check"
+verdict = "pass"
+exit    = 0
+message = 'goal met: every verdict matches the protected verdicts'
+owner   = "CLI"

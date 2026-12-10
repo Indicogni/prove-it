@@ -1,0 +1,5 @@
+42-01-ex1  PinTheSimp.lean  (theorem Quota.three_charges_bound, theorem Quota.reset_then_charge)
+elaborated: no errors
+chapters/42-proof-engineering/exercises/01-ex1-pin-the-simp/PinTheSimp.lean:56:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/exercises/01-ex1-pin-the-simp/PinTheSimp.lean:63:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry three_charges_bound reset_then_charge); fill the GAP regions next

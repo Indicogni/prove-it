@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-30 What chapter 30 needs from the integrator, the engine owner and the site owner
 
-Status: open. §1's `^` row is **blocking** for chapter 30 since fixer round 2 (§16.1): the workaround passes `./prove check`, but it tells learners not to write the natural answer. Every other item has a workaround that passes `./prove check`. §1 becomes the restore table once the rows land. Recorded 2026-12-01 by the chapter 30 lead.
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open. §1's `^` row is **blocking** for chapter 30 since fixer round 2 (§16.1): the workaround passes `./prove check`, but it tells learners not to write the natural answer. Every other item has a workaround that passes `./prove check`. §1 becomes the restore table once the rows land. Recorded 2026-12-01 by the chapter 30 lead.
 
 ## 1. Mathlib constants and the `Not` of `push Not` (integrator: rows; engine owner: registry demos)
 
@@ -229,3 +229,8 @@ Cross-reference: §1 (third bullet) and `DECISIONS/open-engine-branches.md` §2,
 - §1 (`Not`): the argument of `push` is exempt from the constant walk (`Grade.headArgumentTactics`), so `push Not` needs no row for `Not` (selftest row 274). Items that set `search = true` only for `Not` may drop it.
 - §2: an untagged single-position error ("unknown tactic") is a parse error for the verdict as for the "elaborated:" line, and kind `unknown-tactic` exists. Applied: `demos/NoMathlibNoUse.check.toml` is `expect = "parse-error unknown tactic"` and passes.
 - §10: see open-23-05-lab-max-recursion.md and open-20-requests.md §7 (`closed-with-sorry`).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done: §1 (`Not` of `push Not`), §2 (`unknown tactic` kind), §8 (a) **resolved 2026-12-08** (`names_used` reads the elaborated proof, so `sub_nonneg.mpr` is a use of `sub_nonneg`; restore step: put the two `names_used` entries of 30-02-ex2 back), §8 (b), §10, §11 (an `example`'s `sorry` counts), §15.1 (a)-(c), §15.6 (`max_tactics`), §16.1 (`^` row).
+- Deferred, later: §15.2 (`generated/env.json`, with open-site-fixer-requests §13; reason: CI-runner facts, the lesson gives no numbers meanwhile); §16.3 (an explicit-application requirement; reason: one item, its README states the limit, with open-CP3S-requests §4's form checks).

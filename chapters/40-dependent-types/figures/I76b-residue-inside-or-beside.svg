@@ -1,0 +1,47 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 452" role="img">
+  <title>The bound of a remainder can live inside the result type or beside the function as a theorem, and each home moves the proof obligation somewhere else</title>
+  <desc>Top line: one fact, the remainder of n on division by d is below d. Upper panel, inside the type: a fenced region labelled Fin d.val. The function residue takes a divisor card, a number d with its proof that d is positive, and a number n; an arrow labelled residue d n leads into the fence, to a value card holding the number n mod d with its proof that it is below d. A tag says the definition proves the bound once, from the divisor's proof. Under the fence: a caller holds a value of Fin d.val and carries nothing more; the divisor 0 cannot even be built; types that mention d make matching and rewriting harder. Lower panel, beside the type: a plain card, plainResidue d n, a Nat, with no proof built. Below it a theorem card, plainResidue_lt, which gives plainResidue d n below d. Into it goes a dotted card, the hypothesis hd : 0 below d, with the tag: every caller owes this hypothesis. Beside the hypothesis, a separate plain card, plainResidue 0 17, with no hd; from it a dashed failure path marked with a cross: 17, a junk value not below its divisor. Last lines, with no winner drawn: each style costs somewhere; the proof is owed by the definition or by each caller.</desc>
+  <defs>
+    <marker id="i76bah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">one fact: n % d &lt; d</text>
+
+  <rect class="fig-fill" x="4" y="30" width="292" height="180" rx="10"/>
+  <text class="fig-label" x="14" y="48">INSIDE THE TYPE</text>
+  <g class="fig-card"><rect x="14" y="58" width="96" height="40" rx="4"/></g>
+  <text class="fig-goal" x="62" y="75" text-anchor="middle">d, n</text>
+  <text class="fig-ink" x="62" y="90" text-anchor="middle">+ proof 0 &lt; d</text>
+  <rect class="fig-fence" x="160" y="56" width="126" height="98" rx="8"/>
+  <text class="fig-muted" x="276" y="72" text-anchor="end">Fin d.val</text>
+  <g class="fig-card"><rect x="170" y="82" width="106" height="40" rx="4"/></g>
+  <text class="fig-goal" x="223" y="99" text-anchor="middle">n % d</text>
+  <text class="fig-ink" x="223" y="114" text-anchor="middle">+ proof &lt; d</text>
+  <path class="fig-arrow" d="M112 90 L168 98" marker-end="url(#i76bah)"/>
+  <text class="fig-ink" x="132" y="116" text-anchor="middle">residue</text>
+  <text class="fig-label" x="62" y="134" text-anchor="middle">proved once,</text>
+  <text class="fig-label" x="62" y="148" text-anchor="middle">in the definition</text>
+  <text class="fig-ink" x="150" y="172" text-anchor="middle">a caller holds a residue: nothing to carry</text>
+  <text class="fig-muted" x="150" y="188" text-anchor="middle">divisor 0 cannot be built;</text>
+  <text class="fig-muted" x="150" y="202" text-anchor="middle">rewriting d gets harder</text>
+
+  <rect class="fig-fill" x="4" y="220" width="292" height="186" rx="10"/>
+  <text class="fig-label" x="14" y="238">BESIDE THE TYPE</text>
+  <g class="fig-card"><rect x="60" y="248" width="180" height="26" rx="4"/></g>
+  <text class="fig-goal" x="150" y="265" text-anchor="middle">plainResidue d n : Nat</text>
+  <text class="fig-muted" x="150" y="290" text-anchor="middle">no proof built, none owed</text>
+  <g class="fig-card"><rect x="14" y="300" width="272" height="40" rx="4"/></g>
+  <text class="fig-goal" x="150" y="317" text-anchor="middle">theorem plainResidue_lt</text>
+  <text class="fig-ink" x="150" y="332" text-anchor="middle">gives: plainResidue d n &lt; d</text>
+  <rect class="fig-open" x="14" y="352" width="118" height="24" rx="4"/>
+  <text class="fig-ink" x="73" y="368" text-anchor="middle">hd : 0 &lt; d</text>
+  <path class="fig-arrow" d="M73 352 L73 342" marker-end="url(#i76bah)"/>
+  <text class="fig-label" x="73" y="390" text-anchor="middle">owed by each caller</text>
+  <g class="fig-card"><rect x="150" y="352" width="136" height="24" rx="4"/></g>
+  <text class="fig-ink" x="218" y="368" text-anchor="middle">plainResidue 0 17</text>
+  <path class="fig-arrow dead" d="M218 376 L218 386" marker-end="url(#i76bah)"/>
+  <text class="fig-failed" x="286" y="404" text-anchor="end">✗ 17: junk, not below 0</text>
+
+  <text class="fig-goal" x="150" y="428" text-anchor="middle">each style costs somewhere</text>
+  <text class="fig-muted" x="150" y="444" text-anchor="middle">a proof in the definition, or in each caller</text>
+</svg>

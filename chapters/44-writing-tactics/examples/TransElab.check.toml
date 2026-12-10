@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 44-02 :::two-handed math "the transitivity elaborator": trans% builds Nat.dvd_trans h1 h2 with
+# mkAppM, which works out the implicit a b c from the types of h1 and h2; #print shows the stored
+# term; a chain that does not link is refused by mkAppM at the use.
+expect = "pass"

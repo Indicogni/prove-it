@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 41-04 (41-04-ex1 hint 2): rw cannot replace a number that a proof in the same term is about;
+# `cases h` (or `subst`) replaces it everywhere at once.
+expect = "error rewrite-motive"

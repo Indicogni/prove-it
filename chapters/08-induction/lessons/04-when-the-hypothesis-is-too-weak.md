@@ -420,7 +420,7 @@ If you have no `my-proofs/` folder yet, run `./prove my-proofs init`. Open `my-p
 3. Otherwise, which variable does the recursion take apart? That is the one you induct on. Write the case names its type gives you: `zero` and `succ` for `Nat`, `nil` and `cons` for a list.
 4. Which other arguments change in the recursive call? Generalize those. Write the `induction … generalizing …` line you would start with.
 
-Then try it. Under your statement in `my-proofs/MyProofs.lean`, start the proof with that line and `sorry` in each case, and run `./prove check my-proofs/MyProofs.lean`. In the editor, put the cursor in each case and read the hypothesis next to the goal. Does each hypothesis talk about the value its goal needs? If a step is stuck, write down which term the goal needs and which one the hypothesis offers. That gap names a lemma or a generalization you are missing; chapter 11 comes back to it. This milestone is self-checked: no grader reads it. Keep your own work in a private repository.
+Then try it. Under your statement in `my-proofs/MyProofs.lean`, start the proof with that line and `sorry` in each case, and run `./prove check my-proofs/MyProofs.lean`. In the editor, put the cursor in each case and read the hypothesis next to the goal. Does each hypothesis talk about the value its goal needs? If a step is stuck, write down which term the goal needs and which one the hypothesis offers. That gap names a lemma or a generalization you are missing; chapter 11 comes back to it, and in the capstone, milestone 8 (`capstones/your-theorem/`), that lemma becomes a node of your blueprint. This milestone is self-checked: no grader reads it. Keep your own work in a private repository.
 
 ## CARDS
 

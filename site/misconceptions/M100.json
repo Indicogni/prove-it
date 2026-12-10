@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M100",
+  "belief": "Any function on the elements gives a function on the classes.",
+  "truth": "`Quotient.lift f h` needs `h`, a proof that related elements give equal answers; a function that differs on two related elements has no such proof.",
+  "placements": [
+    {
+      "lesson": "32-05"
+    },
+    {
+      "lesson": "41-00"
+    }
+  ]
+}

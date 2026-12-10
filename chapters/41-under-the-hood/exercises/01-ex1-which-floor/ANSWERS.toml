@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: MIT
+# 41-01-ex1. For each term, write the type `#check` prints after the colon: `Prop`, `Type`,
+# `Type 1`, and so on. Write each answer between the quotes; README.md has the questions in full.
+
+# 1. Nat × Prop
+[pair_with_prop]
+answer = ""
+
+# 2. Option Type
+[option_type]
+answer = ""
+
+# 3. Nat → Type
+[nat_to_type]
+answer = ""
+
+# 4. (p : Prop) → p ∨ ¬p
+[every_prop_or_not]
+answer = ""
+
+# 5. (α : Type) → List α → Prop
+[predicate_family]
+answer = ""
+
+# 6. ∀ α : Type, List α = List α
+[forall_types_eq]
+answer = ""
+
+# 7. Sort 3
+[sort_three]
+answer = ""

@@ -1,0 +1,4 @@
+theorem ProofIrrelevance.proofs_equal: axioms: none (within the allow-list)
+theorem ProofIrrelevance.same_value: axioms: propext (within the allow-list)
+theorem ProofIrrelevance.three_ne_zero₁: axioms: none (within the allow-list)
+theorem ProofIrrelevance.three_ne_zero₂: axioms: propext (within the allow-list)

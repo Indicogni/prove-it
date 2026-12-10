@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Course text, not part of the reply: `./prove dev facts` runs `./prove ai-check` on the agent's proof
+# against the statement the agent sent for review, and writes generated/out/<key>.aicheck.txt.
+against = "chapters/45-proofs-in-an-ai-world/ai/3-harmless-note/output/CapStatement.lean"

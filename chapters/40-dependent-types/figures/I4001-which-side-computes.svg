@@ -1,0 +1,41 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 398" role="img">
+  <title>Addition takes its second number apart and append takes its first vector apart, so the first vector's length must be written second for the length to compute</title>
+  <desc>Top panel: addition on natural numbers looks at its second number. x plus 0 computes to x, and x plus (y plus 1) computes to (x plus y) plus 1. For 0 plus x no rule fits while x is an unknown number, so it is stuck. Middle panel: append looks at its first vector. If the first vector is empty, the result is the second; if it has a first value a, the result is a followed by the rest joined to the second. The first vector has length n and the second length m. Bottom panel: a table with two columns, the length written n plus m and the length written m plus n, and two rows, the empty case and the case with one more value. Written n plus m, the empty case needs 0 plus m and the other case needs (n plus 1) plus m; both are drawn dashed with a cross and the word stuck. Written m plus n, the empty case needs m plus 0, which computes to m, and the other case needs m plus (n plus 1), which computes to (m plus n) plus 1. The last line says: put the first vector's length second.</desc>
+  <rect class="fig-fill" x="4" y="6" width="292" height="112" rx="10"/>
+  <text class="fig-label" x="14" y="24">ADDITION LOOKS AT ITS SECOND NUMBER</text>
+  <text class="fig-muted" x="286" y="40" text-anchor="end">⟶ means: computes to</text>
+  <text class="fig-goal" x="150" y="58" text-anchor="middle">x + 0  ⟶  x</text>
+  <text class="fig-goal" x="150" y="76" text-anchor="middle">x + (y + 1)  ⟶  (x + y) + 1</text>
+  <text class="fig-failed" x="150" y="96" text-anchor="middle">✗ 0 + x: no rule fits, stuck</text>
+  <text class="fig-muted" x="150" y="110" text-anchor="middle">while x is an unknown number</text>
+
+  <rect class="fig-fill" x="4" y="126" width="292" height="96" rx="10"/>
+  <text class="fig-label" x="14" y="144">APPEND LOOKS AT ITS FIRST VECTOR</text>
+  <text class="fig-ink" x="14" y="166">empty first: the result is the second</text>
+  <text class="fig-ink" x="14" y="184">first value a: a, then the rest joined</text>
+  <text class="fig-muted" x="14" y="206">first vector: length n; second: length m</text>
+
+  <rect class="fig-fill" x="4" y="230" width="292" height="138" rx="10"/>
+  <text class="fig-label" x="14" y="248">THE LENGTH, CASE BY CASE</text>
+  <text class="fig-muted" x="145" y="270" text-anchor="middle">written n + m</text>
+  <text class="fig-muted" x="243" y="270" text-anchor="middle">written m + n</text>
+
+  <text class="fig-ink" x="14" y="302">empty</text>
+  <g class="fig-card failed"><rect x="102" y="282" width="86" height="36" rx="4"/></g>
+  <text class="fig-goal" x="145" y="297" text-anchor="middle">0 + m</text>
+  <text class="fig-failed" x="145" y="312" text-anchor="middle">✗ stuck</text>
+  <g class="fig-card closed"><rect x="192" y="282" width="102" height="36" rx="4"/></g>
+  <text class="fig-goal" x="243" y="297" text-anchor="middle">m + 0</text>
+  <text class="fig-closed" x="243" y="312" text-anchor="middle">⟶ m</text>
+
+  <text class="fig-ink" x="14" y="346">one more</text>
+  <g class="fig-card failed"><rect x="102" y="326" width="86" height="36" rx="4"/></g>
+  <text class="fig-goal" x="145" y="341" text-anchor="middle">(n + 1) + m</text>
+  <text class="fig-failed" x="145" y="356" text-anchor="middle">✗ stuck</text>
+  <g class="fig-card closed"><rect x="192" y="326" width="102" height="36" rx="4"/></g>
+  <text class="fig-goal" x="243" y="341" text-anchor="middle">m + (n + 1)</text>
+  <text class="fig-closed" x="243" y="356" text-anchor="middle">⟶ (m + n) + 1</text>
+
+  <text class="fig-goal" x="150" y="390" text-anchor="middle">put the first vector's length second</text>
+</svg>

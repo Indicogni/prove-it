@@ -349,7 +349,7 @@ This is milestone 6 of your own theorem. In {{lesson 12-06}} you audited your cl
 ./prove axioms my-proofs/MyProofs.lean
 ```
 
-In `my-proofs/MILESTONES.md`, under milestone 6, write down which operations needed a new proof inside the type, which callers needed a new hypothesis beside it, and which version you will keep for the rest of the course, with one sentence on why. Keep your own work in a private repository, never in a public fork of this course.
+In `my-proofs/MILESTONES.md`, under milestone 6, write down which operations needed a new proof inside the type, which callers needed a new hypothesis beside it, and which version you will keep for the rest of the course, with one sentence on why. That sentence goes into the capstone's `DECISIONS.md` as a modelling choice (milestone 8, `capstones/your-theorem/`). Keep your own work in a private repository, never in a public fork of this course.
 
 ## CARDS
 

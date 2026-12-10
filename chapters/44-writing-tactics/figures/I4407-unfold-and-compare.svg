@@ -1,0 +1,52 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 346" role="img">
+  <title>whnf unfolds only the head of a term; isDefEq computes both sides and compares, and a stuck side is not equal</title>
+  <desc>Two panels. The first, labelled whnf, unfold the head: a card holding Both p q, whose head is the name Both, has an arrow labelled unfold Both to a card holding p and q joined by and, whose head is now And, so the shape shows. A note says the arguments p and q are not touched. The second panel, labelled isDefEq, compute both sides and compare, has two rows. In the first row a card n + 0 has an arrow labelled first row of plus, a + 0 = a, to a card n, followed by a check mark and the words same term, so the answer is yes. In the second row a card 0 + n has a dashed arrow labelled no row fits, the second number is unknown, to a dashed card marked stuck, followed by a cross and the words not n, so the answer is no. A note at the bottom says that 0 + n = n is true, and its proof is an induction, which unfolding cannot replace.</desc>
+  <defs>
+    <marker id="i4407ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <text class="fig-label" x="8" y="16">whnf: unfold the head</text>
+
+  <g class="fig-card"><rect x="8" y="26" width="112" height="40" rx="6"/></g>
+  <text class="fig-goal" x="64" y="43" text-anchor="middle">Both p q</text>
+  <text class="fig-muted" x="64" y="58" text-anchor="middle">head: Both</text>
+
+  <path class="fig-arrow" d="M120 46 H176" marker-end="url(#i4407ah)"/>
+  <text class="fig-muted" x="148" y="35" text-anchor="middle">unfold</text>
+
+  <g class="fig-card closed"><rect x="180" y="26" width="112" height="40" rx="6"/></g>
+  <text class="fig-goal" x="236" y="43" text-anchor="middle">p ∧ q</text>
+  <text class="fig-muted" x="236" y="58" text-anchor="middle">head: And</text>
+
+  <text class="fig-muted" x="8" y="88">The arguments p and q are not touched:</text>
+  <text class="fig-muted" x="8" y="102">whnf stops once the head shows a shape.</text>
+
+  <line class="fig-line" x1="8" y1="118" x2="292" y2="118"/>
+
+  <text class="fig-label" x="8" y="140">isDefEq: compute both sides, compare</text>
+
+  <g class="fig-card"><rect x="8" y="152" width="60" height="30" rx="6"/></g>
+  <text class="fig-goal" x="38" y="171" text-anchor="middle">n + 0</text>
+  <path class="fig-arrow" d="M68 167 H150" marker-end="url(#i4407ah)"/>
+  <text class="fig-muted" x="109" y="157" text-anchor="middle">a + 0 = a</text>
+  <g class="fig-card closed"><rect x="154" y="152" width="50" height="30" rx="6"/></g>
+  <text class="fig-goal" x="179" y="171" text-anchor="middle">n</text>
+  <text class="fig-closed" x="212" y="164">✓ same</text>
+  <text class="fig-muted" x="212" y="178">term: yes</text>
+
+  <g class="fig-card"><rect x="8" y="212" width="60" height="30" rx="6"/></g>
+  <text class="fig-goal" x="38" y="231" text-anchor="middle">0 + n</text>
+  <path class="fig-arrow dead" d="M68 227 H150" marker-end="url(#i4407ah)"/>
+  <text class="fig-muted" x="109" y="217" text-anchor="middle">no row fits</text>
+  <g class="fig-card failed"><rect x="154" y="212" width="50" height="30" rx="6"/></g>
+  <text class="fig-goal" x="179" y="231" text-anchor="middle">stuck</text>
+  <text class="fig-failed" x="212" y="224">✗ not n:</text>
+  <text class="fig-muted" x="212" y="238">answer no</text>
+
+  <text class="fig-muted" x="8" y="266">Both rows of + look at the second number.</text>
+  <text class="fig-muted" x="8" y="280">In 0 + n it is the unknown n, so no row</text>
+  <text class="fig-muted" x="8" y="294">applies and the computation stops.</text>
+  <text class="fig-muted" x="8" y="318">0 + n = n is still true: its proof is an</text>
+  <text class="fig-muted" x="8" y="332">induction, which unfolding cannot replace.</text>
+</svg>

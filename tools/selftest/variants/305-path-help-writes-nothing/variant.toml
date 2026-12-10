@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`./prove path --help` prints the usage line and sets no path (the Mastery walk: it re-saved the current path); an unknown flag is a usage error"
+item    = "05-01-ex1"
+command = "path --help"
+target  = "none"
+exit    = 0
+message = '^usage: \./prove path \[essentials\|'
+absent  = 'next: \./prove next'
+owner   = "CLI"

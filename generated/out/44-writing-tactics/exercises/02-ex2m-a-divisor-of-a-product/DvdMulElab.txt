@@ -1,0 +1,19 @@
+44-02-ex2m  DvdMulElab.lean  (theorem dvd_self_mul, theorem three_dvd)
+elaborated: 4 errors (line 19: Unknown identifier `dvd_mul`)
+chapters/44-writing-tactics/exercises/02-ex2m-a-divisor-of-a-product/DvdMulElab.lean:19:2: error: Unknown identifier `dvd_mul`
+chapters/44-writing-tactics/exercises/02-ex2m-a-divisor-of-a-product/DvdMulElab.lean:19:11: error: Function expected at
+  x
+but this term has type
+  Nat
+
+Note: Expected a function because this term is being applied to the argument
+  y
+chapters/44-writing-tactics/exercises/02-ex2m-a-divisor-of-a-product/DvdMulElab.lean:23:2: error: Unknown identifier `dvd_mul`
+chapters/44-writing-tactics/exercises/02-ex2m-a-divisor-of-a-product/DvdMulElab.lean:23:11: error: Function expected at
+  3
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  7
+starter state: as shipped, as expected (error unknown-identifier); fill the GAP regions next

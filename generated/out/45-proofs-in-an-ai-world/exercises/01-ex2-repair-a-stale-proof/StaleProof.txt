@@ -1,0 +1,5 @@
+45-01-ex2  StaleProof.lean  (theorem board_length_pos, theorem best_of_length_zero)
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/exercises/01-ex2-repair-a-stale-proof/StaleProof.lean:17:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/01-ex2-repair-a-stale-proof/StaleProof.lean:23:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry board_length_pos best_of_length_zero board_length_pos_witness best_of_length_zero_witness); fill the GAP regions next

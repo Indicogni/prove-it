@@ -13,4 +13,9 @@ locked          = ["refill_le", "refillAll_le"]
 witness         = ["refillAll_le_witness"]
 witness_applies = { refillAll_le_witness = "refillAll_le" }
 hypotheses      = "all-used"
-# The round-1 `search = true` workaround was removed when the 11-01 rows landed.
+# `search = true` (AUTHORING §3.7 rule 6: allowed from 11-03 on core paths): Mastery (mathematics)
+# through math-express gets 11-06 from the closure (42-01 requires it) after 11-03 but without
+# 11-01, so `ite_eq_left`/`ite_eq_right` are not introduced on that route; the teammate's proof
+# shows `ite_eq_left hc`, and the search ladder of 11-03 finds `ite_eq_right`
+# (DECISIONS/open-site-variant-routes.md).
+search          = true

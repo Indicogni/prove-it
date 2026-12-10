@@ -1,0 +1,6 @@
+43-mx  LenClose.lean  (theorem append_cons_length, theorem three_lists, theorem pad_length)
+elaborated: no errors
+chapters/43-macros/exercises/mx-a-macro-that-survives/LenClose.lean:18:8: warning: declaration uses `sorry`
+chapters/43-macros/exercises/mx-a-macro-that-survives/LenClose.lean:25:8: warning: declaration uses `sorry`
+chapters/43-macros/exercises/mx-a-macro-that-survives/LenClose.lean:32:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry append_cons_length three_lists pad_length); fill the GAP regions next

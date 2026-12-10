@@ -1,0 +1,4 @@
+def TopDown.best: axioms: none (within this file's allow-list)
+theorem TopDown.best_le: axioms: sorryAx (uses sorry)
+theorem TopDown.best_unique: axioms: propext, sorryAx, Quot.sound (uses sorry)
+theorem TopDown.le_best: axioms: sorryAx (uses sorry)

@@ -1,0 +1,3 @@
+45-review  QuotaFits.lean  (theorem fitsSpec_ref, statement FitsSpec)
+elaborated: no errors
+starter state: as shipped, as expected (survives FitsSpec); fill the GAP regions next

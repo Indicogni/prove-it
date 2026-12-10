@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Core 45-03-ex2 (code). Two graded files: ANSWERS.toml (which theorem of the agent's reply is
+# flawed, and the taxonomy tag), graded against the protected copy, and Repair.lean, the contract's
+# statement locked, proved with no hypothesis added. The reply under audit/ is a fixture, not a
+# graded file. Fixer round 1: the repaired theorem is named `repaired`, not by its contract name,
+# so the file does not print the answer to the audit question; the learner writing the statement
+# itself waits on a header-less statement gap (DECISIONS/open-45-engine-requests.md §8).
+expect          = "sorry repaired repaired_witness"
+goal            = "pass"
+locked          = ["repaired"]
+witness         = ["repaired_witness"]
+witness_applies = { repaired_witness = "repaired" }
+hypotheses      = "all-used"

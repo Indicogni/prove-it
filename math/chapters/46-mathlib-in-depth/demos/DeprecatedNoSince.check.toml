@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 46-02: a deprecated alias without `since` draws Lean's warning (pinned up to the hint, whose
+# date is the wall clock) and the `deprecatedNoSince` report of `#lint`.
+expect = "pass"
+version_scoped = true

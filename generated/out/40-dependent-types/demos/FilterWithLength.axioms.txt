@@ -1,0 +1,8 @@
+inductive FilterWithLength.Vec: axioms: none (within the allow-list)
+constructor FilterWithLength.Vec.cons: axioms: none (within the allow-list)
+def FilterWithLength.Vec.ctorElimType: axioms: none (within the allow-list)
+def FilterWithLength.Vec.filter: axioms: none (within the allow-list)
+constructor FilterWithLength.Vec.nil: axioms: none (within the allow-list)
+recursor FilterWithLength.Vec.rec: axioms: none (within the allow-list)
+theorem FilterWithLength.Vec.brecOn.eq: axioms: none (within the allow-list)
+def FilterWithLength.Vec.brecOn.go: axioms: none (within the allow-list)

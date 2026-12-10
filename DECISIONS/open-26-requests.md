@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-26 Requests from the chapter 26 lead
 
-Status: open question (engine owner: §1, §3, §5, §6; integrator: §2, §4). §1 is blocking for lesson 26-05 (round-1 review, 2026-12-02): the lesson cannot show `ai-check` output from a generated source. The others are not blocking: each section names the workaround the chapter ships with. Recorded 2026-12-01 by the chapter 26 lead.
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open question (engine owner: §1, §3, §5, §6; integrator: §2, §4). §1 is blocking for lesson 26-05 (round-1 review, 2026-12-02): the lesson cannot show `ai-check` output from a generated source. The others are not blocking: each section names the workaround the chapter ships with. Recorded 2026-12-01 by the chapter 26 lead.
 
 ## 1. `./prove ai-check` output as generated data (engine)
 
@@ -82,3 +82,6 @@ Recorded 2026-12-02 by the chapter 26 fixer, round 3. Not blocking.
 
 **Request.** In CURRICULUM §4.5, chapter 26: add "replicas, two-phase commit, config versions" to the "Assumed knowledge" line, and to the 26-00 row add "replicas and two-phase commit (coordinator, prepare and decide phases), config versions, resync and rolling back, as one table timeline".
 
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1, §3 done; §6 done with open-26-02-requests §1 (`getObjTagNat` no longer counts as I/O). §5 (a vocabulary entry for a structure without its projections): **deferred, later**. Reason: `vocabulary_deny` removes logical-core names only, so this needs a new key; 26-05-ex2's extra kills close the gap meanwhile, and no Mastery chapter uses a learner vocabulary.

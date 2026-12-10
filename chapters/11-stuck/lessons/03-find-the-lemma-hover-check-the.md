@@ -42,9 +42,9 @@ def nextSlot (cursor capacity : Nat) : Nat :=
 id: a
 kind: choice
 prompt: `exact?` reports that it could not close `nextSlot cursor capacity < capacity`, with `h : 0 < capacity` in the context. `nextSlot cursor capacity` is defined as `(cursor + 1) % capacity`. What follows?
+choice: z | No lemma matched the goal as it is written; after `unfold nextSlot`, one might. | correct
 choice: x | The library has no lemma that proves this claim, so you must prove it from scratch. | misc=M49
 choice: y | The claim is false for some cursor and capacity, and the search noticed it. | misc=search-means-false
-choice: z | No lemma matched the goal as it is written; after `unfold nextSlot`, one might. | correct
 feedback: x | The search did not find a lemma. That is a fact about the search, not about the library. A library lemma about remainders exists, and the reveal shows it closing this very goal.
 feedback: y | A failed search says nothing about truth. A remainder after dividing by `capacity` is always below `capacity`, so the claim holds; the search failed for a reason that has nothing to do with whether it is true.
 feedback: z | Right. No library lemma mentions `nextSlot`, a name defined in this file. `unfold` ({{lesson 07-01}}) replaces it with its definition, and then the goal has a shape a library lemma can match.

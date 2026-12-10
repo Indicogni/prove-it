@@ -1,0 +1,11 @@
+40-gate  TypedEval.lean  (theorem eval_fold, theorem fold_fold, theorem kills_keepLeft, theorem kills_padZero, def Term.eval, def Term.fold, statement KeepsValue, statement TwiceIsOnce)
+elaborated: no errors
+chapters/40-dependent-types/gate/TypedEval.lean:60:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/gate/TypedEval.lean:67:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/gate/TypedEval.lean:73:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/gate/TypedEval.lean:79:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/gate/TypedEval.lean:87:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/gate/TypedEval.lean:93:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/gate/TypedEval.lean:99:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/gate/TypedEval.lean:105:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry Term.eval Term.fold KeepsValue TwiceIsOnce eval_fold fold_fold kills_keepLeft kills_padZero); fill the GAP regions next

@@ -33,9 +33,9 @@ The chapter opened with two theorems: `x - 1 + 1 = x` for a natural number `x`, 
 id: a
 kind: choice
 prompt: In the chapter's opening, `omega` fails on `x - 1 + 1 = x` for a natural number `x`, and succeeds once `h : 0 < x` is added. What did the hypothesis change?
-choice: x | It ruled out `x = 0`, the one input where the claim is false. | correct
 choice: y | Nothing about truth: `omega` knew the claim holds and needed a hint to find the proof. | misc=M46
 choice: z | `omega` cannot handle subtraction on natural numbers; with `h` it can avoid it. | misc=omega-no-subtraction
+choice: x | It ruled out `x = 0`, the one input where the claim is false. | correct
 feedback: x | Right. At `x = 0` the left side is `0 - 1 + 1`, which is `1`, not `0`. The claim without `h` is false, and no tactic can prove a false claim.
 feedback: y | `omega` does not hunt for a proof the way you would, and it has no sense of what "should" hold. It adds the opposite of the goal to the facts it can read and checks whether some values satisfy them all. Without `h`, the value `x = 0` does, because the claim is false there.
 feedback: z | `omega` handles truncated subtraction: it splits into the case where the subtraction stops at 0 and the case where it does not. It failed because the claim is false in one of those cases, at `x = 0`. The hypothesis removed that case.
@@ -47,8 +47,8 @@ kind: choice
 prompt: Which of these does Lean accept as written?
 choice: x | `def f (p : Prop) : Nat := if p then 1 else 0`, for any proposition `p`. | misc=M48
 choice: y | `theorem t : ∀ n : Nat, n + 0 = n := by decide` | misc=M45
-choice: z | `theorem t (n : Nat) : n % 2 = 0 ∨ n % 2 = 1 := by omega` | correct
 choice: w | `def asBool (p : Prop) : Bool := p`, since a proposition is a `Bool` that may be true or false. | misc=M3
+choice: z | `theorem t (n : Nat) : n % 2 = 0 ∨ n % 2 = 1 := by omega` | correct
 feedback: x | A program can branch only on a question it can answer. `if p` asks Lean for a way to compute whether `p` holds, and for a proposition `p` it knows nothing about there is none. A proposition is not a `Bool` ({{lesson 03-01}}).
 feedback: y | The statement has no free variable: the `∀` binds `n`. But `decide` evaluates a statement the way `#eval` evaluates an expression, and checking every natural number is not a computation that ends. Lean finds no way to compute the answer, and `decide` refuses before it starts.
 feedback: z | Right. `n % 2` is a remainder by a fixed number, which is inside `omega`'s territory, and `omega` works with variables.

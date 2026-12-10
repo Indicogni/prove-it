@@ -1,0 +1,5 @@
+41-under-the-hood/demos/ClassNoPrinter  ClassNoPrinter.lean
+elaborated: 1 error (line 15: could not synthesize a `Repr` or `ToString` instance for type)
+chapters/41-under-the-hood/demos/ClassNoPrinter.lean:15:0: error: could not synthesize a `Repr` or `ToString` instance for type
+  Quotient (modSetoid 5)
+as expected: error no-printer

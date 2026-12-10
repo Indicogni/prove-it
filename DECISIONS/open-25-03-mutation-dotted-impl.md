@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-25-03 Mutation items whose implementation has a dotted name
 
-Status: open (engine owner: `tools/Prove/MutationRun.lean`). Not blocking: 25-03-ex2 ships a workaround that the vacuity guard accepts. Recorded 2026-12-01 by the 25-03 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner: `tools/Prove/MutationRun.lean`). Not blocking: 25-03-ex2 ships a workaround that the vacuity guard accepts. Recorded 2026-12-01 by the 25-03 lesson builder.
 
 ## Evidence
 
@@ -23,3 +23,7 @@ In `Prove.planMutation`, add `pre ++ m.impl` (the full dotted name) to `forbid`,
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Partly resolved: see open-25-02-mutation-dotted-impl.md (the dotted implementation is forbidden by its full name).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done (see open-25-02). No engine item open.

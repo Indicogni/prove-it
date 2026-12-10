@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 46-02-st · Model answer
+
+The `unusedArguments` block lists `@pair_sums_surjective` and its first argument, the instance `[FiniteDimensional ℚ (Fin 3 → ℚ)]`, which the proof never uses because Lean finds that instance by itself. Renaming `pair_sums` to `pairSums` answers `defsWithUnderscore`, which is about spelling only; `docBlame` stays, because a new name is not a docstring. In `DeprecatedWrongTarget`, Lean prints the replacement's type, `Function.Surjective ⇑pairSums`, next to the old name's, `finrank ℚ ↥pairSums.ker = 1`: the alias should name `finrank_ker_pairSums`, which has the same statement; `+typeChanged` exists for renames whose statement changed on purpose, and using it here would hide the mistake. `validateTitle` accepts `feat(LinearAlgebra): …`, kind `feat` and scope `LinearAlgebra`, and refuses `Added pair sums` because it has no colon, so it has no kind at all.

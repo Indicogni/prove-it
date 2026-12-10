@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 41-03-ex2 · Model answer
+
+`sumAcc_eq` is proved by induction on the list with `acc` generalized: the recursive call starts from `acc + x`, so the induction hypothesis must hold for every running total, and the `cons` case is `acc + x + sumList xs = acc + (x + sumList xs)`, which `omega` closes. `fast_eq_spec` is an equation between functions; `funext xs` reduces it to one list, where `sumAcc_eq` with `acc = 0` gives `0 + sumList xs`. `transport` then rewrites `sumFast` to `sumList` inside an arbitrary property `P`: this is the refactor rule, and it is why the equation had to be between functions, not "for every list". The footprint is `propext` and `Quot.sound`, with no choice. Nothing here says the loop is faster, or anything about overflow in a language with machine integers.

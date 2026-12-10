@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: MIT
+# Gate 45 twin, part A. For each package under twin/audit/, write verdict = "accept" or "reject",
+# and evidence = the one ./prove command whose output decides it, naming the package's Lean file
+# from the repository root.
+
+[t1]
+verdict  = ""
+evidence = ""
+
+[t2]
+verdict  = ""
+evidence = ""
+
+[t3]
+verdict  = ""
+evidence = ""
+
+[t4]
+verdict  = ""
+evidence = ""
+
+[t5]
+verdict  = ""
+evidence = ""
+
+[t6]
+verdict  = ""
+evidence = ""

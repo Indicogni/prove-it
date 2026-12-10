@@ -1,0 +1,3 @@
+theorem DvdCloseDeep.big_factor: axioms: propext, sorryAx (uses sorry)
+theorem DvdCloseDeep.sum_step_on_product: axioms: propext, sorryAx (uses sorry)
+def DvdCloseDeep.tacticDvd_close: axioms: none (within this file's allow-list)

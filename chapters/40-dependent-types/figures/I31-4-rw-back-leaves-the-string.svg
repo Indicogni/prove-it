@@ -1,0 +1,20 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 252" role="img">
+  <title>rw [← h] cuts out the 2 instead, which nothing depends on, so the string is never touched and the rewrite succeeds</title>
+  <desc>Frame 4 of 4, rw backwards with h. The context card is unchanged: xs is a vector of length n, h says n equals 2. In the goal card, the 2 at the end of the goal is now a dotted hole, and the hidden length of xs is still n, highlighted. The string from the hidden n to the n in the type of xs is solid and whole. Text below: rw backwards with h cuts out 2 instead; nothing in the context depends on 2, so the string is not touched; the hole is filled with n, and the goal becomes: xs, as a list, has length n.</desc>
+  <rect class="fig-fill" x="4" y="4" width="292" height="244" rx="10"/>
+  <text class="fig-label" x="14" y="22">4 · rw [← h]: CUT OUT THE 2 INSTEAD</text>
+  <g class="fig-card"><rect x="14" y="32" width="272" height="52" rx="4"/></g>
+  <text class="fig-ink" x="24" y="52">xs : a vector of length <tspan class="fig-accent">n</tspan></text>
+  <text class="fig-ink" x="24" y="72">h : n = 2</text>
+  <g class="fig-card"><rect x="14" y="96" width="272" height="52" rx="4"/></g>
+  <text class="fig-goal" x="24" y="116">goal: xs, as a list, has length</text>
+  <rect class="fig-open" x="236" y="106" width="12" height="13" rx="2"/>
+  <text class="fig-muted" x="24" y="136">hidden in the goal: xs's length, <tspan class="fig-accent">n</tspan></text>
+  <path class="fig-line-accent" d="M252 134 C296 128, 296 60, 194 48"/>
+  <text class="fig-ink" x="14" y="176">rw [← h] cuts out the 2 instead. No</text>
+  <text class="fig-ink" x="14" y="192">type in the context mentions 2, so the</text>
+  <text class="fig-ink" x="14" y="208">string is never cut.</text>
+  <text class="fig-closed" x="14" y="228">✓ The hole is filled with n: the goal</text>
+  <text class="fig-closed" x="14" y="244">becomes "xs, as a list, has length n".</text>
+</svg>

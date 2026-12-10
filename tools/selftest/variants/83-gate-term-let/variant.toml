@@ -6,5 +6,5 @@ command = "check"
 verdict = "fail"
 exit    = 1
 check   = "policy"
-message = 'is introduced in 02-06, a lesson that not every path through lesson 05-06 takes, so it cannot be used here; a term `have
+message = 'is introduced in 02-06, a lesson that not every path through lesson 05-06 takes, so it cannot be used here.*; a term `have
 owner   = "GRADE"

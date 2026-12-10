@@ -35,10 +35,10 @@ On paper, |G| is read "the size of G": the number of elements of a finite group 
 id: a
 kind: choice
 prompt: Lagrange's theorem: in a finite group, the size of every subgroup divides the size of the group. The square has eight symmetries. What follows from Lagrange's theorem alone? (`g ^ n` is g to the power n: n copies of g multiplied.)
-choice: x | No subgroup has exactly three elements. | correct
 choice: y | There is a subgroup with four elements, because 4 divides 8. | misc=lagrange-converse
 choice: z | Every set of four moves that contains r0 is a subgroup. | misc=subgroup-any-subset
 choice: w | For every move g, the first n with g ^ n = 1 is 8. | misc=order-equals-size
+choice: x | No subgroup has exactly three elements. | correct
 feedback: x | Right. A subgroup with three elements would need 3 to divide 8, and it does not. Lagrange's theorem says this about every subgroup at once, without listing any of them.
 feedback: y | The square does have such subgroups, the four rotations for one. But that comes from finding them, not from Lagrange's theorem. The theorem runs one way only: from a subgroup to a divisor, never from a divisor to a subgroup.
 feedback: z | Containing the identity is one of three requirements. The set {r0, r1, r2, s0} has four moves and contains r0, yet r1 * r2 = r3 lies outside it, so it is not closed under products.
@@ -51,8 +51,8 @@ The second prediction is about two ways Lean measures a size. `Fintype.card α` 
 id: b
 kind: choice
 prompt: Mathlib states Lagrange's theorem with `Nat.card`. A teammate states it with `Fintype.card` for a subgroup `H` of a finite group, and cites Mathlib's `Subgroup.card_subgroup_dvd_card` as the proof. What happens?
-choice: x | It compiles: Fintype.card and Nat.card are the same size. | misc=fintype-nat-card-same
 choice: y | Lean stops: instance search finds no `Fintype` instance for the subgroup. | correct
+choice: x | It compiles: Fintype.card and Nat.card are the same size. | misc=fintype-nat-card-same
 choice: z | It compiles, because every subgroup of a finite group is finite. | misc=fintype-nat-card-same
 choice: w | Lean stops: `Fintype.card` needs a type, and a subgroup is a set. | misc=subgroup-not-a-type
 feedback: y | Right. Lean stops before it reads the proof: the statement itself needs the instance.

@@ -1,0 +1,11 @@
+44-02-ex1  PairElab.lean  (theorem both_hold)
+elaborated: 2 errors (line 18: Unknown identifier `pair`)
+chapters/44-writing-tactics/exercises/02-ex1-pair-two-proofs/PairElab.lean:18:2: error: Unknown identifier `pair`
+chapters/44-writing-tactics/exercises/02-ex1-pair-two-proofs/PairElab.lean:18:8: error: Function expected at
+  hp
+but this term has type
+  p
+
+Note: Expected a function because this term is being applied to the argument
+  hq
+starter state: as shipped, as expected (error unknown-identifier); fill the GAP regions next

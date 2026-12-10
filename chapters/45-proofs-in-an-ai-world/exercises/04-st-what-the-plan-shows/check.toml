@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 45-04-st read the state: three answers about the stages of the lesson's skeleton, read with
+# `./prove deps` (the same data as generated/deps/45-proofs-in-an-ai-world-TopScore.json). Graded
+# against the protected ANSWERS.toml in the solutions mirror. No .lean file of its own.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

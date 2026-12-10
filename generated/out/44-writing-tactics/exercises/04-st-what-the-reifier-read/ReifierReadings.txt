@@ -1,0 +1,4 @@
+44-04-st  ReifierReadings.lean  (theorem twice_by_hand)
+elaborated: no errors
+chapters/44-writing-tactics/exercises/04-st-what-the-reifier-read/ReifierReadings.lean:89:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry twice_by_hand); fill the GAP regions next

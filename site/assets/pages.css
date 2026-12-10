@@ -110,6 +110,10 @@
 .wq { border: 0; padding: 0; margin: 0 0 .75rem; min-width: 0; }
 .wq legend { font: 1.15rem/1.3 var(--serif); margin-bottom: .55rem; padding: 0; }
 .wq .opt { margin-bottom: .4rem; padding: .4rem .75rem; align-items: center; }
+/* The base-path switch (mastery-math) and a checkpoint's probe notes: the way-in question's shape, options side by side. */
+.via-pick, .probe-row { border: 0; padding: 0; margin: .75rem 0 0; min-width: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.via-pick legend, .probe-row legend { font: 1.05rem/1.3 var(--serif); margin-bottom: .45rem; padding: 0; }
+.via-pick .opt, .probe-row .opt { flex: 1 1 10rem; padding: .4rem .75rem; align-items: center; }
 .way-in .form-msg { grid-column: 1 / -1; min-height: 0; margin: 0; }
 .way-out { border: 1px solid var(--accent); border-left-width: 4px; border-radius: 10px; padding: 1rem 1.25rem .5rem; background: var(--wash); margin: 0 0 1.5rem; }
 .way-pick { font: 700 clamp(1.3rem, 3vw, 1.6rem)/1.25 var(--serif); margin: .15rem 0 .6rem; }
@@ -127,6 +131,7 @@
 .planned summary { cursor: pointer; display: flex; align-items: center; min-height: 2.75rem; font: .72rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
 .planned summary:hover { color: var(--accent); }
 .lessons .row { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) auto; align-items: baseline; gap: .5rem; padding: .2rem 0; font-size: .92rem; color: var(--muted); }
+@media (max-width: 600px) { .lessons .row:has(.prep) .lm { grid-column: 2 / -1; grid-row: 2; } }
 .map-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
 .mf-l { font: 600 .72rem var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
 .map-filter select { max-width: 100%; }

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-08 Engine requests from fixer round 1: stale outputs, and a way to require that `ih` is used
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Not blocking. Recorded 2026-12-01 by the chapter 08 fixer, round 1.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Not blocking. Recorded 2026-12-01 by the chapter 08 fixer, round 1.
 
 ## 1. `./prove dev facts` keeps outputs whose source is gone
 
@@ -40,3 +40,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 
 - **§2 adopted.** `08-01-ex2m/check.toml` now has `constructs_deny = ["Nat.add_comm", "Nat.add_assoc"]` with a `constructs_deny_reason`, and the comment that recorded the gap is gone. The README names the two denied facts. On a scratch copy, the two step proofs that skip `ih` are refused, each with only a `policy:` finding. One rewrites with `Nat.add_comm (m + 1) (k + 1), Nat.add_comm m (k + 1)` and closes with `rfl`; the output is "`Nat.add_comm` is not allowed in this exercise: prove the step from the definition of + and ih, the way zero_add' is proved". The other rewrites with `Nat.add_assoc, Nat.add_comm 1 (k + 1), ← Nat.add_assoc` and gets the same refusal, naming `Nat.add_assoc`. The reference still passes.
 - **For the engine owner:** while `math/chapters/08-induction/` (the §2.7 live file) existed, a `./prove dev facts` run on the binary from before 18:11 deleted every `generated/out/08-induction/…` and `generated/states/08-induction/…` file. It looked for each source under `math/chapters/` only. The same happened in each chapter that had a math folder. The `Facts.lean` change of 18:11, which puts a core chapter and its math folder in one shard, removes the cause. The outputs were regenerated with the new binary (`AUDIT-LOG/08.md`).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

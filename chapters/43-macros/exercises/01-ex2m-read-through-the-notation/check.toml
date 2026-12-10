@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 43-01-ex2m (Core, math lens). `ModEq` and its notation are supplied course text (reading-only row
+# of 43-01). `omega` alone fails on both goals ("No usable constraints found … unfold
+# definitions"): the notation is gone before the tactic runs, and `ModEq` is a definition `omega`
+# does not look inside. The witness applies `add_two_mod` to 17 and 2.
+expect  = "sorry seven_mul_add add_two_mod add_two_mod_witness"
+goal    = "pass"
+locked  = ["seven_mul_add", "add_two_mod"]
+witness = ["add_two_mod_witness"]
+witness_applies = { add_two_mod_witness = "add_two_mod" }
+hypotheses = "all-used"

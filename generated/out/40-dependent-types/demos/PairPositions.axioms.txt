@@ -1,0 +1,2 @@
+theorem PairPositions.first_is_val: axioms: none (within the allow-list)
+def PairPositions.three: axioms: none (within the allow-list)

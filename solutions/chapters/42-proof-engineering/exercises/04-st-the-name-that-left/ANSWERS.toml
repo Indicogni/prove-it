@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 42-04-st. The learner's ANSWERS.toml names the exact form asked for (the
+# tactic without its comment; the lemma's short name; the amount as the goal prints it).
+
+[failing_step]
+answer = "rw [charge_charge]"
+lesson = "42-04"
+
+[replacement]
+answer = ["charge_add", "Quota.charge_add"]
+lesson = "42-04"
+
+[merged_amount]
+answer = ["a + b", "(a + b)"]
+lesson = "42-04"
+hint = "put the cursor after the first line of `remaining_reset_charges` in the version 2 file and read the left side of the goal"

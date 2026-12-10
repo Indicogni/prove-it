@@ -46,8 +46,8 @@ Two predictions. You can answer both from chapter 03 and the lessons before this
 id: a
 kind: choice
 prompt: Two theorems prove `p ∧ q` from `hp : p` and `hq : q`. `pair_tactic` uses `constructor` and two `exact` lines; `pair_term` is the term `⟨hp, hq⟩`. You run `#print` on both. What do you see?
-choice: x | Different output: `#print pair_tactic` shows its tactic script. | misc=M26
 choice: y | The same term for both. | correct
+choice: x | Different output: `#print pair_tactic` shows its tactic script. | misc=M26
 choice: z | Two different terms: tactic mode and term mode are separate logics, so each proof is kept in its own form. | misc=M27
 feedback: x | `#print` shows what the name stands for, and a theorem stands for a proof term. The script was a way to write that term; once the term exists, Lean keeps the term and not the script.
 feedback: y | Right. The script built a term, and it is the same term you would write by hand.

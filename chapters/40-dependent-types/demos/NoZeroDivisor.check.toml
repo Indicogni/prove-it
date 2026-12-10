@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 40-00 read-the-error. The anonymous constructor asks for a proof of `0 < 0`; `decide` evaluates it,
+# finds it false and says so. The number is checked when the value is built, never later.
+expect = "error decide-failed"

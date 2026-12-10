@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: MIT
+# Milestone 5 of a worked example: its main proof is `sorry` on purpose (a hole still owed).
+expect = "sorry"

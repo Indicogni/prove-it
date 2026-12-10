@@ -200,8 +200,10 @@ def renderText (c : Ctx) (r : ItemResult) : String := Id.run do
   let fails := r.findings.filter (·.status == .fail)
   -- an `either` item that fails another check: name the checks, never an untouched slot
   -- (open-06-gate-either-verdict-line, open-CP1-engine-requests §6)
+  -- an error goal whose error is right but whose hidden checks fail (open-drills-engine-requests §6)
+  let errorRight := r.target matches .error .. && r.target.satisfiedBy { o with failedChecks := #[] }
   let got := if (o.describe == .pass || o.describe matches .policy _ || o.describe matches .linter _ ||
-      o.describe matches .refuted _) && !fails.isEmpty then
+      o.describe matches .refuted _ || errorRight) && !fails.isEmpty then
     let k := max o.failedChecks.size fails.size
     s!"{k} failed check{if k == 1 then "" else "s"}" else gotWords o.describe
   -- a locked theorem the file does not declare (renamed, or in another namespace): say so plainly
@@ -254,6 +256,8 @@ def renderText (c : Ctx) (r : ItemResult) : String := Id.run do
     ls := ls.push s!"  {(r.observed.failedChecks.filter (·.startsWith "engine incomplete")).toList.headD ""}"
   -- a checkpoint, drill or capstone part has no page of its own (open-CP1-engine-requests §1.3)
   if (ItemId.parse? r.id).any (!·.isPart) then ls := ls.push s!"hints: {shortUrl r.id}"
+  -- a rep's hints are in its `drills/reps/HINTS.md` (open-drills-engine-requests §1)
+  if (ItemId.parse? r.id).any (·.isRep) && !r.met then ls := ls.push s!"hints: ./prove hint {r.id}"
   unless r.log.isEmpty || r.hideLog do ls := ls.push s!"raw log: {r.log}"
   return "\n".intercalate ls.toList
 

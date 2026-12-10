@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+row     = '`constructs_allow = ["And.intro"]` keeps one constant of a denied namespace (`And.*`) allowed (open-44-deny-namespaces §1)'
+item    = "05-01-ex1"
+command = "check"
+verdict = "pass"
+exit    = 0
+absent  = 'is not allowed in this exercise'
+owner   = "GRADE"

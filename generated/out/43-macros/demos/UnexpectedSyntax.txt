@@ -1,0 +1,3 @@
+43-macros/demos/UnexpectedSyntax  UnexpectedSyntax.lean
+elaborated: no errors
+as expected: sorry three_eq_three

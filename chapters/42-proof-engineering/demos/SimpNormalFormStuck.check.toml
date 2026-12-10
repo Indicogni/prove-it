@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 42-02 :::read-the-error. `charge_def` rewrites every `charge` before `remaining_charge`
+# can match, so `remaining_charge` never fires and `simp` stops with `remaining` applied to a
+# structure literal. Fix in the API: drop `@[simp]` from `charge_def` (keep it as a named lemma).
+expect = "unsolved"

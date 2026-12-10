@@ -513,6 +513,36 @@ test('paths: expansion follows the engine; lens routes take the fast lane and th
   assert.ok(onLens({ lane: 'first-time', branch: 'software' }, 'both'));
 });
 
+test('paths: a path_choice makes one variant per choice, each closed over `requires` as the engine does', async () => {
+  const { expandPath, closeRequires } = await import('../lib/paths.mjs');
+  const chapters = [
+    { n: '01', lessons: [{ id: '01-00', lane: 'math-fast' }, { id: '01-01', lane: 'none' }, { id: '01-02', lane: 'none', requires: [] }] },
+    { n: '09', lessons: [{ id: '09-01', lane: 'none' }, { id: '09-06', lane: 'none' }] },
+    { n: '44', lessons: [{ id: '44-01', lane: 'none', requires: ['09-06'] }] },
+  ];
+  const pj = {
+    math_fast_lane: { replaces: ['01-01'], with: ['01-00'] }, checkpoints: { CP4: { after: '44' } },
+    paths: {
+      full: { steps: [{ chapters: ['01', '09'], alternative: 'math_fast_lane' }, { capstone: 'b' }] },
+      express: { steps: [{ lessons: ['01-00', '01-02', '09-01'] }, { capstone: 'b' }] },
+      mm: { steps: [{ path_choice: ['full', 'express'], closure: true }, { chapters: ['44'] }, { checkpoint: 'CP4' }, { drills: true }] },
+    },
+  };
+  const m = expandPath(pj, chapters, 'mm');
+  assert.deepEqual(m.variants.map((v) => v.via), ['full', 'express']);
+  // the first variant is the path's own lists, and keeps the chosen path's fast lane (the engine's variant 2)
+  assert.deepEqual(m.lessons, ['01-01', '01-02', '09-01', '09-06', '44-01']);
+  assert.deepEqual(m.fast, ['01-00', '01-02', '09-01', '09-06', '44-01']);
+  // through express, the closure supplies 09-06 before the first Mastery lesson, marked as such
+  const x = m.variants[1];
+  assert.deepEqual(x.steps.map((s) => s.id), ['01-00', '01-02', '09-01', 'b', '09-06', '44-01', 'CP4', 'drills']);
+  assert.deepEqual(x.steps.filter((s) => s.closure).map((s) => s.id), ['09-06']);
+  assert.equal(x.fast, null);
+  assert.equal(expandPath(pj, chapters, 'full').variants, null);
+  // closeRequires follows requires transitively and never repeats a lesson the variant has
+  assert.deepEqual(closeRequires([{ kind: 'lesson', id: '09-06' }, { kind: 'lesson', id: '44-01' }], chapters).map((s) => s.id), ['09-06', '44-01']);
+});
+
 /* ---------------- the code font ---------------- */
 
 /** The cmap of a WOFF2 file: the code points it maps (enough of the format to read one table). */
@@ -593,7 +623,8 @@ test('lints: a document may say a ./prove command is missing only while the engi
   const r = new lint.Report(); lint.lintCommandClaims('x.md', '`./prove check` is not available yet', r, {}); assert.equal(r.errors.length, 0);
   // the course itself: engine facts and set IDs
   const e = lint.engineCommands(join(SITE, '..'));
-  assert.ok(e && e.sets && e.stubs.has('sandbox'));
+  // `--sandbox` landed in the Mastery pre-flight (2026-12-08): no learner command is a stub now
+  assert.ok(e && e.sets && !e.stubs.has('sandbox'));
   assert.equal(lint.setOfDoc('capstones/essentials/sort/README.md'), 'capstone-essentials');
   assert.equal(lint.setOfDoc('checkpoints/CP2-after-12/README.md'), 'CP2');
   assert.equal(lint.setOfDoc('chapters/03-statements-are-types/README.md'), null);
@@ -612,10 +643,11 @@ test('lint: a spine chapter from 03 to 12 needs a Mathlib live link inside a :::
 
 /* ---------------- reading-time floor (AUDIT-LOG/09, fixer round 4) ---------------- */
 
-test('readingFloor counts on-clock words, code included, and skips folds, cards and feedback', () => {
+test('readingFloor counts on-clock words, code included, and skips folds, cards, feedback, bands and commit keys', () => {
   const words = (n, w = 'word') => Array.from({ length: n }, () => w).join(' ');
   const beats = [
-    { name: 'COMMIT', text: `\`\`\`commit\nid: a\nprompt: ${words(10)}\nfeedback: x | ${words(50)}\n\`\`\`\n` },
+    { name: 'COMMIT', text: `\`\`\`commit\nid: a\nkind: choice\nprompt: ${words(10)}\nchoice: x | ${words(3)} | misc=M25\nchoice: y | ${words(2)} | correct\nfeedback: x | ${words(50)}\n\`\`\`\n` +
+      `\`\`\`commit\nid: b\nkind: number\nprompt: ${words(4)}\nanswer: {{fact k#a goals_after}}\nband: exact | ${words(20)}\nband: low | ${words(20)} | misc=M1\n\`\`\`\n` },
     { name: 'LAB', text: ':::lab proof-theater model=x\n' },
     { name: 'REASON', text: `${words(150)}\n\n\`\`\`lean\n${words(40, 'theorem')}\n\`\`\`\n\n:::fold Open me\n${words(500)}\n:::\n` },
     { name: 'EXPLAIN IT', text: 'Write.' },
@@ -628,15 +660,16 @@ test('readingFloor counts on-clock words, code included, and skips folds, cards 
     { id: '09-06-st', tier: 'read-state', minutes: 8 },
   ];
   const t = lint.readingFloor(beats, ex);
-  // "id: a" 2 + "prompt:" and its 10 words 11 + prose 150 + code 40 + "Write." 1 = 204 words (the
-  // directive line `:::lab …` has no quoted text), 2 minutes at 200 a minute.
-  assert.equal(t.words, 204);
+  // The prompts (10 + 4) and the choices' text (3 + 2), never keys, tags, feedback or bands, + prose
+  // 150 + code 40 + "Write." 1 = 210 words (the directive line `:::lab …` has no quoted text), 2
+  // minutes at 200 a minute.
+  assert.equal(t.words, 210);
   assert.equal(t.read, 2);
-  assert.equal(t.commits, 1);
+  assert.equal(t.commits, 2);
   assert.equal(t.labs, 1);
   assert.equal(t.practice, 13); // warm-up 5 + the shorter of the lens pair 8; read-state is off the clock
   assert.equal(t.explain, lint.FLOOR_COST.explain);
-  assert.equal(t.floor, 2 + lint.FLOOR_COST.commit + lint.FLOOR_COST.lab + 13 + lint.FLOOR_COST.explain);
+  assert.equal(t.floor, 2 + 2 * lint.FLOOR_COST.commit + lint.FLOOR_COST.lab + 13 + lint.FLOOR_COST.explain);
 });
 
 test('lintRouteRefs: a back-reference off some route needs an alternative or a qualifier (AUDIT-LOG/07)', () => {

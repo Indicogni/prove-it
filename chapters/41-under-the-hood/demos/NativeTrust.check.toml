@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 41-05 (@readonly; :::preview or :::deeper only): native_decide adds a per-proof axiom that trusts the compiler.
+# Version-scoped (native axiom naming); the name is not pinned by #guard_msgs, because the suffix differs
+# between the course worker and the editor (DECISIONS/open-12-requests.md §3). Quote it only through
+# {{fact 41-under-the-hood/demos/NativeTrust axioms}}.
+expect = "axioms NativeTrust.sum_below_1000._native.native_decide.ax_1"
+version_scoped = true

@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 41-00-st. One string per answer, no `lesson` key, so that `--reference` can
+# read the file (DECISIONS/open-07-01-answers-reference.md). Every answer is a number, a lower-case
+# word or one library name, so that a right reading cannot fail on its spelling.
+#
+# Maintainer notes (moved here from the shipped check.toml, answer-leak lint): the teammate's
+# attempt is demos/SufficesTooStrong.lean. `suffices h : (2 : Nat) = 7 by rw [h]` (anchor a1) asks for
+# more than the goal needs: equal numbers instead of related numbers. The rewrite would close the
+# original goal from `2 = 7`, so Lean accepts the line, and the goal left is `2 = 7`, which is false.
+# `decide` (anchor a2) only reports it. The statement is true (solutions/…/TwoSevenFix.lean): the
+# first move is `apply Quotient.sound`, which leaves `2 ≈ 7`, that is `2 % 5 = 7 % 5`.
+
+# demos/SufficesTooStrong.lean, line 20: `suffices h : (2 : Nat) = 7 by rw [h]`.
+[unprovable_at]
+answer = "20"
+
+[classes_equal]
+answer = "yes"
+
+[first_move]
+answer = "Quotient.sound"

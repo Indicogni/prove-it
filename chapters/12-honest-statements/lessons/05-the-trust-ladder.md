@@ -146,7 +146,7 @@ If you picked "it has no warning of its own", you read the warnings as a list of
 
 **Axioms.** `#print axioms <name>` in the editor, or `./prove axioms <file>`, follows every name a theorem's statement and proof use, down through helpers and library proofs, and lists the axioms it reaches (figure I37, from 03-03). Beyond the standard three, three kinds of name can appear: `sorryAx`, the trace of a `sorry`; an axiom someone declared; and the axiom that `native_decide` adds.
 
-`native_decide` is a tactic that assistants often suggest when `decide` gives up. It compiles the statement's decision procedure with Lean's **compiler** (the tool that turns source code into a program a machine can run) and runs it outside the kernel, interpreted or as native code, and believes the answer. The kernel never sees the computation. So Lean records the trust as an axiom made for that one use, and the axiom list is where it shows: you are now trusting the compiler, the interpreter and the runtime, which is far more code than the kernel. Graded work refuses it. The deeper fold at the end of REASON shows it on one sum.
+`native_decide` is a tactic an assistant may suggest when `decide` gives up. It compiles the statement's decision procedure with Lean's **compiler** (the tool that turns source code into a program a machine can run) and runs it outside the kernel, interpreted or as native code, and believes the answer. The kernel never sees the computation. So Lean records the trust as an axiom made for that one use, and the axiom list is where it shows: you are now trusting the compiler, the interpreter and the runtime, which is far more code than the kernel. Graded work refuses it. The deeper fold at the end of REASON shows it on one sum.
 
 :::figure I37 caption="What you're looking at: the layers a theorem rests on, from its hypotheses down to the kernel. The axioms of the definitions and library proofs it uses show up in its axiom list, the layer #print axioms reports." misread="no axioms means no assumptions at all"
 
@@ -181,7 +181,7 @@ The first three rungs work on any Lean file. A course exercise also has an agree
 
 **Kernel replay.** Every constant your file declares is re-checked by the kernel in a separate, clean **process** (a separate running program, with its own memory), where no code from your file runs. It catches a proof the kernel never checked, which a file can arrange with code of its own ({{lesson 00-04}}; the deeper fold on replay).
 
-**Comparator.** The planned top rung. `lake comparator` builds the challenge and your file in a **sandbox**, a process that cannot read or write files outside the ones it is given, and checks the same things again there. It would catch a file that tampers with the check itself. The course's CI job for it and the command `./prove check --sandbox` are still being brought up, so this rung is not in force yet: today the ladder you can climb ends at kernel replay.
+**Comparator.** The top rung. `lake comparator` builds the challenge and your file in a **sandbox**, a process that cannot read or write files outside the ones it is given, and checks the same things again there. It catches a file that tampers with the check itself. `./prove check <ID> --sandbox` runs it after the ordinary check, on a Linux host with unprivileged user namespaces (`./prove doctor` says whether yours has them); otherwise the sandboxed verdict comes from the course's CI.
 
 ### The top rung is not "correct"
 
@@ -238,7 +238,7 @@ The lab's last tool was a test: the claim held on one input. That row says what 
 |---|---|---|
 | `bv_decide` | fixed-width bit-vector statements: a SAT solver searches, and its answer comes with a certificate (an LRAT proof) that a verified checker, run as compiled code, checks | the width is fixed; the model of the code is yours; the checker runs as compiled code, so the proof carries a native axiom, the same kind of trust as `native_decide` |
 | Differential testing against a Lean model | the inputs sampled | everything else; the gap between model and code |
-| `lake comparator` (planned) | the solution proves the challenge statement with permitted axioms, built in a sandbox | whether the challenge statement is the right one |
+| `lake comparator` (`--sandbox`, or CI) | the solution proves the challenge statement with permitted axioms, built in a sandbox | whether the challenge statement is the right one |
 
 Chapter 23 measures what `bv_decide` trusts on the course's pin, and chapter 25 builds the differential tests.
 :::
@@ -248,7 +248,7 @@ Claim: insertion sort keeps the length of its input. By induction on the list. T
 :::
 
 :::not-proved
-A proof that climbs every rung rests on the kernel, a small program that is trusted, not proved, and on `propext`, `Quot.sound` and `Classical.choice`. It says nothing about the compiled program: the kernel checks the definition, never the compiler. Kernel replay and the statement lock read what your file's build wrote, and code the file runs while it builds could tamper with that; comparator's sandbox is meant to guard against it, and it is not in force yet. And no rung checks the statement against what was meant: that is the work of {{lesson 12-01}} to {{lesson 12-03}}, and on the core paths of {{lesson 12-04}}.
+A proof that climbs every rung rests on the kernel, a small program that is trusted, not proved, and on `propext`, `Quot.sound` and `Classical.choice`. It says nothing about the compiled program: the kernel checks the definition, never the compiler. Kernel replay and the statement lock read what your file's build wrote, and code the file runs while it builds could tamper with that; comparator's sandbox guards against that, on the hosts and in the CI runs where it runs. And no rung checks the statement against what was meant: that is the work of {{lesson 12-01}} to {{lesson 12-03}}, and on the core paths of {{lesson 12-04}}.
 :::
 
 :::from-code
@@ -284,7 +284,7 @@ theorem big_sum : (List.range 1000).sum = 499500 := by
 #print axioms big_sum
 ```
 
-At this point an assistant often suggests `native_decide` instead. `demos/NativeDecideAxiom.lean` proves the same sum with it:
+At this point an assistant may suggest `native_decide` instead. `demos/NativeDecideAxiom.lean` proves the same sum with it:
 
 ```lean
 theorem big_sum : (List.range 1000).sum = 499500 := by
@@ -297,7 +297,7 @@ It runs the compiled decision procedure outside the kernel and believes the answ
 :::deeper
 **Replay and the sandbox.** {{lesson 00-04}}'s `demos/KernelBypass.lean` runs code while it builds that switches the kernel off for one declaration, then proves `1 = 2` from it. Checked on its own, that file reports {{fact 00-the-claim-that-held/demos/KernelBypass verdict}}, with {{fact 00-the-claim-that-held/demos/KernelBypass warnings}} warnings and no axiom outside the standard three. The axioms rung cannot see it. The graded check refuses `import Lean` in an exercise and replays every constant through the kernel in a separate process that loads the compiled file without running any of its code, and that replay fails.
 
-Code a file runs at build time can also read and write files, including the challenge itself. A grader that runs in the same process as the file is not a sandbox. `lake comparator` builds the challenge and the solution in a sandbox and checks names, statements and axioms there. That is the course's plan for the top rung; its CI job and `./prove check --sandbox` are still being brought up, and until they land, no sandboxed verdict is in force. {{lesson 41-05}} and {{lesson 45-04}} build on this.
+Code a file runs at build time can also read and write files, including the challenge itself. A grader that runs in the same process as the file is not a sandbox. `lake comparator` builds the challenge and the solution in a sandbox and checks names, statements and axioms there. That is the top rung: `./prove check --sandbox` runs it on a Linux host with unprivileged user namespaces, and the course's CI runs it on the core package's reference solutions; only those runs may say "checked in a sandbox". {{lesson 41-05}} and {{lesson 45-04}} build on this.
 :::
 
 ## IN YOUR EDITOR
@@ -342,7 +342,7 @@ Compare your answers with "12-05 check your explanation" in `chapters/12-honest-
 ```card
 id: 12-05-a
 q: Name the rungs of the trust ladder, bottom to top, with one command for each.
-a: Green build (the editor, or `lake build`): errors. Warnings (read every one): a `sorry` where it is written. Axioms (`#print axioms`, `./prove axioms`): `sorryAx`, declared axioms, the native axiom. Statement lock (`./prove check`): an edited statement. Kernel replay (`./prove check`): a proof the kernel skipped. Comparator (`lake comparator` in a sandbox; planned, not in force yet): a file that tampers with the check. None of them checks that the statement says what you meant.
+a: Green build (the editor, or `lake build`): errors. Warnings (read every one): a `sorry` where it is written. Axioms (`#print axioms`, `./prove axioms`): `sorryAx`, declared axioms, the native axiom. Statement lock (`./prove check`): an edited statement. Kernel replay (`./prove check`): a proof the kernel skipped. Comparator (`./prove check --sandbox`, or CI): a file that tampers with the check. None of them checks that the statement says what you meant.
 ```
 
 ```card

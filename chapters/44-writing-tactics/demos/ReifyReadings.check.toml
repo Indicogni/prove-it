@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 44-04 (REASON on reify, IN YOUR EDITOR anchor r1, read-state 44-04-st): the atom list and formula
+# decide_prop hands to the kernel for a repeated atom, application atoms and a real ∀; row counts for
+# one and three atoms; decide_prop after `intro h` reads only the goal `q ∧ p` and refuses it.
+expect = "pass"

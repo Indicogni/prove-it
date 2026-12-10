@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 40-01 warm-up (stage IV, blank proofs): three locked theorems about the supplied `Vec.map`, each
+# proof one GAP. The statements have no hypotheses beyond the function and the vector.
+expect     = "sorry toList_map map_map map_id"
+goal       = "pass"
+locked     = ["toList_map", "map_map", "map_id"]
+witness    = "none reason=no hypotheses beyond a function and a vector"
+hypotheses = "all-used"

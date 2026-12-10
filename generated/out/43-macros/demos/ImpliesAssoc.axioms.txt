@@ -1,0 +1,5 @@
+theorem ImpliesAssoc.curry_left: axioms: sorryAx (uses sorry)
+theorem ImpliesAssoc.curry_right: axioms: none (within this file's allow-list)
+def ImpliesAssoc.implies: axioms: none (within this file's allow-list)
+def ImpliesAssoc.«term_==>_»: axioms: none (within this file's allow-list)
+def ImpliesAssoc.«term_==>__1»: axioms: none (within this file's allow-list)

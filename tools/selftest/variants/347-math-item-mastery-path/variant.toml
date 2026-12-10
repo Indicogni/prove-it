@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# A math-package item at 41-02: only the math lens takes it, so only mastery-math is consulted, where
+# `Classical.choose` comes from 32-04 (on mastery-software it waits for 41-03).
+row      = "a math-package item of a Mastery lesson (40 to 45) is judged on mastery-math only (open-43-engine-requests §4; 41-03-ex4m was refused `ℤ` on mastery-software)"
+item     = "41-02-ex1m"
+copy     = "chapters/05-selftest/exercises/01-ex1-and-swap math/chapters/41-selftest/exercises/02-ex1m-and-swap solutions/chapters/05-selftest/exercises/01-ex1-and-swap math/solutions/chapters/41-selftest/exercises/02-ex1m-and-swap"
+file     = "AndSwap.lean"
+command  = "check"
+verdict  = "pass"
+exit     = 0
+message  = 'within the 41-02 policy'
+tolerate = ["hypotheses", "axioms"]
+owner    = "CLI"
+needs    = "math"

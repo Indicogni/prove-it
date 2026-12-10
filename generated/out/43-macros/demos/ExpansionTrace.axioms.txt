@@ -1,0 +1,1 @@
+def ExpansionTrace.termTwice!_: axioms: none (within the allow-list)

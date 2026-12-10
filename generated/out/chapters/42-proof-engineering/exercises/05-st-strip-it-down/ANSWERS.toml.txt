@@ -1,0 +1,2 @@
+42-05-st  ANSWERS.toml  (atom, needed, redundant)
+starter state: no answer yet; write one for atom, needed, redundant

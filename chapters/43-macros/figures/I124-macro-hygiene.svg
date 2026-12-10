@@ -1,0 +1,67 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 436" role="img">
+  <title>Names a macro introduces never meet the names you write</title>
+  <desc>Two panels. The first panel is a tactic macro. On the left, the text you write: intro_h, then exact h. An arrow labelled runs as leads to what Lean runs: intro with the name h-dagger, drawn in the accent style that marks a name the macro chose, then exact h. From the h of exact h a dashed failure arrow leads to a dashed box: no hypothesis named h. A note under your text says that h-dagger is the macro's h, and an h you write does not reach it. Below it, a box gives the fix: intro_as h runs intro h, because your text names it, so it stays yours. The second panel is a term macro. You write def y equal to 100, then def r equal to plus_y y. An arrow labelled hash print r shows leads to the term as Lean prints it: have y equal 1, then HygieneTerm.y plus y. In the first line, the y after have is labelled in words: the macro's y. In the second line, HygieneTerm.y, your name printed with its namespace, is labelled yours, the def; the bare y is labelled the macro's, bound by its have. Words, not only colour, say which name is which. A closing note says that each y keeps its own binding.</desc>
+  <defs>
+    <marker id="i124ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <text class="fig-tag" x="12" y="14">A TACTIC MACRO</text>
+
+  <g class="fig-card"><rect x="12" y="22" width="100" height="62" rx="6"/></g>
+  <text class="fig-muted" x="22" y="38">you write</text>
+  <text class="fig-ink" x="22" y="56">intro_h</text>
+  <text class="fig-ink" x="22" y="74">exact h</text>
+
+  <path class="fig-arrow" d="M112 53 H172" marker-end="url(#i124ah)"/>
+  <text class="fig-muted" x="144" y="46" text-anchor="middle">runs as</text>
+
+  <g class="fig-card"><rect x="176" y="22" width="112" height="62" rx="6"/></g>
+  <text class="fig-muted" x="186" y="38">Lean runs</text>
+  <text class="fig-ink" x="186" y="56">intro</text>
+  <text class="fig-label" x="230" y="56">h✝</text>
+  <text class="fig-ink" x="186" y="74">exact h</text>
+
+  <path class="fig-arrow dead" d="M232 84 V110" marker-end="url(#i124ah)"/>
+  <g class="fig-card failed"><rect x="170" y="114" width="118" height="36" rx="6"/></g>
+  <text class="fig-failed" x="229" y="129" text-anchor="middle">✗ no hypothesis</text>
+  <text class="fig-failed" x="229" y="143" text-anchor="middle">named h</text>
+
+  <text class="fig-label" x="12" y="106">h✝</text>
+  <text class="fig-muted" x="34" y="106">is the macro's</text>
+  <text class="fig-muted" x="12" y="122">h; your h does</text>
+  <text class="fig-muted" x="12" y="138">not reach it</text>
+
+  <g class="fig-card"><rect x="12" y="160" width="276" height="44" rx="6"/></g>
+  <text class="fig-goal" x="22" y="177">fix: intro_as h runs intro h</text>
+  <text class="fig-muted" x="22" y="195">your text names it, so it stays yours</text>
+
+  <path class="fig-line" d="M12 222 H288"/>
+
+  <text class="fig-tag" x="12" y="244">A TERM MACRO</text>
+
+  <g class="fig-card"><rect x="12" y="252" width="276" height="44" rx="6"/></g>
+  <text class="fig-ink" x="22" y="270">def y : Nat := 100</text>
+  <text class="fig-ink" x="22" y="288">def r : Nat := plus_y y</text>
+
+  <path class="fig-arrow" d="M150 296 V316" marker-end="url(#i124ah)"/>
+  <text class="fig-muted" x="158" y="310">#print r shows</text>
+
+  <g class="fig-card"><rect x="12" y="320" width="276" height="54" rx="6"/></g>
+  <text class="fig-ink" x="22" y="340">have</text>
+  <text class="fig-label" x="56" y="340">y</text>
+  <text class="fig-ink" x="68" y="340">:= 1;</text>
+  <text class="fig-muted" x="278" y="340" text-anchor="end">(the macro's y)</text>
+  <text class="fig-ink" x="90" y="364" text-anchor="middle">HygieneTerm.y</text>
+  <text class="fig-ink" x="160" y="364" text-anchor="middle">+</text>
+  <text class="fig-label" x="190" y="364" text-anchor="middle">y</text>
+
+  <path class="fig-arrow" d="M90 376 V388" marker-end="url(#i124ah)"/>
+  <path class="fig-arrow" d="M190 376 V388" marker-end="url(#i124ah)"/>
+  <text class="fig-ink" x="90" y="400" text-anchor="middle">yours:</text>
+  <text class="fig-ink" x="90" y="414" text-anchor="middle">the def</text>
+  <text class="fig-label" x="190" y="400" text-anchor="middle">the macro's:</text>
+  <text class="fig-label" x="190" y="414" text-anchor="middle">bound by its have</text>
+
+  <text class="fig-muted" x="150" y="432" text-anchor="middle">each y keeps its own binding</text>
+</svg>

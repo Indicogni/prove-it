@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 46-01 read-the-error (hierarchy layer): with only `Mathlib.Data.ZMod.Basic`, Lean does not know
+# that `ZMod 2` is a field, so `HasRankNullity (ZMod 2)` is not found. The instance
+# `Field (ZMod p)` lives in `Mathlib.Algebra.Field.ZMod` (demos/ParityCount imports it).
+expect = "error failed-to-synthesize"
+version_scoped = true

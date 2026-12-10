@@ -1,0 +1,4 @@
+42-proof-engineering/demos/HeartbeatsOff  HeartbeatsOff.lean
+elaborated: no errors
+goal met: pass  (no sorry; axioms: none)
+  advice: banned construct in graded work: `set_option maxHeartbeats 0`; it removes the time limit that stops a looping proof (line 15)

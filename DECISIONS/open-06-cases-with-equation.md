@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-06 Check 12 does not see the `h :` of `cases h : e`
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine). Not blocking: the chapter no longer uses the form. Recorded 2026-12-01 by the chapter 06 fixer (round 1).
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine). Not blocking: the chapter no longer uses the form. Recorded 2026-12-01 by the chapter 06 fixer (round 1).
 
 ## Evidence
 
@@ -27,3 +27,6 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 - The two forms the engine owner left open are covered. `rcases h : e` needed no worker change: its targets are `elimTarget` nodes, so the worker already read the `h :` as the config item `(h : e)`; the new registry entry `rcases-eq` (key `rcases (h : e)`) admits it. The term `match h : e with` is recorded by the worker as the kind `Lean.Parser.Term.matchDiscr (h : e)` (a discriminant with a binder; the plain discriminant stays structural), and check 12 judges it with the `cases-eq` entry (`Grade.termFormTactic`); before its lesson the line reads "`h :` in `match h : e` is not available yet …". Selftest rows 284 and 285.
 - Both forms, and `cases h : e`, are now introduced in 21-01 on the software paths and stay at 40-02 on `mastery-math` (ruling 0007 #5).
 
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

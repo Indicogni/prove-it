@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 40-01 read-the-error. `Nat.add` recurses on its second argument, so `0 + m` and `n + 1 + m` do not
+# compute for a variable `m` (07-01, I16). Both branches fail; the fix the lesson teaches is the index
+# `m + n`, which computes along the recursion on the first vector.
+expect = "error type-mismatch"

@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M99",
+  "belief": "`Quotient.sound` turns the goal `Quotient.mk s a = Quotient.mk s b` into `a = b`.",
+  "truth": "It asks for `a ≈ b`: related, not equal. Classes of different elements can be equal, as the class of 2 and the class of 7 modulo 5 are.",
+  "placements": [
+    {
+      "lesson": "32-05"
+    },
+    {
+      "lesson": "41-00"
+    }
+  ]
+}

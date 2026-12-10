@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Audit item (AUTHORING §5.1 kind 8): a verdict and its evidence command per pull request under
+# audit/, graded against solutions/…/VERDICTS.toml. The fixtures under audit/ are not graded files;
+# contract/BoundsContract.lean is the contract the learner checks them against.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an audit item has no theorem of its own"

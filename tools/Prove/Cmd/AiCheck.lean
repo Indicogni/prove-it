@@ -95,6 +95,9 @@ def bannedFindings (text : String) : Array Finding := Id.run do
       out := out.push (Finding.mk' .syntaxLints .fail s!"banned construct: `{w}`; {why}" (line := some (i + 1)))
   return out
 
+/-- The start of the advice for a definition to write that cannot run. -/
+def noRunPrefix : String := "the definition the contract asks for does not run"
+
 /-- One untrusted file, against an optional contract: the findings and the axiom rows. -/
 def aiCheckFile (c : Ctx) (path : FilePath) (contract? : Option FilePath) (keep : Bool) :
     IO (Array Finding × Array AxiomRow × Array WMessage) := do
@@ -179,6 +182,29 @@ def aiCheckFile (c : Ctx) (path : FilePath) (contract? : Option FilePath) (keep 
       for a in r.axioms.filter (!standardAxioms.contains ·) do
         fs := fs.push (Finding.mk' .axioms .fail (Grade.axiomMessage a.toName standardAxioms) (decl := some r.decl)
           (line := (gw.decls.find? (·.name == r.decl)).bind (·.range) |>.map (·.line)))
+    -- a definition the contract leaves to the file should run: every statement can hold of one
+    -- that no program executes (read off the rules with `Classical.choose`; your-theorem review)
+    let code := Text.splitLines (Text.blankCommentsAndStrings text)
+    for h in holes do
+      let some d := gw.decls.find? (·.name == h) | continue
+      let some r := d.range | continue
+      -- the tokens from the declaration's first line to the line with its keyword
+      let toks := Id.run do
+        let mut out : Array String := #[]
+        for i in [r.line - 1:r.endLine] do
+          let ts := Grade.codeTokens (code[i]?.getD "")
+          out := out ++ ts
+          if ts.any (Grade.declWords.contains ·) then break
+        return out
+      let kw := #["noncomputable", "partial", "opaque", "unsafe"].filter toks.contains
+      let inSection := (code.extract 0 (r.line - 1)).any fun l => (Text.trim l).startsWith "noncomputable section"
+      let why := if h' : 0 < kw.size then some s!"it is written `{kw[0]}`"
+        else if inSection then some "it sits in a `noncomputable section`"
+        else if d.kind == "opaque" then some "it is opaque" else none
+      if let some w := why then
+        fs := fs.push (Finding.mk' .definitionBodies .advice
+          s!"{noRunPrefix}: {w}, so no program can execute it. A definition read off the rules with `Classical.choose` meets every statement and still never computes a result; if the contract means a function that runs, its rules must say so"
+          (decl := some h) (line := some r.line))
     if ctext.isSome then IO.println s!"contract: {theorems.size} theorem{if theorems.size == 1 then "" else "s"} to prove, {holes.size} definition{if holes.size == 1 then "" else "s"} to write"
     -- the rows printed: the file's own declarations, not the equations Lean generates for its
     -- types (`Expr.brecOn.eq`); a non-standard axiom on any of them is a finding above
@@ -232,7 +258,10 @@ def cmdAiCheck (c : Ctx) (args : List String) : IO UInt32 := do
     unless passedSlugs.isEmpty do IO.println s!"  passed: {", ".intercalate passedSlugs.toList}"
     let problems := bad.size + errs.size
     let unusedHyps := (fs.filter fun x => x.check == .hypothesesUsed && x.status == .advice).size
-    if problems == 0 && unusedHyps > 0 then
+    let noRun := (fs.filter fun x => x.status == .advice && x.message.startsWith noRunPrefix).size
+    if problems == 0 && noRun > 0 then
+      IO.println s!"ai-check: nothing failed, but a definition the contract asks for does not run (see the advice above); check that the contract allows that before you trust the file"
+    else if problems == 0 && unusedHyps > 0 then
       -- an unused hypothesis can mean the statement is vacuous: never "no problems found" then
       IO.println s!"ai-check: nothing failed, but {unusedHyps} hypothes{if unusedHyps == 1 then "is is" else "es are"} never used (see the advice above); check that the statement is not vacuous before you trust the file"
     else if problems == 0 then

@@ -1,0 +1,23 @@
+44-writing-tactics/demos/GrindTooSpecific  GrindTooSpecific.lean
+elaborated: 1 error (line 23: `grind` failed)
+chapters/44-writing-tactics/demos/GrindTooSpecific.lean:23:2: error: `grind` failed
+case grind
+a : Nat
+xs : List Nat
+h : 4 ≤ size xs
+h_1 : size (a :: xs) ≤ 3
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] 4 ≤ size xs
+    [prop] size (a :: xs) ≤ 3
+  [eqc] True propositions
+    [prop] size (a :: xs) ≤ 3
+    [prop] 4 ≤ size xs
+  [ematch] E-matching patterns
+    [thm] size_le: [@LE.le `[Nat] `[instLENat] (size (@List.cons `[Nat] #1 #0)) `[4]]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] a := 1
+    [assign] size xs := 4
+    [assign] size (a :: xs) := 0
+as expected: error grind-failed

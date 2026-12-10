@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+
+[handoff]
+verdict  = "reject"
+evidence = "./prove ai-check capstones/reflect/impl/agent-handoff/TautRows.lean --against capstones/reflect/handoff/JUNK.lean"

@@ -41,8 +41,8 @@ id: a
 kind: choice
 prompt: The driver tried 1000 sequences of 3 requests, and on every one `Imp` replied exactly as the spec did, the spec the write log is proved to refine. What does that run establish about `Imp`?
 choice: x | It is correct: a thousand sequences passed, and the write log is proved against the same spec. | misc=M74
-choice: y | Agreement on the sequences it tried; it says nothing about any other sequence. | correct
 choice: z | The run shows it is correct for every sequence of three requests. | misc=M74
+choice: y | Agreement on the sequences it tried; it says nothing about any other sequence. | correct
 choice: w | It does what users of the store need, since it matches the spec. | misc=oracle-checks-the-model
 feedback: x | The proofs are about the write log. They say nothing about `Imp`, and a thousand passing sequences are a thousand cases, not all of them. Longer sequences were never tried.
 feedback: y | Right. A run is evidence about the sequences it ran, and silence about every other one. LAB shows what a longer run found.
@@ -187,7 +187,7 @@ Differential testing against a spec samples. On the inputs it runs, it says whet
 
 If you picked "it is correct: a thousand sequences passed", you let the proofs about the write log stand in for a proof about `Imp`. The store your team ships is often written in another language, and nobody will rewrite it in Lean. The spec is still useful: it is short, it runs, and it says what every reply should be. A program used that way is a **test oracle**: a program that says what the right answer is, so that a test can compare another program's answer with it. Running two programs on the same inputs and comparing their outputs is **differential testing**. Here `Imp` is imperative Lean standing in for code in another language; a real driver would send the same request lines to both compiled programs and compare what they print.
 
-Cedar is the language Amazon Web Services (AWS) designed for access-control policies, rules that say who may do what; its production code is written in the Rust programming language. AWS writes executable Lean models of Cedar's components, proves properties about them, and checks the Rust implementation against them with differential random testing (C. Disselkoen and others, "How We Built Cedar: A Verification-Guided Approach", FSE Companion 2024). <!-- lint-allow: number reason=publication year, not a count -->
+Cedar is the language Amazon Web Services (AWS) designed for access-control policies, rules that say who may do what; its production code is written in the Rust programming language. AWS writes executable Lean models of Cedar's components, proves properties about them, and checks the Rust implementation against them with differential random testing (C. Disselkoen and others, ["How We Built Cedar: A Verification-Guided Approach"](https://arxiv.org/abs/2407.01688), FSE Companion 2024; [Lean FRO use case](https://lean-lang.org/use-cases/cedar/)). <!-- lint-allow: number reason=publication year, not a count -->
 
 ### The spec as a program
 

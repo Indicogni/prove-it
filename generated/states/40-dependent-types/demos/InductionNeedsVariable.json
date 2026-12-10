@@ -1,0 +1,31 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "induction xs",
+   "range": [22, 2, 22, 14],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Invalid target: Index in target's type is not a variable (consider using the `cases` tactic instead)\n  n + 1",
+     "severity": "error",
+     "range": [22, 2, 22, 14]}],
+   "label": null,
+   "kind": "induction",
+   "failed": true,
+   "decl": "InductionNeedsVariable.sum_ge_zero",
+   "closed": [],
+   "before":
+   [{"text": "n : Nat\nxs : Vec Nat (n + 1)\n⊢ 0 ≤ xs.sum",
+     "target": "0 ≤ xs.sum",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "Vec Nat (n + 1)", "names": ["xs"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "40-dependent-types/demos/InductionNeedsVariable",
+ "decl": "InductionNeedsVariable.sum_ge_zero"}

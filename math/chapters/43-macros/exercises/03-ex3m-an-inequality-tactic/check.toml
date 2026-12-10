@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 43-03-ex3m (stretch, math lens, Mathlib). The learner declares one tactic for inequalities over
+# the reals with `syntax` and one `macro_rules` rule per kind, in a command gap, and proves three
+# theorems with it; the hidden suite applies the tactic to inequalities the file does not state.
+expect          = "sorry add_lt_add_of sq_add_one_pos lt_sq_of_one_lt add_lt_add_of_witness lt_sq_of_one_lt_witness"
+goal            = "pass"
+locked          = ["add_lt_add_of", "sq_add_one_pos", "lt_sq_of_one_lt"]
+witness         = ["add_lt_add_of_witness", "lt_sq_of_one_lt_witness"]
+witness_applies = { add_lt_add_of_witness = "add_lt_add_of", lt_sq_of_one_lt_witness = "lt_sq_of_one_lt" }
+hypotheses      = "all-used"
+meta            = "same-file"
+hidden          = "Hidden.lean"
+imports         = ["Init", "Mathlib.Basic.Real.Basic", "Mathlib.Tactic.Linarith", "Mathlib.Tactic.Positivity"]

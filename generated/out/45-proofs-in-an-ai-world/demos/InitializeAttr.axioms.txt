@@ -1,0 +1,2 @@
+opaque InitializeAttr.reviewedAttr: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem InitializeAttr.two_add_two: axioms: none (within this file's allow-list)

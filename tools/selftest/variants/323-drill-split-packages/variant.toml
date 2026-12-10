@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row      = "`check --drill N`: a drill whose math variant sits under math/ grades the variants of both packages (open-drills-engine-requests §2)"
+item     = "D2-math"
+copy     = "drills/mastery/D1/software drills/mastery/D2/software solutions/drills/mastery/D1/software solutions/drills/mastery/D2/software drills/mastery/D1/math math/drills/mastery/D2/math solutions/drills/mastery/D1/math math/solutions/drills/mastery/D2/math"
+command  = "check --drill 2"
+target   = "none"
+verdict  = "pass"
+exit     = 0
+message  = 'D2: passed \(math;'
+also     = 'nothing in a drill is self-checked'
+owner    = "CLI"
+needs    = "math"

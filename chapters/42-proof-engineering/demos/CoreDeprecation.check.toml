@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Lesson 42-04 (M83 on the software path): two deprecations in Lean's own library on this pin
+# (`Nat.lt_succ` -> `Nat.lt_succ_iff`, `List.take_succ` -> `List.take_add_one`, both
+# `since := "2025-10-26"` in the toolchain source). Library deprecations come and go with releases:
+# the rc-canary job watches this file first.
+version_scoped = true
+expect = "pass"

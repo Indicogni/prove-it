@@ -25,6 +25,9 @@
       ],
       "placements": [
         {
+          "lesson": "44-01"
+        },
+        {
           "lesson": "44-02"
         }
       ],
@@ -32,7 +35,7 @@
     },
     {
       "id": "I128",
-      "title": "A tactic's life: get goal, assign, replace",
+      "title": "A tactic's life: get goal, check, assign, replace",
       "form": [
         "S"
       ],
@@ -55,6 +58,97 @@
         }
       ],
       "misread": "reflection skips the kernel"
+    },
+    {
+      "id": "I4402",
+      "title": "From syntax to a checked term: quotation, elaboration, `mkAppM`, kernel",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "44-02"
+        }
+      ],
+      "misread": "a term an elaborator builds is trusted without a check"
+    },
+    {
+      "id": "I4403",
+      "title": "Which local context a tactic sees: where it started, or the main goal's",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "44-03"
+        }
+      ],
+      "misread": "a tactic sees the hypotheses the Infoview shows"
+    },
+    {
+      "id": "I4404",
+      "title": "Who does the work: a searched proof's term or the kernel's evaluation",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "44-04"
+        }
+      ],
+      "misread": "a short proof term means little was checked"
+    },
+    {
+      "id": "I4405",
+      "title": "Who checks an extension's claim: tactic, simproc or `grind` lemma, then the kernel and the axiom list",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "44-05"
+        }
+      ],
+      "misread": "an extension that runs without errors has proved its goals"
+    },
+    {
+      "id": "I4406",
+      "title": "Where a simproc's step goes",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "44-05"
+        }
+      ],
+      "misread": "a simproc's step is checked when simp uses it"
+    },
+    {
+      "id": "I4407",
+      "title": "Unfold the head, compute both sides",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "44-02"
+        }
+      ],
+      "misread": "isDefEq knows which equations are true"
+    },
+    {
+      "id": "I4408",
+      "title": "How sound is built",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "44-04"
+        }
+      ],
+      "misread": "the classical step runs when the tactic runs"
     }
   ]
 }

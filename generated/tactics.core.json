@@ -1198,7 +1198,9 @@
    "name": "subst",
    "meaning": "replaces a variable everywhere using an equation h : x = e",
    "kind": "Lean.Parser.Tactic.subst",
-   "introducedBy": [{"path": "*", "lesson": "21-02"}],
+   "introducedBy":
+   [{"path": "*", "lesson": "21-02"},
+    {"path": "mastery-math", "lesson": "40-03"}],
    "id": "subst",
    "fails": "fails when neither side is a free variable",
    "demo": "tools/registry/core/Tactics.lean#subst"},
@@ -1531,4 +1533,23 @@
    "id": "vcgen",
    "fails":
    "leaves the conditions it cannot discharge as goals; warns that it is experimental until `set_option experimental.vcgen true`",
-   "demo": "tools/registry/core/Tactics.lean#vcgen"}]}
+   "demo": "tools/registry/core/Tactics.lean#vcgen"},
+  {"versionScoped": false,
+   "territory":
+   "checking what a lemma's user sees: `with_reducible rfl` fails where plain `rfl` unfolds a definition",
+   "predicate":
+   {"withClause": null,
+    "usingClause": null,
+    "only": null,
+    "location": null,
+    "indexedMajor": null,
+    "generalizing": null,
+    "config": []},
+   "package": "core",
+   "name": "with_reducible",
+   "meaning": "runs a tactic seeing through `@[reducible]` definitions only",
+   "kind": "Lean.Parser.Tactic.withReducible",
+   "introducedBy": [{"path": "*", "lesson": "41-04"}],
+   "id": "with_reducible",
+   "fails": "fails when the tactic it runs fails at reducible transparency",
+   "demo": "tools/registry/core/Tactics.lean#with_reducible"}]}

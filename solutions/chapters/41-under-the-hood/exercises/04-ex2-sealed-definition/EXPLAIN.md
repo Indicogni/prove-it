@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 41-04-ex2 · model answer
+
+`slots` is irreducible, so `exact rfl` on `slots 0 = 0` fails: `rfl` may not open the definition, even though the value is 0. Every proof goes through the published equation. `rw [slots_eq]` turns `slots 0 = 0` into `(0 + 7) / 8 = 0`, which `rw` closes by computing. For `slots_add_8` and `slots_mono`, `rw [slots_eq, slots_eq]` replaces both occurrences (one rewrite per argument, `b + 8` and `b`, or `a` and `b`), and what is left is linear arithmetic with division by the numeral 8, which `omega` decides; `slots_mono` needs `h` for it. If the author changes the body of `slots` and proves `slots_eq` again, these proofs do not change. They say nothing about how a real storage layer aligns or pads data, and they rely only on `slots_eq`.

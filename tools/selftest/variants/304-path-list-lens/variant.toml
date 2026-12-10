@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`./prove path mastery-software --lens code --list` leaves out the lessons the code lens skips (23-00, 26-00), counts that lens's lessons and prints a capstone choice as one step"
+item    = "05-01-ex1"
+command = "path mastery-software --lens code --list"
+target  = "none"
+exit    = 0
+message = 'path: mastery-software  lens: code  \(138 lessons\); listed only'
+also    = 'capstone: one of reflect \| audit-tool drills'
+absent  = '23-00'
+owner   = "CLI"

@@ -1,0 +1,4 @@
+axiom GoalListBookkeeping.forgot: axioms: GoalListBookkeeping.forgot (outside this file's allow-list (propext, Quot.sound, Classical.choice): GoalListBookkeeping.forgot)
+def GoalListBookkeeping.tacticAssign_only: axioms: none (within this file's allow-list)
+def GoalListBookkeeping.tacticLook_only: axioms: none (within this file's allow-list)
+def GoalListBookkeeping.tacticSplit_forget: axioms: none (within this file's allow-list)

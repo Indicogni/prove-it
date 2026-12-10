@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 44-03 CONCEPTS and HINTS: Lean compiles no code for a declaration that holds sorry, so a tactic
+# whose body holds sorry has nothing to run (kind requested in open-44-engine-requests).
+expect = "error unclassified"

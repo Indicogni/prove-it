@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# 41-02 core (code lens), a definition item: the learner writes the body of `sizeR` with the
+# recursor and proves two locked theorems about it. The `noncomputable` header is supplied, so the
+# learner never writes the modifier (DECISIONS/open-41-construct-rows.md §3). `Tree.rec` is
+# declared in the file, so check 12 allows it. The vocabulary keeps `size` and other recursors out
+# of the body. `match` is denied: a body that matches on `t` and calls `sizeR` on the subtrees is
+# structural recursion, and the vocabulary check accepts it (learner walk, AUDIT-LOG/41.md). Both
+# theorems are kills: `sizeR_eq` pins the definition on every tree, `sizeR_three` on one. No
+# hypotheses, so no witness.
+expect       = "sorry SizeRec.sizeR sizeR_three"
+goal         = "pass"
+learner_defs = ["SizeRec.sizeR"]
+locked       = ["sizeR_three"]
+kills        = ["sizeR_three"]
+hidden       = "Hidden.lean"
+helpers_checked = ["sizeR_eq"]
+vocabulary   = ["SizeRec.Tree", "SizeRec.Tree.leaf", "SizeRec.Tree.node", "SizeRec.Tree.rec"]
+witness      = "none reason=no hypotheses: sizeR_three is about one fixed tree and the learner's sizeR_eq about every tree"
+hypotheses   = "all-used"
+axioms       = "constructive"
+constructs_deny = ["match"]
+constructs_deny_reason = "write the body of sizeR with Tree.rec; a match is what Lean already turns into the recursor for size"

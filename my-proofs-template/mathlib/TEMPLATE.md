@@ -17,6 +17,8 @@ This folder holds your own theorems: a claim from your code, your coursework or 
 
 Files here are elaborated with the math package, so they can `import Mathlib` (or narrower Mathlib modules) using the Mathlib build you downloaded in 30-01: there is no second download.
 
+If your milestones 1 to 5 are in `my-proofs/` (the core folder), copy your claim's file, `MILESTONES.md` and `DECISIONS.md` from there into this folder (lesson 31-04). This folder's own `MILESTONES.md` and `DECISIONS.md` came from the template and hold no answers, so copying over them loses nothing.
+
 ## Taking it with you
 
 `./prove my-proofs export --math <dir>` writes a standalone Lake project to `<dir>` (outside the course): the course's `lean-toolchain`, the `lakefile.toml` from `export/` (it requires Mathlib at the course's tag), and your `.lean` files under `MyProofs/`. Then:
@@ -32,3 +34,7 @@ lake build
 `./prove doctor --project <dir>` checks that the project's toolchain and Mathlib revision still equal the course pins. Lesson 30-01 walks through this setup.
 
 `DECISIONS.md` is where you record modelling choices: what each definition models, what it leaves out, and what a proof about it does not establish.
+
+## Milestone 8: the capstone
+
+The own-work thread ends in the capstone `capstones/your-theorem/`, which turns this folder into a finished project: your claim proved and tested against wrong versions, a blueprint, a contract, four short documents and the export above. Its `templates/` go into this folder, next to your files: copy `BLUEPRINT.md`, `STATEMENTS.md` and `MEMO.md` (and `CONTRACT.lean` with its `CONTRACT.check.toml` if you have none), and add the three sections of its `DECISIONS.md` to the end of yours instead of copying it over. `capstones/your-theorem/worked/` shows two finished capstones, one per branch.

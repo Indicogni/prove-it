@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-22-01 Lesson 22-01: a misconception placement, the vacuity guard on `Cmd`, and the slug
 
-Status: open (engine owner for §2). §1 applied and §3 decided by the integrator on 2026-12-02 (see the end of this file). None is blocking the lesson's definition of done; §2 makes `./prove dev vacuity --all` report three items as NOT CAUGHT. Recorded 2026-12-02 by the 22-01 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner for §2). §1 applied and §3 decided by the integrator on 2026-12-02 (see the end of this file). None is blocking the lesson's definition of done; §2 makes `./prove dev vacuity --all` report three items as NOT CAUGHT. Recorded 2026-12-02 by the 22-01 lesson builder.
 
 ## 1. M2 placement for 22-01 (integrator)
 
@@ -42,3 +42,7 @@ Slug confirmation: no v2 URL has been deployed (`main` carries v1 only, whose ch
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 - §2: a `default` that does not elaborate is now "not applicable" (the chapter's `deriving Inhabited` remains the better fix).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §2 done. No engine item open.

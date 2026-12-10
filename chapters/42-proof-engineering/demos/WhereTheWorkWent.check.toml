@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Lesson 42-01 (I164): `set_option diagnostics true` counts, pinned with #guard_msgs. The counts
+# are deterministic for this file on this pin, but the kernel counts depend on what the file
+# checked before (they changed when `two_mul_tri` moved above `tri_30`), so keep the order of the
+# declarations. The lesson quotes the [simp] and [reduction] lines; the kernel lines are context.
+expect = "pass"
+version_scoped = true

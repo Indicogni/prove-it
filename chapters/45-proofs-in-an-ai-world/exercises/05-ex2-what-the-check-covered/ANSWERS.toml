@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# For each claim of RELEASE.md, next to this file, write the name of the theorem in
+# ReleaseCoverage.lean whose statement covers the claim, as it is written in the file, or "none"
+# if no theorem there states it.
+
+# Claim 1: the top score is one of the scores on the board.
+[claim_one]
+answer = ""
+
+# Claim 2: a cap on every score is a cap on the top score.
+[claim_two]
+answer = ""
+
+# Claim 3: the game's leaderboard page always shows the right top score.
+[claim_three]
+answer = ""

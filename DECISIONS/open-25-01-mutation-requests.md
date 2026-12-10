@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-25-01 Mutation probes: dotted implementation names and several binders
 
-Status: open (engine owner). Not blocking: 25-01-ex2 ships the workaround below. Recorded 2026-12-01 by the 25-01 lesson builder.
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner). Not blocking: 25-01-ex2 ships the workaround below. Recorded 2026-12-01 by the 25-01 lesson builder.
 
 ## 1. A dotted `impl` name is not forbidden in the learner's statement
 
@@ -40,3 +40,7 @@ Status of §2 raised from "optional" to **wanted for 25-01-ex2, 25-02-ex2 and 25
 **Evidence.** `∀ p : Meter × Nat, (f p.1 p.2).total = p.1.total + p.2 ∨ p.2 = 0` passed every check, because no mutant misbehaved only at `n = 0`.
 
 **Applied.** `solutions/…/01-ex2-the-byte-meter/mutants/M5` (`if n = 0 then ⟨[]⟩ else ⟨n :: m.samples⟩`, "a 204 No Content response clears the meter"). On a scratch copy the weakened statement now fails naming M5's `WHAT.md` line; the reference passes ("5 written by hand, 1 systematic").
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1 done (the full dotted name is forbidden, 2026-12-02). §2 and §3 (a curried probe `h x.1 x.2`, or a message naming the pair form): **deferred, later**. Reason: a probe that tries both shapes loses `decide`'s "is false" message, which is how check 17 tells a survivor from a statement it cannot evaluate (`Grade.survivedText`); doing it right needs the statement's binder count from the clean process (about 40 lines). The chapter teaches the pair form, and no Mastery chapter grades by mutation.

@@ -1,0 +1,2 @@
+44-02-st  ANSWERS.toml  (length_by_rfl, twice_defeq, whnf_not_both, lambda_type)
+starter state: no answer yet; write one for length_by_rfl, twice_defeq, whnf_not_both, lambda_type

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 44-03 (elab_rules): `syntax` plus `elab_rules` is `elab` in two parts. Two rules for one shape:
+# the newer rule (True) is tried first, the older one (hypothesis search) is the fallback, and when
+# both fail the message is the older rule's, as for macro_rules in 43-03.
+expect = "pass"

@@ -61,8 +61,8 @@ id: a
 kind: choice
 prompt: The proof that no run of the tracker completes more requests than it submits is stuck at the completion step. A teammate proposes proving the stronger claim "completed plus in-flight equals submitted" first. What happens?
 choice: x | Harder: the stronger claim has more to prove at every step. | misc=M96
-choice: y | It can go through: what you prove is also the hypothesis at each step. | correct
 choice: z | Nothing changes: the stuck step still knows only `completed ≤ submitted`. | misc=strengthen-keeps-hypothesis
+choice: y | It can go through: what you prove is also the hypothesis at each step. | correct
 choice: w | Pointless: `omega` printed a possible counterexample there, so the claim is false. | misc=M40
 feedback: x | Outside an induction, yes: the same hypotheses and a bigger goal. Inside one, the claim you prove is also the hypothesis you get back at the next step, so a stronger claim hands the step more information. The lab and REASON show that it is exactly the information the stuck step lacks.
 feedback: z | The hypothesis of the step is the statement you prove, at the run one event shorter. Prove `completed + inFlight = submitted`, and the step's hypothesis says that too, including how many requests are in flight.
@@ -75,8 +75,8 @@ The stuck step is the completion case with a request in flight. There the hypoth
 id: b
 kind: choice
 prompt: In the stuck step, the hypothesis says completed ≤ submitted and something is in flight; the goal says completed + 1 ≤ submitted. Which state satisfies the hypothesis and breaks the goal? States are written (submitted, completed, in flight).
-choice: x | (5, 5, 1) | correct
 choice: y | (5, 6, 1) | misc=bad-state-ignores-hypothesis
+choice: x | (5, 5, 1) | correct
 choice: z | (0, 0, 0) | misc=stuck-goal-false
 feedback: y | It breaks the goal, but it breaks the hypothesis too: six completed is more than five submitted. A state the hypothesis rules out cannot arrive at this step. Looking for a state where the claim itself already fails is looking for a counterexample to the theorem; here you want a state the hypothesis allows.
 feedback: z | Nothing is in flight, so this case does not apply to it: the case's own hypothesis says something is in flight. With nothing in flight, a completion changes nothing, and the other case closes. The start state never troubles the proof.

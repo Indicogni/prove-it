@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Exercise 45-03-ex2: the agent's reply, checked here as a file on its own. It builds; Lean's
+# unused-variable linter warns on one hypothesis.
+expect = "linter unusedVariables"

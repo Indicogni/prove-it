@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-35 Gate 35: `constructs_deny_by_name` does not follow learner helpers
 
-Status: open (engine owner). Not blocking: the gate ships a file-wide stopgap, below. Recorded 2026-12-02 by the chapter 35 fixer (round 1).
+Status: engine side triaged 2026-12-08, engine requests resolved 2026-12-08 (Mastery pre-flight) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner). Not blocking: the gate ships a file-wide stopgap, below. Recorded 2026-12-02 by the chapter 35 fixer (round 1).
 
 ## Evidence
 
@@ -42,3 +42,8 @@ The twin falls the same way through `tendsto_finsetProd` and `Fintype.prod_bool`
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Not resolved in this round: `constructs_deny` still reads the written identifiers of the theorem's own learner part; the type-based deny (`constructs_deny_types`) and the walk of the elaborated proof term through cited helpers remain open.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- **Resolved 2026-12-08**: `constructs_deny_by_name = { thm = [...] }` now also refuses a denied name written in a learner helper that `thm` cites, directly or through other helpers (`Grade.skillProblems`), with the message "`X` is not allowed in this exercise (in `helper`, which `thm` uses)"; and the statement-based deny `constructs_deny_types` (open-35-type-based-deny) refuses any constant the learner's declarations use, tactic-found ones included, whose type mentions a listed constant.
+- Restore step (chapter 35, owner's call): try `constructs_deny_types = ["Filter.Tendsto", "nhds"]` on the gate and twin on a scratch copy (the supplied `bridge` is course text and is not counted); if the references pass and M7, M8 are refused through it, drop the file-wide name list, keep M7 and M8, rerun the attacks.

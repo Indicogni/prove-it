@@ -1,0 +1,4 @@
+44-01-ex2m  DvdHyps.lean  (def dvdHyps)
+elaborated: no errors
+chapters/44-writing-tactics/exercises/01-ex2m-count-the-divisibility-hypotheses/DvdHyps.lean:17:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry dvdHyps); fill the GAP regions next

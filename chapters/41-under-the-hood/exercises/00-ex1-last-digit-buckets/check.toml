@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 41-00 warm-up (fade stage IV, blank proofs): the learner proves the three laws of a relation, then
+# an equation of classes. Both statements are locked; neither has hypotheses.
+expect     = "sorry sameLast_equiv lastSetoid class_13_23"
+goal       = "pass"
+locked     = ["sameLast_equiv", "class_13_23"]
+witness    = "none reason=no hypotheses: sameLast_equiv is about a fixed relation and class_13_23 is closed"
+hypotheses = "all-used"

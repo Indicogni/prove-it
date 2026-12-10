@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 42-05-st · Model answer
+
+`omega`'s message lists `↑(remaining q)` among its unknowns, next to `a`, `b`, `n` and `log.length`: it cannot see that `remaining q` is `q.limit - q.used`. After `unfold remaining`, the goal is `a + b ≤ q.limit - q.used`, and `omega` needs four hypotheses: `hl` and `hu` fix the right side at 90, and `ha` and `hb` bound the left side by 60. Remove any of the four and a counterexample exists. `hw : q.used ≤ q.limit` mentions the right fields, but follows from `hl` and `hu`; `hn` and `hlog` are about variables the goal does not mention. A minimal working example keeps `Quota`, `remaining`, `a`, `b`, `hl`, `hu`, `ha`, `hb` and the goal. After the proof, Lean's unused-variable linter names `hw`, `hn` and `hlog`: three warnings, all expected. They confirm the answer, but only once the proof works, and they are not failures.

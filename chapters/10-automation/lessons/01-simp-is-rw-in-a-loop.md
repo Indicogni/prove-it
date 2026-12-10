@@ -33,8 +33,8 @@ Three cards come back. From {{lesson 07-02}}: `rw` is find-and-replace with one 
 id: a
 kind: choice
 prompt: `double n` is `n + n`. A teammate tags `double_eq : double n = 2 * n` with `@[simp]`, then also tags the reverse, `two_mul_eq : 2 * n = double n`, "so simp can go either way". Both are proved. What does `simp` do on `double (a + b) = double a + double b`?
-choice: x | It closes the goal: every lemma in the set is true, so every step is safe. | misc=M44
 choice: y | It stops with an error: the two lemmas undo each other until Lean's limit. | correct
+choice: x | It closes the goal: every lemma in the set is true, so every step is safe. | misc=M44
 choice: z | It closes the goal: `simp` sees the two lemmas are reverses and uses the direction that helps. | misc=simp-picks-direction
 choice: w | Lean refuses the second `@[simp]` tag where it is declared. | misc=simp-tag-checked
 feedback: x | Each step is true, and true steps can still go round in a circle. Truth says what each rewrite keeps; it says nothing about where repeated rewriting ends.

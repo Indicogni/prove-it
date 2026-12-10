@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-04, blueprint stage 1 (Blueprint Viewer model 45-proofs-in-an-ai-world-TopScore): the
+# honest `best` and four statements, every proof `sorry`. Anchor p1 is the `sorry` of best_is_max
+# (IN YOUR EDITOR's :::state). Gate builders: do not restate these theorems in the gate.
+expect = "sorry best_is_max best_le best_mem le_best"

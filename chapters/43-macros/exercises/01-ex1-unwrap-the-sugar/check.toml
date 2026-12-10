@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 43-01-ex1 (Warm-up): three statements whose first move comes from the term behind the notation.
+# `omega` alone closes `ne_flip` and `three_not_dvd` without introducing anything, which skips
+# the skill: `ne_flip` must use `intro` and `apply` (the arrow in its hypothesis), `three_not_dvd`
+# `intro`. The witness applies `ne_flip` to 1 and 2.
+expect  = "sorry ne_flip three_not_dvd clamp_eq_ite ne_flip_witness"
+goal    = "pass"
+locked  = ["ne_flip", "three_not_dvd", "clamp_eq_ite"]
+witness = ["ne_flip_witness"]
+witness_applies = { ne_flip_witness = "ne_flip" }
+hypotheses = "all-used"
+tactics_require = { ne_flip = ["intro", "apply"], three_not_dvd = ["intro"] }

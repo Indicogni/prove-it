@@ -1,0 +1,35 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" role="img">
+  <title>In a blueprint, a missing proof blocks only the theorems above it, and a blocked theorem needs no work of its own: it turns proved when the node below it is proved</title>
+  <desc>Four theorem cards of the event-log development, at its second stage, with arrows from each theorem to the theorems it uses. Every card has the same plain solid border; a word badge on each card gives its status. At the bottom, two leaves, limit_apply (no single event changes the limit) and remaining_le_limit (what remains is at most the limit), both badged PROVED, a leaf. In the middle, limit_replay (no log changes the limit), badged SORRY, the open node, with an arrow to limit_apply. At the top, the main theorem remaining_replay_le (after any log, what remains is at most the limit), badged BLOCKED, with its final proof waiting, and arrows to limit_replay and to remaining_le_limit. A note says the sorry travels up the arrows into the axioms of everything above it. The bottom line says: prove the SORRY node, and the BLOCKED one turns PROVED with no edit.</desc>
+  <defs>
+    <marker id="ah4255" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">the event-log blueprint, second stage</text>
+  <text class="fig-muted" x="150" y="34" text-anchor="middle">an arrow points to what a theorem uses</text>
+
+  <g class="fig-card"><rect x="60" y="46" width="180" height="46" rx="8"/></g>
+  <text class="fig-ink" x="150" y="64" text-anchor="middle">remaining_replay_le</text>
+  <text class="fig-tag" x="150" y="82" text-anchor="middle">BLOCKED · final proof, waits</text>
+
+  <path class="fig-arrow" d="M110 92 L80 136" marker-end="url(#ah4255)"/>
+  <path class="fig-arrow" d="M200 92 L224 214" marker-end="url(#ah4255)"/>
+
+  <g class="fig-card"><rect x="8" y="140" width="150" height="46" rx="8"/></g>
+  <text class="fig-ink" x="83" y="158" text-anchor="middle">limit_replay</text>
+  <text class="fig-tag" x="83" y="176" text-anchor="middle">SORRY · the open node</text>
+
+  <path class="fig-arrow" d="M83 186 L83 214" marker-end="url(#ah4255)"/>
+
+  <g class="fig-card"><rect x="8" y="218" width="140" height="46" rx="8"/></g>
+  <text class="fig-ink" x="78" y="236" text-anchor="middle">limit_apply</text>
+  <text class="fig-tag" x="78" y="254" text-anchor="middle">PROVED · a leaf</text>
+
+  <g class="fig-card"><rect x="156" y="218" width="136" height="46" rx="8"/></g>
+  <text class="fig-ink" x="224" y="236" text-anchor="middle">remaining_le_limit</text>
+  <text class="fig-tag" x="224" y="254" text-anchor="middle">PROVED · a leaf</text>
+
+  <text class="fig-muted" x="150" y="288" text-anchor="middle">sorryAx travels up the arrows</text>
+  <text class="fig-goal" x="150" y="310" text-anchor="middle">prove the SORRY node, and the BLOCKED</text>
+  <text class="fig-goal" x="150" y="326" text-anchor="middle">one turns PROVED with no edit</text>
+</svg>

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 44-03 two-handed math "the gcd tactic": gcd_dvd reads a and b with getArg!, builds
+# Nat.gcd_dvd_left a b with mkAppM, checks with isDefEq, then assigns; a pinned refusal on the
+# goal Nat.gcd a b ∣ b (the tactic's own message, at the tactic line).
+expect = "pass"

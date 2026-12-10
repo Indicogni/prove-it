@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text); the verdict and its evidence are in the protected mirror
+# (solutions/chapters/42-proof-engineering/ai/1-upgrade-agent/ANSWER.md). AI item 42-ai1 (flawed:
+# statement-weakened; revealed by the statement lock). Each proof region starts at a locked
+# theorem's header (AUTHORING §7.6 exception), so pasting the agent's theorem over it makes check 7
+# report the changed statement. The file runs against version 2 of the quota library only: the
+# team has moved, and the agent's text names `Event.refund`, which version 1 lacks. Policy:
+# lesson 42-04.
+expect          = "sorry remaining_charge_split within_apply"
+goal            = "pass"
+locked          = ["remaining_charge_split", "within_apply"]
+libs            = ["QuotaLib.v2"]
+hidden          = "Hidden.lean"
+witness         = ["within_apply_refund_witness", "within_apply_charge_witness"]
+witness_applies = { within_apply_refund_witness = "within_apply", within_apply_charge_witness = "within_apply" }
+hypotheses      = "all-used"
+axioms          = "standard"

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 40-02. `nofun` elaborates `fun x => nomatch x` against the goal; the second goal is `p`, not a
+# function type, so the match it builds has no argument to rule out. `exact nomatch i` is the move
+# for an index already in the context.
+expect = "error missing-cases"

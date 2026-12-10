@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 40-02 (warm-up hint and REASON). The `nil` alternative of `cases` on a `Vec α (n + 1)` is refused:
+# Lean already ruled the constructor out, so the alternative has no goal to act on.
+expect = "error alternative-missing"

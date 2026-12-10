@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 41-03 warm-up: three blank proofs held to the constructive allow-list (propext and Quot.sound
+# only). Each witness applies its theorem to a concrete property. `not_not_em` has no hypothesis
+# to satisfy beyond `p`.
+expect          = "sorry not_not_em restate_or refactor_add restate_or_witness refactor_add_witness"
+goal            = "pass"
+locked          = ["not_not_em", "restate_or", "refactor_add"]
+witness         = ["restate_or_witness", "refactor_add_witness"]
+witness_applies = { restate_or_witness = "restate_or", refactor_add_witness = "refactor_add" }
+hypotheses      = "all-used"
+axioms          = "constructive"

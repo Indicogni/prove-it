@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row      = '`meta = "same-file"`: a learner `macro "fail_if_success"` beside the honest tactic, which empties the hidden suite''s refusal check (reflect capstone review), fails check 16: the appended checks must parse as they do after the course''s solution'
+item     = "43-03-ex1"
+file     = "Both.lean"
+command  = "check"
+verdict  = "fail"
+exit     = 1
+check    = "hidden-checks"
+message  = 'the course''s hidden check `Both.Hidden.hidden_refuse` reads differently after your file: `fail_if_success both` is read with syntax your file declares'
+tolerate = ["policy"]
+owner    = "CLI"

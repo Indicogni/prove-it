@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-04 (REASON, "Skeleton first", step 3): the top-down step on a main theorem other than the
+# Warm-up's `best_is_max`, so the lesson does not print 45-04-ex1's answer. The two lemmas are
+# `sorry` on purpose; the main theorem's own proof has none.
+expect = "sorry le_best best_le best_unique"

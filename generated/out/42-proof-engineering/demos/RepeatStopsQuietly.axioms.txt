@@ -1,0 +1,1 @@
+theorem RepeatStopsQuietly.three_facts: axioms: none (within the allow-list)

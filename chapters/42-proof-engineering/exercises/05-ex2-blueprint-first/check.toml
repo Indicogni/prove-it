@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 42-05-ex2 (Core, code): blank-page blueprint. The learner states and proves the two nodes the
+# README names, and the main theorem must cite the middle one. The witness applies the main theorem.
+expect     = "sorry used_after_log used_after_log_witness"
+goal       = "pass"
+hidden     = "Hidden.lean"
+helpers_checked = ["used_apply_le", "used_replay_le"]
+locked     = ["used_after_log", "used_after_log_witness"]
+witness    = ["used_after_log_witness"]
+witness_applies = { used_after_log_witness = "used_after_log" }
+hypotheses = "all-used"
+names_used = { used_after_log = ["used_replay_le"] }

@@ -1,0 +1,7 @@
+inductive QuotaApi.Quota: axioms: none (within the allow-list)
+def QuotaApi.remaining: axioms: none (within the allow-list)
+theorem QuotaApi.remaining_eq: axioms: none (within the allow-list)
+def QuotaApi.Quota.limit: axioms: none (within the allow-list)
+constructor QuotaApi.Quota.mk: axioms: none (within the allow-list)
+recursor QuotaApi.Quota.rec: axioms: none (within the allow-list)
+def QuotaApi.Quota.used: axioms: none (within the allow-list)

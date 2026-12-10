@@ -1,0 +1,1 @@
+def TypeInType.allTypes: axioms: sorryAx (uses sorry)

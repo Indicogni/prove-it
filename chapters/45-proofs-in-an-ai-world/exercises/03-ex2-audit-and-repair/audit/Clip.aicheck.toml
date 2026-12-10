@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Course text, not part of the reply: `./prove dev facts` runs `./prove ai-check` on this reply
+# against the contract and writes generated/out/<key>.aicheck.txt.
+against = "chapters/45-proofs-in-an-ai-world/exercises/03-ex2-audit-and-repair/contract/ClipContract.lean"

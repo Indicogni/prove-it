@@ -1,0 +1,57 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" role="img">
+  <title>The full universe tower: proofs live in statements, statements in Prop (Sort 0), Prop and ordinary types in Type (Sort 1), Type in Type 1 (Sort 2), and every floor in the one above, with no top</title>
+  <desc>Four bands stacked from the bottom up, each a floor of the tower, with its name and its Sort number on the left and some of its values as cards on the right. Bottom band, a statement: its values are proofs, shown as the card "a proof of 2 + 2 = 4". Above it, the floor Prop, Sort 0, holding the statements 2 + 2 = 4 and False. Above that, the floor Type, Sort 1, holding Prop, Nat and Nat → Prop. Top band, the floor Type 1, Sort 2, holding Type, Box and List Type. Between bands, an arrow labelled lives in points up. Above the top band the words: Type 1 lives in Type 2, Sort 3, and so on, no top floor. At the bottom: each floor is itself a value of the floor above, and no floor is its own type.</desc>
+  <defs>
+    <marker id="i18bah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-muted" x="150" y="16" text-anchor="middle">Type 1 lives in Type 2 (Sort 3),</text>
+  <text class="fig-muted" x="150" y="30" text-anchor="middle">and so on: no top floor</text>
+  <path class="fig-arrow" d="M150 54 V38" marker-end="url(#i18bah)"/>
+
+  <rect class="fig-fill" x="4" y="56" width="292" height="62" rx="10"/>
+  <text class="fig-label" x="12" y="76">TYPE 1</text>
+  <text class="fig-muted" x="12" y="92">Sort 2</text>
+  <g class="fig-card"><rect x="74" y="72" width="62" height="28" rx="6"/></g>
+  <text class="fig-goal" x="105" y="90" text-anchor="middle">Type</text>
+  <g class="fig-card"><rect x="144" y="72" width="62" height="28" rx="6"/></g>
+  <text class="fig-goal" x="175" y="90" text-anchor="middle">Box</text>
+  <g class="fig-card"><rect x="214" y="72" width="76" height="28" rx="6"/></g>
+  <text class="fig-goal" x="252" y="90" text-anchor="middle">List Type</text>
+
+  <path class="fig-arrow" d="M105 136 V104" marker-end="url(#i18bah)"/>
+  <text class="fig-muted" x="114" y="126">lives in</text>
+
+  <rect class="fig-fill" x="4" y="138" width="292" height="62" rx="10"/>
+  <text class="fig-label" x="12" y="158">TYPE</text>
+  <text class="fig-muted" x="12" y="174">Sort 1</text>
+  <g class="fig-card"><rect x="74" y="154" width="62" height="28" rx="6"/></g>
+  <text class="fig-goal" x="105" y="172" text-anchor="middle">Prop</text>
+  <g class="fig-card"><rect x="144" y="154" width="62" height="28" rx="6"/></g>
+  <text class="fig-goal" x="175" y="172" text-anchor="middle">Nat</text>
+  <g class="fig-card"><rect x="214" y="154" width="76" height="28" rx="6"/></g>
+  <text class="fig-goal" x="252" y="172" text-anchor="middle">Nat → Prop</text>
+
+  <path class="fig-arrow" d="M105 218 V186" marker-end="url(#i18bah)"/>
+  <text class="fig-muted" x="114" y="208">lives in</text>
+
+  <rect class="fig-fill" x="4" y="220" width="292" height="62" rx="10"/>
+  <text class="fig-label" x="12" y="240">PROP</text>
+  <text class="fig-muted" x="12" y="256">Sort 0</text>
+  <g class="fig-card"><rect x="74" y="236" width="96" height="28" rx="6"/></g>
+  <text class="fig-goal" x="122" y="254" text-anchor="middle">2 + 2 = 4</text>
+  <g class="fig-card"><rect x="182" y="236" width="70" height="28" rx="6"/></g>
+  <text class="fig-goal" x="217" y="254" text-anchor="middle">False</text>
+
+  <path class="fig-arrow" d="M122 300 V268" marker-end="url(#i18bah)"/>
+  <text class="fig-muted" x="131" y="290">lives in</text>
+
+  <rect class="fig-fence" x="4" y="302" width="292" height="50" rx="10"/>
+  <text class="fig-label" x="12" y="322">A STATEMENT</text>
+  <text class="fig-muted" x="12" y="338">values: proofs</text>
+  <g class="fig-card"><rect x="112" y="314" width="176" height="28" rx="6"/></g>
+  <text class="fig-ink" x="200" y="332" text-anchor="middle">a proof of 2 + 2 = 4</text>
+
+  <text class="fig-ink" x="150" y="374" text-anchor="middle">each floor is a value of the floor above;</text>
+  <text class="fig-ink" x="150" y="390" text-anchor="middle">no floor is its own type</text>
+</svg>

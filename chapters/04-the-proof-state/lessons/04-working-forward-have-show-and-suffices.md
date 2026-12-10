@@ -58,8 +58,8 @@ id: b
 kind: choice
 prompt: The goal is `releaseOk`. The context holds `capFits : feeCapped → feeFits`, `fitsSums : feeFits → sumsMatch`, `releaseRule : sumsMatch → feeFits → releaseOk`, `manualRule : approvedByHand → releaseOk` and `hCap : feeCapped`. A proof starts `suffices hHand : approvedByHand by exact manualRule hHand`. Right after that line and its block, which is true?
 choice: x | The goal is now `approvedByHand`, and it can be proved: `suffices` only says what would be enough, so a provable goal stays provable. | misc=suffices-safe
-choice: y | The goal is now `approvedByHand`, and nothing in the context proves it. | correct
 choice: z | Two goals are open: `approvedByHand`, and `releaseOk` from before. | misc=suffices-two-goals
+choice: y | The goal is now `approvedByHand`, and nothing in the context proves it. | correct
 feedback: x | "It suffices to show X" is a choice of X. If X does not follow from what you have, the new goal cannot be proved, even though the old one could. That is the CHOICE of {{lesson 04-03}}, in a new form.
 feedback: y | Right. The block proved `releaseOk` from an assumed `hHand`, so `releaseOk` is done; what is left is the debt, `approvedByHand`, and no hypothesis gives it.
 feedback: z | The block after `by` has already proved `releaseOk` from `hHand`. Only the statement you said was enough is left.

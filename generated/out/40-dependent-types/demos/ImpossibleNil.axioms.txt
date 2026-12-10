@@ -1,0 +1,8 @@
+inductive ImpossibleNil.Vec: axioms: none (within this file's allow-list)
+constructor ImpossibleNil.Vec.cons: axioms: none (within this file's allow-list)
+def ImpossibleNil.Vec.ctorElimType: axioms: none (within this file's allow-list)
+def ImpossibleNil.Vec.headOr: axioms: sorryAx (uses sorry)
+constructor ImpossibleNil.Vec.nil: axioms: none (within this file's allow-list)
+recursor ImpossibleNil.Vec.rec: axioms: none (within this file's allow-list)
+theorem ImpossibleNil.Vec.brecOn.eq: axioms: none (within this file's allow-list)
+def ImpossibleNil.Vec.brecOn.go: axioms: none (within this file's allow-list)

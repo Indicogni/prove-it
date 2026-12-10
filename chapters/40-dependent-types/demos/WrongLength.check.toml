@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 40-01. The expected type `Vec Nat 2` fixes `n + 1 = 2`, so the tail must be a `Vec Nat 1`; `Vec.nil`
+# has type `Vec ?m 0`. Lean refuses the argument when it checks the file.
+expect = "error app-type-mismatch"

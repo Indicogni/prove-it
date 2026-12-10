@@ -6,14 +6,14 @@ Write your answer and how sure you are before you open the lesson.
 ## 07-01 · Why n + 0 reduces and 0 + n does not
 
 **07-01-a.** `example (n : Nat) : n + 0 = n := rfl` compiles. What does Lean do with `example (n : Nat) : 0 + n = n := rfl`?
-- x) It compiles: `0 + n` equals `n` for every `n`, so `rfl` accepts it as it accepted `n + 0 = n`.
 - y) An error: Lean cannot compute `0 + n` while `n` is unknown.
+- x) It compiles: `0 + n` equals `n` for every `n`, so `rfl` accepts it as it accepted `n + 0 = n`.
 - z) An error: Lean's library holds the fact `n + 0 = n`, but it does not hold the fact `0 + n = n`.
 - w) An error, and that is a bug in Lean: one of the two answers has to be wrong.
 
 **07-01-b.** `xs ++ ys` takes apart its first list. For a list `xs` that nobody has chosen, which equation does `rfl` prove: `[] ++ xs = xs`, or `xs ++ [] = xs`?
-- x) Only `[] ++ xs = xs`.
 - y) Both of them, since each one is true for every list.
+- x) Only `[] ++ xs = xs`.
 - z) Only `xs ++ [] = xs`: appending nothing at the end changes nothing.
 - w) Neither: `rfl` never proves an equation that has a variable in it.
 
@@ -21,13 +21,13 @@ Write your answer and how sure you are before you open the lesson.
 
 **07-02-a.** "`Nat.add_comm` says `n + m = m + n` for all numbers `n` and `m`. The goal is `a + b + c = c + (b + a)`. What is the goal after `rw [Nat.add_comm]`?"
 - x) `b + a + c = c + (b + a)`: the innermost sum, `a + b`, is swapped.
-- y) `c + (a + b) = c + (b + a)`: the whole left side, `(a + b) + c`, is swapped.
 - z) `c + (b + a) = a + b + c`: every sum in the goal is swapped.
+- y) `c + (a + b) = c + (b + a)`: the whole left side, `(a + b) + c`, is swapped.
 - w) Nothing: `rw` picks the swap that makes the two sides equal, and the goal closes.
 
 **07-02-b.** "You have `h : a ≤ b` and the goal `a + 0 ≤ b`. What does `rw [h]` do?"
-- x) It replaces `a` by `b` and leaves the goal `b + 0 ≤ b`.
 - y) Lean refuses: `rw` needs an equation or an "if and only if", and `h` is neither.
+- x) It replaces `a` by `b` and leaves the goal `b + 0 ≤ b`.
 - z) It closes the goal: `a + 0` computes to `a`, so the goal is `h` itself, and `rw` uses `h` for it.
 
 ## 07-03 · rw … at, and the dagger it leaves
@@ -39,14 +39,14 @@ Write your answer and how sure you are before you open the lesson.
 
 **07-03-b.** The context holds `hk : n = 2 * k` and `hn : n + 1 = 9`, and the goal is `2 * k + 1 = 9`. You type `rw [hk] at hn`. What is in the context afterwards, besides `n` and `k`?
 - x) `hk`, `hn : n + 1 = 9` as before, and a rewritten copy of `hn` beside it.
-- y) `hk` as before, and `hn : 2 * k + 1 = 9`; the old `hn` is gone.
 - z) `hn : 2 * k + 1 = 9`, and `hk` rewritten as well, to `2 * k = 2 * k`.
+- y) `hk` as before, and `hn : 2 * k + 1 = 9`; the old `hn` is gone.
 
 ## 07-04 · The binder fence
 
 **07-04-a.** The goal is `(fun x : Nat => 0 + x) = (fun x => x)`. What does `rw [Nat.zero_add]` do?
-- x) It finds `0 + x` in the body of the function, rewrites it to `x`, and the goal closes.
 - y) Lean refuses: `x` names an input only inside the function, so `0 + ?n` finds no match.
+- x) It finds `0 + x` in the body of the function, rewrites it to `x`, and the goal closes.
 - z) Lean refuses: `Nat.zero_add` is about numbers, and the two sides of this goal are functions.
 
 **07-04-b.** On the same goal, `(fun x : Nat => 0 + x) = (fun x => x)`, you type `funext x`. What is the goal after it?
@@ -58,10 +58,10 @@ Write your answer and how sure you are before you open the lesson.
 
 **07-05-a.** The tactic `omega` proves `3 * (a + b) = 3 * a + 3 * b`. Does it also prove `x * y = y * x` for natural numbers `x` and `y`?
 - x) Yes: it knows the rules of arithmetic, and multiplication commutes.
-- y) No: it treats `x * y` and `y * x` as two unrelated unknowns (it knows only that each is at least 0).
 - z) No: it works on integers only, and `x` and `y` are natural numbers.
+- y) No: it treats `x * y` and `y * x` as two unrelated unknowns (it knows only that each is at least 0).
 
 **07-05-b.** A `calc` chain for the goal `a + b + c = c + b + a` has two links, each with a correct reason. They lead from `a + b + c` to `c + (a + b)`, then to `c + (b + a)`, and the chain stops there. What does Lean do?
-- x) Accepts the proof: `c + (b + a)` and `c + b + a` are equal, so the chain has reached the goal.
 - y) Reports an error: the step from `c + (b + a)` to `c + b + a` is left as a goal nobody proved.
+- x) Accepts the proof: `c + (b + a)` and `c + b + a` are equal, so the chain has reached the goal.
 - z) Accepts the proof with a warning that the last step is missing.

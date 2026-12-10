@@ -1,0 +1,7 @@
+42-proof-engineering/demos/PositionalOnV2  PositionalOnV2.lean
+elaborated: 1 error (line 53: unsolved goals)
+chapters/42-proof-engineering/demos/PositionalOnV2.lean:53:77: error: unsolved goals
+case reset
+q : Quota
+⊢ (apply Event.reset q).limit = q.limit
+as expected: unsolved

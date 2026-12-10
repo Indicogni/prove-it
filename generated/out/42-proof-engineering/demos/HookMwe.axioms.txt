@@ -1,0 +1,7 @@
+inductive HookMwe.Quota: axioms: none (within this file's allow-list)
+def HookMwe.charge: axioms: none (within this file's allow-list)
+def HookMwe.remaining: axioms: none (within this file's allow-list)
+def HookMwe.Quota.limit: axioms: none (within this file's allow-list)
+constructor HookMwe.Quota.mk: axioms: none (within this file's allow-list)
+recursor HookMwe.Quota.rec: axioms: none (within this file's allow-list)
+def HookMwe.Quota.used: axioms: none (within this file's allow-list)

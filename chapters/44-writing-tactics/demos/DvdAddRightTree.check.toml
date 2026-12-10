@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 44-01-st: the tree of Nat.dvd_add_right's type, which the read-the-state item asks about (root of
+# the conclusion, two bvar readings, forallE count). The protected answers are in the solutions
+# mirror of the item.
+expect = "pass"

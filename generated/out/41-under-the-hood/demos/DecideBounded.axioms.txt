@@ -1,0 +1,1 @@
+theorem DecideBounded.bounded: axioms: propext, Quot.sound (within the allow-list)

@@ -1,0 +1,30 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "simp only [h]",
+   "range": [13, 2, 13, 15],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text": "`simp` made no progress",
+     "severity": "error",
+     "range": [13, 2, 13, 15]}],
+   "label": null,
+   "kind": "simp",
+   "failed": true,
+   "decl": "SimpNoUnfold._example",
+   "closed": [],
+   "before":
+   [{"text": "n : Nat\nh : n + n = 4\n⊢ double n = 4",
+     "target": "double n = 4",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "n + n = 4", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "41-under-the-hood/demos/SimpNoUnfold",
+ "decl": "SimpNoUnfold._example"}

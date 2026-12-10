@@ -1,0 +1,13 @@
+46-mathlib-in-depth/demos/RewriteOrder  RewriteOrder.lean
+elaborated: 1 error (line 18: Tactic `rewrite` failed: Did not find an occurrence of the pattern)
+math/chapters/46-mathlib-in-depth/demos/RewriteOrder.lean:18:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  finrank ?R ↥⊥
+in the target expression
+  finrank ℚ ↥f.range + finrank ℚ ↥f.ker = finrank ℚ (Fin 3 → ℚ)
+
+f : (Fin 3 → ℚ) →ₗ[ℚ] Fin 2 → ℚ
+hf : Function.Injective ⇑f
+h1 : finrank ℚ ↥f.range + finrank ℚ ↥f.ker = finrank ℚ (Fin 3 → ℚ)
+h2 : finrank ℚ ↥f.range ≤ finrank ℚ (Fin 2 → ℚ)
+⊢ False
+as expected: error rewrite-no-occurrence

@@ -1,0 +1,5 @@
+42-mx  VecClient.lean  (theorem map_toList_length, theorem toList_map_map)
+elaborated: no errors
+chapters/42-proof-engineering/exercises/mx-vectors-across-versions/VecClient.lean:18:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/exercises/mx-vectors-across-versions/VecClient.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry map_toList_length toList_map_map); fill the GAP regions next

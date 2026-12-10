@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-02-05 Lesson 02-05: two construct tokens, a figure inside a fold, a borrowed figure
 
-Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open. Part 1 is blocking for 02-05's "lint: 0 errors" (§16.2); part 2 is worked around (round 1); part 3 is closed. Recorded 2026-12-01 by the 02-05 lesson builder. Site requests resolved 2026-12-01 by the site owner (2; a note under each).
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open. Part 1 is blocking for 02-05's "lint: 0 errors" (§16.2); part 2 is worked around (round 1); part 3 is closed. Recorded 2026-12-01 by the 02-05 lesson builder. Site requests resolved 2026-12-01 by the site owner (2; a note under each).
 
 ## 1. Two construct tokens cannot be written in front matter (site, engine, or integrator)
 
@@ -56,3 +56,7 @@ Chapter applied, 2026-12-01 (chapter 02 integrator): the SVG exists; the directi
 ## Integrator resolution (2026-12-01)
 
 - **§1: resolved.** The registry key `deriving Repr, BEq, DecidableEq, Hashable` is respelled `deriving` (registry, schedule, `chapter.json`, front matter), since the lesson now shows only `Repr` and `BEq`; `[C α]` keeps its spelling as a quoted front-matter item. 02-05 also lists the `#check`-card classes `Add`, `Mul`, `BEq`, `Repr`, `ToString`, `Hashable` (constants, uncounted).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done (verified), part 1 engine half: quoted items with brackets and commas parse (02-05 writes `"[C α]"`, `"#synth"`); `./prove dev gen --check` is clean. No engine item open.

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-31-03 Lesson 31-03: a misconception tag, a lab anchor, and a walk note
 
-Status: open (integrator for §1; nothing blocking). Recorded 2026-12-02 by the 31-03 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (integrator for §1; nothing blocking). Recorded 2026-12-02 by the 31-03 lesson builder.
 
 ## §1 Commit b tests M51 by local tags
 
@@ -28,3 +28,7 @@ Status: open (integrator for §1; nothing blocking). Recorded 2026-12-02 by the 
 ## Integrator resolution, 2026-12-02
 
 §1 closed as is: CURRICULUM.md places only M46 in 31-03, so commit b keeps the local tags `ring-knows-nat-sub` and `nat-sub-errors`; `node site/build.mjs` reports nothing for 31-03.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- The marker case (§2) is done (open-21-02-one-line-marker). No engine item open.

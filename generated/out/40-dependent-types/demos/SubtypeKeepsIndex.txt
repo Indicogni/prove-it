@@ -1,0 +1,9 @@
+40-dependent-types/demos/SubtypeKeepsIndex  SubtypeKeepsIndex.lean
+elaborated: 1 error (line 29: Type mismatch)
+chapters/40-dependent-types/demos/SubtypeKeepsIndex.lean:29:79: error: Type mismatch
+  xs
+has type
+  VecS α n
+but is expected to have type
+  VecS α (0 + n)
+as expected: error type-mismatch

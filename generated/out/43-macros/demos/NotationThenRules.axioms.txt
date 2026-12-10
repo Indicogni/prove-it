@@ -1,0 +1,3 @@
+def NotationThenRules.ModEq: axioms: none (within the allow-list)
+theorem NotationThenRules.seventeen_five: axioms: none (within the allow-list)
+def NotationThenRules.«term_≡_[MOD_]»: axioms: none (within the allow-list)

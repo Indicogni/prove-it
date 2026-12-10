@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text); the verdict and its evidence are in the protected mirror
+# (solutions/chapters/40-dependent-types/ai/1-cast-soup/ANSWER.md). The assistant's lemmas and
+# theorem sit outside the GAP regions (the overlay rule locks their text). The learner proves the
+# list statement twice: directly, and from the assistant's theorem through `toList_cast`, which is
+# the cost a consumer of the cast statement pays. `cast` and `HEq` appear only in supplied text
+# and locked statements (DECISIONS/open-40-construct-rows.md §3). Policy: lesson 40-04.
+expect          = "sorry append_assoc_toList toList_cast toList_from_cast append_assoc_toList_witness toList_cast_witness"
+goal            = "pass"
+locked          = ["append_assoc_toList", "toList_cast", "toList_from_cast"]
+witness         = ["append_assoc_cast_witness", "toList_cast_witness", "append_assoc_toList_witness"]
+witness_applies = { append_assoc_toList_witness = "append_assoc_toList", toList_cast_witness = "toList_cast" }
+hypotheses      = "all-used"
+axioms          = "standard"
+names_used      = { toList_from_cast = ["CastSoup.append_assoc_cast", "CastSoup.toList_cast"] }
+forbid_local    = { toList_from_cast = ["append_assoc_toList"] }

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the teammate's proof against version 1,
+# chapters/42-proof-engineering/examples/ThreeChargesOnV1.lean, and the same proof against version 2,
+# chapters/42-proof-engineering/demos/RepeatHidesRename.lean, first.
+
+# The first tactic line whose result differs between the two versions (the goal after it is not the
+# same): copy the tactic, without the comment after it.
+[changed_step]
+answer = ""
+
+# The tactic on whose line Lean reports the error against version 2: copy the tactic, without the
+# comment after it.
+[reported_step]
+answer = ""
+
+# The name in the teammate's proof that version 2 no longer has.
+[missing_name]
+answer = ""

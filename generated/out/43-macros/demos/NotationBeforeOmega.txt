@@ -1,0 +1,5 @@
+43-macros/demos/NotationBeforeOmega  NotationBeforeOmega.lean
+elaborated: 1 error (line 18: omega could not prove the goal:)
+chapters/43-macros/demos/NotationBeforeOmega.lean:18:2: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+as expected: error omega-failed

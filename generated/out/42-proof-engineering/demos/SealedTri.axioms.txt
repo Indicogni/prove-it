@@ -1,0 +1,4 @@
+def SealedTri.tri: axioms: none (within the allow-list)
+theorem SealedTri.tri_four: axioms: propext, Quot.sound (within the allow-list)
+theorem SealedTri.tri_le_tri_succ: axioms: propext, Quot.sound (within the allow-list)
+theorem SealedTri.two_mul_tri: axioms: propext, Quot.sound (within the allow-list)

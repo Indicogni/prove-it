@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Gate 46 twin, stage IV: the gate's task on another contribution (triangular numbers, chapter 34).
+# Policy lesson 46-02. The definition and the old name's stub ship in `-- @shipped` regions
+# (`learner_defs`; the theorem-form alias waits for DECISIONS/open-46-requests.md §1); the four
+# theorems are locked; downstream compatibility and Mathlib's declaration linters are hidden
+# checks. ANSWERS.toml (three naming questions) is graded against the protected copy.
+# The README's exact attribute form: DECISIONS/open-46-requests.md §2; the lint-report note:
+# DECISIONS/open-46-lint-failure-message.md.
+expect       = "sorry gaussSum triangle_succ two_mul_triangle triangle_eq_choose card_powersetCard_two_range"
+goal         = "pass"
+locked       = ["triangle_succ", "two_mul_triangle", "triangle_eq_choose", "card_powersetCard_two_range"]
+learner_defs = ["triangle", "gaussSum"]
+kills        = ["triangle_succ", "two_mul_triangle", "triangle_eq_choose", "card_powersetCard_two_range"]
+vocabulary   = ["TriangleApi.triangle", "Finset.sum", "Finset.range"]
+witness      = "none reason=the theorems have no hypotheses; the hidden checks apply them at n = 4"
+hypotheses   = "all-used"
+axioms       = "standard"
+search       = true
+hidden       = "Hidden.lean"
+banned       = "gate"
+constructs_deny        = ["Batteries.Tactic.Lint.nolint"]
+constructs_deny_reason = "write the docstring or fix what the linter reports: `@[nolint …]` is an exception a reviewer must accept, not a way to pass a review"

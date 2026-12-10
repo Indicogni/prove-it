@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the pinned `#print` output in
+# chapters/44-writing-tactics/demos/ReifyReadings.lean first: each proof is `sound`, applied to the
+# list of atoms, the formula and `Eq.refl true`.
+
+# In `twice`, which atom index does the reader give `q`? Write the number.
+[index_q_twice]
+answer = ""
+
+# In `app_atoms`, which atom index does `n = 2` get? Write the number.
+[index_app]
+answer = ""
+
+# How many rows of the truth table does `Formula.taut` check for `forall_atom`? Write the number.
+[rows_forall]
+answer = ""
+
+# Of the four parts of a proof by reflection (reify, decide, soundness, kernel check), one is a
+# function that the kernel runs again when it checks `Eq.refl true`. Write that function's name.
+[kernel_runs]
+answer = ""
+
+# `#print axioms` lists three axioms for every `decide_prop` proof. Which one comes from reading
+# each proposition as true or false? Write its full name.
+[classical_axiom]
+answer = ""

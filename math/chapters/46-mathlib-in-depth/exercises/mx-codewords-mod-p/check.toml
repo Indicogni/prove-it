@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 46-mx (mixed, unlabelled). Two locked statements about the sum of three residues modulo a prime:
+# the dimension of the kernel and its number of elements. The hidden fragment applies each one at a
+# concrete prime, so the instance hypothesis `[Fact p.Prime]` is satisfiable.
+# The README says the checker refuses `![…]` in learner code: DECISIONS/open-46-01-vector-notation.md.
+expect          = "sorry finrank_ker_sum3 card_ker_sum3"
+goal            = "pass"
+locked          = ["finrank_ker_sum3", "card_ker_sum3"]
+hidden          = "Hidden.lean"
+witness         = ["card_ker_sum3_two", "finrank_ker_sum3_three"]
+witness_applies = { card_ker_sum3_two = "card_ker_sum3", finrank_ker_sum3_three = "finrank_ker_sum3" }
+hypotheses      = "all-used"
+search          = true

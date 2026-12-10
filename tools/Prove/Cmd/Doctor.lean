@@ -4,6 +4,7 @@ import Common
 import Prove.Ctx
 import Prove.Course
 import Prove.Check
+import Prove.Sandbox
 import Prove.Cmd.MyProofs
 /-!
 # Prove.Cmd.Doctor
@@ -108,7 +109,7 @@ def cmdDoctorProject (c : Ctx) (target : String) : IO UInt32 := do
       if got == rev then IO.println s!"lake-manifest.json: Mathlib commit {got.take 8} is the course's"
       else if got.isEmpty then problems := problems.push "lake-manifest.json does not list Mathlib yet; run `lake update` in the project"
       else problems := problems.push s!"lake-manifest.json pins Mathlib at {got.take 8}, the course at {rev.take 8}; with the lakefile fixed, run `lake update`, then `lake exe cache get`"
-    else problems := problems.push "no lake-manifest.json yet; run `lake update` in the project, then `lake exe cache get`"
+    else problems := problems.push "no lake-manifest.json yet; run `lake exe cache get` in the project: it fetches Mathlib at the lakefile's tag, writes the manifest and downloads Mathlib's build"
     let olean := dir / ".lake" / "packages" / "mathlib" / ".lake" / "build" / "lib" / "lean" / "Mathlib.olean"
     if ← olean.pathExists then IO.println "mathlib build: downloaded"
     else problems := problems.push "Mathlib's build is not downloaded; run `lake exe cache get` in the project before `lake build` (building Mathlib from source takes hours)"
@@ -149,8 +150,10 @@ def cmdDoctor (c : Ctx) (args : List String) : IO UInt32 := do
     match ← doctorElab c "DoctorMath" "import Mathlib.Tactic.Ring\ntheorem doctor_math (a b : Nat) : a + b = b + a := by ring\n" .math with
     | none => IO.println "elaboration (Mathlib): ok"
     | some e => problems := problems.push s!"a one-line Mathlib file did not elaborate: {e}"
-  let bw ← run? "bwrap" #["--unshare-user", "--ro-bind", "/", "/", "true"]
-  IO.println s!"sandbox available: {if (bw.map (·.exitCode == 0)).getD false then "yes" else "no (the sandboxed verdict comes from CI)"}"
+  -- the trust ladder of 41-05: `--sandbox` (comparator) and `lake check` both need `bwrap`
+  match ← sandboxProblem? with
+  | none => IO.println "sandbox available: yes (`./prove check <ID> --sandbox` runs lake comparator here, and `lake check` can check an exported project)"
+  | some why => IO.println s!"sandbox available: no ({why}); the sandboxed verdict comes from CI"
   IO.println "editor: open this folder in VS Code with the Lean 4 extension; it reads lean-toolchain"
   for p in problems do IO.println s!"problem: {p}"
   IO.println (if problems.isEmpty then "Ready." else "Not ready: fix the problems above, then run ./prove doctor again.")

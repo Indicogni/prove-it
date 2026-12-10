@@ -1,0 +1,4 @@
+44-01-ex1  CountConsts.lean  (def countConsts)
+elaborated: no errors
+chapters/44-writing-tactics/exercises/01-ex1-count-the-constants/CountConsts.lean:16:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry countConsts); fill the GAP regions next

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 40-01-st: read the state after `induction xs` (anchor i1) in the supplied start of `map_append`,
+# answer in ANSWERS.toml, then finish the proof. The statement has no hypotheses beyond a function
+# and two vectors.
+expect     = "sorry map_append"
+goal       = "pass"
+locked     = ["map_append"]
+witness    = "none reason=no hypotheses beyond a function and two vectors"
+hypotheses = "all-used"

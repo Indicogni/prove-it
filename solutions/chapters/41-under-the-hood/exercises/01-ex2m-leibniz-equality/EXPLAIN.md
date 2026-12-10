@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 41-01-ex2m · model answer
+
+From `LeibnizEq a b` to `a = b`: choose the property `P x := (a = x)`. It holds at `a` by `rfl`, so `h` carries it to `b`, which is the goal `a = b`. From `a = b` back: rewrite `b` to `a` with `rw [h]`, after which the goal says that every property of `a` is a property of `a`, which `intro P hP` and `exact hP` prove. For symmetry without `=`, choose the property `P x := LeibnizEq x a`. It holds at `a`, since every property of `a` holds of `a`, so `h` carries it to `b`, giving `LeibnizEq b a`. That choice is the impredicative step: `P` is built from `LeibnizEq`, a `∀` over every predicate, and `h` accepts it as one of the predicates it ranges over only because `LeibnizEq x a` is itself a proposition. Another choice, `P x := P' x → P' a` for the property `P'` the goal introduces, works as well. Neither proof needs an axiom.

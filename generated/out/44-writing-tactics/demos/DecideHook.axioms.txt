@@ -1,0 +1,1 @@
+theorem DecideHook.band_swap: axioms: none (within this file's allow-list)

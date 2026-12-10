@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 45-04-st · Model answer
+
+At the third stage `./prove deps` lists five declarations: `best` is `defined`, and the four theorems are `proved`, so the answer is four; a definition has no proof, so it is never counted as proved. At the first stage every theorem, `best_is_max` included, has `sorry` written in its own proof, so its status is `sorry`, not `blocked`: `blocked` is for a node with no `sorry` of its own that uses one that has. At the second stage `best_is_max` uses `best`, `best_mem` and `le_best`, and no theorem uses `best_le`. A `sorry` in `best_le` would reach only the nodes that use it, directly or through others, and there are none: no other theorem would change status. That is why `best_le` sits in the skeleton for others, the users of `best` the contract promises it to, and not for the main theorem.

@@ -54,8 +54,8 @@ id: a
 kind: choice
 prompt: The context holds hp : p and hq : q; the goal is p ∧ q. `constructor` replaces the goal by two goals, p and then q. The next line is `exact hq`. What happens?
 choice: x | It closes q, the goal that hq fits, and p stays open. | misc=tactic-finds-its-goal
-choice: y | An error: `exact hq` is tried on p, the first goal. | correct
 choice: z | It closes both goals, and the proof is finished. | misc=M25
+choice: y | An error: `exact hq` is tried on p, the first goal. | correct
 feedback: x | The tactics of this lesson do not search the open goals for one they fit. `exact hq` is tried on the first goal, p, and fails there; Lean never offers it q.
 feedback: y | Right. After `constructor` the goal p comes first, and `exact` works on the first goal only. hq proves q, not p.
 feedback: z | `exact hq` proves one statement, q, and no tactic in this chapter acts on every open goal at once. Here it meets p alone, and does not fit it.

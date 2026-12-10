@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text); the design record is AUDIT-LOG/41.md. Gate 41 twin, stage IV
+# (fixer round 1): the file supplies the interface (`durSetoid`, `Duration`, `mk`, `zero`, the
+# types of the three definitions) and the kill theorems that pin the learner's `DurRel`, with
+# `add_respects` among them; the learner writes `DurRel`, `add` and `total`, states the five
+# theorems the README names in `helpers`, and proves everything. The hidden fragment pins each
+# learner statement (`total_mk` pins `DurRel` from above). ANSWERS.toml (part B) is graded against
+# the protected copy. Policy: lesson 41-05 on both Mastery paths.
+expect          = "sorry DurRel durRel_equiv durSetoid Duration mk zero rel_ref rel_family kill_sum kill_mod kill_family add_respects add total"
+goal            = "pass"
+locked          = ["durRel_equiv", "rel_ref", "rel_family", "kill_sum", "kill_mod", "kill_family", "add_respects"]
+learner_defs    = ["DurRel", "add", "total"]
+kills           = ["durRel_equiv", "rel_ref", "rel_family", "kill_sum", "kill_mod", "kill_family", "add_respects"]
+vocabulary      = ["Prod.fst", "Prod.snd"]
+vocabulary_by_name = { add = ["Quotient", "Quotient.lift₂", "Quotient.mk", "HasEquiv.Equiv", "durSetoid", "Duration", "mk", "Prod", "Prod.mk", "Prod.fst", "Prod.snd", "Nat"], total = ["Quotient", "Quotient.lift", "HasEquiv.Equiv", "durSetoid", "Duration", "Prod", "Prod.fst", "Prod.snd", "Nat"] }
+hidden          = "Hidden.lean"
+helpers_checked = ["add_mk", "total_mk", "add_comm", "add_zero", "ne_59"]
+witness         = ["add_respects_witness"]
+witness_applies = { add_respects_witness = "add_respects" }
+hypotheses      = "all-used"
+axioms          = "constructive"
+banned          = "gate"

@@ -1,0 +1,4 @@
+46-mathlib-in-depth/demos/OldName  OldName.lean
+elaborated: 1 error (line 12: Unknown constant `FiniteDimensional.finrank`)
+math/chapters/46-mathlib-in-depth/demos/OldName.lean:12:7: error: Unknown constant `FiniteDimensional.finrank`
+as expected: error unknown-constant

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# AI item 45-ai3 (summary, flawed, revealed by a witness). The agent's definitions, `best_le_total`
+# and `above_cap_eq_zero` sit outside the GAP regions (the overlay rule locks their text) and are not
+# locked, so their unused hypothesis is evidence, not a failure.
+expect          = "sorry fits_flagged_clash above_cap_eq_zero_fixed fixed_witness"
+goal            = "pass"
+locked          = ["fits_flagged_clash", "above_cap_eq_zero_fixed"]
+witness         = ["fixed_witness"]
+witness_applies = { fixed_witness = "above_cap_eq_zero_fixed" }
+hypotheses      = "all-used"

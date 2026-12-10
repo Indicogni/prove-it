@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: MIT
+# 44-03-ex3 (stretch, the chapter's one Stretch). A blank-page search tactic for goals built from
+# ∧ and →: the learner declares it with `syntax` and `elab_rules` and writes the functions it
+# needs in the same command gap. `search = true`: finding API names (the goal list, introducing
+# an arrow) is part of writing a tactic from a blank page. The hidden suite runs the tactic on
+# deeper goals, including conjunctions behind `Both`.
+expect     = "sorry and_swap and_assoc' curry_both"
+goal       = "pass"
+locked     = ["and_swap", "and_assoc'", "curry_both"]
+witness    = "none reason=the hidden suite applies the learner's elaborator to unseen goals"
+hypotheses = "all-used"
+meta       = "same-file"
+search     = true
+imports    = ["Init", "Lean"]
+banned     = "default"
+axioms     = "standard"
+hidden     = "Hidden.lean"
+constructs_deny = [
+  "cmd-macro",
+  "cmd-macro-rules",
+  "Lean.Elab.Tactic.evalTactic",
+  "Lean.Elab.Tactic.evalTacticAt",
+  "Lean.Elab.Tactic.evalTacticAtRaw",
+  "Lean.Elab.Tactic.evalTacticSeq",
+  "Lean.Elab.Term.runTactic",
+  "Lean.Elab.Tactic.grind",
+  "Lean.Meta.Grind.main",
+]
+# `quot-tactic` is not denied: the `elab_rules` pattern `(tactic| glue)` is a tactic quotation, and
+# check 12 judges it like one in a body (open-44-deny-namespaces.md §3). The known ways to run a
+# quotation are denied by name instead; a name list cannot be complete.
+constructs_deny_reason = "write the search yourself; a macro or a call to another tactic skips the skill this exercise practises"

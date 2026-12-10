@@ -1,0 +1,2 @@
+def TraceState.best: axioms: none (within this file's allow-list)
+theorem TraceState.best_mem: axioms: sorryAx (uses sorry)

@@ -257,7 +257,8 @@ test('dist: branch fixes in the built site (experimental lessons, labs, sets, pa
   for (const c of ['stack-vm', 'policy-engine']) assert.doesNotMatch(page(`capstones/${c}`), /0 min for the option/);
   assert.doesNotMatch(page('checkpoints'), /after chapter (\d+)<\/a> <span class="muted small">· after chapter \1/);
   assert.match(page('checkpoints'), /Checkpoint 3, Mathematics: after chapter 33/);
-  assert.match(page('paths/mastery-math'), /Drills<\/span> <span class="prep">in preparation/);
+  // the drills row names the drills page once it is built, "in preparation" before
+  assert.match(page('paths/mastery-math'), /Drills<\/span> (<span class="prep">in preparation|<a href="\/learn\/prove-it\/drills\/">)/);
   // CP3-M parts carry the engine's spelling, CP3M-…, from the folder's scope.
   assert.match(page('checkpoints/CP3-M'), /id="CP3M-review"/);
   // A lens-skipped lesson tells the pager which lenses take it (23-00 on the Code lens of Software).
@@ -305,17 +306,20 @@ test('dist: Name Forge answers a guess, Blueprint Viewer steps its stages, inlin
     await open('36-05', 'blueprint-viewer', '.bp-live');
     const bp = await ev(`(() => {
       const btn = (t) => [...document.querySelectorAll('.bp-live .lab-ctl .btn')].find((b) => b.textContent.includes(t));
-      const seen = [document.querySelector('.bp-count').textContent, document.querySelector('.bp-trend').textContent];
+      // one stage label, the visible stage's own heading (Mastery review: the controls added a second)
+      const label = () => { const shown = [...document.querySelectorAll('.bp-live .bp-stage')].filter((s) => !s.hidden); return shown.length === 1 ? shown[0].querySelector('.bp-h .lbl').textContent : shown.length + ' stages shown'; };
+      const seen = [label(), document.querySelector('.bp-trend').textContent, document.querySelectorAll('.bp-live .bp-count').length];
       btn('Later').click();
       const stage = [...document.querySelectorAll('.bp-live .bp-stage')].find((s) => !s.hidden);
       stage.querySelector('.bp-node.st-blocked').click();
-      seen.push(document.querySelector('.bp-count').textContent, document.querySelector('.bp-panel').textContent);
+      seen.push(label(), document.querySelector('.bp-panel').textContent);
       return seen;
     })()`);
     assert.equal(bp[0], 'Stage 1 of 3');
-    assert.match(bp[1], /sorry by stage: 6 → 2 → 0/);
-    assert.equal(bp[2], 'Stage 2 of 3');
-    assert.match(bp[3], /waits for the sorry in zpowers_eq_top/);
+    assert.match(bp[1], /Written sorry by stage: 6 → 2 → 0/);
+    assert.equal(bp[2], 0);
+    assert.equal(bp[3], 'Stage 2 of 3');
+    assert.match(bp[4], /waits for the sorry in zpowers_eq_top/);
     // Phone width: inline code in prose keeps runs of spaces (a log line whose double space is the
     // point, open-20-requests §6), and the page does not scroll sideways.
     await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 800, deviceScaleFactor: 2, mobile: true });
@@ -323,5 +327,63 @@ test('dist: Name Forge answers a guess, Blueprint Viewer steps its stages, inlin
     const ph = await ev(`(() => { const c = document.querySelector('main p > code'); return { ws: c ? getComputedStyle(c).whiteSpace : null, over: document.documentElement.scrollWidth - window.innerWidth }; })()`);
     assert.equal(ph.ws, 'pre-wrap');
     assert.ok(ph.over <= 0, `page overflows by ${ph.over}px`);
+  }));
+});
+
+test('dist: Mastery paths in the browser: map filter, phone width, imported hints, resume, the mastery page, the CP4 pager (headless Chrome; PROVE_IT_BROWSER=1)', { skip: !process.env.PROVE_IT_BROWSER && 'set PROVE_IT_BROWSER=1 to run' }, async () => {
+  const { out, status, log } = build();
+  assert.equal(status, 0, log);
+  await serving(out, async (origin) => withChrome(async (send) => {
+    const ev = async (expression) => (await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result?.result?.value;
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const go = async (p) => { await send('Page.navigate', { url: `${origin}${BASE}${p}` }); await wait(1200); };
+    const put = (st) => ev(`localStorage.setItem('prove-it:v1', ${JSON.stringify(JSON.stringify(st))}), true`);
+    // Home page, course map: one path hides the other path's bridge lesson and the experimental one.
+    await go('');
+    const map = await ev(`(() => {
+      const sel = document.querySelector('select[data-filter="path"]');
+      sel.value = 'mastery-software'; sel.dispatchEvent(new Event('change'));
+      const vis = (id) => { const li = document.querySelector('li[data-lesson="' + id + '"]'); return li && !li.closest('[hidden]') && !li.hidden; };
+      return { b40: vis('40-00'), b41: vis('41-00'), x22: vis('22-05'), l40: vis('40-01') };
+    })()`);
+    assert.deepEqual(map, { b40: false, b41: true, x22: false, l40: true });
+    // Phone width: the experimental label does not push the page sideways (Mastery review, 22-05 row).
+    await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 800, deviceScaleFactor: 2, mobile: true });
+    await put({ path: null });
+    await go('');
+    assert.ok(await ev('document.documentElement.scrollWidth <= window.innerWidth'), 'home page at 390 px scrolls sideways');
+    await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+    // Progress page: a ./prove progress line whose gate pass came after hint 4 counts as passed with help,
+    // and its path becomes the reader's when none is set.
+    await put({ path: null, imports: [] });
+    await go('progress/');
+    const line = JSON.stringify({ v: 1, toolchain: 'x', path: 'mastery-software', results: [{ id: '05-gate', verdict: 'pass', at: '2026-12-09T00:00:00Z', hint: 4 }, { id: '06-gate', verdict: 'pass', at: '2026-12-09T00:00:00Z', hint: 0 }] });
+    const prog = await ev(`(() => {
+      document.querySelector('#import-text').value = ${JSON.stringify(line)};
+      document.querySelector('[data-action="import"]').click();
+      const st = JSON.parse(localStorage.getItem('prove-it:v1'));
+      return { path: st.path, hint: st.imports[0].results[0].hint, text: document.querySelector('#progress-app').textContent };
+    })()`);
+    assert.equal(prog.path, 'mastery-software');
+    assert.equal(prog.hint, 4);
+    assert.match(prog.text, /Gates on Mastery \(software\) passed without hint 3 or 4: 1 of 23 \(2 passed in all\)/);
+    // The mastery page: the reader's section first, the other folded; the helped gate is not met.
+    await go('mastery/');
+    const m = await ev(`(() => {
+      const secs = [...document.querySelectorAll('[data-mastery-path]')];
+      const g = (id) => document.querySelector('#mastery-software li[data-m^="' + id + '"] .g').textContent;
+      return { first: secs[0].dataset.masteryPath, folded: !!document.querySelector('details.m-other #mastery-math'), g05: g('05-gate'), g06: g('06-gate') };
+    })()`);
+    assert.deepEqual(m, { first: 'mastery-software', folded: true, g05: '◐', g06: '✓' });
+    // Home page "Where you are": the path's next step, and a link to its Mastery items.
+    await put({ path: 'mastery-software', lessons: { '42-05': { done: true, seen: 1 } } });
+    await go('');
+    const res = await ev(`document.querySelector('[data-resume]').textContent`);
+    assert.match(res, /Next on your path: Checkpoint 4/);
+    assert.match(res, /What Mastery asks for on your path/);
+    // CP4 page: Next is 43-01 on a Mastery path.
+    await go('checkpoints/CP4/');
+    const pn = await ev(`document.querySelector('nav.pn a.next').getAttribute('href')`);
+    assert.match(pn, /\/43-macros\/01-/);
   }));
 });

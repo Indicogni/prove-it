@@ -1,0 +1,11 @@
+40-dependent-types/demos/GeneralizeForgets  GeneralizeForgets.lean
+elaborated: 1 error (line 25: omega could not prove the goal:)
+chapters/40-dependent-types/demos/GeneralizeForgets.lean:25:11: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a + b ≥ 1
+where
+ a := ↑n
+ b := ↑m
+as expected: error omega-failed

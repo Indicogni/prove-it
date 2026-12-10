@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Planted item whose goal is an error, with a hidden fragment (rows 319, 324).
+expect  = "error omega-failed"
+goal    = "error omega-failed"
+hidden  = "Hidden.lean"
+imports = ["Init"]

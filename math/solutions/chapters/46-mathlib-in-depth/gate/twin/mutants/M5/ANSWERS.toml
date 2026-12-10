@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Gate 46 twin, part B, answered (a hand mutant changes TriangleApi.lean only).
+
+[name_add]
+answer = "triangle_add"
+
+[name_le]
+answer = "triangle_le_mul_self"
+
+[name_eq_zero]
+answer = "triangle_eq_zero_iff"

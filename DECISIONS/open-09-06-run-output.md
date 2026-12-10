@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-09-06 A recorded run of an exported program
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Not blocking. Recorded 2026-12-01 by the chapter 09 fixer, round 1.
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Not blocking. Recorded 2026-12-01 by the chapter 09 fixer, round 1.
 
 ## Evidence
 
@@ -24,3 +24,7 @@ Learner prose no longer cites this file: 09-06 LAB step 3 read "(`demos/SortLine
 Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
 
 - **Request:** **Deferred, with an estimate.** A `run.toml` beside an example, built and run in a temporary Lake project by `dev facts --env`, recorded as `generated/out/…/<name>.run.txt`: about 60 lines. It lands with `--env` (§9.6, the CI workflows).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- **Deferred, later** (about 60 lines, with `./prove dev facts --env`, open-site-fixer-requests §13). Reason: program runs belong to the CI workflows that generate environment facts; not a Mastery blocker.

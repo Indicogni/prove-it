@@ -4,6 +4,7 @@ import Common
 import Prove.Ctx
 import Prove.Spawn
 import Prove.Check
+import Prove.Sandbox
 import Prove.Dev.Gen
 import Worker.Golden
 /-!
@@ -230,7 +231,11 @@ def cmdDevSelftest (c : Ctx) (args : List String) : IO UInt32 := do
     if ← needsMath r.2 then mathRows := mathRows.push r else coreRows := coreRows.push r
   rows := coreRows ++ mathRows
   let mathJobs := ((← IO.getEnv "PROVE_MATH_JOBS").bind String.toNat?).getD 1
-  let rs ← parMap 8 coreRows fun (k, d) => runVariant c k d
+  -- `needs = "sandbox"`: a row that runs `lake comparator` runs only where `bwrap` works
+  let sandbox := (← sandboxProblem?).isNone
+  let rs ← parMap 8 coreRows fun (k, d) => do
+    let needs := ((parseVariant (← IO.FS.readFile (d / "variant.toml"))).find? (·.1 == "needs")).map (·.2)
+    if needs == some "sandbox" && !sandbox then return some "@skip-sandbox" else runVariant c k d
   let rs := rs ++ (← parMap (max 1 mathJobs) mathRows fun (k, d) => do
     if !math then return some "@skip" else runVariant c k d)
   let mut bad := 0
@@ -239,6 +244,7 @@ def cmdDevSelftest (c : Ctx) (args : List String) : IO UInt32 := do
     let row := ((parseVariant (← IO.FS.readFile (d / "variant.toml"))).find? (·.1 == "row")).map (·.2) |>.getD ""
     match r with
     | .ok (some "@skip") => IO.println s!"skip  {slug}  (the math package is not set up: cd math && lake exe cache get)"
+    | .ok (some "@skip-sandbox") => IO.println s!"skip  {slug}  (sandbox available: no; see ./prove doctor)"
     | .ok none => IO.println s!"ok    {slug}  {row}"
     | .ok (some why) => bad := bad + 1; IO.println s!"FAIL  {slug}  {row}\n      {why}"
     | .error e => bad := bad + 1; IO.println s!"FAIL  {slug}  {e}"

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-09 Integrator requests for chapter 09: schedule rows verified, the 09-06 construct row, and the 09-06 budget
 
-Status: §6 resolved 2026-12-01 by the chapter 26 fixer ("Chapter 26 fixer", below); engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open (schedule integrator; site owner for §2). §1 and §2 are **blocking** for chapter 09's definition of done (§16.2); §3 is not. Recorded 2026-12-01 by the chapter 09 integrator. Site requests resolved 2026-12-01 by the site owner (2; a note under each).
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: §6 resolved 2026-12-01 by the chapter 26 fixer ("Chapter 26 fixer", below); engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open (schedule integrator; site owner for §2). §1 and §2 are **blocking** for chapter 09's definition of done (§16.2); §3 is not. Recorded 2026-12-01 by the chapter 09 integrator. Site requests resolved 2026-12-01 by the site owner (2; a note under each).
 
 ## 1. The schedule rows of `open-09-registry.md` are the only thing between 13 references and a pass
 
@@ -69,3 +69,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 ## Chapter 26 fixer (2026-12-01)
 
 - **§6: resolved.** Chapter 26 has no lessons yet, so the figure is drawn and registered ahead of the lesson. New `chapters/26-state-machines/figures/I63b-model-checker-frontier-versus-out-of-fuel.svg` (7.0 KB, classes from `figures.css` only, `validateFigure` and `figureWarnings` report nothing): three small state graphs read from a start state, one per answer of 26-02's breadth-first checker. A violation with its trace drawn as an accent line to a bad state; complete, with the reached set boxed and the bad state outside it with no arrow in; out of fuel, with a dashed cut and a "?" state past it. The legend lists only marks the drawing uses. Register row `I63b` ("Bounded state exploration: a trace, complete, or out of fuel", form S, misread "no violation found means safe") is in chapter 26's `figures/figures.json` and `figures_home`; 26-02's `figures` in `chapter.json` now name `I63b`; the 26-02 placement is gone from I63's row in `chapters/09-recursion-and-specs/figures/figures.json`, so I63 is 09-04's alone. `CURRICULUM.md` (26-02 line and chapter 26 figure list) says I63b. The 26-02 builder places it with `:::figure I63b` and may adjust the three answer words to the lesson's constructor names. Rendered standalone at 390 px, light and dark. `split-check`: all data files agree.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §5 done (2026-12-01). No engine item open.

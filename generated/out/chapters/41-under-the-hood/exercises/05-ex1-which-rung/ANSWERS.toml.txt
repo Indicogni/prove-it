@@ -1,0 +1,2 @@
+41-05-ex1  ANSWERS.toml  (helper_sorry, declared_axiom, easier_statement, kernel_skipped, challenge_rewritten, weak_statement)
+starter state: no answer yet; write one for helper_sorry, declared_axiom, easier_statement, kernel_skipped, challenge_rewritten, weak_statement

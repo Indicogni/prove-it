@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 41-04 (M93): even with no arithmetic left, the elaborator's rfl may not unfold a well-founded
+# definition; GcdSubKernel.lean shows the kernel computing the same fact.
+expect = "error type-mismatch"

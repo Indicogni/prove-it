@@ -1,0 +1,4 @@
+41-under-the-hood/demos/SorryIsAnAxiom  SorryIsAnAxiom.lean
+elaborated: no errors
+chapters/41-under-the-hood/demos/SorryIsAnAxiom.lean:11:8: warning: declaration uses `sorry`
+as expected: sorry helper main

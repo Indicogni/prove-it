@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 46-01 API layer: pinned `#check` cards that `{{name …}}` links to (AUTHORING §3.7 rule 6).
+expect = "pass"
+version_scoped = true

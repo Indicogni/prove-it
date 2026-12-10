@@ -1,0 +1,9 @@
+41-under-the-hood/demos/TermMismatch  TermMismatch.lean
+elaborated: 1 error (line 11: Type mismatch)
+chapters/41-under-the-hood/demos/TermMismatch.lean:11:38: error: Type mismatch
+  rfl
+has type
+  1 = 1
+but is expected to have type
+  1 = 2
+as expected: error type-mismatch

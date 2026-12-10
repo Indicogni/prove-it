@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-07-03 `--reference` does not grade a read-the-state item's ANSWERS.toml
 
-Status: workaround dropped 2026-12-01 by the chapter 07 fixer (note below); engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Recorded 2026-12-01 by the 07-03 lesson builder. Not blocking: the answers were checked by a learner walk on a scratch copy.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: workaround dropped 2026-12-01 by the chapter 07 fixer (note below); engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Recorded 2026-12-01 by the 07-03 lesson builder. Not blocking: the answers were checked by a learner walk on a scratch copy.
 
 ## Evidence
 
@@ -24,3 +24,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 - **Request:** **Resolved** with the canonical open-12-06-requests §1: under `--reference` (and `check --all`) the learner's `ANSWERS.toml`/`VERDICTS.toml` is written from the protected file (each first answer; each verdict with an evidence command of its first accepted subcommand on its target) and graded against it, so lists and `lesson` keys are no longer read as the learner's (selftest rows 220, 221).
 
 **Chapter 07 fixer, 2026-12-01: resolved.** The protected answers of 07-03-st are the lists of `open-07-gate-answers-reference.md` with `lesson = "07-03"`; `./prove check 07-03-st --reference` meets the goal for both files.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done (answers under `--reference`). No engine item open.

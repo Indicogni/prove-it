@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 45-01-st (read the proof state, kind 2): four answers about examples/SearchGoal.lean and
+# demos/GrindAlone.lean, graded against solutions/…/ANSWERS.toml, and a locked proof that uses the
+# supplied le_total. The witness applies the theorem at the board [1].
+expect          = "sorry total_pos_of_mem total_pos_of_mem_witness"
+goal            = "pass"
+locked          = ["total_pos_of_mem"]
+witness         = ["total_pos_of_mem_witness"]
+witness_applies = { total_pos_of_mem_witness = "total_pos_of_mem" }
+hypotheses      = "all-used"

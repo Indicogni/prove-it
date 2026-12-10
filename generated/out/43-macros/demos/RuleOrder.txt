@@ -1,0 +1,3 @@
+43-macros/demos/RuleOrder  RuleOrder.lean
+elaborated: no errors
+as expected: sorry neither

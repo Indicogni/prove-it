@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Warm-up 45-03-ex1. Audit item (AUTHORING §5.1 kind 8) with an answers file: a verdict and its
+# evidence command for each package under audit/ (VERDICTS.toml), and the taxonomy tag of each
+# (ANSWERS.toml), graded against the protected copies. The packages are fixtures, not graded files.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an audit item has no theorem of its own"

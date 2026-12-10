@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 46-01 bridge layer and the main theorem as a tool: rank–nullity asks for `HasRankNullity K`,
+# `StrongRankCondition K` and `Module.Finite K V`; `ker_ne_bot_of_finrank_lt` is a consequence
+# already in the library (the "look for the consequence first" point).
+expect = "pass"
+version_scoped = true

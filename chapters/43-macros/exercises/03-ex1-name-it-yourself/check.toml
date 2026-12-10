@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 43-03-ex1 (warm-up). The learner declares a tactic that takes a name as an argument, in a command
+# gap, and uses it in two proofs; the hidden suite uses it with names the file never mentions.
+expect          = "sorry keep swap_args keep_witness swap_args_witness"
+goal            = "pass"
+locked          = ["keep", "swap_args"]
+witness         = ["keep_witness", "swap_args_witness"]
+witness_applies = { keep_witness = "keep", swap_args_witness = "swap_args" }
+hypotheses      = "all-used"
+meta            = "same-file"
+hidden          = "Hidden.lean"

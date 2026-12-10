@@ -1,0 +1,8 @@
+46-gate-twin  TriangleApi.lean  (theorem triangle_succ, theorem two_mul_triangle, theorem triangle_eq_choose, theorem card_powersetCard_two_range, def triangle, def gaussSum)
+elaborated: no errors
+math/chapters/46-mathlib-in-depth/gate/twin/TriangleApi.lean:24:4: warning: declaration uses `sorry`
+math/chapters/46-mathlib-in-depth/gate/twin/TriangleApi.lean:32:8: warning: declaration uses `sorry`
+math/chapters/46-mathlib-in-depth/gate/twin/TriangleApi.lean:38:8: warning: declaration uses `sorry`
+math/chapters/46-mathlib-in-depth/gate/twin/TriangleApi.lean:44:8: warning: declaration uses `sorry`
+math/chapters/46-mathlib-in-depth/gate/twin/TriangleApi.lean:50:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry gaussSum triangle_succ two_mul_triangle triangle_eq_choose card_powersetCard_two_range); fill the GAP regions next

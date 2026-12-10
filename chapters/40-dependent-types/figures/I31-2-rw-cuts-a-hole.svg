@@ -1,0 +1,23 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 268" role="img">
+  <title>rw [h] cuts every n out of the goal, the hidden one too, but cannot change the type of xs, so the string snaps and the rewrite is refused</title>
+  <desc>Frame 2 of 4, rw [h]. The context card is unchanged: xs is a vector of length n, h says n equals 2. In the goal card, the hidden length of xs is now a dotted empty box, a hole, where n was. The string from the hole to the n in the type of xs is drawn dashed in the failure colour and broken in the middle, with a cross at the break. Text below: rw [h] replaces every n in the goal by a hole, the hidden one too, to build the motive, the goal with a hole where n was. But xs still has length n, not the hole: the string snaps, and Lean refuses the rewrite.</desc>
+  <rect class="fig-fill" x="4" y="4" width="292" height="260" rx="10"/>
+  <text class="fig-label" x="14" y="22">2 · rw [h]: CUT n OUT, LEAVE A HOLE</text>
+  <g class="fig-card"><rect x="14" y="32" width="272" height="52" rx="4"/></g>
+  <text class="fig-ink" x="24" y="52">xs : a vector of length <tspan class="fig-accent">n</tspan></text>
+  <text class="fig-ink" x="24" y="72">h : n = 2</text>
+  <g class="fig-card"><rect x="14" y="96" width="272" height="52" rx="4"/></g>
+  <text class="fig-goal" x="24" y="116">goal: xs, as a list, has length 2</text>
+  <text class="fig-muted" x="24" y="136">hidden in the goal: xs's length,</text>
+  <rect class="fig-open" x="242" y="126" width="12" height="13" rx="2"/>
+  <path class="fig-arrow dead" d="M256 134 C280 130, 290 116, 290 106"/>
+  <text class="fig-failed" x="290" y="98" text-anchor="middle">✗</text>
+  <path class="fig-arrow dead" d="M290 82 C290 66, 262 52, 194 48"/>
+  <text class="fig-ink" x="14" y="176">rw [h] puts a hole wherever n was, the</text>
+  <text class="fig-ink" x="14" y="192">hidden n too. The goal with that hole</text>
+  <text class="fig-ink" x="14" y="208">is the motive. But xs still has length</text>
+  <text class="fig-ink" x="14" y="224">n, not "whatever fills the hole".</text>
+  <text class="fig-failed" x="14" y="244">✗ The string snaps: Lean refuses to</text>
+  <text class="fig-failed" x="14" y="260">build a goal that does not make sense.</text>
+</svg>

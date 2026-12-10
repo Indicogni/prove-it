@@ -1,0 +1,1 @@
+def TermRuleNoFallback.termNum!: axioms: none (within the allow-list)

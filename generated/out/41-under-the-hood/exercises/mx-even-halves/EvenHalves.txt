@@ -1,0 +1,5 @@
+41-mx  EvenHalves.lean  (theorem even_ext, theorem half_injective)
+elaborated: no errors
+chapters/41-under-the-hood/exercises/mx-even-halves/EvenHalves.lean:18:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/mx-even-halves/EvenHalves.lean:27:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry even_ext half_injective); fill the GAP regions next

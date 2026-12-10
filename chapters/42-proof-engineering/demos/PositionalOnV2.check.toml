@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 42-01 :::read-the-error source. The positional proof of `NamedAlternatives` against
+# version 2, without #guard_msgs so that the error lands on its real line: the two bullets close
+# `charge` and `refund`, and `reset` is left over. The message names `case reset`, and Lean reports
+# it away from the bullets (see first_error_line).
+expect = "unsolved"

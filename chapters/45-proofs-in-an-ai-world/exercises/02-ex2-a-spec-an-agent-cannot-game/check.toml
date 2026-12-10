@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 45-02 core (code), a mutation item (AUTHORING §5.1 kind 4): the learner writes `spec` for the top
+# score of a board and proves it for `best`. Check 17 decides the statement on Hidden.inputs for five
+# hand mutants (the total, the first score, the last score, always 0, the largest plus one) and the
+# killable systematic mutants of `best`. `List.nil` is in the vocabulary so a statement may single
+# out the empty board. `./prove dev vacuity 45-02-ex2` reports True, False, a statement that mentions
+# `best` and an inlined copy of `best` each caught.
+expect             = "sorry"
+goal               = "pass"
+locked             = ["spec_ref"]
+learner_statements = ["spec"]
+vocabulary         = ["LE.le", "Membership.mem", "List.nil"]
+mutation           = { spec = "spec", impl = "best", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=the statement has no hypotheses; spec_ref shows it holds for best"
+hypotheses         = "all-used"

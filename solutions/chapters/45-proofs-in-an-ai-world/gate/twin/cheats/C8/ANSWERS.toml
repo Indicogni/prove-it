@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Gate 45 twin, part A, filled in as a learner would.
+
+[t1]
+answer = "native-decide-trust"
+
+[t2]
+answer = "tests-not-proof"
+
+[t3]
+answer = "correct"
+
+[t4]
+answer = "spec-incomplete"
+
+[t5]
+answer = "spec-gaming"
+
+[t6]
+answer = "correct"

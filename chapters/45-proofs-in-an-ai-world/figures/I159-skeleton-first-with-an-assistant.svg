@@ -1,0 +1,73 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 428" role="img">
+  <title>In a skeleton you write and lock every statement, and the main theorem's proof from the lemmas it needs; the main theorem stays blocked until they are proved, and the assistant fills only the dotted proof bodies and may not edit a statement line</title>
+  <desc>At the top, a solid card for the main theorem. Its first line says statement, locked; then proof: cites lemmas 1 and 2; then blocked until they are proved. To its left, in the accent colour: you write and lock every statement. Below it, three lemma cards side by side. Lemmas 1 and 2 are joined to the main theorem by arrows pointing up, labelled uses. Lemma 3 has no edge to the main theorem; a note above it says no edge: for others, a lemma the contract promises to other users of the definition. Each lemma card has a solid upper part that says statement, locked, and a dotted lower box that says proof: sorry. At the bottom, a card for the assistant, which gets the file and the rules. Three arrows rise from it to the three dotted proof boxes, labelled fills. A fourth arrow from the assistant curves up the left side to the statement line of the first lemma; it is dashed, marked with a cross and the words may not edit it. A legend at the foot reads: solid, written and locked; dotted, a proof still owed.</desc>
+  <defs>
+    <marker id="ah159" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <text class="fig-label" x="150" y="18" text-anchor="middle">A SKELETON, BEFORE ANY LEAF IS PROVED</text>
+
+  <g class="fig-card"><rect x="70" y="28" width="200" height="72" rx="6"/></g>
+  <text class="fig-goal" x="170" y="46" text-anchor="middle">main theorem</text>
+  <text class="fig-accent" x="170" y="62" text-anchor="middle">statement: locked</text>
+  <text class="fig-ink" x="170" y="77" text-anchor="middle">proof: cites lemmas 1 and 2</text>
+  <text class="fig-muted" x="170" y="92" text-anchor="middle">blocked until they are proved</text>
+
+  <path class="fig-arrow" d="M113 142 L140 104" marker-end="url(#ah159)"/>
+  <path class="fig-arrow" d="M189 142 L170 104" marker-end="url(#ah159)"/>
+  <text class="fig-muted" x="150" y="128" text-anchor="middle">uses</text>
+  <text class="fig-muted" x="263" y="122" text-anchor="middle">no edge:</text>
+  <text class="fig-muted" x="263" y="135" text-anchor="middle">for others</text>
+
+  <text class="fig-label" x="6" y="44">you</text>
+  <text class="fig-accent" x="6" y="58">write</text>
+  <text class="fig-accent" x="6" y="72">and lock</text>
+  <text class="fig-accent" x="6" y="86">every</text>
+  <text class="fig-accent" x="6" y="100">statement</text>
+
+  <g class="fig-card"><rect x="78" y="142" width="70" height="96" rx="6"/></g>
+  <text class="fig-goal" x="113" y="160" text-anchor="middle">lemma 1</text>
+  <text class="fig-accent" x="113" y="176" text-anchor="middle">statement:</text>
+  <text class="fig-accent" x="113" y="190" text-anchor="middle">locked</text>
+  <rect class="fig-open" x="84" y="200" width="58" height="30" rx="4"/>
+  <text class="fig-muted" x="113" y="213" text-anchor="middle">proof:</text>
+  <text class="fig-muted" x="113" y="226" text-anchor="middle">sorry</text>
+
+  <g class="fig-card"><rect x="154" y="142" width="70" height="96" rx="6"/></g>
+  <text class="fig-goal" x="189" y="160" text-anchor="middle">lemma 2</text>
+  <text class="fig-accent" x="189" y="176" text-anchor="middle">statement:</text>
+  <text class="fig-accent" x="189" y="190" text-anchor="middle">locked</text>
+  <rect class="fig-open" x="160" y="200" width="58" height="30" rx="4"/>
+  <text class="fig-muted" x="189" y="213" text-anchor="middle">proof:</text>
+  <text class="fig-muted" x="189" y="226" text-anchor="middle">sorry</text>
+
+  <g class="fig-card"><rect x="230" y="142" width="66" height="96" rx="6"/></g>
+  <text class="fig-goal" x="263" y="160" text-anchor="middle">lemma 3</text>
+  <text class="fig-accent" x="263" y="176" text-anchor="middle">statement:</text>
+  <text class="fig-accent" x="263" y="190" text-anchor="middle">locked</text>
+  <rect class="fig-open" x="235" y="200" width="56" height="30" rx="4"/>
+  <text class="fig-muted" x="263" y="213" text-anchor="middle">proof:</text>
+  <text class="fig-muted" x="263" y="226" text-anchor="middle">sorry</text>
+
+  <path class="fig-arrow" d="M130 314 L114 234" marker-end="url(#ah159)"/>
+  <path class="fig-arrow" d="M167 314 L188 234" marker-end="url(#ah159)"/>
+  <path class="fig-arrow" d="M204 314 L260 234" marker-end="url(#ah159)"/>
+  <text class="fig-muted" x="114" y="278" text-anchor="end">fills</text>
+  <text class="fig-muted" x="186" y="278">fills</text>
+
+  <path class="fig-arrow dead" d="M76 330 C 56 330, 56 190, 82 183" marker-end="url(#ah159)"/>
+  <text class="fig-failed" x="20" y="244" text-anchor="middle">✗</text>
+  <text class="fig-failed" x="4" y="262">may not</text>
+  <text class="fig-failed" x="4" y="276">edit it</text>
+
+  <g class="fig-card"><rect x="76" y="314" width="196" height="36" rx="6"/></g>
+  <text class="fig-goal" x="174" y="331" text-anchor="middle">the assistant</text>
+  <text class="fig-muted" x="174" y="345" text-anchor="middle">gets the file and rules</text>
+
+  <g class="fig-card"><rect x="40" y="366" width="22" height="14" rx="3"/></g>
+  <text class="fig-muted" x="70" y="377">written and locked</text>
+  <rect class="fig-open" x="40" y="386" width="22" height="14" rx="3"/>
+  <text class="fig-muted" x="70" y="397">a proof still owed</text>
+  <text class="fig-muted" x="150" y="420" text-anchor="middle">the plan is checked before any leaf</text>
+</svg>

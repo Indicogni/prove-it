@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-03 Witness report says "still contains `sorry`" after an elaboration error
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Recorded 2026-12-01 by the chapter 03 fixer (round 1). Not blocking.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Recorded 2026-12-01 by the chapter 03 fixer (round 1). Not blocking.
 
 ## Evidence
 
@@ -33,3 +33,7 @@ Repro confirmed again on the current engine (scratch copy `.prove-out/scratch/fi
 Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
 
 - **Request:** **Resolved (canonical).** When the theorem a witness (or a hidden check) uses has an error, the line reads "not checked: `fee_small` (line 23) has an error (see above), and `fee_small_witness` uses it" (`Grade.hasError`, `tools/Grade/Axioms.lean`; selftest row 234).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

@@ -1,0 +1,3 @@
+43-macros/demos/TrustMeHook  TrustMeHook.lean
+elaborated: no errors
+as expected: sorry t

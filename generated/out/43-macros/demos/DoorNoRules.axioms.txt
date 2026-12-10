@@ -1,0 +1,4 @@
+def DoorNoRules.formula_: axioms: none (within the allow-list)
+def DoorNoRules.«term[prop|_]»: axioms: none (within the allow-list)
+def DoorNoRules.formula.quot: axioms: none (within the allow-list)
+def Lean.Parser.Category.formula: axioms: none (within the allow-list)

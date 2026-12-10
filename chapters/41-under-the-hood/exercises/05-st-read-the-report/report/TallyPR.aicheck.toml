@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Course text, not part of the pull request: ./prove dev facts runs ./prove ai-check on this file
+# against the contract and writes generated/out/<key>.aicheck.txt.
+against = "chapters/41-under-the-hood/exercises/05-st-read-the-report/report/CONTRACT.lean"

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Open: requests from the policy-engine capstone build
 
-Status: open (§1, §3 to §6); §2 resolved 2026-12-02 by the fixer round. Filed 2026-12-02 by the policy-engine capstone builder (builder agent); §5 and §6 added by the fixer (builder agent). None is blocking: the capstone passes `./prove check --capstone policy-engine --reference` on the repository, and each request below has a workaround in place. The build record is `AUDIT-LOG/policy-engine-capstone.md`.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (§1, §3 to §6); §2 resolved 2026-12-02 by the fixer round. Filed 2026-12-02 by the policy-engine capstone builder (builder agent); §5 and §6 added by the fixer (builder agent). None is blocking: the capstone passes `./prove check --capstone policy-engine --reference` on the repository, and each request below has a workaround in place. The build record is `AUDIT-LOG/policy-engine-capstone.md`.
 
 ## 1. gate-attacks and parts with several graded files
 
@@ -60,3 +60,7 @@ Status: open (§1, §3 to §6); §2 resolved 2026-12-02 by the fixer round. File
 ## Integrator, branch fixes (2026-12-02)
 
 §1: `gate-attacks.mjs` judges a part with several graded files refused when any of them is not met, and the new `referenced-items.mjs` check runs in CI. §5: ruled in `DECISIONS/0007-owner-rulings-branches.md` #1 (0006 #18 and CURRICULUM §4.12 amended). §6: `ai/TAXONOMY.md` is the one source of the tags (meaning and example each); the reference page renders it, and `node scripts/ci/taxonomy.mjs` generates the tag tables of all four capstones from it (CI checks them); this capstone's own reading of `soundness-only` sits after its table.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §2 done (verdict `shows`, `reference_against`). No engine item open.

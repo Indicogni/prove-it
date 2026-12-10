@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 45-05-ex3 · Model answer
+
+Pair 1 is false: the left projection `fun a _ => a` on `Bool` is idempotent (`op x x = x`) and not commutative (`op true false = true`, `op false true = false`), so `idem_comm_neg` is the true slot. Pair 2 is true: the left-projection law at `x` and `x` says `op x x = x`, which is idempotence, so `leftProj_idem` is `intro α op h x` and `exact h x x`. Pair 3 is false: `nand` on `Bool` is commutative and not idempotent (`nand true true = false`), so `comm_idem_neg` is the true slot. Each refutation follows the shape of `comm_not_assoc` in `examples/MagmaLaws.lean`: assume the implication, apply it to the magma with a `decide` proof of the first law, then `revert`, `unfold` the second law and let `decide` evaluate the closed statement. The protected solution keeps the false slots `idem_comm`, `leftProj_idem_neg` and `comm_idem` as shipped.

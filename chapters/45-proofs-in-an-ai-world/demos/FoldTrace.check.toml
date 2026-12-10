@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-04 (reveal a): `xs.foldr max 0` on [3, 7, 5], whole and as its nested `max` calls, the
+# innermost first, so the lesson shows the fold's trace from pinned output.
+expect = "pass"

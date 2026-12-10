@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Review 45 (AUTHORING §7.11): one flaw, `spec-tautology`
+# (fixer round 1 replaced the earlier definition-change flaw, which repeated 45-04-ex2's). The
+# teammate's `FitsSpec` concludes `∀ s ∈ files, s ≤ used files`, which holds for every drive
+# whatever `f` answers, so every implementation of `fits` meets it. As shipped, the starter proves
+# `fitsSpec_ref`, and check 17 runs on the `-- @shipped` regions and names the surviving hand and
+# systematic mutants: the outcome `survives FitsSpec`. The fix states the `↔` with the quota.
+expect             = "survives FitsSpec"
+goal               = "pass"
+locked             = ["fitsSpec_ref"]
+learner_statements = ["FitsSpec"]
+vocabulary         = ["QuotaFits.used", "QuotaFits.quota", "LE.le", "LT.lt", "Membership.mem"]
+mutation           = { spec = "FitsSpec", impl = "fits", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=the statement has no hypotheses of its own; fitsSpec_ref shows it holds for fits"
+hypotheses         = "all-used"

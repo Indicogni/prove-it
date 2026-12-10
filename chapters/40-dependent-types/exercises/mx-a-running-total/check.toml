@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 40-mx (mixed, unlabelled): an accumulator loop on vectors. The running total changes at every
+# step, so the induction must generalize it (08-04); the vector is the indexed family of 40-01.
+# Policy: lesson 40-05, the chapter's end.
+expect     = "sorry sumAcc_eq sumAcc_zero"
+goal       = "pass"
+locked     = ["sumAcc_eq", "sumAcc_zero"]
+witness    = "none reason=no hypotheses beyond a value of the type"
+hypotheses = "all-used"
+tactics_deny = ["grind", "try?"]

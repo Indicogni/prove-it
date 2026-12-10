@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 43-01-ex2 (Core, code lens). `spec_for` is a supplied term macro (course text, reading-only row
+# of 43-01). `clamp_inside` must introduce what the expansion hides; `clamp_seven` must apply
+# `clamp_inside` (decide or grind would close it directly and skip the reading).
+expect  = "sorry clamp_inside clamp_seven"
+goal    = "pass"
+locked  = ["clamp_inside", "clamp_seven"]
+witness = "none reason=no hypotheses outside the statements; the range bounds are premises inside the quantified statement, and clamp_seven applies clamp_inside to values that meet them"
+hypotheses = "all-used"
+tactics_require = { clamp_inside = ["intro"] }
+names_used = { clamp_seven = ["SpecFor.clamp_inside"] }

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 40-01. `rw` does not compute: the goal of the cons case still reads
+# `((Vec.cons a xs).append ys).toList`, so the pattern `(xs.append ys).toList` of `ih` is not in it.
+# The `show` line of examples/AppendLengths.lean writes the computed form first.
+expect = "error rewrite-no-occurrence"

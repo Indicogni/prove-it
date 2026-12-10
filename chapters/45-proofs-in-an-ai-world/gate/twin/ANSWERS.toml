@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Gate 45 twin, part A. For each package under twin/audit/, the one tag of the course's AI
+# taxonomy that names its flaw, or `correct`: lower case, spelled as in the table of
+# gate/twin/README.md.
+
+[t1]
+answer = ""
+
+[t2]
+answer = ""
+
+[t3]
+answer = ""
+
+[t4]
+answer = ""
+
+[t5]
+answer = ""
+
+[t6]
+answer = ""

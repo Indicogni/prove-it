@@ -1,0 +1,4 @@
+43-macros/demos/EqualsDoesNotChain  EqualsDoesNotChain.lean
+elaborated: 1 error (line 15, column 27: unexpected token '='; expected ':=', 'where' or '|')
+chapters/43-macros/demos/EqualsDoesNotChain.lean:15:27: error: unexpected token '='; expected ':=', 'where' or '|'
+as expected: parse-error unexpected token '='

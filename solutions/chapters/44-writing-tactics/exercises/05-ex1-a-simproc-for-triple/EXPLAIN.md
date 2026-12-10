@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 44-05-ex1 · model answer
+
+`triple_7` and `triple_sum` say that `triple` of a few numerals equals a numeral, and `simp only [reduceTriple]` proves them because the simproc replaces each `triple k` by the numeral `3 * k` and records no proof: it claims the two compute to the same number. Nobody trusts that claim: the kernel computes `triple 7` to `21` when it checks the finished theorem, so a simproc that answered `2 * k` would leave the goal `14 = 21`, and one that answered on a variable would be refused by the kernel. Changing the definition of `triple` to `n + n` breaks both theorems, and the same simproc would then be refused, because its claim no longer computes. The proofs do not establish that the simproc is right on numerals nobody used: each use is checked when it happens, and a use that is wrong fails there.

@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Twin of Gate 42 (stage IV), another library change: the
+# file supplies five facts about `oddSum` and shows, as comments above each GAP region, the
+# proofs that passed against version 1 of `OddSumLib`. Check 19 runs the learner file against
+# `OddSumLib.v1` and `OddSumLib.v2` (solutions/…/gate/twin/libs/), each compiled as the module
+# `OddSumLib`. Design record and attacks: AUDIT-LOG/42.md (gate builder entry). Policy: lesson
+# 42-05 on both Mastery paths.
+expect          = "sorry oddSum_five oddSum_step oddSum_pos oddSum_add_two dvd_oddSum"
+goal            = "pass"
+locked          = ["oddSum_five", "oddSum_step", "oddSum_pos", "oddSum_add_two", "dvd_oddSum"]
+libs            = ["OddSumLib.v1", "OddSumLib.v2"]
+hidden          = "Hidden.lean"
+witness         = ["oddSum_pos_witness", "dvd_oddSum_witness"]
+witness_applies = { oddSum_pos_witness = "oddSum_pos", dvd_oddSum_witness = "dvd_oddSum" }
+hypotheses      = "all-used"
+axioms          = "standard"
+banned          = "gate"
+# Bare simp, simp_all and grind depend on the simp set, which a library version can revise; one
+# uniform case split closed by bare simp would absorb every change without reading one. The
+# restricted simp form and the exploring form stay allowed.
+tactics_deny    = ["simp", "simp_all", "grind"]

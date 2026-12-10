@@ -35,9 +35,9 @@ Chapter 00's predictions never count toward your calibration, the record of how 
 id: a
 kind: choice
 prompt: An old web page shows a proof of the swap from {{lesson 00-03}}, written for Lean 3, an earlier version of Lean. You paste it into a course file. What happens?
-choice: x | Lean rejects it, and the messages complain about words like begin, not about versions. | correct
 choice: y | It works: a proof that Lean accepted once stays correct in every later version. | misc=M13
 choice: z | It works, and Lean prints a warning that the syntax is out of date. | misc=old-syntax-warns
+choice: x | Lean rejects it, and the messages complain about words like begin, not about versions. | correct
 choice: w | Lean rejects it with a message saying the proof is for an older version. | misc=error-names-version
 feedback: x | Right. A Lean proof is text written for one version of Lean, and keywords, commands and library names change between versions. The LAB shows what Lean prints for this exact snippet.
 feedback: y | The mathematics does not change, but the text of a proof is instructions to one version of Lean. When a keyword or a library name changes, the same text no longer reads as a proof at all.
@@ -49,8 +49,8 @@ feedback: w | It is rejected, but no message names an older version. Lean reads 
 id: b
 kind: choice
 prompt: You want to keep your own proofs, from your work or your coursework, next to the course files, in a copy of the course stored online. Which copy should hold them?
-choice: x | A copy that only you, and people you choose, can read. | correct
 choice: y | A copy anyone can read, so others can follow your progress. | misc=public-fork-ok
+choice: x | A copy that only you, and people you choose, can read. | correct
 choice: z | A folder inside the dev container, the course's ready-made Linux setup: it keeps them private. | misc=container-isolates
 feedback: x | Right. Proofs about your employer's code or about results you have not published should be readable only by the people you choose. The last section of REASON has the steps.
 feedback: y | Anyone could then read every file in it, including proofs about your employer's code or results you have not published. Work you want to show can go public later, on purpose.

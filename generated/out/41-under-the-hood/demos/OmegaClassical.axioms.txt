@@ -1,0 +1,3 @@
+theorem OmegaClassical.by_cases_zero: axioms: none (within the allow-list)
+theorem OmegaClassical.by_exfalso: axioms: propext, Quot.sound (within the allow-list)
+theorem OmegaClassical.by_omega: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

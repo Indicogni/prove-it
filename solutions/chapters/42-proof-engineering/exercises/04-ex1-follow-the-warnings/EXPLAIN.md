@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 42-04-ex1 · model answer
+
+Both proofs use only names that version 2 and version 3 share: `charge_add`, which version 2 introduced for what version 1 called `charge_charge`, and `remaining_le_limit`, for what version 1 called `remaining_le`. The version 2 warnings named both replacements, so the migration was two renames and no new reasoning: the statements did not change, and neither did the definitions. The old names would still build against version 2, with a warning, and fail against version 3 with an unknown identifier, which is why a migration should happen while the alias still exists. Nothing here says anything about a version 4: a later rename of `charge_add` or `remaining_le_limit` would break these proofs, at the line that names the lemma.

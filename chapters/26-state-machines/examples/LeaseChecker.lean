@@ -132,6 +132,17 @@ inductive Reach {S A : Type} (next : S → A → Option S) (start : S) : S → P
   | start : Reach next start start
   | step (s t : S) (a : A) (hs : Reach next start s) (ha : next s a = some t) : Reach next start t
 
+/-- If replaying `a :: rest` from `s` ends in `t`, what does that say about the first event? -/
+theorem replay_cons {S A : Type} (next : S → A → Option S) (s t : S) (a : A) (rest : List A)
+    (h : replay next s (a :: rest) = some t) :
+    ∃ u, next s a = some u ∧ replay next u rest = some t := by
+  unfold replay at h -- @at r6
+  split at h -- @at r7
+  next u hu =>
+    exact ⟨u, hu, h⟩ -- @at r8
+  next hu =>
+    cases h -- @at r9
+
 /-- If replaying `path` from a reachable state `s` ends in `t`, is `t` reachable too? -/
 theorem replay_reach {S A : Type} (next : S → A → Option S) (start : S) (path : List A) :
     ∀ s t, Reach next start s → replay next s path = some t → Reach next start t := by
@@ -143,12 +154,8 @@ theorem replay_reach {S A : Type} (next : S → A → Option S) (start : S) (pat
     exact hs -- @at r4
   | cons a rest ih =>
     intro s t hs h -- @at r5
-    unfold replay at h -- @at r6
-    split at h -- @at r7
-    next u hu =>
-      exact ih u t (Reach.step s u a hs hu) h -- @at r8
-    next hu =>
-      cases h -- @at r9
+    obtain ⟨u, hu, hrest⟩ := replay_cons next s t a rest h -- @at r10
+    exact ih u t (Reach.step s u a hs hu) hrest -- @at r11
 
 /-- `decide` runs the checker inside a proof. Which side does it compute? -/
 theorem found_with_fifty :

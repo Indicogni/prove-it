@@ -1,0 +1,10 @@
+41-under-the-hood/demos/TypeInType  TypeInType.lean
+elaborated: 1 error (line 10: Type mismatch)
+chapters/41-under-the-hood/demos/TypeInType.lean:10:23: error: Type mismatch
+  Type
+has type
+  Type 1
+of sort `Type 2` but is expected to have type
+  Type
+of sort `Type 1`
+as expected: error type-mismatch

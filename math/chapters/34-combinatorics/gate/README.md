@@ -125,9 +125,7 @@ How much to trust a local pass: the statement lock, the axiom list, the absence 
 definition check and the kernel replay are hard to fake. The tactic policy and the
 banned-construct check are honour-system level for a learner who owns the files, because you can
 edit anything on your machine. Local runs are not a sandbox: elaborating a Lean file runs code.
-The course plans a sandboxed rung, `lake comparator`, through `./prove check --sandbox` and a CI
-job; both are still being brought up, and until they land no sandboxed verdict is in force
-(lesson 12-05).
+The sandboxed rung, `lake comparator`, runs through `./prove check --sandbox` on a Linux host with unprivileged user namespaces, and otherwise in CI (lesson 12-05).
 
 If a line of yours states a sum, write it as `(Finset.range n).sum f`; it is the same sum as
 `∑ i ∈ Finset.range n, f i` (34-02 shows the two forms side by side).

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 40-05 core, code lens (fade stage IV, blank page including the definition): the learner writes
+# the extrinsic rotation and proves the theorems that pin it down. The three closed examples are
+# the kills (the third wraps round, which rules out a rotation that stops at the end); the zero and
+# empty-batch theorems are families; `length_rotateBy` is the length theorem the plain design owes,
+# the fact a vector type would carry. No hypotheses, so no witness. The design question of the
+# README is self-graded in EXPLAIN IT.
+expect       = "sorry rotateBy rotateBy_one rotateBy_two rotateBy_four rotateBy_one_pair rotateBy_zero rotateBy_nil KeepsLength length_rotateBy kills_dropFirst"
+goal         = "pass"
+learner_defs = ["rotateBy"]
+locked       = ["rotateBy_one", "rotateBy_two", "rotateBy_four", "rotateBy_one_pair", "rotateBy_zero", "rotateBy_nil", "length_rotateBy", "kills_dropFirst"]
+learner_statements = ["KeepsLength"]
+hidden       = "Hidden.lean"
+kills        = ["rotateBy_one", "rotateBy_two", "rotateBy_four", "rotateBy_one_pair", "length_rotateBy", "kills_dropFirst"]
+vocabulary   = ["List", "List.length", "Nat", "HAppend.hAppend", "List.nil", "List.cons", "List.casesOn", "List.below", "List.brecOn", "Nat.casesOn", "Nat.below", "Nat.brecOn", "Nat.succ", "PProd", "Unit", "Unit.unit"]
+witness      = "none reason=no hypotheses beyond a number and a list"
+hypotheses   = "all-used"

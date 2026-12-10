@@ -6,8 +6,8 @@ Write your answer and how sure you are before you open the lesson.
 ## 06-01 · ∀ is a function
 
 **06-01-a.** The goal is `∀ n : Nat, n < n + 1`. After `intro n`, someone types `decide`, because `decide` settles statements about numbers. What happens?
-- x) It succeeds: `decide` tries every value of `n`.
 - y) It fails: `n` is not a fixed number, so there is nothing to compute.
+- x) It succeeds: `decide` tries every value of `n`.
 - z) It succeeds for the `n` Lean picked, say 0, and that is enough.
 
 **06-01-b.** The context holds `h : ∀ u, canEdit u`, and the goal is `canEdit alice`. What does `exact h` do?
@@ -19,12 +19,12 @@ Write your answer and how sure you are before you open the lesson.
 
 **06-02-a.** The parameter `x` comes with `h : x > 5`, and the statement after the colon binds a second `x` with `∀`. The proof is `intro x`, then `exact h`. What does Lean do?
 - x) Accepts it: `h` says `x > 5`, which is the goal.
-- y) Refuses `exact h`: the `x` in the goal is a new variable, unrelated to the `x` in `h`.
 - z) Refuses the statement: the name `x` is declared twice.
+- y) Refuses `exact h`: the `x` in the goal is a new variable, unrelated to the `x` in `h`.
 
 **06-02-b.** Does `theorem same_statement : (∀ x : Nat, x < x + 1) = (∀ y : Nat, y < y + 1) := rfl` compile?
-- x) No: renaming the variable makes a different statement.
 - y) Yes: the two sides are one statement spelled two ways; a bound name is a placeholder.
+- x) No: renaming the variable makes a different statement.
 - z) Yes, because both sides are true, and `rfl` equates any two true statements.
 
 ## 06-03 · ∃ is a sealed box
@@ -36,14 +36,14 @@ Write your answer and how sure you are before you open the lesson.
 
 **06-03-b.** Inside a proof, `obtain ⟨n, hn⟩ := h` takes `h : ∃ n : Nat, n > 0` apart and hands you a number `n`. Can a program, a definition whose result is a `Nat`, take `h` apart the same way and return that number?
 - x) Yes: the number is stored inside `h`, so `obtain` can read it out for a program too.
-- y) No: Lean lets `obtain` take an `∃` apart only while proving a proposition.
 - z) Yes, with `Classical.choose h`, which opens `h` and returns the number inside.
+- y) No: Lean lets `obtain` take an `∃` apart only while proving a proposition.
 
 ## 06-04 · Building witnesses
 
 **06-04-a.** A proof of `∃ n : Nat, 3 < n` is the single line `exists 2`. What does Lean do with it?
-- x) It sees that 2 does not work and tries 3, 4 and so on until one works.
 - y) It takes 2, is left with `3 < 2` to prove, and reports that nothing proved it.
+- x) It sees that 2 does not work and tries 3, 4 and so on until one works.
 - z) It accepts the proof: the statement asks for some number, and 2 is a number.
 
 **06-04-b.** Can you prove `∃ n : Nat, 3 < n` without typing any number for `n`?
@@ -54,14 +54,14 @@ Write your answer and how sure you are before you open the lesson.
 ## 06-05 · Order matters
 
 **06-05-a.** `∃ m : Nat, ∀ n, n * m = 0` puts the `∃` first, as B did. Is it true?
-- x) No: one `m` would have to work for every `n`, and `∃ … ∀ …` never manages that.
 - y) Yes: one single `m` works for every `n`.
+- x) No: one `m` would have to work for every `n`, and `∃ … ∀ …` never manages that.
 - z) Only if read as `∀ n, ∃ m, n * m = 0`; the order is a matter of style.
 - w) Yes, with `m = 1`: one is the number that leaves every product alone.
 
 **06-05-b.** Read this aloud: "there is a number `n` such that, if `n` is above 10, then `n` is below 5". In Lean, `∃ n : Nat, n > 10 → n < 5`. Can it be proved?
-- x) No: no number is above 10 and below 5.
 - y) Yes: any `n` with `n > 10` false makes the implication true; 7 works.
+- x) No: no number is above 10 and below 5.
 - z) Yes, with `n = 11`: Lean checks only the part before the arrow.
 
 ## 06-06 · Negating quantified statements
@@ -73,5 +73,5 @@ Write your answer and how sure you are before you open the lesson.
 
 **06-06-b.** Two directions link "not every `x` has `P`" and "some `x` lacks `P`". Which direction needs a classical axiom in Lean?
 - x) From `∃ x, ¬ P x` to `¬ ∀ x, P x`.
-- y) From `¬ ∀ x, P x` to `∃ x, ¬ P x`.
 - z) Neither: Lean treats the two statements as the same definition.
+- y) From `¬ ∀ x, P x` to `∃ x, ¬ P x`.

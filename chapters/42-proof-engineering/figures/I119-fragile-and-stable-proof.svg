@@ -1,0 +1,43 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 436" role="img">
+  <title>A library change that its authors call compatible breaks a fragile proof far from its cause; a stable proof keeps passing, or fails at the line that names the change</title>
+  <desc>Top line: one client proof, two versions of a library; version 2 removes one simp tag. Panel 1, fragile: a two-line proof, simp then omega. Against version 1 both lines pass. Against version 2 the simp line still runs, but the goal it leaves depends on every lemma tagged simp, so it leaves a different goal: the cause, marked with an accent bracket. The omega line below it is drawn dashed with a cross and the words error reported here. An arrow goes from the error back up to the simp line, labelled the fix belongs here. Panel 2, stable: the proof simp only with two named lemmas, then omega. Against both versions it leaves the same goal, and the proof passes, marked with a check. A note under it says that if a listed lemma is renamed, the error appears on the simp only line itself, which names the lemma. Bottom line: fragile means it breaks far from the change; stable means it passes, or fails where the change is.</desc>
+  <defs>
+    <marker id="ah119" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">one client proof, two library versions</text>
+  <text class="fig-muted" x="150" y="34" text-anchor="middle">version 2 removes one @[simp] tag</text>
+
+  <rect class="fig-fill" x="6" y="46" width="288" height="168" rx="10"/>
+  <text class="fig-label" x="16" y="64">FRAGILE</text>
+  <text class="fig-muted" x="82" y="64">against version 2</text>
+  <g class="fig-card"><rect x="16" y="76" width="104" height="28" rx="6"/></g>
+  <text class="fig-ink" x="68" y="94" text-anchor="middle">simp</text>
+  <path class="fig-line-accent" d="M126 78 L132 78 L132 102 L126 102"/>
+  <text class="fig-label" x="140" y="88">the cause:</text>
+  <text class="fig-muted" x="140" y="102">a different goal,</text>
+  <text class="fig-muted" x="140" y="116">set by the simp set</text>
+  <g class="fig-card failed"><rect x="16" y="136" width="104" height="28" rx="6"/></g>
+  <text class="fig-ink" x="68" y="154" text-anchor="middle">omega</text>
+  <text class="fig-failed" x="140" y="148">✗ error</text>
+  <text class="fig-failed" x="140" y="162">reported here</text>
+  <path class="fig-arrow" d="M16 150 C4 150 4 90 14 90" marker-end="url(#ah119)"/>
+  <text class="fig-muted" x="16" y="186">the fix belongs on the line above</text>
+  <text class="fig-muted" x="16" y="202">against version 1: both lines pass</text>
+
+  <rect class="fig-fill" x="6" y="226" width="288" height="152" rx="10"/>
+  <text class="fig-label" x="16" y="244">STABLE</text>
+  <text class="fig-muted" x="82" y="244">against both versions</text>
+  <g class="fig-card closed"><rect x="16" y="256" width="150" height="28" rx="6"/></g>
+  <text class="fig-ink" x="91" y="274" text-anchor="middle">simp only [two lemmas]</text>
+  <text class="fig-muted" x="176" y="268">names what</text>
+  <text class="fig-muted" x="176" y="282">it uses</text>
+  <g class="fig-card closed"><rect x="16" y="296" width="150" height="28" rx="6"/></g>
+  <text class="fig-ink" x="91" y="314" text-anchor="middle">omega</text>
+  <text class="fig-closed" x="176" y="314">✓ closed</text>
+  <text class="fig-muted" x="16" y="346">a listed lemma renamed later:</text>
+  <text class="fig-failed" x="16" y="362">✗ at the simp only line, by name</text>
+
+  <text class="fig-goal" x="150" y="402" text-anchor="middle">fragile: breaks far from the change</text>
+  <text class="fig-goal" x="150" y="420" text-anchor="middle">stable: passes, or fails at the change</text>
+</svg>

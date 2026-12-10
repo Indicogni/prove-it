@@ -1,0 +1,7 @@
+44-05-ex2  StackPatterns.lean  (theorem size_push_push, theorem size_push_of_three, theorem pop_pop_push_push, theorem size_pop_of_eq)
+elaborated: no errors
+chapters/44-writing-tactics/exercises/05-ex2-patterns-for-a-stack/StackPatterns.lean:34:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/exercises/05-ex2-patterns-for-a-stack/StackPatterns.lean:40:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/exercises/05-ex2-patterns-for-a-stack/StackPatterns.lean:46:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/exercises/05-ex2-patterns-for-a-stack/StackPatterns.lean:52:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry size_push_push size_push_of_three pop_pop_push_push size_pop_of_eq size_push_of_three_witness size_pop_of_eq_witness); fill the GAP regions next

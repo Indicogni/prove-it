@@ -1,0 +1,2 @@
+43-02-st  ANSWERS.toml  (left_value, right_term, left_inside, curry_holds)
+starter state: no answer yet; write one for left_value, right_term, left_inside, curry_holds

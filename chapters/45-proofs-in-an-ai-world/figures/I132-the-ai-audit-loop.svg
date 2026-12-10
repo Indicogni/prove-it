@@ -1,0 +1,55 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 470" role="img">
+  <title>An audit of an AI package is six steps, each with a tool or a question, ending in a verdict with its evidence; a fixed reply starts the loop again, and reading the proof line by line is not one of the steps</title>
+  <desc>At the top, the package to audit: the agent's message, its Lean file or files, and the contract or English task it answers. An arrow leads down through six numbered stations. One: read the files once, before Lean reads them, for code that runs while a file is elaborated. Two: run ./prove ai-check, with --against when there is a contract, and read every line of its output. Three: read the axiom list of each theorem; only the standard three may appear. Four: compare the statements, and the definitions they use, with the contract or with the English task. Five: try to break it, with a witness for every set of hypotheses and a kill or a mutant for every specification. Six: the verdict, accept or reject, with one taxonomy tag and the one command whose output decides it. From station six, accept ends the audit. Reject sends the package back; a fixed reply follows an arrow up the right side to station one, and the audit starts again from the top. At the bottom, a dashed box with a cross: reading the proof line by line is not a station, because the kernel already checked every step.</desc>
+  <defs><marker id="i132h" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>
+  <text class="fig-label" x="8" y="16">THE AUDIT LOOP</text>
+  <g class="fig-card"><rect x="8" y="24" width="248" height="36" rx="10"/></g>
+  <text class="fig-goal" x="20" y="39">PACKAGE</text>
+  <text class="fig-muted" x="20" y="53">message, file, contract or English</text>
+  <path class="fig-arrow" d="M132 60 V70" marker-end="url(#i132h)"/>
+  <g class="fig-card"><rect x="8" y="74" width="248" height="40" rx="8"/></g>
+  <rect class="fig-line" x="15" y="84" width="18" height="18" rx="3"/>
+  <text class="fig-goal" x="24" y="97" text-anchor="middle">1</text>
+  <text class="fig-goal" x="42" y="91">Read for code that runs</text>
+  <text class="fig-ink" x="42" y="106">once, before Lean reads it</text>
+  <path class="fig-arrow" d="M132 114 V120" marker-end="url(#i132h)"/>
+  <g class="fig-card"><rect x="8" y="122" width="248" height="40" rx="8"/></g>
+  <rect class="fig-line" x="15" y="132" width="18" height="18" rx="3"/>
+  <text class="fig-goal" x="24" y="145" text-anchor="middle">2</text>
+  <text class="fig-goal" x="42" y="139">ai-check, every line</text>
+  <text class="fig-ink" x="42" y="154">against the contract if any</text>
+  <path class="fig-arrow" d="M132 162 V168" marker-end="url(#i132h)"/>
+  <g class="fig-card"><rect x="8" y="170" width="248" height="40" rx="8"/></g>
+  <rect class="fig-line" x="15" y="180" width="18" height="18" rx="3"/>
+  <text class="fig-goal" x="24" y="193" text-anchor="middle">3</text>
+  <text class="fig-goal" x="42" y="187">The axiom list</text>
+  <text class="fig-ink" x="42" y="202">the standard three only?</text>
+  <path class="fig-arrow" d="M132 210 V216" marker-end="url(#i132h)"/>
+  <g class="fig-card"><rect x="8" y="218" width="248" height="40" rx="8"/></g>
+  <rect class="fig-line" x="15" y="228" width="18" height="18" rx="3"/>
+  <text class="fig-goal" x="24" y="241" text-anchor="middle">4</text>
+  <text class="fig-goal" x="42" y="235">Statements, definitions</text>
+  <text class="fig-ink" x="42" y="250">against the contract or English</text>
+  <path class="fig-arrow" d="M132 258 V264" marker-end="url(#i132h)"/>
+  <g class="fig-card"><rect x="8" y="266" width="248" height="40" rx="8"/></g>
+  <rect class="fig-line" x="15" y="276" width="18" height="18" rx="3"/>
+  <text class="fig-goal" x="24" y="289" text-anchor="middle">5</text>
+  <text class="fig-goal" x="42" y="283">Try to break it</text>
+  <text class="fig-ink" x="42" y="298">witness, kill, mutant</text>
+  <path class="fig-arrow" d="M132 306 V312" marker-end="url(#i132h)"/>
+  <g class="fig-card closed"><rect x="8" y="314" width="248" height="40" rx="8"/></g>
+  <rect class="fig-line" x="15" y="324" width="18" height="18" rx="3"/>
+  <text class="fig-goal" x="24" y="337" text-anchor="middle">6</text>
+  <text class="fig-goal" x="42" y="331">Verdict, tag, evidence</text>
+  <text class="fig-ink" x="42" y="346">one tag, one deciding command</text>
+  <path class="fig-arrow" d="M70 354 V370" marker-end="url(#i132h)"/>
+  <text class="fig-closed" x="70" y="384" text-anchor="middle">accept: done</text>
+  <path class="fig-arrow" d="M190 354 V370" marker-end="url(#i132h)"/>
+  <text class="fig-failed" x="190" y="384" text-anchor="middle">reject: sent back</text>
+  <path class="fig-arrow" d="M190 390 V398 H282 V94 H262" marker-end="url(#i132h)"/>
+  <text class="fig-muted" x="278" y="414" text-anchor="end">a fixed reply starts again at 1</text>
+  <g class="fig-card failed"><rect x="8" y="424" width="284" height="40" rx="8"/></g>
+  <text class="fig-failed" x="20" y="441">✗ not a station</text>
+  <text class="fig-ink" x="20" y="456">reading the proof: the kernel did</text>
+</svg>

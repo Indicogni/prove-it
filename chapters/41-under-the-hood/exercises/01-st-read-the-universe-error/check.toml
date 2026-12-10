@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 41-01-st: a read-the-state item with answers only, graded against solutions/…/ANSWERS.toml. The
+# questions read the error of demos/TwiceOnBox.lean, which the lesson does not annotate (its
+# read-the-error is demos/TypeInType); README.md asks them.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

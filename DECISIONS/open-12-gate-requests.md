@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-12-gate Engine and integrator requests from the Gate 12, review and AI-item builder
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (engine owner: §1, §2, §3; integrator: §4; record only: §5). **Blocking: §2 and §3.** §2 blocks `./prove check 12-gate --reference` and `./prove check 12-gate-twin --reference` (and so `check --all` for both); §3 blocks the review's starter verdict (`./prove check chapters/12-honest-statements` reports it as "not met"); §4 is `open-12-requests.md` §1 again. Recorded 2026-12-01 by the chapter 12 gate builder; round-1 fixer notes at the end.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (engine owner: §1, §2, §3; integrator: §4; record only: §5). **Blocking: §2 and §3.** §2 blocks `./prove check 12-gate --reference` and `./prove check 12-gate-twin --reference` (and so `check --all` for both); §3 blocks the review's starter verdict (`./prove check chapters/12-honest-statements` reports it as "not met"); §4 is `open-12-requests.md` §1 again. Recorded 2026-12-01 by the chapter 12 gate builder; round-1 fixer notes at the end.
 
 ## 1. The vacuity guard cannot catch an inlined copy of a pure-arithmetic implementation (engine owner)
 
@@ -95,3 +95,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 ## Chapter fixer resolution (2026-12-01, round 3)
 
 - **§3, chapter side: resolved.** `chapters/12-honest-statements/review/check.toml` now has `expect = "survives spec"`, and its comment no longer calls the item blocked. `./prove check 12-review`: "starter state: as shipped, as expected (survives spec)"; `--reference`: "goal met"; `./prove check chapters/12-honest-statements` ends "0 not met".
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

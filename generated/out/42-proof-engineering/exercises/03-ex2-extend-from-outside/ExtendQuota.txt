@@ -1,0 +1,5 @@
+42-03-ex2  ExtendQuota.lean  (theorem remaining_after_charge, theorem used_after_reset)
+elaborated: no errors
+chapters/42-proof-engineering/exercises/03-ex2-extend-from-outside/ExtendQuota.lean:20:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/exercises/03-ex2-extend-from-outside/ExtendQuota.lean:27:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry remaining_after_charge used_after_reset); fill the GAP regions next

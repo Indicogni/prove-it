@@ -1,0 +1,6 @@
+43-03-ex3  Bounds.lean  (theorem clamp_le_hi, theorem satSub_le, theorem nextIndex_lt)
+elaborated: no errors
+chapters/43-macros/exercises/03-ex3-a-bounds-family/Bounds.lean:26:8: warning: declaration uses `sorry`
+chapters/43-macros/exercises/03-ex3-a-bounds-family/Bounds.lean:32:8: warning: declaration uses `sorry`
+chapters/43-macros/exercises/03-ex3-a-bounds-family/Bounds.lean:38:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry clamp_le_hi satSub_le nextIndex_lt clamp_le_hi_witness nextIndex_lt_witness); fill the GAP regions next

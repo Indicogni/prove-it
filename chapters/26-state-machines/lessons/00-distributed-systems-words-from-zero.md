@@ -38,8 +38,8 @@ The lock service gives permission to be in charge for a limited time, like a hot
 id: a
 kind: choice
 prompt: A holds the lease for ten seconds. Three seconds in, it stops answering the lock service. Twelve seconds in, the lock service gives the lease to B. What do you know about A at that moment?
-choice: x | Most likely A has crashed, so it will probably not write again. | misc=no-reply-means-crashed
 choice: y | A may have crashed, or be paused or slow; if it is only paused, it still believes it holds the lease. | correct
+choice: x | Most likely A has crashed, so it will probably not write again. | misc=no-reply-means-crashed
 choice: z | A knows that its lease ran out, because its own clock has passed ten seconds since the grant. | misc=lease-expiry-stops-holder
 feedback: x | Silence is all the lock service saw, and it says nothing about which cause is likely. A crashed machine is silent, but so is a running program that the system has paused for a few seconds, and so is a machine whose replies the network lost. From outside, the three look the same, and a paused A will write again.
 feedback: z | A paused program runs no code, so it reads no clock. When it resumes, the next thing it does may be the write it was about to make, not a look at the time. And A's clock is A's own: it is not the lock service's clock, and the two drift apart.

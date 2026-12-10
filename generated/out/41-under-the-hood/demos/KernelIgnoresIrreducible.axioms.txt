@@ -1,0 +1,2 @@
+def KernelIgnoresIrreducible.doubleI: axioms: none (within the allow-list)
+theorem KernelIgnoresIrreducible.doubleI_two: axioms: none (within the allow-list)

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 43-03-ex3 · Model answer
+
+`bounds` is declared with `syntax` and has one rule per function: `simp only [f] at *` followed by `grind`, for `f` each of `clamp`, `satSub` and `nextIndex`. `simp only [f] at *` fails when `f` occurs nowhere, so a rule for another function falls through to the next older rule until one makes progress, and adding a fourth function means adding one rule. The proofs use the hypotheses where the facts need them: `nextIndex i n < n` is false for `n = 0`, and `clamp lo hi x ≤ hi` is false when `lo` is above `hi`. A single rule `grind [clamp, satSub, nextIndex]` also passes; it is shorter but has to be edited for every new function, and when it fails it reports one message for all three. Neither version establishes anything about a function it has no rule for, or about the programs that call these functions.

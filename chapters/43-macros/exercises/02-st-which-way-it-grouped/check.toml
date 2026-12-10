@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 43-02-st (read the proof state). The file to read is demos/GroupingStates.lean (anchors r1 and
+# l1, two pinned #eval and two pinned #check outputs). Answers in the protected ANSWERS.toml.
+expect     = "sorry groupings_differ"
+goal       = "pass"
+locked     = ["groupings_differ"]
+witness    = "none reason=no statement has a hypothesis"
+hypotheses = "all-used"

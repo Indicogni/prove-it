@@ -1,0 +1,66 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "trace_state",
+   "range": [21, 2, 21, 13],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "q : Quota\na b : Nat\n⊢ remaining q ≤ remaining (charge (a + b) q) + a + b",
+     "severity": "information",
+     "range": [21, 2, 21, 13]}],
+   "label": null,
+   "kind": "traceState",
+   "failed": false,
+   "decl": "HookMwe._example",
+   "closed": [],
+   "before":
+   [{"text":
+     "q : Quota\na b : Nat\n⊢ remaining q ≤ remaining (charge (a + b) q) + a + b",
+     "target": "remaining q ≤ remaining (charge (a + b) q) + a + b",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Quota", "names": ["q"]},
+      {"value": null, "type": "Nat", "names": ["a", "b"]}],
+     "case": null}],
+   "anchor": "m1",
+   "after":
+   [{"text":
+     "q : Quota\na b : Nat\n⊢ remaining q ≤ remaining (charge (a + b) q) + a + b",
+     "target": "remaining q ≤ remaining (charge (a + b) q) + a + b",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Quota", "names": ["q"]},
+      {"value": null, "type": "Nat", "names": ["a", "b"]}],
+     "case": null}]},
+  {"tactic": "omega",
+   "range": [22, 2, 22, 7],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages":
+   [{"text":
+     "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  f ≥ 0\n  e ≥ 0\n  d ≥ 0\n  c ≥ 0\n  c - d - e - f ≥ 1\nwhere\n c := ↑(remaining q)\n d := ↑(remaining (charge (a + b) q))\n e := ↑a\n f := ↑b",
+     "severity": "error",
+     "range": [22, 2, 22, 7]}],
+   "label": null,
+   "kind": "omega",
+   "failed": true,
+   "decl": "HookMwe._example",
+   "closed": [],
+   "before":
+   [{"text":
+     "q : Quota\na b : Nat\n⊢ remaining q ≤ remaining (charge (a + b) q) + a + b",
+     "target": "remaining q ≤ remaining (charge (a + b) q) + a + b",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Quota", "names": ["q"]},
+      {"value": null, "type": "Nat", "names": ["a", "b"]}],
+     "case": null}],
+   "anchor": "m2",
+   "after": []}],
+ "mathlib": null,
+ "file": "42-proof-engineering/demos/HookMwe",
+ "decl": "HookMwe._example"}

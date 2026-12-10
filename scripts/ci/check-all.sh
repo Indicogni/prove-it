@@ -68,8 +68,9 @@ step "Truth Table cross-check (verdicts by decide)" scripts/ci/truth-table-check
 step "Quantifier Game cross-check (verdicts by decide)" scripts/ci/quantifier-game-check.sh
 step "Evaluation Stepper cross-check (frames by rfl)" node site/tools/evaluation-stepper-lean.mjs --run
 step "protected evidence files elaborate" node scripts/ci/evidence-check.mjs
+step "audit-tool pinned reports against ./prove axioms and ai-check" node scripts/ci/audit-tool-oracle.mjs
 if [ "$quick" = 0 ]; then
-  step "every gate, checkpoint, capstone and exercise attack is refused (core)" node scripts/ci/gate-attacks.mjs --core
+  step "every gate, checkpoint, capstone, drill, rep and exercise attack is refused (core)" node scripts/ci/gate-attacks.mjs --core
   step "every item a lesson names passes its reference on policy and axioms (core)" node scripts/ci/referenced-items.mjs --core
 fi
 step "AI taxonomy and the capstones' tag tables agree" node scripts/ci/taxonomy.mjs --check

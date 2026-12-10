@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Review 46 (policy lesson 46-02, the chapter's last). The proof region starts at the lemma's
+# docstring and header (AUTHORING §7.6 exception for a review whose flaw is the statement). In
+# starter state the shipped header is judged against itself (`Gap.reconstructShippedHeaders`), so
+# `locked` holds without printing the fix. The course check below the region uses the lemma; the
+# witness is in the protected Hidden.lean.
+expect          = "error rewrite-invalid-argument"
+goal            = "pass"
+locked          = ["finrank_ker_of_surjective", "caller_kernel_is_a_line"]
+witness         = ["proj_witness"]
+witness_applies = { proj_witness = "finrank_ker_of_surjective" }
+hypotheses      = "all-used"
+axioms          = "standard"
+search          = true
+hidden          = "Hidden.lean"

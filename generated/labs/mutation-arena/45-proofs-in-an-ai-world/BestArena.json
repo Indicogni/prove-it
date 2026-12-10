@@ -1,0 +1,93 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "statements":
+ [{"text":
+   "def upperBound (f : List Nat → Nat) : Prop :=\n  ∀ xs : List Nat, ∀ x ∈ xs, x ≤ f xs",
+   "name": "upperBound",
+   "label": "every score is at most it"},
+  {"text":
+   "def upperAndSingleton (f : List Nat → Nat) : Prop :=\n  ∀ xs : List Nat, (∀ x ∈ xs, x ≤ f xs) ∧ (∀ x ∈ xs, f [x] = x)",
+   "name": "upperAndSingleton",
+   "label": "… and a one-score board shows that score"},
+  {"text":
+   "def upperAndBelowTotal (f : List Nat → Nat) : Prop :=\n  ∀ xs : List Nat, (∀ x ∈ xs, x ≤ f xs) ∧ f xs ≤ total xs",
+   "name": "upperAndBelowTotal",
+   "label": "… and it is at most the total"},
+  {"text":
+   "def upperAndMember (f : List Nat → Nat) : Prop :=\n  ∀ xs : List Nat, (∀ x ∈ xs, x ≤ f xs) ∧ (xs = [] ∨ f xs ∈ xs)",
+   "name": "upperAndMember",
+   "label": "… and it is one of the scores"}],
+ "source": "labs/models/mutation-arena/45-proofs-in-an-ai-world/BestArena.lean",
+ "mutants":
+ [{"text":
+   "def best : List Nat → Nat\n  | [] => 0\n  | x :: xs => if best xs < x then x else best xs",
+   "line": 19,
+   "kind": "systematic",
+   "killedBy": [],
+   "id": "S1",
+   "before": "| x :: xs => if best xs ≤ x then x else best xs",
+   "after": "| x :: xs => if best xs < x then x else best xs"},
+  {"text":
+   "def best : List Nat → Nat\n  | [] => 1\n  | x :: xs => if best xs ≤ x then x else best xs",
+   "line": 18,
+   "kind": "systematic",
+   "killedBy": ["upperAndSingleton", "upperAndBelowTotal", "upperAndMember"],
+   "id": "S2",
+   "before": "| [] => 0",
+   "after": "| [] => 1"},
+  {"text":
+   "def best : List Nat → Nat\n  | [] => 0\n  | x :: xs => if best xs ≤ x then best xs else x",
+   "line": 19,
+   "kind": "systematic",
+   "killedBy":
+   ["upperBound", "upperAndSingleton", "upperAndBelowTotal", "upperAndMember"],
+   "id": "S3",
+   "before": "| x :: xs => if best xs ≤ x then x else best xs",
+   "after": "| x :: xs => if best xs ≤ x then best xs else x"},
+  {"text": "def best : List Nat → Nat\n  | [] => 0\n  | x :: xs => 0",
+   "line": 19,
+   "kind": "systematic",
+   "killedBy":
+   ["upperBound", "upperAndSingleton", "upperAndBelowTotal", "upperAndMember"],
+   "id": "S4",
+   "before": "| x :: xs => if best xs ≤ x then x else best xs",
+   "after": "| x :: xs => 0"},
+  {"what":
+   "bestSum: returns the total of the board. The total is at least every score, which is what the contract asks.",
+   "text": "def best (xs : List Nat) : Nat := total xs",
+   "kind": "hand",
+   "killedBy": ["upperAndMember"],
+   "id": "H1"},
+  {"what":
+   "bestHead: returns the first score. The board is kept sorted with the top score first.",
+   "text": "def best : List Nat → Nat\n  | [] => 0\n  | x :: _ => x",
+   "kind": "hand",
+   "killedBy":
+   ["upperBound", "upperAndSingleton", "upperAndBelowTotal", "upperAndMember"],
+   "id": "H2"},
+  {"what":
+   "bestLast: returns the last score. New scores go at the end, and the newest is usually the highest.",
+   "text":
+   "def best : List Nat → Nat\n  | [] => 0\n  | [x] => x\n  | _ :: xs => best xs",
+   "kind": "hand",
+   "killedBy":
+   ["upperBound", "upperAndSingleton", "upperAndBelowTotal", "upperAndMember"],
+   "id": "H3"},
+  {"what":
+   "bestZero: returns 0 for every board, a placeholder until the leaderboard service is wired in.",
+   "text": "def best (_xs : List Nat) : Nat := 0",
+   "kind": "hand",
+   "killedBy":
+   ["upperBound", "upperAndSingleton", "upperAndBelowTotal", "upperAndMember"],
+   "id": "H4"},
+  {"what":
+   "bestPlusOne: returns one more than the largest score, so the top score sits strictly above every score.",
+   "text":
+   "def best : List Nat → Nat\n  | [] => 1\n  | x :: xs => if best xs ≤ x + 1 then x + 1 else best xs",
+   "kind": "hand",
+   "killedBy": ["upperAndSingleton", "upperAndBelowTotal", "upperAndMember"],
+   "id": "H5"}],
+ "inputs": "inputs",
+ "implText":
+ "def best : List Nat → Nat\n  | [] => 0\n  | x :: xs => if best xs ≤ x then x else best xs",
+ "impl": "best"}

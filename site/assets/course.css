@@ -179,6 +179,8 @@ caption { text-align: left; font: .78rem var(--mono); padding-bottom: .5rem; }
 .lessons .lm { font: .75rem var(--mono); white-space: nowrap; }
 .lessons .ld { font-family: var(--mono); color: var(--good); text-align: right; }
 .lessons.big a { padding: .65rem 0; font: 1.1rem var(--serif); }
+/* A row with a label ("Experimental, off every path") puts it under the title on a phone, so the title keeps its width. */
+@media (max-width: 600px) { .lessons a:has(.prep) .lm { grid-column: 2 / -1; grid-row: 2; } .lessons a:has(.prep) .ld { grid-column: 4; grid-row: 1; } .lessons .lm, .lessons .prep { white-space: normal; } }
 .trk { font: .75rem var(--mono); letter-spacing: .04em; }
 
 /* Page heads */
@@ -223,6 +225,7 @@ caption { text-align: left; font: .78rem var(--mono); padding-bottom: .5rem; }
 /* Code */
 .code, .out { margin: 0 0 1.25rem; background: var(--code); overflow: hidden; }
 .codebar, .out figcaption { display: flex; align-items: center; gap: .75rem; padding-left: 1rem; border-bottom: 1px solid var(--rule); min-width: 0; }
+.code-note { min-width: 0; font-weight: 400; text-transform: none; letter-spacing: 0; }
 .copy { flex: none; white-space: nowrap; }
 .codebar .copy, .out .copy { margin-left: auto; border: 0; border-left: 1px solid var(--rule); border-radius: 0; background: none; }
 .code-src, .out figcaption code { text-transform: none; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }

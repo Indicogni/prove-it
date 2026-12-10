@@ -46,8 +46,8 @@ id: b
 kind: choice
 prompt: Two directions link "not every `x` has `P`" and "some `x` lacks `P`". Which direction needs a classical axiom in Lean?
 choice: x | From `∃ x, ¬ P x` to `¬ ∀ x, P x`. | misc=counterexample-needs-classical
-choice: y | From `¬ ∀ x, P x` to `∃ x, ¬ P x`. | correct
 choice: z | Neither: Lean treats the two statements as the same definition. | misc=not-forall-constructive
+choice: y | From `¬ ∀ x, P x` to `∃ x, ¬ P x`. | correct
 feedback: x | This is refuting a `∀` by a counterexample. Assume the `∀` (`intro`), open the box, use the `∀` at the number inside, and the box's proof refutes the result. Every step is from {{lesson 05-03}} to {{lesson 06-03}}; nothing classical is needed.
 feedback: y | Right. To prove an `∃`, a proof must name an `x`. "Not every `x` has `P`" says that some `x` fails, but not which one, so the proof has to assume the answer exists, like excluded middle in {{lesson 05-06}}.
 feedback: z | They are different statements: one is a function into `False`, the other is a box holding a witness. Lean proves each from the other, and the reveal prints what each direction costs.

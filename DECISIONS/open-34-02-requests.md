@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-34-02 Requests from lesson 34-02 (Big operators)
 
-Status: open. §1 is **BLOCKING FOR CHAPTER RELEASE** (fixer round 1, 2026-12-02; see below); §2 is not blocking. Recorded 2026-12-02 by the 34-02 lesson builder. Each section has the evidence, what the lesson does now, and the request.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open. §1 is **BLOCKING FOR CHAPTER RELEASE** (fixer round 1, 2026-12-02; see below); §2 is not blocking. Recorded 2026-12-02 by the 34-02 lesson builder. Each section has the evidence, what the lesson does now, and the request.
 
 ## 1. The `∑ x ∈ s, f x` binder is refused in learner regions (engine owner, registry): BLOCKING FOR CHAPTER RELEASE
 
@@ -60,3 +60,7 @@ The product multiplies 1, 2, 3 and 4. Every sum over `Finset.range n` adds `f 0`
 
 - §1: resolved: `bigOpBinder`/`bigOpBinders` (and `extBinder`/`extBinders`) inside the notation that holds them are judged with that notation, so the `∑` row covers `∑ i ∈ Finset.range n, f i` as written (selftest row 274). The chapter restore (∑ form in 34-02-ex2, 34-02-ex3, 34-04 and Gate 34; 34-05-ex2 as a kills item) is the chapter's.
 - §2: resolved (open-21-02-one-line-marker).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1, §2 done. No engine item open.

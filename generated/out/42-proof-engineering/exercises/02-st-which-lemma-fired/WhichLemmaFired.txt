@@ -1,0 +1,4 @@
+42-02-st  WhichLemmaFired.lean  (theorem remaining_charge_swap)
+elaborated: no errors
+chapters/42-proof-engineering/exercises/02-st-which-lemma-fired/WhichLemmaFired.lean:35:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry remaining_charge_swap); fill the GAP regions next

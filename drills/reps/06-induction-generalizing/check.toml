@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Rep 06 (induction with generalizing), lesson 08-04. Maintainer notes, if any, are in the protected
+# mirror: solutions/drills/reps/06-induction-generalizing/.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["tally_eq", "tally_zero"]
+witness         = "none reason=neither theorem has a hypothesis"
+hypotheses      = "all-used"
+tactics_deny    = ["fun_induction"]
+tactics_require = { tally_eq = ["induction"] }
+banned          = "gate"

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# AI item 45-ai2 (contract, correct, revealed by a witness). The agent's definitions, helper and
+# theorems sit outside the GAP region (the overlay rule locks their text) and are not locked; the
+# learner proves `above_bump_mine`, the contract's `above_bump` under a new name, and the witness
+# applies it. The kill is proved as shipped. `forbid_local` keeps the agent's `above_bump` out of the
+# learner's proof, so the copy is a proof of their own.
+expect          = "sorry above_bump_mine above_bump_witness"
+goal            = "pass"
+locked          = ["above_bump_mine", "raised_kills_noop"]
+kills           = ["raised_kills_noop"]
+witness         = ["above_bump_witness"]
+witness_applies = { above_bump_witness = "above_bump_mine" }
+hypotheses      = "all-used"
+forbid_local    = { above_bump_mine = ["above_bump"] }

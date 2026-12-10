@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 40-03-st · Model answer
+
+After `generalize hk : n + m = k at xs`, the context holds one vector, `xs : Vec α k`: `generalize` took the old `xs` out and put the new one in, unlike `rw [h] at xs`, which left `xs✝` beside it. The goal changed with it (`k - 1 + 1` where it said `n + m - 1 + 1`), because the goal uses `xs`. `h : 0 < n + m` did not change: it was not in the `at` list, and nothing about `xs` depends on it. In the `nil` case `hk` says `n + m = 0`; the goal there is false on its own (the empty list has length 0, and `0 - 1 + 1` is 1), and the case closes only because `hk` and `h` contradict each other, which `omega` finds. In the `cons` case the list has one more value than `ys`, and `simp [Vec.toList, toList_length]` counts it. Without the name `hk`, the `nil` case could not be closed.

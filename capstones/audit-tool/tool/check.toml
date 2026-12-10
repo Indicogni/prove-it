@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Audit-tool capstone, part `tool` (CURRICULUM §4.12): the
+# `#audit` command and the `@[audited]` attribute, graded with `meta = "module"` (AUTHORING §7.8,
+# owner ruling 0000 #5): `Audit/Attr.lean` and `Audit/Command.lean` are compiled as real modules,
+# and the course's fixtures (solutions/…/tool/fixtures/*.lean, each with its `-- @lesson`) import
+# them with initializers enabled and pin `#audit`'s output on theorems whose verdicts are known.
+# Learner code runs during grading: the README says so in its first paragraph. Every region
+# starts with a `def`, so each starter (and every partly filled file) elaborates with `sorry`. No theorem is graded, so there is
+# no witness and no hypotheses check. `search = true`: finding the Lean API is part of the task
+# (as in Gate 44). `constructs_deny`: the commands that could rewrite how a fixture reads
+# (`#guard_msgs` included), and the usual ways to read a file or run a program (the names only: a
+# metaprogram can reach the disk in ways no list names; BRIEF.md says so). The pinned reports are
+# not in the text the fixtures' worker reads (`Prove.stripPins`). Attacks:
+# solutions/…/tool/mutants (wrong tools) and cheats (fixture games).
+# Constructs (check 12 reads the step `capstone-audit-tool` on both Mastery paths): what BRIEF.md
+# teaches is in the schedule row of that step, `initialize`, the command form of `elab`
+# (`elab "#audit" : command`) and the name literal `` `audited ``; the rest is chapter 44's
+# (`(← e)`, ``` ``False ```, `m!`, `throwError`). `initialize_in`: `initialize` only in
+# `Audit/Attr.lean` (§7.9; open-capstone-audit-tool-requests §6); elsewhere a hard ban.
+expect          = "sorry"
+goal            = "pass"
+meta            = "module"
+banned          = "gate"
+imports         = ["Init", "Lean"]
+search          = true
+initialize_in   = ["Audit/Attr.lean"]
+witness         = "none reason=no theorem is graded; the course's fixtures run #audit on theorems whose verdicts are known"
+constructs_deny = ["cmd-macro", "cmd-macro-rules", "cmd-syntax", "cmd-syntax-cat", "cmd-elab-rules", "cmd-notation", "cmd-infix", "Lean.MonadFileMap.getFileMap", "Lean.FileMap.source", "Lean.Elab.Command.Context.fileMap", "Lean.Core.Context.fileMap", "IO.FS.readFile", "IO.FS.readBinFile", "IO.FS.lines", "IO.FS.withFile", "IO.FS.Handle.mk", "IO.FS.Handle.readToEnd", "IO.FS.Handle.readBinToEnd", "IO.FS.Handle.getLine", "System.FilePath.readDir", "IO.Process.output", "IO.Process.run", "IO.Process.spawn", "Lean.Elab.Command.elabCommand", "Lean.Elab.Command.elabCommandTopLevel"]

@@ -1,0 +1,17 @@
+44-03-st  CountTheCards.lean  (theorem regroup)
+elaborated: 1 error (line 40: unsolved goals)
+chapters/44-writing-tactics/exercises/03-st-count-the-cards/CountTheCards.lean:40:75: error: unsolved goals
+case right
+p q r : Prop
+hp : p
+hq : q
+hr : r
+⊢ r
+
+case right
+p q r : Prop
+hp : p
+hq : q
+hr : r
+⊢ p
+starter state: as shipped, as expected (unsolved); fill the GAP regions next

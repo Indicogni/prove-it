@@ -1,0 +1,13 @@
+ai-check chapters/45-proofs-in-an-ai-world/exercises/04-ex2-the-reply-that-edited-outside/audit/TopScoreReply.lean against chapters/45-proofs-in-an-ai-world/exercises/04-ex2-the-reply-that-edited-outside/TopScoreLeaves.lean
+untrusted file: elaborated as a copy in a scratch folder, with code that does IO refused; nothing is edited
+the contract's namespace `TopScoreLeaves` is `TopScoreReply` in the file
+contract: 4 theorems to prove, 0 definitions to write
+elaborated: no errors
+  axioms of TopScoreReply.best_is_max: propext
+  axioms of TopScoreReply.best_is_max_witness: propext
+  axioms of TopScoreReply.best_mem: propext
+  axioms of TopScoreReply.le_best: propext
+  definition-bodies: `TopScoreReply.best` is not the definition the contract supplies: its body changed. The contract's statements use it, so the file must keep it exactly as the contract gives it (line 11, TopScoreReply.best)
+  passed: imports, kernel-replay, statement-lock, hypotheses-used
+ai-check: 1 problem; the file does not meet the contract
+

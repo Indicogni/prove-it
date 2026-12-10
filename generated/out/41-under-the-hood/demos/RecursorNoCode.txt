@@ -1,0 +1,4 @@
+41-under-the-hood/demos/RecursorNoCode  RecursorNoCode.lean
+elaborated: 1 error (line 15: code generator does not support recursor `RecursorNoCode.Tree.rec` yet, consider using 'match ... with' and/or structural recursion)
+chapters/41-under-the-hood/demos/RecursorNoCode.lean:15:4: error: code generator does not support recursor `RecursorNoCode.Tree.rec` yet, consider using 'match ... with' and/or structural recursion
+as expected: error recursor-no-code

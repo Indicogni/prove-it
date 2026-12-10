@@ -1,0 +1,7 @@
+46-mathlib-in-depth/demos/DecideKernelMembership  DecideKernelMembership.lean
+elaborated: 1 error (line 34: failed to synthesize)
+math/chapters/46-mathlib-in-depth/demos/DecideKernelMembership.lean:34:2: error: failed to synthesize
+  Decidable (![1, 0, 1, 0] ∈ parity.ker)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+as expected: error failed-to-synthesize

@@ -1,0 +1,6 @@
+44-05-ex2m  DividesPatterns.lean  (theorem divides_chain, theorem divides_mul_mul, theorem divides_of_mul_divides)
+elaborated: no errors
+chapters/44-writing-tactics/exercises/05-ex2m-patterns-for-divisibility/DividesPatterns.lean:28:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/exercises/05-ex2m-patterns-for-divisibility/DividesPatterns.lean:35:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/exercises/05-ex2m-patterns-for-divisibility/DividesPatterns.lean:41:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry divides_chain divides_mul_mul divides_of_mul_divides divides_chain_witness divides_of_mul_divides_witness); fill the GAP regions next

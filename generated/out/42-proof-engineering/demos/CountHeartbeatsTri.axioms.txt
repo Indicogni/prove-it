@@ -1,0 +1,6 @@
+theorem CountHeartbeatsTri.by_decide_40: axioms: none (within this file's allow-list)
+theorem CountHeartbeatsTri.by_decide_80: axioms: none (within this file's allow-list)
+theorem CountHeartbeatsTri.by_lemma_80: axioms: propext, Quot.sound (within this file's allow-list)
+def CountHeartbeatsTri.tri: axioms: none (within this file's allow-list)
+theorem CountHeartbeatsTri.tri_le: axioms: propext, Quot.sound (within this file's allow-list)
+theorem CountHeartbeatsTri.two_mul_tri: axioms: propext, Quot.sound (within this file's allow-list)

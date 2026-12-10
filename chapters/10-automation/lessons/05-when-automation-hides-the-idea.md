@@ -34,8 +34,8 @@ id: a
 kind: choice
 prompt: You run `simp` on the goal `(xs ++ ys).length = ys.length + xs.length`. What does it leave?
 choice: x | Nothing: simp closes the goal, because both sides are the same number. | misc=simp-closes-or-fails
-choice: y | The goal `xs.length + ys.length = ys.length + xs.length`. | correct
 choice: z | `False`, because the two sides are written in different orders. | misc=simp-decides-equality
+choice: y | The goal `xs.length + ys.length = ys.length + xs.length`. | correct
 feedback: x | The two sides are the same number, but `simp` does not compare numbers. It rewrites with lemmas, and no lemma in its default set turns one of these sums into the other. It stops with the sides in different orders and leaves that goal for the next tactic.
 feedback: y | Right. `List.length_append` rewrites the left side, and then no lemma matches any more, so `simp` stops. What it leaves is a goal, and the next tactic finishes it.
 feedback: z | Each simp lemma is a proved equation, so every rewrite keeps the goal true exactly when it was true before. This goal is true for every pair of lists, so no chain of rewrites can turn it into `False`. `simp` leaves `False` only for a goal that, as written, is false, unless the hypotheses contradict each other.

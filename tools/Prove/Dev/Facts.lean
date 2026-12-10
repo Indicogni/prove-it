@@ -32,11 +32,13 @@ def genLeanKinds (c : Ctx) (check : Bool) : IO Bool := do
   -- the core probes, then the math package's (`linarith failed`, …) when it is set up: their
   -- demos pinned messages as `error unclassified …` (open-30-requests §2, open-31-engine-requests §1)
   let mathProbe := registryDir c / "math" / "Kinds.lean"
-  let probes := #[(registryDir c / "core" / "Kinds.lean", Package.core, "core")] ++
-    (if (← mathReady c) && (← mathProbe.pathExists) then #[(mathProbe, Package.math, "math")] else #[])
+  -- `KindsMeta.lean` imports `Lean`, which changes other probes' messages, so it is a file of its own
+  let probes := #[(registryDir c / "core" / "Kinds.lean", Package.core, "core", "Kinds"),
+      (registryDir c / "core" / "KindsMeta.lean", Package.core, "core", "KindsMeta")] ++
+    (if (← mathReady c) && (← mathProbe.pathExists) then #[(mathProbe, Package.math, "math", "Kinds")] else #[])
   let mut rows : Array KindRule := #[]
   let mut ok := true
-  for (probe, pkg, dirName) in probes do
+  for (probe, pkg, dirName, stem) in probes do
     let w ← elaborateDemo c probe pkg
     let regions := entryRegions (← IO.FS.readFile probe) "-- @kind "
     for (spec, lo, hi) in regions do
@@ -51,7 +53,7 @@ def genLeanKinds (c : Ctx) (check : Bool) : IO Bool := do
         | IO.eprintln s!"problem: {kind}: its probe produced no message"; ok := false; continue
       unless m.text.startsWith pre do
         IO.eprintln s!"problem: {kind}: the message starts {(m.text.splitOn "\n").headD ""}, not {pre}"; ok := false
-      rows := rows.push { kind, tag := m.tag, textPrefix := pre, demo := s!"tools/registry/{dirName}/Kinds.lean#{kind}" }
+      rows := rows.push { kind, tag := m.tag, textPrefix := pre, demo := s!"tools/registry/{dirName}/{stem}.lean#{kind}" }
   -- without the math package, its kinds stay as committed (as `dev constructs` keeps its registry)
   if probes.size == 1 then
     if let .ok old ← LeanKinds.load ({ root := c.engineRoot } : Layout).leanKindsFile then
@@ -259,7 +261,7 @@ def dropWorkspaces (s : String) : String :=
 #guard dropWorkspaces "x .prove-out/ws/ai-check-mutate-1-2-3/Limiter.lean: y" == "x Limiter.lean: y"
 
 /-- `./prove ai-check` on each fixture of `dir` that declares it with a sidecar
-`<Stem>.aicheck.toml` (`against`, and optionally `spec` with `impl`: course paths and names), run
+`<Stem>.aicheck.toml` (optionally `against`, and `spec` with `impl`: course paths and names), run
 as a learner runs it; the normalised output is `generated/out/<key>.aicheck.txt`, quoted with
 `:::expected <key>.aicheck` (open-26-requests §1). The fixture is `<Stem>.lean` or
 `<Stem>.lean.txt` beside the sidecar. Returns the problems. -/
@@ -274,7 +276,10 @@ def aiCheckFacts (c : Ctx) (dir : FilePath) (write : Bool) : IO (Array String) :
     let some ext := ext? | problems := problems.push s!"{relOf c side}: no {stem}.lean or {stem}.lean.txt beside it"; continue
     let kv := sidecarValues (← IO.FS.readFile side)
     let get := fun (k : String) => (kv.find? (·.1 == k)).map (·.2)
-    let some against := get "against" | problems := problems.push s!"{relOf c side}: no `against = \"<contract>\"`"; continue
+    -- no `against` (or `against = ""`): the file checked on its own, as a learner audits an
+    -- agent's statement; with `spec` and `impl` alone, `ai-check` adds `./prove mutate`
+    -- (open-45-03-engine-requests §2, open-45-gate-requests §2)
+    let against := (get "against").getD ""
     let some key := factKeyOf? (relOf c (dir / (stem ++ ".lean")))
       | problems := problems.push s!"{relOf c side}: not under a chapter folder"; continue
     -- `--check` compares facts, never `generated/out/` texts: the run is only needed to write
@@ -284,7 +289,8 @@ def aiCheckFacts (c : Ctx) (dir : FilePath) (write : Bool) : IO (Array String) :
       | _, _ => #[]
     let app := c.binDir / (if System.Platform.isWindows then "prove.exe" else "prove")
     let r ← runWithTimeout app.toString (#["--root", c.layout.root.toString, "--no-color", "ai-check",
-        relOf c (dir / (stem ++ ext)), "--against", against] ++ extra) (some c.layout.root) #[("NO_COLOR", some "1")] 900
+        relOf c (dir / (stem ++ ext))] ++ (if against.isEmpty then #[] else #["--against", against]) ++ extra)
+        (some c.layout.root) #[("NO_COLOR", some "1")] 900
     if r.exitCode.isNone then problems := problems.push s!"{relOf c side}: ai-check did not finish"; continue
     let text := Normalize.normalize { root := some c.layout.root.toString } (dropWorkspaces r.stdout)
     if write then
@@ -298,7 +304,7 @@ def aiCheckFacts (c : Ctx) (dir : FilePath) (write : Bool) : IO (Array String) :
 def chapterFacts (c : Ctx) (dir : FilePath) (writeAux : Bool) : IO (Array (String × Json) × Array String) := do
   let mut out := #[]
   let mut plain := #[]
-  for j in ← jobsUnder c dir do
+  for j in ← jobsUnder c dir (fixtures := true) do
     match j with
     | .item f =>
       for r in ← checkItem c f {} do

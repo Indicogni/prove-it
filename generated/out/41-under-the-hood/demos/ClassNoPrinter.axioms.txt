@@ -1,0 +1,2 @@
+def ClassNoPrinter.modSetoid: axioms: none (within this file's allow-list)
+def ClassNoPrinter.sameRem: axioms: none (within this file's allow-list)

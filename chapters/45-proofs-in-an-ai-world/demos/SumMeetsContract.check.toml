@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-02 (built-but, two-handed code half, REASON): the agent's top score (the total) meets
+# the contract's `le_best`; so does the largest score. The clause the contract lacks, "the top score
+# is one of the scores", holds for the largest score and is killed for the total at [1, 2]. The two
+# #eval lines pin 15 and 7 on [3, 7, 5]. The last three theorems (fixer round 2) back
+# 45-02 commit b: the total meets each distractor clause. Gate builders: do not restate these in the gate.
+expect = "pass"
+# Anchors (45-02 builder): s1 `unfold bestSum`, s2 `simp only [total]`, m1 `simp only [bestMax]`,
+# m2 the head case of le_bestMax, k1 the `have` of the kill; 45-02's IN YOUR EDITOR and 45-02-st read them.

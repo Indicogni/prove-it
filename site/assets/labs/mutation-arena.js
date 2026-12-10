@@ -58,7 +58,8 @@ export function mount(fig, data, api) {
     });
     const survivors = data.mutants.filter((m) => !m.killedBy.includes(st.name)).map((m) => m.id);
     result.className = `result ${right === data.mutants.length ? 'right' : 'wrong'}`;
-    result.textContent = `${right} of ${data.mutants.length} predicted. ${st.name} rejects ${data.mutants.length - survivors.length} of ${data.mutants.length} mutants` +
+    // a box left unticked is a prediction too ("it survives"), so the count says what it compares (Mastery review, 45-02)
+    result.textContent = `${right} of ${data.mutants.length} verdicts matched what you ticked (unticked means you expected it to survive). ${st.name} rejects ${data.mutants.length - survivors.length} of ${data.mutants.length} mutants` +
       (survivors.length ? `; it accepts ${survivors.join(', ')}.` : '.');
     result.hidden = false; again.hidden = false; reveal.hidden = false;
     announce(fig, result.textContent);

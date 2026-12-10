@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 46-02-ex1 · Model answer
+
+The old name stays as a definition whose body is the new one, `def parity … := parityCheck`, so every file that says `parity` gets the same linear map as before. The attribute `@[deprecated parityCheck (since := "…")]` makes each use of `parity` compile with a warning, "`KeepTheOldName.parity` has been deprecated: Use `KeepTheOldName.parityCheck` instead", so downstream authors learn the new name at the line that needs changing. The `since` date tells a later maintainer when the alias was added, and so when it is fair to delete it; without it Lean warns and `#lint` reports `deprecatedNoSince`. The docstring is there because `docBlame` asks for one on every definition, deprecated or not. Without the attribute the downstream file compiles silently and its author never learns the new name; pointing the attribute at another declaration names the wrong replacement.

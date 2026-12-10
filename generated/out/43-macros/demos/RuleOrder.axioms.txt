@@ -1,0 +1,5 @@
+theorem RuleOrder.by_assumption: axioms: none (within this file's allow-list)
+theorem RuleOrder.by_rfl: axioms: none (within this file's allow-list)
+theorem RuleOrder.either: axioms: none (within this file's allow-list)
+theorem RuleOrder.neither: axioms: sorryAx (uses sorry)
+def RuleOrder.tacticClose_it: axioms: none (within this file's allow-list)

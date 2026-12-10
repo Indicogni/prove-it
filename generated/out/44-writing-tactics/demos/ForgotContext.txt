@@ -1,0 +1,6 @@
+44-writing-tactics/demos/ForgotContext  ForgotContext.lean
+elaborated: 1 error (line 28: hyp: no hypothesis has type)
+chapters/44-writing-tactics/demos/ForgotContext.lean:28:2: error: hyp: no hypothesis has type
+  p
+as expected: error unclassified
+  advice: banned construct in graded work: `import Lean`; a file that imports more than `Init` and `Std` can run code of its own while Lean reads it, and a check of the file on its own does not re-check its proofs in a clean process (line 3)

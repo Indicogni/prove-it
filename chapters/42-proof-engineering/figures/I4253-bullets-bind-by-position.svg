@@ -1,0 +1,37 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img">
+  <title>Bullets after cases bind to goals by position, not by name, so a constructor added in the middle shifts every later bullet and leaves the last case open</title>
+  <desc>Two panels, one per library version, each with the same proof: cases e, then two bullets, each rfl. Panel version 1: cases makes two goals, case charge and case reset; the first bullet connects to case charge and the second bullet to case reset; both are marked closed. Panel version 2: cases makes three goals, case charge, case refund and case reset, in that order. The first bullet connects to case charge, the second bullet to case refund, which it was not written for, and case reset has no bullet: it is drawn dotted and marked left open, reported at the start of the proof. The bottom line says that a bullet binds to the next goal in order, whatever its name.</desc>
+  <defs>
+    <marker id="ah4253" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">cases e, then two bullets</text>
+
+  <text class="fig-label" x="12" y="44">VERSION 1</text>
+  <text class="fig-ink" x="16" y="70">· rfl  (1st)</text>
+  <text class="fig-ink" x="16" y="100">· rfl  (2nd)</text>
+  <path class="fig-arrow" d="M92 66 L132 66" marker-end="url(#ah4253)"/>
+  <path class="fig-arrow" d="M92 96 L132 96" marker-end="url(#ah4253)"/>
+  <g class="fig-card closed"><rect x="136" y="54" width="158" height="22" rx="5"/></g>
+  <text class="fig-ink" x="144" y="70">case charge ✓ closed</text>
+  <g class="fig-card closed"><rect x="136" y="84" width="158" height="22" rx="5"/></g>
+  <text class="fig-ink" x="144" y="100">case reset ✓ closed</text>
+
+  <line class="fig-line" x1="10" y1="124" x2="290" y2="124"/>
+
+  <text class="fig-label" x="12" y="148">VERSION 2</text>
+  <text class="fig-ink" x="16" y="174">· rfl  (1st)</text>
+  <text class="fig-ink" x="16" y="204">· rfl  (2nd)</text>
+  <path class="fig-arrow" d="M92 170 L132 170" marker-end="url(#ah4253)"/>
+  <path class="fig-arrow" d="M92 200 L132 200" marker-end="url(#ah4253)"/>
+  <g class="fig-card closed"><rect x="136" y="158" width="158" height="22" rx="5"/></g>
+  <text class="fig-ink" x="144" y="174">case charge ✓ closed</text>
+  <g class="fig-card closed"><rect x="136" y="188" width="158" height="22" rx="5"/></g>
+  <text class="fig-ink" x="144" y="204">case refund ✓ closed</text>
+  <text class="fig-muted" x="16" y="222">written for reset</text>
+  <rect class="fig-open" x="136" y="218" width="158" height="22" rx="5"/>
+  <text class="fig-ink" x="144" y="234">case reset</text>
+  <text class="fig-failed" x="150" y="260" text-anchor="middle">✗ reset left open, reported at the start</text>
+
+  <text class="fig-goal" x="150" y="284" text-anchor="middle">a bullet takes the next goal in order</text>
+</svg>

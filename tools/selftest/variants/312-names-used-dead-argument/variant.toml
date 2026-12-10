@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`names_used` reads the elaborated proof after beta-reduction: `(fun _ => p) (@And.symm)`, a name passed to a function that ignores it, is no use of it (open-41-engine-requests §6 (a), open-44-requests §13)"
+item    = "05-01-ex1"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`and_swap` must use `And.symm` in your part of its proof'
+owner   = "GRADE"

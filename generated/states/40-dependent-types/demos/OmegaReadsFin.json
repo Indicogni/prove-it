@@ -1,0 +1,27 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "omega",
+   "range": [12, 2, 12, 7],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "omega",
+   "failed": false,
+   "decl": "OmegaReadsFin.next_slot_below",
+   "closed": ["g1"],
+   "before":
+   [{"text": "n : Nat\ni : Fin n\n⊢ ↑i + 1 < n + 1",
+     "target": "↑i + 1 < n + 1",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "Fin n", "names": ["i"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "40-dependent-types/demos/OmegaReadsFin",
+ "decl": "OmegaReadsFin.next_slot_below"}

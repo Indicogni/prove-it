@@ -51,8 +51,8 @@ To **evaluate** a formula at an input is to put a number in for n and compute th
 id: a
 kind: choice
 prompt: Lean evaluated n² + n + 41 at every n from 0 to 39, and each value was prime. Which statement does that evidence support?
-choice: x | n² + n + 41 is prime for every natural number n. | misc=M2
 choice: y | It is prime for each n from 0 to 39; about other inputs it says nothing yet. | correct
+choice: x | n² + n + 41 is prime for every natural number n. | misc=M2
 choice: z | It is prime for every n, because the values grow by 2, 4, 6, 8, … and that pattern keeps going. | misc=pattern-proves
 choice: w | Nothing: examples are not evidence once a claim is about infinitely many numbers. | misc=tests-worthless
 feedback: x | Forty inputs are forty inputs. The claim talks about every natural number, and there are infinitely many; forty evaluations settle forty of them and leave all the others open, however many passed.
@@ -65,8 +65,8 @@ feedback: w | Examples are real evidence: each evaluation settles its input, and
 id: b
 kind: choice
 prompt: At n = 41, is n² + n + 41 prime?
-choice: x | No: each part of the sum is a multiple of 41, so the value is 41 times a number bigger than 1. | correct
 choice: y | Probably: after a long run of primes, the next value is very likely prime too. | misc=pattern-proves
+choice: x | No: each part of the sum is a multiple of 41, so the value is 41 times a number bigger than 1. | correct
 choice: z | You cannot tell without evaluating it: whether a number is prime depends on all its divisors. | misc=must-evaluate
 feedback: x | Right. 41·41 + 41 + 41 = 41·(41 + 1 + 1) = 41·43, and the LAB shows Lean agrees.
 feedback: y | A run of primes says nothing about the next value. Here every part of the sum is a multiple of 41, whatever came before, so the value is a multiple of 41 that is bigger than 41.

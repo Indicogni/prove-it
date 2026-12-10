@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 45-03 deeper fold (@readonly, import Lean): an `initialize` line registers a tag attribute with a
+# validation; the file that registers it cannot use it, because the line runs only on import.
+# The audit-tool capstone's `@[audited]` is this pattern in a module of its own.
+expect = "pass"
+imports = ["Init", "Lean"]

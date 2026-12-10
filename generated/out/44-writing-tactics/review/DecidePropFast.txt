@@ -1,0 +1,4 @@
+44-review  DecidePropFast.lean  (theorem and_swap, theorem peirce, theorem chain, theorem chain_wide)
+elaborated: no errors
+starter state: as shipped, as expected (axioms DecidePropFast.and_swap._native.native_decide.ax_1 DecidePropFast.peirce._native.native_decide.ax_1 DecidePropFast.chain._native.native_decide.ax_1 DecidePropFast.chain_wide._native.native_decide.ax_1); fill the GAP regions next
+  advice: warning (refused in gates): `decide +native` is not allowed in this exercise: it trusts compiled code instead of the kernel (line 123)

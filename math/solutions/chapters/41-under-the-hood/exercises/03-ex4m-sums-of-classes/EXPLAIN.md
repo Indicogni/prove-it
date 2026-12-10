@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 41-03-ex4m · model answer
+
+`add3` is `Quotient.lift₂` applied to "the class of `a + b`" and an obligation: from `a₁ ≈ a₂` and `b₁ ≈ b₂`, the classes of `a₁ + b₁` and `a₂ + b₂` are equal. `apply Quotient.sound` turns that into `a₁ + b₁ ≈ a₂ + b₂`, which means `(a₁ + b₁) % 3 = (a₂ + b₂) % 3`; restating the two hypotheses as remainders lets `omega` finish. `add3_mk` then holds by `rfl`, because `Quotient.lift₂` computes on classes of named integers. `two_add_two` rewrites with `add3_mk` and proves each remainder equation by computation: `4 % 3` and `1 % 3` are both 1, and `0 % 3` is 0 in Lean's integer remainder, as `-1 + 1` is `0`. `add3_assoc` takes each class apart with `induction … using Quotient.ind`, rewrites with `add3_mk` four times, and is left with the associativity of integer addition. No proof picks a member of a class, so none needs `Classical.choice`.

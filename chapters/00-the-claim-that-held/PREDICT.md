@@ -6,14 +6,14 @@ Write your answer and how sure you are before you open the lesson.
 ## 00-01 · Forty tests and a counterexample
 
 **00-01-a.** Lean evaluated n² + n + 41 at every n from 0 to 39, and each value was prime. Which statement does that evidence support?
-- x) n² + n + 41 is prime for every natural number n.
 - y) It is prime for each n from 0 to 39; about other inputs it says nothing yet.
+- x) n² + n + 41 is prime for every natural number n.
 - z) It is prime for every n, because the values grow by 2, 4, 6, 8, … and that pattern keeps going.
 - w) Nothing: examples are not evidence once a claim is about infinitely many numbers.
 
 **00-01-b.** At n = 41, is n² + n + 41 prime?
-- x) No: each part of the sum is a multiple of 41, so the value is 41 times a number bigger than 1.
 - y) Probably: after a long run of primes, the next value is very likely prime too.
+- x) No: each part of the sum is a multiple of 41, so the value is 41 times a number bigger than 1.
 - z) You cannot tell without evaluating it: whether a number is prime depends on all its divisors.
 
 ## 00-02 · A failed proof names the input nobody tested
@@ -30,10 +30,10 @@ Write your answer and how sure you are before you open the lesson.
 ## 00-03 · Your first proof, step by step
 
 **00-03-a.** You know two facts: it is raining, and it is cold. Must it then be true that it is cold and it is raining?
-- x) Yes, always: both facts hold, so they hold in either order.
 - y) Not always: "and" can mean "and then", and the order of events matters.
 - z) Only if we know more about the weather: whether the swap works depends on what the facts say.
 - w) Yes, but only because rain and cold are about the same moment; for facts about different times it can fail.
+- x) Yes, always: both facts hold, so they hold in either order.
 
 **00-03-b.** A proof of "if p and q, then q and p" first assumes "p and q", then unpacks it into two facts, p and q. Right after unpacking, how many goals are left?
 (a number)
@@ -46,19 +46,19 @@ Write your answer and how sure you are before you open the lesson.
 - z) The tactic that finished each case raised no objection, and that tactic is what decides whether a proof is right.
 
 **00-04-b.** The file builds with no errors, and the one warning in the checker's output is Lean's only message about the theorem clamp_le_hi. Is clamp_le_hi proved?
-- x) No: the theorem has no proof, and the warning is the only sign.
 - y) Yes: warnings are about style; a file that builds has its proofs checked.
 - z) Yes: Lean checked the rest of the file, and the warning is about an unused placeholder name.
+- x) No: the theorem has no proof, and the warning is the only sign.
 
 ## 00-05 · Your workbench and how this course works
 
 **00-05-a.** An old web page shows a proof of the swap from 00-03 Your first proof, step by step, written for Lean 3, an earlier version of Lean. You paste it into a course file. What happens?
-- x) Lean rejects it, and the messages complain about words like begin, not about versions.
 - y) It works: a proof that Lean accepted once stays correct in every later version.
 - z) It works, and Lean prints a warning that the syntax is out of date.
+- x) Lean rejects it, and the messages complain about words like begin, not about versions.
 - w) Lean rejects it with a message saying the proof is for an older version.
 
 **00-05-b.** You want to keep your own proofs, from your work or your coursework, next to the course files, in a copy of the course stored online. Which copy should hold them?
-- x) A copy that only you, and people you choose, can read.
 - y) A copy anyone can read, so others can follow your progress.
+- x) A copy that only you, and people you choose, can read.
 - z) A folder inside the dev container, the course's ready-made Linux setup: it keeps them private.

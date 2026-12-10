@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 42-01-ex2 (Core, code lens): three client theorems, graded against two versions of the quota
+# library (check 19, `libs`): solutions/…/libs/QuotaLib.v1.lean and QuotaLib.v2.lean. Version 2
+# untags one simp lemma and adds an event kind between the two old ones. The learner file writes
+# `import QuotaLib`; the grader compiles each variant as that module in its own workspace.
+expect  = "sorry charges_after_reset_bound limit_apply limit_replay"
+goal    = "pass"
+locked  = ["charges_after_reset_bound", "limit_apply", "limit_replay"]
+witness = "none reason=no hypotheses: each statement holds for every quota, amount and list of events"
+hypotheses = "all-used"
+libs    = ["QuotaLib.v1", "QuotaLib.v2"]
+# A non-terminal bare simp that unfolds the definitions passes both versions and is the fragile
+# shape lesson 42-01 teaches against; the restricted simp form stays allowed (as in 04-ex2).
+tactics_deny = ["simp", "simp_all", "grind"]

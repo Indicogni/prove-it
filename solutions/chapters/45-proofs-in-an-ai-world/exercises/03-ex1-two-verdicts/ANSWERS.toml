@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 45-03-ex1: package a rests on native_decide; package b has no flaw.
+
+[a]
+answer = ["native-decide-trust", "`native-decide-trust`"]
+lesson = "12-05"
+hint   = "read the axiom line of each theorem and the lines the syntax lint names, then find the tag in the taxonomy table of lesson 45-03 whose meaning matches."
+
+[b]
+answer = ["correct", "`correct`"]
+lesson = "45-03"
+hint   = "run ai-check on the package against its contract; a tag names the flaw that decides the verdict, and `correct` is a tag too."

@@ -1,0 +1,6 @@
+41-00-ex2  HourBuckets.lean  (theorem hourOf_mk, theorem hourOf_7199, def hourOf)
+elaborated: no errors
+chapters/41-under-the-hood/exercises/00-ex2-hour-buckets/HourBuckets.lean:26:4: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/00-ex2-hour-buckets/HourBuckets.lean:31:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/00-ex2-hour-buckets/HourBuckets.lean:37:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry hourOf hourOf_mk hourOf_7199); fill the GAP regions next

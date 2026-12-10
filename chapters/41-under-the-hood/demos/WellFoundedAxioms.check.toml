@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 41-03: the axioms of a well-founded definition on this pin (AUTHORING §12.8 "Standard axioms"). Version-scoped.
+expect = "pass"
+version_scoped = true

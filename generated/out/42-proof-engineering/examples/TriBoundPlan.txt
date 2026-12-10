@@ -1,0 +1,6 @@
+42-proof-engineering/examples/TriBoundPlan  TriBoundPlan.lean
+elaborated: no errors
+chapters/42-proof-engineering/examples/TriBoundPlan.lean:16:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/examples/TriBoundPlan.lean:20:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/examples/TriBoundPlan.lean:24:8: warning: declaration uses `sorry`
+as expected: sorry two_mul_tri tri_le tri_between

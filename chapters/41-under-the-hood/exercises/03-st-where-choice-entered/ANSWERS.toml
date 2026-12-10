@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. After r1, how many goals are open? Write a number.
+[goals_r1]
+answer = ""
+
+# 2. In the second goal after r1, write the type of `hf` exactly as Lean prints it.
+[hf_second]
+answer = ""
+
+# 3. Write the anchor of the step that brought `Classical.choice` into the footprint.
+[choice_step]
+answer = ""
+
+# 4. Write an equation of the form `n % 2 = _` that Lean can decide, to split on instead.
+[split_on]
+answer = ""

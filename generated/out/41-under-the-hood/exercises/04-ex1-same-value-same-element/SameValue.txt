@@ -1,0 +1,5 @@
+41-04-ex1  SameValue.lean  (theorem same_point, theorem val_ext, theorem same_point_witness, theorem val_ext_witness)
+elaborated: no errors
+chapters/41-under-the-hood/exercises/04-ex1-same-value-same-element/SameValue.lean:15:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/04-ex1-same-value-same-element/SameValue.lean:21:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry same_point same_point_witness val_ext val_ext_witness); fill the GAP regions next

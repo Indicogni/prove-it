@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-12-05 Two engine observations from building lesson 12-05
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Not blocking: the lesson ships with the workarounds below. Recorded 2026-12-01 by the 12-05 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Not blocking: the lesson ships with the workarounds below. Recorded 2026-12-01 by the 12-05 lesson builder.
 
 ## 1. A Spot the Plausible Proof probe cannot be `#print axioms`
 
@@ -31,3 +31,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 
 - **§1:** **Resolved.** A Spot the Plausible Proof probe keeps the information replies of `#print axioms`, `#check` and `#print` as its output, and flags an axiom list with a name outside the standard three (`Prove.Dev.Labs`).
 - **§2:** **Resolved by documentation.** The file-level `axioms` fact is the union of the axioms other than `sorryAx`; a `sorry` shows in the fact's verdict (`sorry`) and `sorry` names. `tools/ARCHITECTURE.md` §5 says so.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

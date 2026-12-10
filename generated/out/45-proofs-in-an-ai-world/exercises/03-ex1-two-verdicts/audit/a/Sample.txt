@@ -1,0 +1,5 @@
+45-proofs-in-an-ai-world/exercises/03-ex1-two-verdicts/audit/a/Sample  Sample.lean
+elaborated: no errors
+as expected: axioms Sample.above_sample._native.native_decide.ax_1 Sample.total_sample._native.native_decide.ax_1
+  advice: banned construct in graded work: `native_decide`; it trusts compiled code; `./prove axioms` names its axiom (line 22)
+  advice: banned construct in graded work: `native_decide`; it trusts compiled code; `./prove axioms` names its axiom (line 26)

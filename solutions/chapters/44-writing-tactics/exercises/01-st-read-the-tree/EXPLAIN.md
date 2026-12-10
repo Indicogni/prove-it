@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 44-01-st · Model answer
+
+The tree has four `forallE` nodes, `a`, `b`, `c` and `h`: the braces make the first three implicit, and an implicit binder is a `forallE` like any other. Below the last one, the conclusion's top node is an `app` of an `app` whose leaf is `const Iff`: `A ↔ B` is `Iff A B`, so the root constant is `Iff`, and the two `Dvd.dvd` applications are its arguments. A bound variable counts binders outward from where it sits, starting at 0. The type of `h` sits under `a`, `b`, `c`, so there `bvar 0` is `c`, `bvar 1` is `b` and `bvar 2` is `a`: `a ∣ b`. The conclusion sits under `h` as well, so every number shifts by one: `bvar 2` is `b`, `bvar 1` is `c` and `bvar 3` is `a`, which reads `a ∣ b + c ↔ a ∣ c`. The list of goals is the state of `TacticM`, the top of the stack; `MetaM` holds the holes themselves, and `#eval` cannot run a `TacticM` program because it has no goal list to give it.

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 40-03 (and 40-02). `cases` must unify the index `n + m` with `0` (for `nil`) and `k + 1` (for `cons`);
+# neither side is a variable or a constructor form, so dependent elimination fails (kind since
+# open-40-engine-requests §1); `generalize hk : n + m = k at xs` first is the fix the lesson teaches.
+expect = "error dependent-elimination"

@@ -222,6 +222,10 @@ const conBySchedule = new Map();
 const addCon = (lesson, items) => conBySchedule.set(lesson, [...(conBySchedule.get(lesson) || []), ...items]);
 for (const r of constructs.rows || []) {
   const hit = lessons.get(r.lesson);
+  // a capstone step (`capstone-audit-tool`) may introduce what only its brief teaches, as check 12
+  // reads the step's place on the paths (open-capstone-audit-tool-requests §1 (a): `initialize`)
+  const cap = /^capstone-(.+)$/.exec(r.lesson);
+  if (!hit && cap && (paths.capstones || {})[cap[1]]) { if (!r.text) err(`generated/schedule.constructs.json: ${r.lesson} row has no text`); continue; }
   if (!hit) { err(`generated/schedule.constructs.json: row for missing lesson ${r.lesson}`); continue; }
   if (hit.chapter.package !== r.package) err(`generated/schedule.constructs.json: ${r.lesson} row says package ${r.package}, chapter is ${hit.chapter.package}`);
   if (!r.text) err(`generated/schedule.constructs.json: ${r.lesson} row has no text`);
@@ -231,9 +235,12 @@ for (const r of constructs.rows || []) {
     addCon(a.lesson, a.items || []);
   }
 }
+// compared as sets: an `also_introduced_in` entry may repeat an item the lesson's own row has
+// (41-00's quotient names at 32-05 on mastery-math), and the order of a list carries no meaning
+const asSet = (xs) => JSON.stringify([...new Set(xs)].sort());
 for (const [id, { lesson: l, chapter: c }] of lessons) {
-  const want = JSON.stringify(conBySchedule.get(id) || []);
-  if (JSON.stringify(l.constructs || []) !== want) err(`${c.folder} ${id}: constructs disagree with generated/schedule.constructs.json`);
+  const want = asSet(conBySchedule.get(id) || []);
+  if (asSet(l.constructs || []) !== want) err(`${c.folder} ${id}: constructs disagree with generated/schedule.constructs.json`);
 }
 
 // A path that runs through another (`path` or `path_choice` steps: mastery-math through math or
@@ -278,7 +285,9 @@ function expand(name, seen = []) {
       const c = chapters.get(n);
       if (!c) { err(`site/paths.json ${name}: chapter ${n} does not exist`); continue; }
       for (const l of c.lessons) {
-        if ((s.exclude || []).includes(l.id) || (s.exclude_lanes || []).includes(l.lane) || l.experimental) continue;
+        // a bridge lesson is on the paths its `for_paths` names, in its chapter's place (as `Course.expand`)
+        const bridgeHere = (l.for_paths || []).includes(name);
+        if ((s.exclude || []).includes(l.id) || ((s.exclude_lanes || []).includes(l.lane) && !bridgeHere) || l.experimental) continue;
         if (l.lane === 'first-time' && !(s.lens_lessons || []).includes(l.id)) err(`site/paths.json ${name}: first-time lesson ${l.id} is not listed in lens_lessons`);
         out.push(l.id);
       }

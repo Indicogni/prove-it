@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 46-02: `set_option linter.mathlibStandardSet true` switches on Mathlib`s syntax linters in a
+# downstream project; four of them speak here (unusedTactic, flexible, style.show, style.longLine).
+# The flexible linter names the line of the `simp`; re-pin if lines above it move.
+expect = "pass"
+version_scoped = true

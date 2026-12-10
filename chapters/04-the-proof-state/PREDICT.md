@@ -6,8 +6,8 @@ Write your answer and how sure you are before you open the lesson.
 ## 04-01 · Anatomy of a proof state
 
 **04-01-a.** In the proof state of `verified_user`, the list of names you may use begins with the line `signedIn verified : Prop`. What does that line tell you?
-- x) The user is signed in and the email address is verified.
 - y) `signedIn` and `verified` are names of statements; nothing more.
+- x) The user is signed in and the email address is verified.
 - z) You still have to prove `signedIn` and `verified`.
 
 **04-01-b.** `keep_verified` states `signedIn → verified`, given `hVerified : verified`. Its proof starts `fun _ => by`, so the proof of `signedIn` that the `fun` receives gets no name. Inside the `by` block, is that proof still available?
@@ -19,8 +19,8 @@ Write your answer and how sure you are before you open the lesson.
 
 **04-02-a.** The context holds hp : p and hq : q; the goal is p ∧ q. `constructor` replaces the goal by two goals, p and then q. The next line is `exact hq`. What happens?
 - x) It closes q, the goal that hq fits, and p stays open.
-- y) An error: `exact hq` is tried on p, the first goal.
 - z) It closes both goals, and the proof is finished.
+- y) An error: `exact hq` is tried on p, the first goal.
 
 **04-02-b.** The goal is signedIn ∧ verified ∧ member. The context holds a proof of each part. You type `constructor`. How many goals are open right after it?
 (a number)
@@ -28,8 +28,8 @@ Write your answer and how sure you are before you open the lesson.
 ## 04-03 · Working backward: intro and apply
 
 **04-03-a.** The goal is canComment. The context holds `commentRule : canView → verified → canComment`, `hView : canView` and `hVerified : verified`. You type `exact commentRule`. What happens?
-- x) It closes the goal: the rule ends in canComment, which is the goal.
 - y) A type mismatch: `commentRule` is a function still waiting for two proofs.
+- x) It closes the goal: the rule ends in canComment, which is the goal.
 - z) It fails, and so would any move that starts from the goal: a proof has to begin with the hypotheses and derive canComment from them.
 
 **04-03-b.** The goal is canPublish. The context holds `publishRule : canView → verified → signedIn → canPublish` and a proof of each of its conditions. You type `apply publishRule`. How many goals are open right after it?
@@ -44,14 +44,14 @@ Write your answer and how sure you are before you open the lesson.
 
 **04-04-b.** The goal is `releaseOk`. The context holds `capFits : feeCapped → feeFits`, `fitsSums : feeFits → sumsMatch`, `releaseRule : sumsMatch → feeFits → releaseOk`, `manualRule : approvedByHand → releaseOk` and `hCap : feeCapped`. A proof starts `suffices hHand : approvedByHand by exact manualRule hHand`. Right after that line and its block, which is true?
 - x) The goal is now `approvedByHand`, and it can be proved: `suffices` only says what would be enough, so a provable goal stays provable.
-- y) The goal is now `approvedByHand`, and nothing in the context proves it.
 - z) Two goals are open: `approvedByHand`, and `releaseOk` from before.
+- y) The goal is now `approvedByHand`, and nothing in the context proves it.
 
 ## 04-05 · Tactics build terms
 
 **04-05-a.** Two theorems prove `p ∧ q` from `hp : p` and `hq : q`. `pair_tactic` uses `constructor` and two `exact` lines; `pair_term` is the term `⟨hp, hq⟩`. You run `#print` on both. What do you see?
-- x) Different output: `#print pair_tactic` shows its tactic script.
 - y) The same term for both.
+- x) Different output: `#print pair_tactic` shows its tactic script.
 - z) Two different terms: tactic mode and term mode are separate logics, so each proof is kept in its own form.
 
 **04-05-b.** `may_comment` is proved by `apply commentRule`, then a bullet `apply viewRule` with `exact hMember` under it, then a bullet `exact hVerified`. The rules are `viewRule : member → canView` and `commentRule : canView → verified → canComment`. Which term does `#print may_comment` show as its proof?
@@ -62,8 +62,8 @@ Write your answer and how sure you are before you open the lesson.
 ## 04-06 · Reading errors
 
 **04-06-a.** Lean underlines the line `exact hView` and says that `hView` proves the wrong statement for that goal. Where is the mistake?
-- x) On that line: `exact` is the wrong tactic for this goal.
 - y) Two lines up: `intro` gave the names in the wrong order.
+- x) On that line: `exact` is the wrong tactic for this goal.
 - z) In the statement: the rule cannot prove `canComment`, so the theorem is false.
 - w) Anywhere: the text under the message's first line is boilerplate, so reread the code from the top.
 

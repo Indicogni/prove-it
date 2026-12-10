@@ -50,8 +50,11 @@ def localConstants (env : Environment) : Array ConstantInfo :=
   let cs := env.constants.map₂.toList.map (·.2) |>.filter (!isAuxiliary env ·.name)
   cs.toArray.qsort fun a b => Name.lt (privateToUserName a.name) (privateToUserName b.name)
 
+/-- `messages`: the file's messages, for a constant Lean's error recovery added, which has no
+declaration ranges: its range is the kernel error that names it, so a hidden check the kernel
+refused stays in the appended part (open-44-05-hidden-kernel-wording request 1). -/
 def collectDecls (env : Environment) (opts : Options) (learnerEnd : Nat)
-    (norm : Normalize.Context) : IO (Array WDecl) := do
+    (norm : Normalize.Context) (messages : Array WMessage := #[]) : IO (Array WDecl) := do
   let mut out := #[]
   for ci in localConstants env do
     let user := privateToUserName ci.name
@@ -65,6 +68,9 @@ def collectDecls (env : Environment) (opts : Options) (learnerEnd : Nat)
     let range := ranges?.map fun r =>
       ({ line := r.selectionRange.pos.line, col := r.range.pos.column,
          endLine := r.range.endPos.line, endCol := r.range.endPos.column } : Common.Range)
+    let range := range <|> if !recoveredAxiom env ci.name then none else
+      (messages.find? fun m => m.severity == "error" && m.text.startsWith "(kernel)" &&
+        (m.text.splitOn s!"'{user}'").length > 1).map (·.range)
     let line := (range.map (·.line)).getD 0
     out := out.push {
       name := user.toString, kind := constKind ci, type := Normalize.normalize norm ty,

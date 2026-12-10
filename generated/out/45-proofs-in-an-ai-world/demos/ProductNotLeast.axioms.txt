@@ -1,0 +1,5 @@
+def ProductNotLeast.IsCommonMultiple: axioms: none (within this file's allow-list)
+def ProductNotLeast.IsLcm: axioms: none (within this file's allow-list)
+def ProductNotLeast.productLcm: axioms: none (within this file's allow-list)
+theorem ProductNotLeast.product_common: axioms: none (within this file's allow-list)
+theorem ProductNotLeast.product_not_lcm: axioms: propext (within this file's allow-list)

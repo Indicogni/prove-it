@@ -1,0 +1,4 @@
+46-01-ex1  Codeword.lean  (theorem codeword_in_kernel)
+elaborated: no errors
+math/chapters/46-mathlib-in-depth/exercises/01-ex1-a-codeword-of-the-parity-check/Codeword.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry codeword_in_kernel); fill the GAP regions next

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-04 (REASON, "Checking that it stayed inside"): the reply's fold with `max` agrees with
+# the team's `best` on every board. The equality is a separate theorem the reply never proved; the
+# lesson uses it to say why a definition change needs its own proof before anyone may accept it.
+expect = "pass"

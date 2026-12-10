@@ -35,8 +35,8 @@ In {{lesson 06-03}} you used an `∃`: you opened the sealed box and worked with
 id: a
 kind: choice
 prompt: A proof of `∃ n : Nat, 3 < n` is the single line `exists 2`. What does Lean do with it?
-choice: x | It sees that 2 does not work and tries 3, 4 and so on until one works. | misc=lean-searches-witness
 choice: y | It takes 2, is left with `3 < 2` to prove, and reports that nothing proved it. | correct
+choice: x | It sees that 2 does not work and tries 3, 4 and so on until one works. | misc=lean-searches-witness
 choice: z | It accepts the proof: the statement asks for some number, and 2 is a number. | misc=any-witness-works
 feedback: x | Lean does not look for a better witness. `exists 2` is your choice, and Lean keeps it. Proof checking means checking the proof you wrote, not repairing it for you.
 feedback: y | Right. The witness is yours to choose, and so is the mistake. After the choice, Lean has to prove the property about 2, and it is false.

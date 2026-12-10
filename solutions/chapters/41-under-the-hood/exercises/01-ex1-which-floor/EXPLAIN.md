@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 41-01-ex1 · model answer
+
+`Nat × Prop` is a pair of two values of `Type`: `Nat` lives there, and so does `Prop`, so the pair lives in `Type`; a part that mentions `Prop` does not make the pair a proposition. `Option Type` holds a type, and `Type` lives in `Type 1`, so the option climbs to `Type 1`; `Nat → Type` returns types and climbs the same way. `(p : Prop) → p ∨ ¬p` ends in a proposition, so it stays in `Prop`, whatever it ranges over. `(α : Type) → List α → Prop` ends in `Prop`, but `Prop` is the floor of propositions, not a proposition: the body is a predicate, which lives in `Type`, and ranging over `Type` lifts the whole to `Type 1`. `∀ α : Type, List α = List α` ends in an equation, a proposition, so it stays in `Prop` even though it ranges over every type. `Sort 3` is `Type 2`, which lives in `Type 3`.

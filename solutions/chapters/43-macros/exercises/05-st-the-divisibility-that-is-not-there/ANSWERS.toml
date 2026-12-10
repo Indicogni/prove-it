@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 43-05-st (examples/OverrideState.lean, generated state
+# 43-macros/examples/OverrideState@c1 before: `a b : Nat`, `ha hb : True`, goal `True`). The
+# `macro_rules` line for `$_ ∣ $_` above `after` turns every divisibility after it into `True`;
+# `#check after_sum` prints the stored statement.
+
+[goal_c1]
+answer = ["True", "⊢ True"]
+lesson = "43-05"
+hint = "copy the goal from the proof state, not from the theorem line: in this file the two can differ."
+
+[hb_type_c1]
+answer = ["True"]
+lesson = "43-05"
+
+[changed_by]
+answer = ["macro_rules", "`macro_rules`"]
+lesson = "43-05"
+hint = "look above `after` for a command that gives existing syntax a new meaning; lesson 43-05 lists the words to search for."
+
+[confirm_command]
+answer = ["#check after_sum", "#check OverrideState.after_sum", "#check @after_sum", "#check @OverrideState.after_sum", "#print after_sum", "#print OverrideState.after_sum", "#check (after_sum)"]
+lesson = "43-05"
+hint = "the command that prints a theorem's name and statement, as in lesson 43-01; write it with the theorem's name."

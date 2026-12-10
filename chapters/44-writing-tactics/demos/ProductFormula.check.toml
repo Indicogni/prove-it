@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 44-04 two-handed math block "the product formula" (the infrastructure of 44-04-ex2m, no tactic):
+# both sides of a * (b * c) = c * (a * b) have the normal form [0, 1, 2]; the proof by hand is
+# sound applied to the atoms, both products and rfl; it rests on propext only (no Classical.choice:
+# the atoms are numbers, so nothing is decided classically).
+expect = "pass"

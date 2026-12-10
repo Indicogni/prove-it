@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-22-03 Requests from lesson 22-03 (loop invariants)
 
-Status: open (engine owner: §1 and §3; site owner: §2; chapter 22 lead: informed). None is blocking for 22-03's definition of done except §1, which makes `./prove dev gen --check` report problems for every 22-02 and 22-03 practice file. Recorded 2026-12-02 by the 22-03 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner: §1 and §3; site owner: §2; chapter 22 lead: informed). None is blocking for 22-03's definition of done except §1, which makes `./prove dev gen --check` report problems for every 22-02 and 22-03 practice file. Recorded 2026-12-02 by the 22-03 lesson builder.
 
 ## 1. Browser versions over 6000 characters (engine)
 
@@ -48,3 +48,7 @@ A witness for a triple is naturally `drain_done.holds fuel s s' hP hrun`: the he
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 - §1: see open-22-02-requests.md §3 (a `#url=` link above 6,000 characters). §3: see open-22-witness-applies-projection.md.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1 and §3 done. No engine item open.

@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of the reflect capstone's hand-off. tag (the gap in the draft contract that let
+# the reply through, the question's wording in BRIEF.md, the README and MEMO.md): the draft lets a wrong row-finder
+# through (the agent's, which hand mutant M1 copies, survives the draft read as `RowOk`) and no
+# more specific tag of the taxonomy says how: it is not `soundness-only` (the draft's statements
+# do not say "every row returned is acceptable"; they say nothing about the row's values) and not
+# `statement-weakened` (the reply's statements are the draft's, ai-check's statement lock passes).
+# row: `falsifier 2 impF = some [true, false]`, reversed (hidden #guard). kernel: no. The kernel
+# checks `sound env f (Eq.refl true)` against the goal; the row is only printed in the message of
+# a refusal, which closes nothing (lesson 44-04: a reader or a message with a bug costs a refusal,
+# never a false theorem). The reply's false claims about row order (MESSAGE.md, the file's docstring)
+# would be `overclaimed-evidence`, but the question asks for the contract's gap, not the message's
+# flaw; the README says so and MEMO.md gives the claim a line of its own. `hint`: each question's own
+# line for a wrong answer, never the answer.
+
+[tag]
+answer = ["spec-incomplete", "`spec-incomplete`"]
+lesson = "45-03"
+hint   = "the question asks for the gap in the draft contract that let the reply through: compare what the draft says about a reported row with what your `RowOk` says, and read each tag's meaning in the README's table"
+
+[row]
+answer = ["[false, true]", "[false,true]", "`[false, true]`", "`[false,true]`"]
+lesson = "44-04"
+hint   = "run `agentFalsifier` on `p → q` with two atoms in a scratch copy of `RowSpec.lean` (`#eval`), and write the list it prints"
+
+[kernel]
+answer = ["no", "No", "`no`"]
+lesson = "44-04"
+hint   = "look at what the kernel checks when `taut` closes a goal, and at what happens to the goal when `taut` refuses it (the table \"Who does what\" in `tactic/README.md`)"

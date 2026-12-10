@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-20 Requests from the chapter 20 lead
 
-Status: open (engine owner: §1, §2, §7; integrator: §2, §3, §4; site owner: §6). §2 is **ship-blocking for §16.2** (escalated in review round 1, 2026-12-02): until it lands, 20-01-ex1, 20-01-ex2 and 20-01-st fail `--reference` on the real tree, so lesson 20-01 is BLOCKED in AUDIT-LOG/20.md. §3 is escalated to **needed before ship** in the same round: until it lands, the library-constant half of the construct budget is unverified for every item with `search = true`. §1, §4, §5 and §6 are not blocking. Recorded 2026-12-01 by the chapter 20 lead.
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner: §1, §2, §7; integrator: §2, §3, §4; site owner: §6). §2 is **ship-blocking for §16.2** (escalated in review round 1, 2026-12-02): until it lands, 20-01-ex1, 20-01-ex2 and 20-01-st fail `--reference` on the real tree, so lesson 20-01 is BLOCKED in AUDIT-LOG/20.md. §3 is escalated to **needed before ship** in the same round: until it lands, the library-constant half of the construct budget is unverified for every item with `search = true`. §1, §4, §5 and §6 are not blocking. Recorded 2026-12-01 by the chapter 20 lead.
 
 Lesson builders add their own construct requests in `DECISIONS/open-20-LL-constructs.md` (one file per lesson, so parallel builders never edit the same file) and refer to §3 here for the lead's first list.
 
@@ -120,3 +120,7 @@ Lesson builders may remove constants their lesson does not use and add others in
 - §1: kinds `cannot-mutate` (text prefix "Variable `") and `do-not-monad` ("invalid `do` notation") are generated from `tools/registry/core/Kinds.lean`; `demos/CannotMutate.lean` and `demos/NeedsIdRun.lean` may switch to `expect = "error cannot-mutate"` / `"error do-not-monad"` and feed `:::read-the-error`.
 - §2: landed. `doFor`, `doForDecl` (key `for … in … do`), `doReassign`, `letIdDeclNoBinders` (key `let mut`) are registered at 20-01 with demo regions. Real tree: 20-01-ex1, 20-01-ex2 and 20-01-st `--reference` → "goal met: pass … constructs within the 20-01 policy" (AUDIT-LOG/20.md). `./prove dev constructs --check` now fails while a token scheduled on a path is unregistered.
 - §7: `./prove dev labs` reports a candidate whose message holds "internal exception" as a model problem; a candidate that hits the recursion or heartbeat limit is recorded as `error` with Lean's message instead of stopping the run; a candidate that closes the goal with `sorry` is recorded `closed-with-sorry` (shown "closed with sorry: not a proof").
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1, §2 and §7 done (2026-12-02, verified: kinds `cannot-mutate`, `do-not-monad`; 20-01 references pass). §5 (a recorded `lake exe` run): **deferred, later**, with `./prove dev facts --env` (open-site-fixer-requests §13). Reason: an environment fact for CI to generate on its runners, not a Mastery blocker; 20-04 and 09-06 keep their wording without numbers.

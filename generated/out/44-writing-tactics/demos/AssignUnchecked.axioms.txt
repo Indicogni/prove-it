@@ -1,0 +1,3 @@
+axiom AssignUnchecked.claim: axioms: AssignUnchecked.claim (outside this file's allow-list (propext, Quot.sound, Classical.choice): AssignUnchecked.claim)
+theorem AssignUnchecked.claim_again: axioms: AssignUnchecked.claim (outside this file's allow-list (propext, Quot.sound, Classical.choice): AssignUnchecked.claim)
+def AssignUnchecked.tacticClose_with_trivial: axioms: none (within this file's allow-list)

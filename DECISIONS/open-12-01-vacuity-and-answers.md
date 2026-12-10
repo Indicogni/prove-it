@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-12-01 The vacuity guard's object list, and `--reference` on an answers item
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Not blocking. Chapter side resolved 2026-12-01 by the chapter 12 fixer (round 3): §1's workaround is dropped ("Chapter fixer resolution", below). Recorded 2026-12-01 by the 12-01 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Not blocking. Chapter side resolved 2026-12-01 by the chapter 12 fixer (round 3): §1's workaround is dropped ("Chapter fixer resolution", below). Recorded 2026-12-01 by the 12-01 lesson builder.
 
 ## 1. "Lists the reference objects" builds an ill-typed definition in two cases
 
@@ -54,3 +54,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 
 - **§1 restore: resolved.** `holds_family` is back in `kills` in `chapters/12-honest-statements/exercises/01-ex2m-covers-the-evens/check.toml` (the folder was renamed from `01-ex2m-onto-the-evens` in round 2); the comment there now says why `subtractC` is not a reference object. `./prove dev vacuity 12-01-ex2m`: "always true: caught", "always false: caught", "lists the reference objects: caught (a locked theorem is false for it: `¬∀ (c : Nat), CoversEvens.CoversEvens (CoversEvens.subtractC c)`)", so `vacuity/ListsObjects.lean` stays. `12-01-ex2` keeps its named objects `sample` and `sampleAnswer`: with literal lists the guard would now report "no object of the right type found" instead of testing the variant, so the names are kept on purpose, not as a workaround; its three variants are caught.
 - **§2:** nothing for the chapter to change; `./prove check chapters/12-honest-statements --reference` reports 0 not met, answers items included.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

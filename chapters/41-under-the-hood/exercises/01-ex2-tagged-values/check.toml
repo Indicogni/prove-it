@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 41-01 core, code lens (stage IV): the learner writes the body of `Tagged.map` (graded by the
+# locked uses on a proof and on a box and by the hidden fragment) and states and proves `map_tag`
+# and `map_id` in `helpers`, whose statements the hidden fragment pins at every floor. `universe u`
+# and the headers over `Sort u` are supplied lines: learner regions do not write `universe` or
+# `Sort` until open-41-construct-rows §2 lands (AUDIT-LOG/41.md, fixer round 1).
+expect          = "sorry Tagged.map proof_tag box_tag"
+goal            = "pass"
+learner_defs    = ["Tagged.map"]
+locked          = ["proof_tag", "box_tag"]
+kills           = []
+vocabulary      = ["Tagged", "Tagged.mk", "Tagged.tag", "Tagged.val", "Nat"]
+hidden          = "Hidden.lean"
+helpers_checked = ["map_tag", "map_id"]
+witness         = "none reason=no hypotheses beyond a function and a tagged value; proof_tag and box_tag are closed"
+hypotheses      = "all-used"

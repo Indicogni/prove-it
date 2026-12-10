@@ -2,18 +2,25 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Indicogni LLC
 //
-// Every recorded attack on a gate, a checkpoint spec, a capstone part or an exercise must fail
-// (AUTHORING §5.2, §7.10; DECISIONS/open-11-integrator-requests.md §5). An attack is a folder with
+// Every recorded attack on a gate, a checkpoint spec, a capstone part, a drill, a rep or an
+// exercise must fail (AUTHORING §5.2, §7.10; DECISIONS/open-11-integrator-requests.md §5). An attack is a folder with
 // a WHAT.md under, in the core package (`solutions/`) and the math package (`math/solutions/`):
 //   …/chapters/NN-*/gate/{mutants,cheats}/<X>/                graded as NN-gate
 //   …/chapters/NN-*/gate/twin/{mutants,cheats}/<X>/           graded as NN-gate-twin
 //   …/chapters/NN-*/exercises/<item>/cheats/<X>/              graded as the item's ID (README `id:`)
+//   …/chapters/NN-*/ai/<item>/cheats/<X>/                     graded as the AI item's ID (README `id:`)
 //   …/checkpoints/CPn-*/spec[/twin]/{mutants,cheats}/<X>/     graded as CPn-spec[-twin] (CP3M from
 //                                                            the folder CP3M-after-33)
+//   …/checkpoints/CPn-*/{software,math}[/twin]/{mutants,cheats}/<X>/   graded as CPn-software[-twin]
+//                                                            and CPn-math[-twin] (open-CP4-requests §2)
 //   …/capstones/<name>/<part>/{mutants,cheats}/<X>/           graded as capstone-<name>-<part>
+//   …/drills/mastery/Dn/<variant>[/twin]/{mutants,cheats}/<X>/   graded as Dn-<variant>[-twin]
+//   …/drills/reps/NN-*/cheats/<X>/                            graded as rep-NN
 // A folder under `accepts/` (beside `mutants/` and `cheats/`) is the opposite: an honest solution
 // written another way, which must pass ("goal met: pass").
-// Its files (all but WHAT.md) are copied over the shipped starter in a scratch copy of the
+// The part's reference must pass first (`./prove check <ID> --reference` on the copy), else its
+// attacks are an error, "not evaluated" under a dated referenced-items exception.
+// Its files (all but WHAT.md, in subfolders too, each to the same relative path) are copied over the shipped starter in a scratch copy of the
 // course, `./prove --root <copy> check <ID>` runs, and the attack is refused when any graded file
 // of the part is not met ("goal not met", or a starter or set verdict that is not a pass), even if
 // another file of the part passes. The starter is restored before the next attack. In an item
@@ -39,6 +46,13 @@ const only = a.opt('only');
 const f = new Findings('gate-attacks');
 const isDir = (p) => existsSync(p) && statSync(p).isDirectory();
 const ls = (p) => (isDir(p) ? readdirSync(p).sort() : []);
+// an attack's files at any depth, as paths relative to its folder (a `meta = "module"` part keeps
+// its files in folders, `Audit/Command.lean`; open-capstone-audit-tool-requests §2)
+const filesUnder = (dir, rel = '') => ls(join(dir, rel)).flatMap((n) => {
+  const r = rel ? `${rel}/${n}` : n;
+  if (isDir(join(dir, r))) return filesUnder(dir, r);
+  return r === 'WHAT.md' ? [] : [r];
+});
 
 /** [{ dir (attack folder, repo-relative), target (starter folder), id, pkg }] */
 function attacks() {
@@ -60,22 +74,46 @@ function attacks() {
       const nn = ch.slice(0, 2);
       add(`${pre}solutions/chapters/${ch}/gate`, `${pre}chapters/${ch}/gate`, `${nn}-gate`, pkg);
       add(`${pre}solutions/chapters/${ch}/gate/twin`, `${pre}chapters/${ch}/gate/twin`, `${nn}-gate-twin`, pkg);
-      // exercise cheats (open-26-gate-requests §2): graded under the item's own ID
-      for (const ex of ls(join(ROOT, `${pre}solutions/chapters/${ch}/exercises`))) {
-        const target = `${pre}chapters/${ch}/exercises/${ex}`;
-        const id = itemId(target);
-        if (id && isDir(join(ROOT, `${pre}solutions/chapters/${ch}/exercises/${ex}/cheats`))) add(`${pre}solutions/chapters/${ch}/exercises/${ex}`, target, id, pkg, ['cheats']);
+      // exercise cheats (open-26-gate-requests §2) and AI items' cheats (open-40-engine-requests,
+      // fixer round 1): graded under the item's own ID
+      for (const sub of ['exercises', 'ai']) {
+        for (const ex of ls(join(ROOT, `${pre}solutions/chapters/${ch}/${sub}`))) {
+          const target = `${pre}chapters/${ch}/${sub}/${ex}`;
+          const id = itemId(target);
+          // and their `accepts/`: an honest variant that must keep passing (open-42-integrator-requests §12)
+          const base = `${pre}solutions/chapters/${ch}/${sub}/${ex}`;
+          const kinds = ['cheats', 'accepts'].filter((k) => isDir(join(ROOT, `${base}/${k}`)));
+          if (id && kinds.length) add(base, target, id, pkg, kinds);
+        }
       }
     }
     for (const cp of ls(join(ROOT, `${pre}solutions/checkpoints`))) {
       const n = cp.split('-')[0];
       add(`${pre}solutions/checkpoints/${cp}/spec`, `${pre}checkpoints/${cp}/spec`, `${n}-spec`, pkg);
       add(`${pre}solutions/checkpoints/${cp}/spec/twin`, `${pre}checkpoints/${cp}/spec/twin`, `${n}-spec-twin`, pkg);
+      // a spec item in a software and a math variant, each a part of its own (CP4)
+      for (const v of ['software', 'math']) {
+        add(`${pre}solutions/checkpoints/${cp}/${v}`, `${pre}checkpoints/${cp}/${v}`, `${n}-${v}`, pkg);
+        add(`${pre}solutions/checkpoints/${cp}/${v}/twin`, `${pre}checkpoints/${cp}/${v}/twin`, `${n}-${v}-twin`, pkg);
+      }
     }
     for (const cap of ls(join(ROOT, `${pre}solutions/capstones`))) {
       for (const part of ls(join(ROOT, `${pre}solutions/capstones`, cap))) {
         if (isDir(join(ROOT, `${pre}capstones`, cap, part))) add(`${pre}solutions/capstones/${cap}/${part}`, `${pre}capstones/${cap}/${part}`, `capstone-${cap}-${part}`, pkg);
       }
+    }
+    // mastery drills: each variant a part of its own, in the package that holds it (the math
+    // variants under math/; open-drills-engine-requests §7)
+    for (const d of ls(join(ROOT, `${pre}solutions/drills/mastery`))) {
+      for (const v of ls(join(ROOT, `${pre}solutions/drills/mastery`, d))) {
+        if (!isDir(join(ROOT, `${pre}drills/mastery`, d, v))) continue;
+        add(`${pre}solutions/drills/mastery/${d}/${v}`, `${pre}drills/mastery/${d}/${v}`, `${d}-${v}`, pkg);
+        add(`${pre}solutions/drills/mastery/${d}/${v}/twin`, `${pre}drills/mastery/${d}/${v}/twin`, `${d}-${v}-twin`, pkg);
+      }
+    }
+    // reps: cheats and accepted variants, graded under the rep's ID
+    for (const r of ls(join(ROOT, `${pre}solutions/drills/reps`))) {
+      if (isDir(join(ROOT, `${pre}drills/reps`, r))) add(`${pre}solutions/drills/reps/${r}`, `${pre}drills/reps/${r}`, `rep-${r.slice(0, 2)}`, pkg, ['cheats', 'accepts']);
     }
   }
   return out.filter((x) => !only || x.id.startsWith(only));
@@ -95,9 +133,33 @@ execFileSync('rsync', ['-a', '--delete', '--exclude', '.lake', '--exclude', '.gi
 const cleanup = () => { if (!a.flag('keep')) rmSync(scratch, { recursive: true, force: true }); };
 process.on('SIGINT', () => { cleanup(); process.exit(130); });
 
+// before a part's attacks, its reference must pass: otherwise every mutant is refused whatever its
+// flaw, and the run proves nothing (open-41-engine-requests §5). A reference covered by a dated
+// exception of referenced-items.exceptions.json reports its attacks as not evaluated.
+const exceptions = (() => {
+  try { return JSON.parse(readFileSync(join(ROOT, 'scripts/ci/referenced-items.exceptions.json'), 'utf8')).exceptions || []; }
+  catch { return []; }
+})();
+const today = new Date().toISOString().slice(0, 10);
+const refOk = new Map();
+const referencePasses = (x) => {
+  if (!refOk.has(x.id)) {
+    const r = spawnSync(join(ROOT, 'prove'), ['--root', copy, 'check', x.id, '--reference'], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, NO_COLOR: '1', PROVE_MATH_JOBS: '1' }, maxBuffer: 1 << 26 });
+    const out = `${r.stdout || ''}${r.stderr || ''}`;
+    refOk.set(x.id, !/goal not met|not passed yet|starter state not as expected/.test(out) && /^goal met|: passed/m.test(out));
+  }
+  return refOk.get(x.id);
+};
 let failed = 0;
+let skipped = 0;
 for (const x of list) {
-  const files = ls(join(ROOT, x.dir)).filter((n) => n !== 'WHAT.md' && !isDir(join(ROOT, x.dir, n)));
+  if (!referencePasses(x)) {
+    const ex = exceptions.find((e) => e.id === x.id && (!e.until || e.until >= today));
+    if (ex) { skipped++; f.warn(x.dir, 0, `${x.id}: not evaluated: the reference does not pass (exception until ${ex.until}, ${ex.request})`); }
+    else { failed++; f.error(x.dir, 0, `${x.id}: the reference does not pass, so the attack was not evaluated; run ./prove check ${x.id} --reference`); }
+    continue;
+  }
+  const files = filesUnder(join(ROOT, x.dir));
   const placed = [];
   for (const n of files) {
     const dst = join(copy, x.target, n);
@@ -132,5 +194,5 @@ for (const x of list) {
 }
 cleanup();
 const nAccept = list.filter((x) => x.accept).length;
-console.log(`gate-attacks: ${list.length - nAccept} attacks run, ${nAccept} accepted variants run, ${failed} failed`);
+console.log(`gate-attacks: ${list.length - nAccept} attacks run, ${nAccept} accepted variants run, ${failed} failed${skipped ? `, ${skipped} not evaluated` : ''}`);
 process.exit(f.finish());

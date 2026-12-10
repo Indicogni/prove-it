@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 41-00 core, code lens (stage IV): the learner writes the body of `hourOf` (graded by kills) and
+# states and proves `minute_not_respected` (region helpers), whose statement the hidden fragment pins.
+expect       = "sorry hourOf hourOf_mk hourOf_7199"
+goal         = "pass"
+learner_defs = ["hourOf"]
+locked       = ["hourOf_mk", "hourOf_7199"]
+kills        = ["hourOf_mk", "hourOf_7199"]
+vocabulary   = ["Quotient.lift", "HasEquiv.Equiv", "sameHour", "hourSetoid", "Hour"]
+hidden       = "Hidden.lean"
+helpers_checked = ["minute_not_respected"]
+witness      = "none reason=no hypotheses: hourOf_mk holds for every timestamp, hourOf_7199 is closed, and the learner's minute_not_respected is a negation"
+hypotheses   = "all-used"

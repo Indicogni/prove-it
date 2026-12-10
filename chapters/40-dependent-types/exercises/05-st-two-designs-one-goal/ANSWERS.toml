@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. After `cases xs` in `head_append` (anchor c1), how many goals are open? A number.
+[goals_c1]
+answer = ""
+
+# 2. Write the case name of that goal (or of the first one, if there are several).
+[case_c1]
+answer = ""
+
+# 3. After c1, the vector that `cases` took out of `xs` carries a `✝`. Write its type exactly as
+# Lean prints it.
+[rest_type_c1]
+answer = ""
+
+# 4. After `cases xs` in `headOr_append` (anchor c2), write the case name of the first goal.
+[first_case_c2]
+answer = ""
+
+# 5. In the goal named `nil` after c2, write the type of `h` exactly as Lean prints it.
+[nil_h_c2]
+answer = ""

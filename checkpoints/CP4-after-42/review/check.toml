@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text) are in the protected mirror, never here, because this
+# file ships to learners (DECISIONS/open-CP1-integrator-requests.md §8):
+# solutions/checkpoints/CP4-after-42/review/Hidden.lean
+expect       = "sorry latest_write"
+goal         = "pass"
+locked       = ["latest_write"]
+learner_defs = ["Ring.latest"]
+vocabulary   = ["Gauge.Ring", "Gauge.Ring.slots", "Gauge.Ring.next", "Gauge.succ", "Gauge.pred", "Fin", "Fin.mk", "Fin.val"]
+hidden       = "Hidden.lean"
+witness      = "none reason=latest_write has no hypothesis, and the hidden checks run latest on concrete rings"
+hypotheses   = "all-used"
+axioms       = "standard"
+search       = true
+banned       = "gate"

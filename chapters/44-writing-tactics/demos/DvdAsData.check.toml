@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 44-01 (two-handed math "the divisibility tree", Core math 44-01-ex2m): Nat.dvd_trans's type as a
+# display, as raw constructors (implicit binders are forallE with BinderInfo.implicit; ∣ is
+# Dvd.dvd with four arguments) and as a tree.
+expect = "pass"

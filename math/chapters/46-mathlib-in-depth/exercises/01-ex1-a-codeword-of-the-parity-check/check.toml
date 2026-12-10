@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 46-01-ex1 warm-up, code lens (stage IV: blank proof; the statement is supplied and locked). The
+# API layer of linear algebra on the parity check: membership in a kernel, unfolded by its lemma.
+# The file imports `ZMod` as a ring only; no field instance is needed for this step.
+expect     = "sorry codeword_in_kernel"
+goal       = "pass"
+locked     = ["codeword_in_kernel"]
+witness    = "none reason=the theorem has no hypotheses"
+hypotheses = "all-used"
+search     = true
+names_used = { codeword_in_kernel = ["LinearMap.mem_ker"] }

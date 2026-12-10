@@ -1,0 +1,2 @@
+def GcdSubKernel.gcdSub: axioms: propext, Quot.sound (within the allow-list)
+theorem GcdSubKernel.gcdSub_zero_six: axioms: propext, Quot.sound (within the allow-list)

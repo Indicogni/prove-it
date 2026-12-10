@@ -1,0 +1,8 @@
+inductive TypeEquationStuck.Vec: axioms: none (within the allow-list)
+constructor TypeEquationStuck.Vec.cons: axioms: none (within the allow-list)
+def TypeEquationStuck.Vec.ctorElimType: axioms: none (within the allow-list)
+constructor TypeEquationStuck.Vec.nil: axioms: none (within the allow-list)
+recursor TypeEquationStuck.Vec.rec: axioms: none (within the allow-list)
+def TypeEquationStuck.Vec.toList: axioms: none (within the allow-list)
+theorem TypeEquationStuck.Vec.brecOn.eq: axioms: none (within the allow-list)
+def TypeEquationStuck.Vec.brecOn.go: axioms: none (within the allow-list)

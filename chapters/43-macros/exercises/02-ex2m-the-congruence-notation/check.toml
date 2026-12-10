@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 43-02-ex2m (core, math). The learner declares the congruence notation for `ModEq` in a command
+# gap and proves two facts without it; the hidden suite uses the notation next to `+`, `*`, `∧`
+# and `¬`, so a level that groups any of them differently fails to elaborate or fails check 16.
+expect     = "sorry mod_add_self mod_mul_self"
+goal       = "pass"
+locked     = ["mod_add_self", "mod_mul_self"]
+witness    = "none reason=the hidden suite applies the notation to unseen statements; no locked statement has a hypothesis"
+hypotheses = "all-used"
+meta       = "same-file"
+hidden     = "Hidden.lean"

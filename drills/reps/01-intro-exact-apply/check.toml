@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Rep 01 (intro, exact and apply), lesson 04-03. Maintainer notes, if any, are in the protected
+# mirror: solutions/drills/reps/01-intro-exact-apply/.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["lab_access", "two_checks", "every_floor"]
+witness         = ["lab_access_witness", "two_checks_witness", "every_floor_witness"]
+witness_applies = { lab_access_witness = "lab_access", two_checks_witness = "two_checks", every_floor_witness = "every_floor" }
+hypotheses      = "all-used"
+tactics_deny    = ["assumption"]
+tactics_require = { lab_access = ["intro", "apply"], two_checks = ["apply"], every_floor = ["apply"] }
+banned          = "gate"

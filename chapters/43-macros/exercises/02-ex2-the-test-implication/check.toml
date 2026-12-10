@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 43-02-ex2 (core, code). The learner declares the operator `==>` for `implies` in a command gap
+# and proves the curry law without it; the hidden suite uses the operator in chains and next to
+# `&&` and `||`, so check 16 refuses a declaration that groups them differently.
+expect     = "sorry curry_law"
+goal       = "pass"
+locked     = ["curry_law"]
+witness    = "none reason=the hidden suite applies the operator to unseen statements; the locked statement has no hypothesis"
+hypotheses = "all-used"
+meta       = "same-file"
+hidden     = "Hidden.lean"

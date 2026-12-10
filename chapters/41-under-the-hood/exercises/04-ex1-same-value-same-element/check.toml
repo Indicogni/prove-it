@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 41-04 warm-up (fade stage IV, blank proofs): two locked statements about a supplied subtype. Each
+# witness applies its theorem to proofs written in two different ways.
+expect          = "sorry same_point same_point_witness val_ext val_ext_witness"
+goal            = "pass"
+locked          = ["same_point", "val_ext", "same_point_witness", "val_ext_witness"]
+witness         = ["same_point_witness", "val_ext_witness"]
+witness_applies = { same_point_witness = "same_point", val_ext_witness = "val_ext" }
+hypotheses      = { off = ["same_point"], reason = "the statement is proof irrelevance itself: Lean identifies the two proofs without using the second one" }

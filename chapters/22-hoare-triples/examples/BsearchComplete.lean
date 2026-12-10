@@ -77,32 +77,53 @@ theorem bsearch_sound (arr : Array Nat) (target : Nat) (lo hi : Nat)
   | case4 lo hi hHi hLo =>
     cases hFound -- @at s6
 
-/-- Completeness: if the target sits in a cell `j` between `lo` and `hi - 1` of a sorted array,
-the search returns something. -/
+/-- The search can still answer on the window `lo` to `hi - 1`: the array is sorted, and the
+target sits in a cell `j` of the window. -/
+def Findable (arr : Array Nat) (target lo hi : Nat) : Prop :=
+  SortedArr arr ∧ ∃ j, ∃ hj : j < arr.size, lo ≤ j ∧ j < hi ∧ arr[j] = target
+
+/-- The step of `case2`: the middle cell is smaller than the target. Is the target still in the
+right half? -/
+theorem findable_right (arr : Array Nat) (target lo hi mid : Nat) (hMid : mid < arr.size)
+    (hLt : arr[mid] < target) (hF : Findable arr target lo hi) :
+    Findable arr target (mid + 1) hi := by
+  obtain ⟨hSorted, j, hj, hlo, hhi, hval⟩ := hF
+  refine ⟨hSorted, j, hj, ?_, hhi, hval⟩ -- @at c3
+  by_cases hjm : j ≤ mid
+  · have := hSorted j mid hj hMid hjm -- @at c4
+    omega
+  · omega
+
+/-- The step of `case3`: the middle cell is not the target and not smaller. Is the target still in
+the left half? -/
+theorem findable_left (arr : Array Nat) (target lo hi mid : Nat) (hMid : mid < arr.size)
+    (hNe : ¬(arr[mid] == target) = true) (hGe : ¬arr[mid] < target)
+    (hF : Findable arr target lo hi) : Findable arr target lo mid := by
+  obtain ⟨hSorted, j, hj, hlo, hhi, hval⟩ := hF
+  refine ⟨hSorted, j, hj, hlo, ?_, hval⟩ -- @at c10
+  by_cases hjm : mid ≤ j -- @at c8
+  · have := hSorted mid j hMid hj hjm
+    have hEq : arr[mid] = target := by omega
+    simp [hEq] at hNe -- @at c6
+  · omega
+
+/-- Completeness: if the window is findable, the search returns something. -/
 theorem bsearch_complete (arr : Array Nat) (target : Nat) (lo hi : Nat)
-    (hHi : hi ≤ arr.size) (hSorted : SortedArr arr)
-    (j : Nat) (hj : j < arr.size) (hlo : lo ≤ j) (hhi : j < hi) (hval : arr[j] = target) :
-    bsearch arr target lo hi hHi ≠ none := by
+    (hHi : hi ≤ arr.size) :
+    Findable arr target lo hi → bsearch arr target lo hi hHi ≠ none := by
   fun_induction bsearch arr target lo hi hHi with
   | case1 lo hi hHi hLo mid hMid hEq =>
-    intro h -- @at c1
+    intro hF h -- @at c1
     cases h
   | case2 lo hi hHi hLo mid hMid hNe hLt ih =>
-    apply ih -- @at c2
-    · by_cases hjm : j ≤ mid -- @at c3
-      · have := hSorted j mid hj hMid hjm -- @at c4
-        omega
-      · omega
-    · exact hhi
+    intro hF
+    exact ih (findable_right arr target lo hi mid hMid hLt hF) -- @at c2
   | case3 lo hi hHi hLo mid hMid hNe hGe ih =>
-    apply ih -- @at c5
-    · exact hlo
-    · by_cases hjm : mid ≤ j -- @at c8
-      · have := hSorted mid j hMid hj hjm
-        have hEq : arr[mid] = target := by omega
-        simp [hEq] at hNe -- @at c6
-      · omega
+    intro hF
+    exact ih (findable_left arr target lo hi mid hMid hNe hGe hF) -- @at c5
   | case4 lo hi hHi hLo =>
+    intro hF
+    obtain ⟨hSorted, j, hj, hlo, hhi, hval⟩ := hF -- @at c9
     omega -- @at c7
 
 end BsearchComplete

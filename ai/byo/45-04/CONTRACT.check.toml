@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-04, the optional bring-your-own-assistant exercise: the contract you hand to your own
+# assistant. `best` and the three lemmas are `sorry` on purpose; the main theorem and its witness
+# are proved from them and depend on `sorryAx` through them.
+expect = "sorry best best_is_max best_is_max_witness best_le best_mem le_best"

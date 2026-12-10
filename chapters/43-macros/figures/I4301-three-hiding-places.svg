@@ -1,0 +1,51 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 512" role="img">
+  <title>A sorry hidden in a macro shows in the warning and the axiom list; an override or a new instance shows only in the stored statement</title>
+  <desc>Three cards, one per hiding place, each with the same rows: what Lean warns, what the axiom list shows, and what sees it. First card, a macro whose expansion is sorry: Lean warns "declaration uses sorry", the axiom list shows sorryAx, and the axiom check sees it, marked with a check. Second card, a rule that rewrites a notation, so that 7 divides 10 is read as True: Lean gives at most an unused-variable warning, when a variable or hypothesis drops out of the statement, and the axiom list shows nothing new, both drawn dashed with a cross; what sees it is the stored statement, printed by #check, and a statement lock, both marked with a check. Third card, a new instance for less-or-equal, which makes it hold of every pair: Lean gives at most an unused-variable warning, the axiom list shows nothing new, and #check prints the library's text, the same characters as the honest statement, all three dashed with a cross; what sees it is pp.explicit in #check and a statement lock, both marked with a check.</desc>
+
+  <!-- card 1: a macro that expands to sorry -->
+  <g class="fig-card"><rect x="6" y="6" width="288" height="132" rx="8"/></g>
+  <text class="fig-goal" x="16" y="26">a macro whose expansion is sorry</text>
+  <text class="fig-muted" x="16" y="42">finish stands for sorry</text>
+  <text class="fig-muted" x="16" y="68">Lean warns</text>
+  <g class="fig-card"><rect x="92" y="55" width="192" height="19" rx="4"/></g>
+  <text class="fig-ink" x="100" y="68">declaration uses sorry</text>
+  <text class="fig-muted" x="16" y="96">axiom list</text>
+  <g class="fig-card"><rect x="92" y="83" width="192" height="19" rx="4"/></g>
+  <text class="fig-ink" x="100" y="96">sorryAx</text>
+  <text class="fig-muted" x="16" y="126">seen by</text>
+  <text class="fig-closed" x="92" y="126">✓ the axiom check</text>
+
+  <!-- card 2: a rule that rewrites a notation -->
+  <g class="fig-card"><rect x="6" y="148" width="288" height="167" rx="8"/></g>
+  <text class="fig-goal" x="16" y="168">a rule that rewrites a notation</text>
+  <text class="fig-muted" x="16" y="184">7 ∣ 10 is read as True</text>
+  <text class="fig-muted" x="16" y="210">Lean warns</text>
+  <g class="fig-card failed"><rect x="92" y="197" width="192" height="34" rx="4"/></g>
+  <text class="fig-failed" x="100" y="210">✗ only "unused variable",</text>
+  <text class="fig-failed" x="100" y="225">when a variable drops out</text>
+  <text class="fig-muted" x="16" y="253">axiom list</text>
+  <g class="fig-card failed"><rect x="92" y="240" width="192" height="19" rx="4"/></g>
+  <text class="fig-failed" x="100" y="253">✗ nothing new</text>
+  <text class="fig-muted" x="16" y="283">seen by</text>
+  <text class="fig-closed" x="92" y="283">✓ #check: stored statement</text>
+  <text class="fig-closed" x="92" y="303">✓ a statement lock</text>
+
+  <!-- card 3: a new instance -->
+  <g class="fig-card"><rect x="6" y="325" width="288" height="180" rx="8"/></g>
+  <text class="fig-goal" x="16" y="345">a new instance for ≤</text>
+  <text class="fig-muted" x="16" y="361">≤ holds of every pair</text>
+  <text class="fig-muted" x="16" y="385">Lean warns</text>
+  <g class="fig-card failed"><rect x="92" y="372" width="192" height="34" rx="4"/></g>
+  <text class="fig-failed" x="100" y="385">✗ only "unused variable",</text>
+  <text class="fig-failed" x="100" y="400">when a variable drops out</text>
+  <text class="fig-muted" x="16" y="425">axiom list</text>
+  <g class="fig-card failed"><rect x="92" y="412" width="192" height="19" rx="4"/></g>
+  <text class="fig-failed" x="100" y="425">✗ nothing new</text>
+  <text class="fig-muted" x="16" y="450">#check</text>
+  <g class="fig-card failed"><rect x="92" y="437" width="192" height="19" rx="4"/></g>
+  <text class="fig-failed" x="100" y="450">✗ prints the library's text</text>
+  <text class="fig-muted" x="16" y="478">seen by</text>
+  <text class="fig-closed" x="92" y="478">✓ pp.explicit</text>
+  <text class="fig-closed" x="92" y="496">✓ a statement lock</text>
+</svg>

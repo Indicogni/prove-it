@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 41-02/41-04: Or.casesOn eliminates only into Prop (no large elimination for Or).
+# Kind `prop-large-elim` since open-41-engine-requests §1.
+expect = "error prop-large-elim"

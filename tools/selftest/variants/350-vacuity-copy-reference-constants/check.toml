@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Row 350: the planted mutation item with `vocabulary = ["Nat.min"]`, the one constant the
+# implementation and the reference statement (`f n = Nat.min n 10`) both use.
+expect             = "sorry"
+goal               = "pass"
+locked             = ["spec_ref"]
+learner_statements = ["spec"]
+vocabulary         = ["Nat.min"]
+mutation           = { spec = "spec", impl = "capAt10", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=planted mutation item: the statement has no hypotheses to satisfy"

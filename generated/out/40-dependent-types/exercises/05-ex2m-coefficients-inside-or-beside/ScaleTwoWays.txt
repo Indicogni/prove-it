@@ -1,0 +1,19 @@
+40-05-ex2m  ScaleTwoWays.lean  (theorem scale_example, theorem scaleL_example, theorem scaleL_zero_example, theorem scaleL_three, theorem truncL_example, theorem truncL_short, theorem sum_scale, theorem sumL_scaleL, theorem kills_scaleHead, theorem length_scaleL, theorem dvd_sum_scale, theorem length_truncL, def Vec.scale, def scaleL, def truncL, statement ScalesSum)
+elaborated: no errors
+chapters/40-dependent-types/exercises/05-ex2m-coefficients-inside-or-beside/ScaleTwoWays.lean:36:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2m-coefficients-inside-or-beside/ScaleTwoWays.lean:42:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2m-coefficients-inside-or-beside/ScaleTwoWays.lean:49:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2m-coefficients-inside-or-beside/ScaleTwoWays.lean:57:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2m-coefficients-inside-or-beside/ScaleTwoWays.lean:64:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2m-coefficients-inside-or-beside/ScaleTwoWays.lean:70:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2m-coefficients-inside-or-beside/ScaleTwoWays.lean:76:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2m-coefficients-inside-or-beside/ScaleTwoWays.lean:82:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2m-coefficients-inside-or-beside/ScaleTwoWays.lean:88:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2m-coefficients-inside-or-beside/ScaleTwoWays.lean:94:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2m-coefficients-inside-or-beside/ScaleTwoWays.lean:102:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2m-coefficients-inside-or-beside/ScaleTwoWays.lean:107:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2m-coefficients-inside-or-beside/ScaleTwoWays.lean:113:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2m-coefficients-inside-or-beside/ScaleTwoWays.lean:120:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2m-coefficients-inside-or-beside/ScaleTwoWays.lean:126:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2m-coefficients-inside-or-beside/ScaleTwoWays.lean:133:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry Vec.scale scaleL truncL scale_example scaleL_example scaleL_zero_example scaleL_three truncL_example truncL_short sum_scale ScalesSum sumL_scaleL kills_scaleHead length_scaleL dvd_sum_scale length_truncL); fill the GAP regions next

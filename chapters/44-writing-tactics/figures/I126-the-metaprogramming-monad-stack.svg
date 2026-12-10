@@ -1,0 +1,43 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 352" role="img">
+  <title>Each monad adds one kind of context to the one below it, and #eval can supply every layer except the goal list</title>
+  <desc>Five layers stacked bottom to top. At the bottom, EIO: input and output that can fail with an exception. On it, CoreM adds the environment, every declaration so far, and the options. On that, MetaM adds the local context and the holes, the metavariables, with what fills them. On that, TermElabM adds the elaborator's to-do list: the holes it has put off filling. At the top, TacticM adds the list of goals; it is drawn dotted, because it needs a proof to supply that list. A bracket beside CoreM, MetaM and TermElabM says that #eval can run programs in these three. Beside TacticM a note says it needs a proof's goal list. An arrow on the left points upward from the base to the top: a program written for a lower layer runs unchanged in a higher one.</desc>
+  <defs>
+    <marker id="i126ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <g class="fig-card open"><rect x="30" y="20" width="166" height="48" rx="6"/></g>
+  <text class="fig-goal" x="113" y="38" text-anchor="middle">TacticM</text>
+  <text class="fig-muted" x="113" y="54" text-anchor="middle">+ the list of goals</text>
+
+  <g class="fig-card"><rect x="30" y="76" width="166" height="48" rx="6"/></g>
+  <text class="fig-goal" x="113" y="94" text-anchor="middle">TermElabM</text>
+  <text class="fig-muted" x="113" y="110" text-anchor="middle">+ elaboration to-do list</text>
+
+  <g class="fig-card"><rect x="30" y="132" width="166" height="48" rx="6"/></g>
+  <text class="fig-goal" x="113" y="150" text-anchor="middle">MetaM</text>
+  <text class="fig-muted" x="113" y="166" text-anchor="middle">+ local context, holes</text>
+
+  <g class="fig-card"><rect x="30" y="188" width="166" height="48" rx="6"/></g>
+  <text class="fig-goal" x="113" y="206" text-anchor="middle">CoreM</text>
+  <text class="fig-muted" x="113" y="222" text-anchor="middle">+ declarations, options</text>
+
+  <g class="fig-card"><rect x="30" y="252" width="166" height="40" rx="6"/></g>
+  <rect class="fig-line" x="30" y="252" width="166" height="40" rx="6"/>
+  <text class="fig-goal" x="113" y="268" text-anchor="middle">EIO</text>
+  <text class="fig-muted" x="113" y="284" text-anchor="middle">IO that can fail</text>
+
+  <path class="fig-arrow" d="M14 292 V24" marker-end="url(#i126ah)"/>
+
+  <text class="fig-label" x="204" y="36">needs a</text>
+  <text class="fig-label" x="204" y="50">proof's</text>
+  <text class="fig-label" x="204" y="64">goal list</text>
+
+  <path class="fig-line-accent" d="M204 80 H212 V232 H204"/>
+  <text class="fig-label" x="220" y="142">#eval can</text>
+  <text class="fig-label" x="220" y="156">supply</text>
+  <text class="fig-label" x="220" y="170">these three</text>
+
+  <text class="fig-muted" x="14" y="318">arrow: a program for a lower layer</text>
+  <text class="fig-muted" x="14" y="332">runs unchanged in a higher one</text>
+</svg>

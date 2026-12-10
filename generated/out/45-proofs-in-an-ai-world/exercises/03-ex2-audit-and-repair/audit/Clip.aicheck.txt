@@ -1,0 +1,17 @@
+ai-check chapters/45-proofs-in-an-ai-world/exercises/03-ex2-audit-and-repair/audit/Clip.lean against chapters/45-proofs-in-an-ai-world/exercises/03-ex2-audit-and-repair/contract/ClipContract.lean
+untrusted file: elaborated as a copy in a scratch folder, with code that does IO refused; nothing is edited
+the contract's namespace `ClipContract` is `Clip` in the file
+contract: 5 theorems to prove, 0 definitions to write
+elaborated: no errors
+  line 59: warning: Variable name `h` is not explicitly referenced.
+  axioms of Clip.above_clip: propext
+  axioms of Clip.clip_of_le: propext
+  axioms of Clip.le_cap_of_mem_clip: propext, Quot.sound
+  axioms of Clip.length_clip: propext
+  axioms of Clip.total_clip_le: propext, Quot.sound
+  statement-lock: statement was changed: expected `∀ (t cap : Nat) (xs : List Nat), t < cap → Clip.above t (Clip.clip cap xs) = Clip.above t xs`, found `∀ (t cap : Nat) (xs : List Nat),
+  t < cap → (∀ (x : Nat), x ∈ xs → x ≤ cap) → Clip.above t (Clip.clip cap xs) = Clip.above t xs` (it mentions `Membership.mem`, `List.instMembership`, `LE.le`, `instLENat`, which the given statement does not use). The contract fixes this statement: the file must prove it exactly as the contract states it (line 59, Clip.above_clip)
+  advice: hypotheses-used: unused hypothesis `h` in `Clip.above_clip`: the proof never needs it, so the other hypotheses may contradict each other and make the theorem vacuous; look for a witness that satisfies them all (lesson 12-02) (line 59, Clip.above_clip)
+  passed: imports, kernel-replay, definition-bodies
+ai-check: 1 problem; the file does not meet the contract
+

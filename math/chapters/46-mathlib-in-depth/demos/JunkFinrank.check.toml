@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 46-01 (M56 revisit): `finrank` is a junk value, 0, on a space with no finite basis.
+expect = "pass"
+version_scoped = true

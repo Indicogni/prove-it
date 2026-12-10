@@ -1,0 +1,17 @@
+42-proof-engineering/demos/DayEndStuck  DayEndStuck.lean
+elaborated: 1 error (line 23: omega could not prove the goal:)
+chapters/42-proof-engineering/demos/DayEndStuck.lean:23:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  g ≥ 0
+  0 ≤ f ≤ 5
+  0 ≤ e ≤ 1000
+  0 ≤ d ≤ 30
+  0 ≤ c ≤ 30
+  c + d - g ≥ 1
+where
+ c := ↑a
+ d := ↑b
+ e := ↑n
+ f := ↑log.length
+ g := ↑(remaining q)
+as expected: error omega-failed

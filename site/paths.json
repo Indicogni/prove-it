@@ -328,11 +328,6 @@
           "path": "software"
         },
         {
-          "lessons": [
-            "41-00"
-          ]
-        },
-        {
           "chapters": [
             "40",
             "41",
@@ -370,11 +365,6 @@
           "closure": true
         },
         {
-          "lessons": [
-            "40-00"
-          ]
-        },
-        {
           "chapters": [
             "40",
             "41",
@@ -405,6 +395,7 @@
   },
   "rules": [
     "A first-time lesson listed in `lens_lessons` is on the path for the lenses its chapter.json `lenses` names, and skippable through a placement COMMIT (spec 4.1).",
+    "A bridge lesson (`lane: bridge`) is on the paths its `for_paths` names, in its chapter's place: 40-00 opens chapter 40 on mastery-math and 41-00 opens chapter 41 on mastery-software, through the chapters step; `exclude_lanes: [bridge]` keeps the other path's bridge out (spec 4.1).",
     "`closure`: insert, before chapter 40 in course order, every lesson a Mastery lesson `requires` and every introducing lesson (tactic or construct) the core path lacks; for math-express this inserts 02-06 (spec 4.1, 4.2).",
     "Experimental lessons are never on a path (spec 4.2, 12.10).",
     "The `software` and `math` paths may each add the other branch as optional (about 25 h and 30 h, generated)."

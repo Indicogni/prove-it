@@ -1,0 +1,10 @@
+41-under-the-hood/demos/NotCumulative  NotCumulative.lean
+elaborated: 1 error (line 10: Type mismatch)
+chapters/41-under-the-hood/demos/NotCumulative.lean:10:28: error: Type mismatch
+  Nat
+has type
+  Type
+of sort `Type 1` but is expected to have type
+  Type 1
+of sort `Type 2`
+as expected: error type-mismatch

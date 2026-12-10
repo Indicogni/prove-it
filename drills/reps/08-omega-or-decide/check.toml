@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Rep 08 (omega or decide), lesson 10-02. Maintainer notes, if any, are in the protected
+# mirror: solutions/drills/reps/08-omega-or-decide/.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["slot_after", "no_square_two", "odd_tick", "small_total"]
+witness         = ["slot_after_witness", "odd_tick_witness"]
+witness_applies = { slot_after_witness = "slot_after", odd_tick_witness = "odd_tick" }
+hypotheses      = "all-used"
+one_tactic      = ["slot_after", "no_square_two", "odd_tick", "small_total"]
+tactics_deny    = ["grind", "simp", "simp_all", "simpa", "rfl", "native_decide", "decide-kernel", "exact", "apply", "refine", "trivial", "assumption", "contradiction", "exact_mod_cast", "norm_cast", "nofun", "rw", "constructor", "bv_decide"]
+banned          = "gate"

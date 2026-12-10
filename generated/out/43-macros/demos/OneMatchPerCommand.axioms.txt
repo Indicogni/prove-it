@@ -1,0 +1,2 @@
+theorem OneMatchPerCommand.by_hyp: axioms: sorryAx (uses sorry)
+def OneMatchPerCommand.tacticClose_both: axioms: none (within this file's allow-list)

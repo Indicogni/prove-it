@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 43-02-ex1 (warm-up). The learner declares an operator for `monus` in a command gap; the hidden
+# suite (solutions/…/Hidden.lean) states facts whose grouping depends on the operator's level and
+# associativity, so check 16 refuses a declaration that reads them differently.
+expect     = "sorry monus_self"
+goal       = "pass"
+locked     = ["monus_self"]
+witness    = "none reason=the hidden suite applies the operator to closed statements; no locked statement has a hypothesis"
+hypotheses = "all-used"
+meta       = "same-file"
+hidden     = "Hidden.lean"

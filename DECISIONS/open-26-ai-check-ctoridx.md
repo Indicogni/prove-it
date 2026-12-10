@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-26 `ai-check` counts a generated enum lemma as a contract theorem (engine owner)
 
-Status: open request (engine owner). Not blocking. Recorded 2026-12-02 by the chapter 26 fixer, round 2.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open request (engine owner). Not blocking. Recorded 2026-12-02 by the chapter 26 fixer, round 2.
 
 ## Evidence
 
@@ -24,3 +24,7 @@ Leave auto-generated declarations (those Lean marks as implementation details or
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Resolved (see open-26-05-requests.md §3): `contract: 3 theorems to prove, 1 definition to write`; the 26-ai3 README sentence is gone.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done. No engine item open.

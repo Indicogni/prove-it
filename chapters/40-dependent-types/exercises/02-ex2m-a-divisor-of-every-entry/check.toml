@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# 40-02-ex2m (core, math lens; fade stage IV: blank page with the type supplied). The learner writes
+# the predicate `DividesEach` from prose and proves the locked theorems about it: the empty vector,
+# one entry more (an `↔` that fixes the predicate on every vector, by induction), and the divisor of
+# the sum. The witness applies `dvd_sum` through the two characterizing theorems only, so it holds
+# for any definition that passes them.
+expect          = "sorry"
+goal            = "pass"
+learner_statements = ["DividesEach"]
+locked          = ["dividesEach_nil", "dividesEach_cons", "dvd_sum", "parity_zero"]
+kills           = ["dividesEach_nil", "dividesEach_cons", "dvd_sum"]
+witness         = ["dvd_sum_witness", "parity_zero_witness"]
+witness_applies = { dvd_sum_witness = "dvd_sum", parity_zero_witness = "parity_zero" }
+vocabulary      = ["DivisorEach.Vec", "DivisorEach.Vec.get", "DivisorEach.Vec.casesOn", "DivisorEach.Vec.below", "DivisorEach.Vec.brecOn", "DivisorEach.Vec.rec", "Fin", "Fin.mk", "Fin.val", "Dvd.dvd", "Eq.refl", "Eq.ndrec", "HEq", "HEq.refl"]
+hypotheses      = "all-used"
+tactics_require = { parity_zero = ["cases"] }
+tactics_deny_by_name = { parity_zero = ["omega"] }
+tactics_deny    = ["grind", "simp_all", "try?"]

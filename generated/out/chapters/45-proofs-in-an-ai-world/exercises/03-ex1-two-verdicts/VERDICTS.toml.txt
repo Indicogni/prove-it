@@ -1,0 +1,2 @@
+45-03-ex1  VERDICTS.toml  (a, b)
+starter state: no verdict yet; write `accept` or `reject` and the evidence command for a, b

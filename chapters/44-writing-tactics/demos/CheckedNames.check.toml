@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 44-01 (REASON, running MetaM with #eval): a one-backtick name is not checked; the lookup fails
+# when the program runs. A two-backtick name with the same typo is refused while the file is read.
+# The two pinned messages have the same text; what differs is when they appear.
+expect = "pass"

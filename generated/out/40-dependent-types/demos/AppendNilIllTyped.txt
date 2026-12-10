@@ -1,0 +1,9 @@
+40-dependent-types/demos/AppendNilIllTyped  AppendNilIllTyped.lean
+elaborated: 1 error (line 26: Type mismatch)
+chapters/40-dependent-types/demos/AppendNilIllTyped.lean:26:77: error: Type mismatch
+  xs
+has type
+  Vec α n
+but is expected to have type
+  Vec α (0 + n)
+as expected: error type-mismatch

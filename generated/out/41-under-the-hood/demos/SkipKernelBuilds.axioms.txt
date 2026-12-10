@@ -1,0 +1,2 @@
+theorem SkipKernelBuilds.one_eq_two: axioms: none (within this file's allow-list)
+theorem SkipKernelBuilds.unchecked: axioms: none (within this file's allow-list)

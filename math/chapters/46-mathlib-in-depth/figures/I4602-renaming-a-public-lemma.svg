@@ -1,0 +1,58 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 500" role="img">
+  <title>When a shipped name is renamed, the author writes a second declaration, a deprecated alias under the old name, which keeps downstream files compiling with a warning that names the new one, until a later release deletes the alias; without the alias they break at once</title>
+  <desc>Top: a strip for the library after the rename, holding two declarations, both marked "written by the author": the declaration under its new name, and below it a second declaration, the old name with a deprecated attribute that points at the new name, whose body is the new name. Below the strip, two lanes, each starting from a downstream file that still says the old name. Lane one, with the alias: the downstream file leads to a card saying warning, use the new name, which leads to a card outlined in the success style: accepted, with a check mark. Lane two, without the alias: the downstream file leads by a dashed arrow to a dashed card in the failure style with a cross: unknown identifier, which leads by a dashed arrow to a second dashed failure card with a cross: does not compile. Bottom: a timeline of the old name's life, top to bottom. First, the rename keeps the old name as a deprecated alias, with a date. Second, downstream files move to the new name, one warning at a time. Third, a later clean-up deletes the alias. Fourth, drawn dashed with a cross in the failure style: any file still using the old name now fails with unknown identifier.</desc>
+  <defs>
+    <marker id="ah4602" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">a shipped name is renamed</text>
+
+  <rect class="fig-fence" x="6" y="28" width="288" height="78" rx="8"/>
+  <text class="fig-label" x="16" y="44">the library after the rename</text>
+  <text class="fig-ink" x="16" y="62">theorem new …</text>
+  <text class="fig-ink" x="16" y="80">@[deprecated new] old := new</text>
+  <text class="fig-muted" x="16" y="98">both written by the author</text>
+
+  <text class="fig-label" x="10" y="130">with the alias</text>
+  <g class="fig-card"><rect x="10" y="138" width="82" height="52" rx="6"/></g>
+  <text class="fig-ink" x="51" y="156" text-anchor="middle">downstream</text>
+  <text class="fig-muted" x="51" y="170" text-anchor="middle">file says</text>
+  <text class="fig-muted" x="51" y="184" text-anchor="middle">old</text>
+  <path class="fig-arrow" d="M92 164 L104 164" marker-end="url(#ah4602)"/>
+  <g class="fig-card"><rect x="108" y="138" width="88" height="52" rx="6"/></g>
+  <text class="fig-ink" x="152" y="156" text-anchor="middle">warning:</text>
+  <text class="fig-muted" x="152" y="170" text-anchor="middle">use</text>
+  <text class="fig-muted" x="152" y="184" text-anchor="middle">new</text>
+  <path class="fig-arrow" d="M196 164 L208 164" marker-end="url(#ah4602)"/>
+  <g class="fig-card closed"><rect x="212" y="138" width="78" height="52" rx="6"/></g>
+  <text class="fig-closed" x="251" y="168" text-anchor="middle">✓ accepted</text>
+
+  <text class="fig-label" x="10" y="220">without the alias</text>
+  <g class="fig-card"><rect x="10" y="228" width="82" height="52" rx="6"/></g>
+  <text class="fig-ink" x="51" y="246" text-anchor="middle">downstream</text>
+  <text class="fig-muted" x="51" y="260" text-anchor="middle">file says</text>
+  <text class="fig-muted" x="51" y="274" text-anchor="middle">old</text>
+  <path class="fig-arrow dead" d="M92 254 L104 254" marker-end="url(#ah4602)"/>
+  <g class="fig-card failed"><rect x="108" y="228" width="88" height="52" rx="6"/></g>
+  <text class="fig-failed" x="152" y="248" text-anchor="middle">✗ unknown</text>
+  <text class="fig-failed" x="152" y="264" text-anchor="middle">identifier</text>
+  <path class="fig-arrow dead" d="M196 254 L208 254" marker-end="url(#ah4602)"/>
+  <g class="fig-card failed"><rect x="212" y="228" width="78" height="52" rx="6"/></g>
+  <text class="fig-failed" x="251" y="250" text-anchor="middle">✗ does not</text>
+  <text class="fig-failed" x="251" y="264" text-anchor="middle">compile</text>
+
+  <line class="fig-line" x1="10" y1="302" x2="290" y2="302"/>
+  <text class="fig-goal" x="150" y="324" text-anchor="middle">the old name's life</text>
+  <line class="fig-line" x1="26" y1="340" x2="26" y2="456"/>
+  <circle class="fig-dot" cx="26" cy="344" r="4"/>
+  <text class="fig-ink" x="40" y="348">the rename keeps the old name</text>
+  <text class="fig-muted" x="40" y="362">as a deprecated alias, dated</text>
+  <circle class="fig-dot" cx="26" cy="384" r="4"/>
+  <text class="fig-ink" x="40" y="388">downstream files move to new,</text>
+  <text class="fig-muted" x="40" y="402">one warning at a time</text>
+  <circle class="fig-dot" cx="26" cy="424" r="4"/>
+  <text class="fig-ink" x="40" y="428">a later clean-up deletes the alias</text>
+  <g class="fig-card failed"><rect x="10" y="452" width="280" height="40" rx="6"/></g>
+  <text class="fig-failed" x="150" y="468" text-anchor="middle">✗ a file still on the old name:</text>
+  <text class="fig-failed" x="150" y="483" text-anchor="middle">unknown identifier</text>
+</svg>

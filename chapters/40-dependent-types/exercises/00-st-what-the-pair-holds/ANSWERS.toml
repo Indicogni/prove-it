@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. After `obtain ⟨k, hk⟩ := d` (anchor o1), one hypothesis is gone from the context. Write its name.
+[gone_o1]
+answer = ""
+
+# 2. Write the name of the hypothesis that says the divisor is positive.
+[proof_name_o1]
+answer = ""
+
+# 3. Write the type of that hypothesis, exactly as Lean prints it.
+[proof_type_o1]
+answer = ""
+
+# 4. Before o1 the goal ended with `d.val`. Write what stands in that place after o1, exactly as
+# Lean prints it.
+[divisor_in_goal_o1]
+answer = ""

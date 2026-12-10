@@ -1,0 +1,6 @@
+45-proofs-in-an-ai-world/demos/WeakenedCaller  WeakenedCaller.lean
+elaborated: 1 error (line 28: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `above_append ?t ?xs)
+chapters/45-proofs-in-an-ai-world/demos/WeakenedCaller.lean:28:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `above_append ?t ?xs
+  ?ys` is a proof of
+  above ?t (?xs ++ ?ys) ≤ above ?t ?xs + above ?t ?ys
+as expected: error rewrite-invalid-argument

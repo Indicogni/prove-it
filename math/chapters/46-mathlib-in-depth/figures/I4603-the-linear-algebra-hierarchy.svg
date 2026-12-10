@@ -1,0 +1,50 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 498" role="img">
+  <title>Linear algebra in Mathlib has three layers: the scalars, where every field is a division ring, every division ring a ring and every ring a semiring; the vectors, an additive group with a module structure over the scalars; and the maps and subspaces built on them</title>
+  <desc>Three stacked panels. Panel one, the scalars K: four nested dashed fences, outermost Semiring, inside it Ring, inside it DivisionRing, innermost Field, with examples: ℚ, ℝ and ZMod p for a prime p are fields. A note: a lemma that asks for an outer class covers everything inside it. Panel two, the vectors V: two cards side by side, AddCommGroup V (add, subtract, zero) and Module K V (scale by K), joined by a plus sign; a vector space is a module over a field. Panel three, built on the vectors: a card for linear maps, V →ₗ[K] W, a function with two proof fields, and two cards for subspaces, Submodule K V, in the source, and Submodule K W, in the target. From the linear-map card, an arrow labelled ker leads to Submodule K V and an arrow labelled range leads to Submodule K W. A note under them: a subspace is closed under adding and scaling, and the subspaces of a space are ordered by inclusion, from ⊥, holding only 0, up to ⊤, the whole space.</desc>
+  <defs>
+    <marker id="i4603ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">three layers of linear algebra</text>
+  <text class="fig-label" x="10" y="38">the scalars K</text>
+  <rect class="fig-fence" x="10" y="46" width="280" height="140" rx="10"/>
+  <text class="fig-ink" x="20" y="62">Semiring: add, multiply</text>
+  <rect class="fig-fence" x="24" y="70" width="252" height="108" rx="9"/>
+  <text class="fig-ink" x="34" y="86">Ring: also subtract</text>
+  <rect class="fig-fence" x="38" y="94" width="224" height="76" rx="8"/>
+  <text class="fig-ink" x="48" y="110">DivisionRing: also divide</text>
+  <g class="fig-card"><rect x="52" y="118" width="196" height="44" rx="6"/></g>
+  <text class="fig-ink" x="62" y="135">Field: × commutes too</text>
+  <text class="fig-muted" x="62" y="152">ℚ, ℝ, ZMod p for a prime p</text>
+  <text class="fig-muted" x="150" y="202" text-anchor="middle">a lemma that asks for an outer class</text>
+  <text class="fig-muted" x="150" y="215" text-anchor="middle">covers everything inside it</text>
+
+  <text class="fig-label" x="10" y="240">the vectors V</text>
+  <g class="fig-card"><rect x="10" y="248" width="124" height="44" rx="6"/></g>
+  <text class="fig-ink" x="72" y="266" text-anchor="middle">AddCommGroup V</text>
+  <text class="fig-muted" x="72" y="282" text-anchor="middle">add, subtract, 0</text>
+  <text class="fig-goal" x="150" y="275" text-anchor="middle">+</text>
+  <g class="fig-card"><rect x="166" y="248" width="124" height="44" rx="6"/></g>
+  <text class="fig-ink" x="228" y="266" text-anchor="middle">Module K V</text>
+  <text class="fig-muted" x="228" y="282" text-anchor="middle">scale by K</text>
+  <text class="fig-muted" x="150" y="308" text-anchor="middle">over a field: a vector space</text>
+
+  <text class="fig-label" x="10" y="334">built on the vectors</text>
+  <g class="fig-card"><rect x="10" y="352" width="114" height="60" rx="6"/></g>
+  <text class="fig-ink" x="67" y="370" text-anchor="middle">V →ₗ[K] W</text>
+  <text class="fig-muted" x="67" y="386" text-anchor="middle">a function and</text>
+  <text class="fig-muted" x="67" y="400" text-anchor="middle">two proofs</text>
+  <path class="fig-arrow" d="M124 362 L162 362" marker-end="url(#i4603ah)"/>
+  <text class="fig-tag" x="143" y="356" text-anchor="middle">ker</text>
+  <path class="fig-arrow" d="M124 402 L162 418" marker-end="url(#i4603ah)"/>
+  <text class="fig-tag" x="143" y="432" text-anchor="middle">range</text>
+  <g class="fig-card"><rect x="166" y="342" width="124" height="40" rx="6"/></g>
+  <text class="fig-ink" x="228" y="358" text-anchor="middle">Submodule K V</text>
+  <text class="fig-muted" x="228" y="374" text-anchor="middle">in the source</text>
+  <g class="fig-card"><rect x="166" y="400" width="124" height="40" rx="6"/></g>
+  <text class="fig-ink" x="228" y="416" text-anchor="middle">Submodule K W</text>
+  <text class="fig-muted" x="228" y="432" text-anchor="middle">in the target</text>
+  <text class="fig-muted" x="150" y="460" text-anchor="middle">a subspace: closed under +, •; ordered</text>
+  <text class="fig-muted" x="150" y="474" text-anchor="middle">by inclusion, from ⊥ (only 0) up to</text>
+  <text class="fig-muted" x="150" y="488" text-anchor="middle">⊤ (the whole space)</text>
+</svg>

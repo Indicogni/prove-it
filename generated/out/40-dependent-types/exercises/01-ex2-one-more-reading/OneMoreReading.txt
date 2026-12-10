@@ -1,0 +1,9 @@
+40-01-ex2  OneMoreReading.lean  (theorem kills_empty, theorem kills_three, theorem toList_snoc, theorem kills_pushFront, def Vec.snoc, statement AppendsAtEnd)
+elaborated: no errors
+chapters/40-dependent-types/exercises/01-ex2-one-more-reading/OneMoreReading.lean:24:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/01-ex2-one-more-reading/OneMoreReading.lean:29:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/01-ex2-one-more-reading/OneMoreReading.lean:35:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/01-ex2-one-more-reading/OneMoreReading.lean:47:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/01-ex2-one-more-reading/OneMoreReading.lean:52:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/01-ex2-one-more-reading/OneMoreReading.lean:58:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry Vec.snoc AppendsAtEnd kills_empty kills_three toList_snoc kills_pushFront); fill the GAP regions next

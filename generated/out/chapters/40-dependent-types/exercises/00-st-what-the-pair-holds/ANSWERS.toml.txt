@@ -1,0 +1,2 @@
+40-00-st  ANSWERS.toml  (gone_o1, proof_name_o1, proof_type_o1, divisor_in_goal_o1)
+starter state: no answer yet; write one for gone_o1, proof_name_o1, proof_type_o1, divisor_in_goal_o1

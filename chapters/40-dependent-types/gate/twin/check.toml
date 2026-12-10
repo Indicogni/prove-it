@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Gate 40 twin, stage IV: the file supplies `Vec` (the
+# chapter's definition), `get`, `map`, `replicate`, `get_replicate`, an old transposer and the types
+# of the four definitions; the learner writes `zip`, `unzip`, `zipWith`, `transpose` and the
+# statement `GetTranspose` (`learner_statements`, no mutation: not decidable). `unzip_zip` and
+# `get_zip` are locked as supplied; the kill refutes an always-true `GetTranspose` with the old
+# transposer, `get_transpose` an always-false one. The protected hidden fragment pins the four
+# definitions on small vectors through a list view and applies `GetTranspose` at every grid and
+# slot. Policy: lesson 40-05 on both Mastery paths. Design record and attacks: AUDIT-LOG/40.md.
+expect             = "sorry Vec.zip Vec.unzip Vec.zipWith Vec.transpose GetTranspose unzip_zip get_zip get_transpose kills_spreadFirst"
+goal               = "pass"
+locked             = ["unzip_zip", "get_zip", "get_transpose", "kills_spreadFirst"]
+learner_defs       = ["Vec.zip", "Vec.unzip", "Vec.zipWith", "Vec.transpose"]
+learner_statements = ["GetTranspose"]
+kills              = ["get_transpose", "kills_spreadFirst"]
+vocabulary         = ["Vec", "Vec.get", "Vec.map", "Vec.replicate", "Vec.zip", "Vec.unzip", "Vec.zipWith", "Vec.transpose", "Prod", "Fin", "Nat", "match", "constructors", "Eq.refl", "Eq.ndrec", "HEq", "HEq.refl", "False.elim"]
+hidden             = "Hidden.lean"
+witness            = ["unzip_zip_witness", "get_zip_witness", "get_transpose_witness"]
+witness_applies    = { unzip_zip_witness = "unzip_zip", get_zip_witness = "get_zip" }
+hypotheses         = "all-used"
+axioms             = "standard"
+banned             = "gate"
+tactics_deny       = ["grind", "try?"]

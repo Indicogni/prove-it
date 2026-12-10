@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Gate 43 (stage IV, `meta = "same-file"`): the learner writes
+# a notation (s1), a tactic macro (s2) and an extensible tactic with `syntax` and `macro_rules`
+# (s3), then proves six locked theorems written with `InRange` (never with the notation: learner
+# lines may not use learner-declared term syntax until open-43-engine-requests §1 lands). The
+# hidden fragment (solutions/…/gate/Hidden.lean) states its checks with the notation and proves
+# them with the learner's tactics; check 16 compares each hidden statement with the reference
+# compile, so a wrong level fails there. Design record, mutants and walks: AUDIT-LOG/43.md (gate
+# builder entry). Policy: lesson 43-05 on both Mastery paths.
+expect          = "sorry five_in self_in shift_in ten_out lo_le_of_in not_in_next"
+goal            = "pass"
+locked          = ["five_in", "self_in", "shift_in", "ten_out", "lo_le_of_in", "not_in_next"]
+meta            = "same-file"
+banned          = "gate"
+hidden          = "Hidden.lean"
+witness         = ["shift_in_witness", "lo_le_of_in_witness", "not_in_next_witness"]
+witness_applies = { shift_in_witness = "shift_in", lo_le_of_in_witness = "lo_le_of_in", not_in_next_witness = "not_in_next" }
+hypotheses      = "all-used"
+axioms          = "standard"

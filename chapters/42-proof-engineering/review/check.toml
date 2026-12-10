@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text); the flaw and its fix are in the protected mirror
+# (solutions/chapters/42-proof-engineering/review/REVIEW-ANSWER.md). Review 42 (AUTHORING §7.11):
+# one flaw, in the pull request's one changed line. The GAP region starts at that lemma's header
+# and is marked `-- @shipped`, so in starter state its header is judged against itself; the
+# client theorems sit outside the GAPs and are locked. As shipped, the first client fails with
+# the flaw's own message. Policy: lesson 42-05.
+expect          = "unsolved"
+goal            = "pass"
+locked          = ["Quota.charge_def", "remaining_after_two_charges", "reset_then_charge_add", "limit_after_two_charges"]
+hidden          = "Hidden.lean"
+witness         = ["reset_then_charge_add_witness"]
+witness_applies = { reset_then_charge_add_witness = "reset_then_charge_add" }
+hypotheses      = "all-used"
+axioms          = "standard"

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 41-01-st · model answer
+
+The message says that the argument `natBox` has the type `Box` "of sort `Type 1`": `Box` stores a type in a field, so it lives one floor up, in `Type 1`. The expected type is `?m.1` "of sort `Type`": `?m.1` is the implicit type `α` of `twiceT`, which Lean was still working out, and the binder `{α : Type}` lets it be only a value of `Type`. The argument's type lives one floor too high. Writing `Sort u` in place of `Type` makes `twiceT` the lesson's `twice`, polymorphic over every floor: then `α := Box` at `u = 2` is allowed, and proofs at `u = 0` too. `Type 1` would accept `natBox` but refuse numbers, because the universes are not cumulative, and `Type u` accepts every floor except `Prop`, so proofs would still be refused.

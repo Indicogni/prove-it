@@ -6,4 +6,5 @@ goal    = "pass"
 meta    = "module"
 banned  = "gate"
 imports = ["Init", "Lean"]
+initialize_in = ["Audit/Attr.lean"]
 witness = "none reason=the fixtures run the command on declarations with known verdicts"

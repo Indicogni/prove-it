@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-06 `names_used` counts a name that the final proof never uses
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine). Not blocking. Recorded 2026-12-01 by the chapter 06 fixer (round 1).
+Status: engine side triaged 2026-12-08, engine requests resolved 2026-12-08 (Mastery pre-flight) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine). Not blocking. Recorded 2026-12-01 by the chapter 06 fixer (round 1).
 
 ## Evidence
 
@@ -20,3 +20,7 @@ Count `names_used` on the elaborated final term of the theorem (after `have` bod
 Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
 
 - **Request:** **Deferred, with an estimate.** Counting `names_used` on the elaborated term (dead `have`s dropped, as check 13 does) means a clean-process check and a request field: about 30 lines. `names_used` is a skill check (honour-system level, §8.6); planned before chapter 20.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- **Resolved 2026-12-08** (the deferred item): `names_used` is counted on the elaborated proof after dead `have`/`let` bindings are removed (`Grade.liveUses`, `GradeReport.uses`, `Grade.skillProblems`; selftest rows 291, 292). See open-23-names-used-dot-notation.

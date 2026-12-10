@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 43-03-ex2 (core, code). The learner declares a tactic for facts about `clamp` in a command gap
+# and proves three theorems with it, one of which has `clamp` in a hypothesis only; the hidden
+# suite applies the tactic to facts about `clamp` the file does not state.
+expect          = "sorry clamp_le_hi lo_le_clamp mem_of_clamp_eq clamp_le_hi_witness lo_le_clamp_witness mem_of_clamp_eq_witness"
+goal            = "pass"
+locked          = ["clamp_le_hi", "lo_le_clamp", "mem_of_clamp_eq"]
+witness         = ["clamp_le_hi_witness", "lo_le_clamp_witness", "mem_of_clamp_eq_witness"]
+witness_applies = { clamp_le_hi_witness = "clamp_le_hi", lo_le_clamp_witness = "lo_le_clamp", mem_of_clamp_eq_witness = "mem_of_clamp_eq" }
+hypotheses      = "all-used"
+meta            = "same-file"
+hidden          = "Hidden.lean"

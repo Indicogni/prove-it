@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 42-04-st (read the proof state). The teammate's client file is demos/RenameOnV2.lean (version 2,
+# anchors r1 to r4, warnings pinned) and demos/RenameOnV3.lean (version 3, anchors m1 to m4,
+# unguarded). Answers in solutions/…/ANSWERS.toml. The proof must use the lemma the version 2
+# warning names.
+expect     = "sorry remaining_reset_charges"
+goal       = "pass"
+locked     = ["Quota.remaining_reset_charges"]
+witness    = "none reason=no hypotheses: the statement holds for every quota and amounts"
+hypotheses = "all-used"
+names_used = { remaining_reset_charges = ["Quota.charge_add"] }

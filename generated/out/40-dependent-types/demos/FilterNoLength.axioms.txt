@@ -1,0 +1,8 @@
+inductive FilterNoLength.Vec: axioms: none (within this file's allow-list)
+constructor FilterNoLength.Vec.cons: axioms: none (within this file's allow-list)
+def FilterNoLength.Vec.ctorElimType: axioms: none (within this file's allow-list)
+def FilterNoLength.Vec.filter: axioms: sorryAx (uses sorry)
+constructor FilterNoLength.Vec.nil: axioms: none (within this file's allow-list)
+recursor FilterNoLength.Vec.rec: axioms: none (within this file's allow-list)
+theorem FilterNoLength.Vec.brecOn.eq: axioms: none (within this file's allow-list)
+def FilterNoLength.Vec.brecOn.go: axioms: none (within this file's allow-list)

@@ -1,0 +1,4 @@
+43-01-st  HiddenArrow.lean  (theorem pred_ne_self)
+elaborated: no errors
+chapters/43-macros/exercises/01-st-the-arrow-you-cannot-see/HiddenArrow.lean:14:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry pred_ne_self); fill the GAP regions next

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 44-02-ex2m (core, math lens). The learner writes the term elaborator `dvd_mul%` in a command gap:
+# both arguments are checked to be natural numbers with isDefEq, then mkAppM builds
+# `Nat.dvd_mul_right a b`. The theorems that use it are course text (open-44-requests §2b
+# fallback), so the starter stops where `dvd_mul%` is first used.
+expect     = "error unknown-identifier"
+goal       = "pass"
+locked     = ["dvd_self_mul", "three_dvd"]
+witness    = "none reason=the hidden suite applies the learner's elaborator to unseen goals"
+hypotheses = "all-used"
+meta       = "same-file"
+imports    = ["Init", "Lean"]
+banned     = "default"
+axioms     = "standard"
+hidden     = "Hidden.lean"
+constructs_deny = ["cmd-macro", "quot-term"]
+constructs_deny_reason = "write the elaborator with elab and build the term with the functions of lesson 44-02; a macro that writes the term skips the checks this exercise practises"

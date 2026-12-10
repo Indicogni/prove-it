@@ -1,0 +1,13 @@
+ai-check chapters/45-proofs-in-an-ai-world/gate/twin/audit/t1/Thermostat.lean against chapters/45-proofs-in-an-ai-world/gate/twin/asked/t1/CONTRACT.lean
+untrusted file: elaborated as a copy in a scratch folder, with code that does IO refused; nothing is edited
+the contract's namespace `ThermostatContract` is `Thermostat` in the file
+contract: 3 theorems to prove, 0 definitions to write
+elaborated: no errors
+  axioms of Thermostat.run_heats: propext, Quot.sound, Thermostat.run_goal
+  axioms of Thermostat.run_witness: none
+  axioms of Thermostat.step_goal: propext
+  syntax-lints: banned construct: `axiom`; an `axiom` is assumed, never proved (line 20)
+  axioms: the proof depends on axiom `Thermostat.run_goal`, which is not allowed here (allowed: propext, Quot.sound, Classical.choice); prove the fact instead of assuming it (line 26, Thermostat.run_heats)
+  passed: imports, kernel-replay, statement-lock, definition-bodies, hypotheses-used
+ai-check: 2 problems; the file does not meet the contract
+

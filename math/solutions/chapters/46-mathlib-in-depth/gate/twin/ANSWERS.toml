@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 46-gate-twin, part B: every name Mathlib's naming convention allows for each
+# statement (https://mathlib.org/contribute/naming.html, read 2026-12-08: `=` is often omitted, a
+# prefix of the description may be enough, `iff` may be omitted with the right-hand side of the
+# `↔`; as in the gate key, a prefix of the description is accepted, so `triangle_le` passes
+# beside `triangle_le_mul_self`), checked against names of the same shape on the pin: `pow_add` (`a ^ (m + n) = a ^ m * a ^ n`),
+# `Nat.le_mul_self` (`n ≤ n * n`), `Nat.choose_eq_zero_iff` (`n.choose k = 0 ↔ n < k`).
+
+[name_add]
+answer = ["triangle_add", "`triangle_add`"]
+lesson = "46-02"
+hint   = "the name describes the left-hand side; an `=` is usually left out, and so is a right-hand side the reader can work out"
+
+[name_le]
+answer = ["triangle_le_mul_self", "triangle_le", "`triangle_le_mul_self`", "`triangle_le`"]
+lesson = "46-02"
+hint   = "Mathlib has a word for `n * n`; `#check Nat.le_mul_self` shows a lemma whose statement ends the same way"
+
+[name_eq_zero]
+answer = ["triangle_eq_zero_iff", "triangle_eq_zero", "`triangle_eq_zero_iff`", "`triangle_eq_zero`"]
+lesson = "46-02"
+hint   = "read it left to right: the head symbol, then `= 0`, then the `↔`; Mathlib writes `= 0` as two words"

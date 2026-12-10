@@ -1,0 +1,4 @@
+41-under-the-hood/demos/ChoiceNoCode  ChoiceNoCode.lean
+elaborated: 1 error (line 10: `Classical.choice` not supported by code generator; consider marking definition as `noncomputable`)
+chapters/41-under-the-hood/demos/ChoiceNoCode.lean:10:4: error: `Classical.choice` not supported by code generator; consider marking definition as `noncomputable`
+as expected: error needs-noncomputable

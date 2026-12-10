@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 45-04-st. Source: `./prove deps` on the three stage files of lesson 45-04,
+# the same data as generated/deps/45-proofs-in-an-ai-world-TopScore.json. Stage 1 (TopScorePlan):
+# best defined, every theorem sorry, each using best only. Stage 2 (TopScoreHalf): le_best, best_le
+# proved; best_mem sorry; best_is_max blocked, using best, best_mem and le_best. Stage 3 (TopScore):
+# best defined, the four theorems proved. Fixer round 2 moved the questions off what lesson 45-04
+# narrates (the blocked node at stage 2, the unused lemma, the edges to best). Plausible wrong
+# answers: proved_at_stage3 = 5 (the definition counted as proved); plan_main_status = blocked (a
+# node with its own sorry read as blocked); blocked_if_best_le_open = best_is_max (the main theorem
+# read as using every lemma of the skeleton; it uses best_mem and le_best only).
+
+[proved_at_stage3]
+answer = ["4"]
+lesson = "45-04"
+hint = "run ./prove deps on TopScore.lean and count the lines that say `proved`; a definition says `defined`"
+
+[plan_main_status]
+answer = ["sorry", "`sorry`"]
+lesson = "45-04"
+hint = "a node with `sorry` written in its own proof has the status `sorry`, whatever it uses; `blocked` is for a node with no `sorry` of its own"
+
+[blocked_if_best_le_open]
+answer = ["none", "`none`"]
+lesson = "45-04"
+hint = "read the `uses` list of every theorem at stage 2: a `sorry` reaches only the nodes that use it, directly or through others"

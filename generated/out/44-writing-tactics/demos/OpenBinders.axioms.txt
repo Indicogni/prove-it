@@ -1,0 +1,1 @@
+def OpenBinders.tacticOpen_one: axioms: none (within this file's allow-list)

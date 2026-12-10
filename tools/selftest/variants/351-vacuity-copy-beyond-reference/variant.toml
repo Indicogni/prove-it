@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`dev vacuity`: a vocabulary that admits `Nat.min`, which the implementation uses and the reference statement does not, lets the inlined copy through: NOT CAUGHT, never not applicable (owner ruling 0000, addendum 2026-12-09)"
+item    = "05-04-ex1"
+file    = "Cap.lean"
+role    = "reference"
+command = "dev vacuity"
+exit    = 1
+message = 'inlines a copy of the implementation: NOT CAUGHT \(check 11 must fail\)'
+absent  = 'inlines a copy of the implementation: not applicable'
+owner   = "CLI"

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-35 A type-based deny for the ε–N items
 
-Status: open (engine owner). Not blocking the build; it limits what a pass of the ε–N items certifies. Recorded 2026-12-02 by the chapter 35 fixer (round 2).
+Status: engine side triaged 2026-12-08, engine requests resolved 2026-12-08 (Mastery pre-flight) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner). Not blocking the build; it limits what a pass of the ε–N items certifies. Recorded 2026-12-02 by the chapter 35 fixer (round 2).
 
 ## Evidence
 
@@ -16,3 +16,8 @@ Every ε–N item (35-01-ex1, 35-01-ex2, 35-02-ex2, 35-03-ex1, 35-03-ex2, 35-03-
 A deny by statement: `constructs_deny_types = ["Filter.Tendsto", "Filter.Eventually", "nhds"]` refuses any constant used by the learner's proofs (helpers included) whose type mentions one of these constants, except the item's own supplied declarations. Then the per-item name lists can shrink to the few non-`Tendsto` lemmas that skip the skill (for example `exists_nat_one_div_lt`).
 
 Restore step, once it lands: add the key to the seven items, keep the name lists until the attacks above fail through the new key, then trim them; rerun `--reference` and the two attacks; append "Chapter applied" here and a line to AUDIT-LOG/35.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- **Resolved 2026-12-08**: key `constructs_deny_types = ["Filter.Tendsto", "Filter.Eventually", "nhds"]` (AUTHORING §7.8 list for the owner). The clean process reads every constant the learner's own declarations use (helpers included, after dead bindings are removed, tactic-found constants included) and reports those whose type mentions a listed constant; the item's supplied declarations are not counted. Message: "`X` is not allowed in this exercise: its statement is about `Filter.Tendsto`, which this exercise asks you to work with by hand (used by `thm`)". Checked: 35-01-ex1's reference passes with the key added on a scratch copy; selftest row 293.
+- Restore step (chapter 35): add the key to the seven ε–N items, keep the name lists until the recorded attacks fail through the key, then trim them.

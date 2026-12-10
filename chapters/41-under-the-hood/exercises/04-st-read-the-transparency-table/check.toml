@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 41-04-st: six answers in ANSWERS.toml (five tactic and definition pairs, and the goal after the
+# teammate's `unfold` line at anchor u1), graded against the protected copy, and one proof to
+# finish. The witness applies the theorem at a real input.
+expect          = "sorry tripleI_six tripleI_six_witness"
+goal            = "pass"
+locked          = ["tripleI_six", "tripleI_six_witness"]
+witness         = ["tripleI_six_witness"]
+witness_applies = { tripleI_six_witness = "tripleI_six" }
+hypotheses      = "all-used"

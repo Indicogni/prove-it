@@ -274,6 +274,38 @@ theorem bvSpurious (f : BitVec 8 → BitVec 8) (x : BitVec 8) : f x = x := by bv
 -- @kind bv-unsupported | None of the hypotheses are in the supported BitVec fragment
 theorem bvUnsupported (n : Nat) (h : n > 0) : n ≥ 1 := by bv_decide
 
+inductive Vec (α : Type) : Nat → Type where
+  | nil : Vec α 0
+  | cons {n : Nat} : α → Vec α n → Vec α (n + 1)
+
+-- @kind dependent-elimination | Dependent elimination failed
+example {n m : Nat} (xs : Vec Nat (n + m)) : True := by
+  cases xs
+  all_goals trivial
+
+-- @kind induction-index-not-variable | Invalid target: Index in target's type is not a variable
+example {n : Nat} (xs : Vec Nat (n + 1)) : True := by
+  induction xs
+  all_goals trivial
+
+inductive Twig where
+  | leaf
+  | node : Twig → Twig → Twig
+
+-- @kind recursor-no-code | code generator does not support recursor
+def twigSize (t : Twig) : Nat := Twig.rec 1 (fun _ _ a b => a + b + 1) t
+
+-- @kind prop-large-elim
+def whichSide (p q : Prop) (h : p ∨ q) : Bool :=
+  match h with
+  | Or.inl _ => true
+  | Or.inr _ => false
+
+def two : Nat := 2
+
+-- @kind not-defeq | Not a definitional equality
+theorem notDefeq : two = 3 := rfl
+
 end Kinds
 
 -- @kind unknown-tactic | unknown tactic

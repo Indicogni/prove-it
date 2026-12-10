@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 41-04-ex2m · model answer
+
+`decide` on `Divides 3 123` fails: instance search finds no `Decidable` value for an existential over every natural number. The remainder form is one computation. `divides3_iff` connects them: from `b = 3 * k`, `omega` gets `b % 3 = 0`; from `b % 3 = 0`, the witness `b / 3` works, and `omega` proves `b = 3 * (b / 3)`. Then `rw [divides3_iff]` restates `divides_123` as `123 % 3 = 0`, and the `rfl` that `rw` tries afterwards computes the remainder and closes it; `divides_2025` is the same. `not_divides` becomes `¬124 % 3 = 0`, which `rfl` cannot close, and `decide` evaluates it. The iff is the reusable part: it turns a statement with no decision procedure into one with a procedure. It says nothing about divisors other than 3.

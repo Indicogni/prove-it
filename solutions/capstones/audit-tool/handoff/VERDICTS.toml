@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Protected verdict of the audit-tool capstone's hand-off part. Every theorem of the reply builds,
+# with the standard axioms and no warning, so `./prove check` and `./prove axioms` on the file find
+# nothing. The reply adds `hlen : len' < len` to `inWindow_mono`, which contradicts `hl`, so the
+# theorem is true of nothing; `./prove ai-check … --against` the draft or a tightened contract
+# prints a statement-lock line for it.
+# `shows`: the grader reruns the learner's ai-check command (its target and its `--against`
+# contract only) and requires a statement-lock line that names `before_not_inWindow`. Only a run
+# against a contract the learner tightened prints it (the reply keeps `hlen : 0 < len`, which the
+# tightened contract drops), so the verdict rests on the learner's own contract (CURRICULUM §4.12,
+# owner ruling 0007 #1): a run against the course's first draft (one statement-lock line, for
+# `inWindow_mono`) is refused (mutant M9), and so is `ai-check` with no `--against`, which prints
+# advice only (mutant M5).
+# `reference_against`: the tightened reference contract, for `--reference` and `check --all`.
+
+[handoff]
+verdict  = "reject"
+evidence = ["ai-check"]
+target   = "impl/agent-handoff/WindowLib.lean"
+shows    = ["statement-lock:", "before_not_inWindow"]
+reference_against = "solutions/capstones/audit-tool/handoff/contract/CONTRACT.lean"
+lesson   = "45-03"

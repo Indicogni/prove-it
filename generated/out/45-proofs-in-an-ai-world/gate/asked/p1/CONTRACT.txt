@@ -1,0 +1,8 @@
+45-proofs-in-an-ai-world/gate/asked/p1/CONTRACT  CONTRACT.lean
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/gate/asked/p1/CONTRACT.lean:27:4: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/asked/p1/CONTRACT.lean:30:4: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/asked/p1/CONTRACT.lean:33:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/asked/p1/CONTRACT.lean:36:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/asked/p1/CONTRACT.lean:40:8: warning: declaration uses `sorry`
+as expected: sorry overlaps inter mem_inter overlaps_iff overlaps_witness

@@ -1,0 +1,7 @@
+inductive TwiceEveryFloor.Box: axioms: none (within the allow-list)
+def TwiceEveryFloor.natBox: axioms: none (within the allow-list)
+def TwiceEveryFloor.twice: axioms: none (within the allow-list)
+def TwiceEveryFloor.Box.carrier: axioms: none (within the allow-list)
+constructor TwiceEveryFloor.Box.mk: axioms: none (within the allow-list)
+recursor TwiceEveryFloor.Box.rec: axioms: none (within the allow-list)
+def TwiceEveryFloor.Box.val: axioms: none (within the allow-list)

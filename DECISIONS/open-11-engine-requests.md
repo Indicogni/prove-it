@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-11 Engine and site requests from the chapter 11 lead
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner: §1; site owner: §2; integrator: §3). Not blocking: each item has a workaround in place. Recorded 2026-12-01 by the chapter 11 lead. Site requests resolved 2026-12-01 by the site owner (2; a note under each).
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner: §1; site owner: §2; integrator: §3). Not blocking: each item has a workaround in place. Recorded 2026-12-01 by the chapter 11 lead. Site requests resolved 2026-12-01 by the site owner (2; a note under each).
 
 ## 1. Message kinds for four messages chapter 11 quotes
 
@@ -45,3 +45,7 @@ Chapter 11 takes the block I1100 to I1109 for new concept figures, following cha
 Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
 
 - **§1, fixer:** **Resolved.** Kinds `exact-search-failed`, `max-recursion`, `simp-max-steps` and `max-heartbeats` ("(deterministic) timeout", tag `runtime.maxHeartbeats`; this is the request's `heartbeat-timeout`: one message, one kind) are in `generated/lean-kinds.json`.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

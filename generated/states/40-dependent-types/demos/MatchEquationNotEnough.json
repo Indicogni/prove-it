@@ -1,0 +1,40 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "omega",
+   "range": [20, 38, 20, 43],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  b ≥ 0\n  a ≥ 0\n  a - b ≤ -2\n  a - c ≥ 0\nwhere\n a := ↑k\n b := ↑n\n c := ↑n✝",
+     "severity": "error",
+     "range": [20, 38, 20, 43]}],
+   "label": null,
+   "kind": "omega",
+   "failed": true,
+   "decl": "MatchEquationNotEnough.Vec.get",
+   "closed": [],
+   "before":
+   [{"text":
+     "α : Type\nn : Nat\nxs : Vec α n\ni✝ : Fin n\nn✝ : Nat\na✝ : α\nys : Vec α n✝\nk : Nat\ni : Fin (n✝ + 1)\nh : ↑i✝ = k.succ\n⊢ k < n✝",
+     "target": "k < n✝",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Type", "names": ["α"]},
+      {"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "Vec α n", "names": ["xs"]},
+      {"value": null, "type": "Fin n", "names": ["i✝"]},
+      {"value": null, "type": "Nat", "names": ["n✝"]},
+      {"value": null, "type": "α", "names": ["a✝"]},
+      {"value": null, "type": "Vec α n✝", "names": ["ys"]},
+      {"value": null, "type": "Nat", "names": ["k"]},
+      {"value": null, "type": "Fin (n✝ + 1)", "names": ["i"]},
+      {"value": null, "type": "↑i✝ = k.succ", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "40-dependent-types/demos/MatchEquationNotEnough",
+ "decl": "MatchEquationNotEnough.Vec.get"}

@@ -1,0 +1,49 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" role="img">
+  <title>brecOn fills a table of answers from the leaves up, and each node's answer is read from the rows of its two subtrees, with no recursive call</title>
+  <desc>Top: the tree node (node leaf leaf) leaf, drawn with its root at the top. The root has a left child, a node with two leaves, and a right child, a leaf. The five trees inside it are numbered 1 to 5 in the order brecOn fills them: 1 and 2 are the two lower leaves, 3 is the inner node, 4 is the right leaf, 5 is the root. Bottom: the table, one row per numbered tree, filled from row 1 down to row 5. Rows 1, 2 and 4, leaves, hold the answer 1, from the leaf equation. Row 3 holds row 1's answer plus row 2's answer plus 1, and arrows run from rows 1 and 2 into it. Row 5 holds row 3's answer plus row 4's answer plus 1, and arrows run from rows 3 and 4 into it. A note says: size._f reads the rows; it never calls size.</desc>
+  <defs>
+    <marker id="i4109ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">node (node leaf leaf) leaf</text>
+  <path class="fig-line" d="M150 40 L100 80"/>
+  <path class="fig-line" d="M150 40 L210 80"/>
+  <path class="fig-line" d="M100 88 L70 126"/>
+  <path class="fig-line" d="M100 88 L130 126"/>
+  <circle class="fig-accent" cx="150" cy="36" r="10"/>
+  <text class="fig-label" x="168" y="40">5</text>
+  <circle class="fig-dot" cx="100" cy="84" r="8"/>
+  <text class="fig-label" x="80" y="80" text-anchor="end">3</text>
+  <circle class="fig-dot" cx="210" cy="84" r="5"/>
+  <text class="fig-label" x="222" y="88">4 leaf</text>
+  <circle class="fig-dot" cx="70" cy="130" r="5"/>
+  <text class="fig-label" x="58" y="134" text-anchor="end">1 leaf</text>
+  <circle class="fig-dot" cx="130" cy="130" r="5"/>
+  <text class="fig-label" x="142" y="134">2 leaf</text>
+
+  <text class="fig-muted" x="150" y="170" text-anchor="middle">the table, filled from row 1 down</text>
+  <g class="fig-card"><rect x="16" y="182" width="268" height="30" rx="6"/></g>
+  <text class="fig-ink" x="26" y="201">1 · leaf</text>
+  <text class="fig-goal" x="274" y="201" text-anchor="end">1</text>
+  <g class="fig-card"><rect x="16" y="220" width="268" height="30" rx="6"/></g>
+  <text class="fig-ink" x="26" y="239">2 · leaf</text>
+  <text class="fig-goal" x="274" y="239" text-anchor="end">1</text>
+  <g class="fig-card"><rect x="16" y="258" width="268" height="30" rx="6"/></g>
+  <text class="fig-ink" x="26" y="277">3 · node</text>
+  <text class="fig-goal" x="274" y="277" text-anchor="end">row 1 + row 2 + 1</text>
+  <g class="fig-card"><rect x="16" y="296" width="268" height="30" rx="6"/></g>
+  <text class="fig-ink" x="26" y="315">4 · leaf</text>
+  <text class="fig-goal" x="274" y="315" text-anchor="end">1</text>
+  <g class="fig-card"><rect x="16" y="334" width="268" height="30" rx="6"/></g>
+  <text class="fig-ink" x="26" y="353">5 · root</text>
+  <text class="fig-goal" x="274" y="353" text-anchor="end">row 3 + row 4 + 1</text>
+
+  <path class="fig-line-accent" d="M10 197 C2 220 2 255 14 272" marker-end="url(#i4109ah)"/>
+  <path class="fig-line-accent" d="M290 235 C298 250 298 262 287 272" marker-end="url(#i4109ah)"/>
+  <path class="fig-line-accent" d="M10 273 C2 300 2 330 14 348" marker-end="url(#i4109ah)"/>
+  <path class="fig-line-accent" d="M290 311 C298 326 298 338 287 348" marker-end="url(#i4109ah)"/>
+
+  <text class="fig-ink" x="150" y="396" text-anchor="middle">each answer is read from rows already filled:</text>
+  <text class="fig-ink" x="150" y="412" text-anchor="middle">size._f reads the table,</text>
+  <text class="fig-ink" x="150" y="428" text-anchor="middle">it never calls size</text>
+</svg>

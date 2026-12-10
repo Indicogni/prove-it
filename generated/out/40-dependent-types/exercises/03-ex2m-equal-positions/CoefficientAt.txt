@@ -1,0 +1,12 @@
+40-03-ex2m  CoefficientAt.lean  (theorem coeff_example, theorem coeff_zero, theorem coeff_succ, theorem kills_constTerm, theorem coeff_congr, theorem dvd_coeff_of_eq, theorem coeff_zero_le_sum, def Vec.coeff, statement ShiftsUp)
+elaborated: no errors
+chapters/40-dependent-types/exercises/03-ex2m-equal-positions/CoefficientAt.lean:31:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/03-ex2m-equal-positions/CoefficientAt.lean:39:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/03-ex2m-equal-positions/CoefficientAt.lean:46:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/03-ex2m-equal-positions/CoefficientAt.lean:55:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/03-ex2m-equal-positions/CoefficientAt.lean:60:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/03-ex2m-equal-positions/CoefficientAt.lean:66:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/03-ex2m-equal-positions/CoefficientAt.lean:72:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/03-ex2m-equal-positions/CoefficientAt.lean:79:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/03-ex2m-equal-positions/CoefficientAt.lean:87:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry Vec.coeff coeff_example coeff_zero ShiftsUp coeff_succ kills_constTerm coeff_congr dvd_coeff_of_eq coeff_zero_le_sum dvd_coeff_of_eq_witness coeff_zero_le_sum_witness); fill the GAP regions next

@@ -1,0 +1,1 @@
+theorem GcdSimproc.gcd_12_18: axioms: propext (within this file's allow-list)

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-24-03 Mutation probes on `takeExact`, and two notes for the chapter lead
 
-Status: open. Not blocking: 24-03-ex2 ships the workaround in §1 and §2. Recorded 2026-12-01 by the 24-03 lesson builder.
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open. Not blocking: 24-03-ex2 ships the workaround in §1 and §2. Recorded 2026-12-01 by the 24-03 lesson builder.
 
 ## 1. Engine: a polymorphic implementation is never counted as killed
 
@@ -50,3 +50,7 @@ The chapter conventions place the reading of `r ∈ o` for an `Option` ("`o` is 
 ## Integrator, branch fixes (2026-12-02)
 
 §4: CURRICULUM's 24-03 bullet and the Assumed knowledge line reworded as proposed (and 12-06's table now says LEB128 is in 24-04's trunk).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1 (a polymorphic implementation compared up to its implicit arguments) and §2 (a match arm whose right side starts on the next line): **deferred, later** (mutation probes, `Prove.Mutation`). Reason: 24-03-ex2 ships its workaround, and no Mastery chapter grades by mutation (40 to 46 use locked statements, kills, hidden suites and audits); with the consolidation pass.

@@ -1,0 +1,23 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 268" role="img">
+  <title>Matching only the number inside the slot splits that number and nothing else: the slot keeps its old type and gains no link to the new number</title>
+  <desc>Frame 4 of 5. At the top, a box: the number inside i, matched on its own, as an expression. Two arrows lead to two small boxes, 0 and k plus 1, a fresh number k. Below them, a dashed box with a cross: the slot i is still a number below n, unchanged, and nothing says that its number is k plus 1. So no fact says that k is below the length of the rest, and a proof that needs it fails. The last line says: an expression is matched alone.</desc>
+  <defs>
+    <marker id="i32d" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="14" y="20">4 · MATCH ONLY THE NUMBER</text>
+  <g class="fig-card"><rect x="40" y="32" width="220" height="30" rx="4"/></g>
+  <text class="fig-goal" x="150" y="51" text-anchor="middle">the number inside i, alone</text>
+  <path class="fig-arrow" d="M120 62 L90 90" marker-end="url(#i32d)"/>
+  <path class="fig-arrow" d="M180 62 L210 90" marker-end="url(#i32d)"/>
+  <g class="fig-card"><rect x="40" y="94" width="100" height="30" rx="4"/></g>
+  <text class="fig-goal" x="90" y="113" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="160" y="94" width="100" height="30" rx="4"/></g>
+  <text class="fig-goal" x="210" y="113" text-anchor="middle">k + 1, k new</text>
+  <g class="fig-card failed"><rect x="10" y="140" width="280" height="96" rx="4"/></g>
+  <text class="fig-ink" x="150" y="160" text-anchor="middle">slot i: still below n, unchanged</text>
+  <text class="fig-failed" x="150" y="182" text-anchor="middle">✗ no fact: its number is k + 1</text>
+  <text class="fig-ink" x="150" y="204" text-anchor="middle">so no fact: k is below</text>
+  <text class="fig-ink" x="150" y="222" text-anchor="middle">the length of the rest</text>
+  <text class="fig-ink" x="150" y="258" text-anchor="middle">an expression is matched alone</text>
+</svg>

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 40-00 warm-up (fade stage IV, blank proofs): the statements about the supplied `residue` are
+# locked and each whole proof is one GAP. The witness applies the one theorem with a hypothesis.
+# `tactics_deny` keeps a decision procedure from standing in for the move this item practises:
+# reaching the proof that a divisor carries.
+expect          = "sorry residue_val residue_lt residue_23_mod_7 one_le residue_val_congr residue_val_congr_witness"
+goal            = "pass"
+locked          = ["residue_val", "residue_lt", "residue_23_mod_7", "one_le", "residue_val_congr"]
+witness         = ["residue_val_congr_witness"]
+witness_applies = { residue_val_congr_witness = "residue_val_congr" }
+tactics_deny    = ["omega", "grind", "simp_all", "try?"]
+hypotheses      = "all-used"
+

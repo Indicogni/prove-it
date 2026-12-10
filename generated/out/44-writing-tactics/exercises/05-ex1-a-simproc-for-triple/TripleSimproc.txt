@@ -1,0 +1,7 @@
+44-05-ex1  TripleSimproc.lean  (theorem triple_7, theorem triple_sum)
+elaborated: 1 error (line 16: cannot evaluate code because 'TripleSimproc.reduceTriple._redArg' uses 'sorry' and/or contains errors)
+chapters/44-writing-tactics/exercises/05-ex1-a-simproc-for-triple/TripleSimproc.lean:17:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/exercises/05-ex1-a-simproc-for-triple/TripleSimproc.lean:16:0: error: cannot evaluate code because 'TripleSimproc.reduceTriple._redArg' uses 'sorry' and/or contains errors
+chapters/44-writing-tactics/exercises/05-ex1-a-simproc-for-triple/TripleSimproc.lean:23:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/exercises/05-ex1-a-simproc-for-triple/TripleSimproc.lean:29:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (error unclassified cannot evaluate code); fill the GAP regions next

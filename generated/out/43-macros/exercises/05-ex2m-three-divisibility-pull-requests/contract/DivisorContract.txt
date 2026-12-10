@@ -1,0 +1,6 @@
+43-macros/exercises/05-ex2m-three-divisibility-pull-requests/contract/DivisorContract  DivisorContract.lean
+elaborated: no errors
+chapters/43-macros/exercises/05-ex2m-three-divisibility-pull-requests/contract/DivisorContract.lean:12:8: warning: declaration uses `sorry`
+chapters/43-macros/exercises/05-ex2m-three-divisibility-pull-requests/contract/DivisorContract.lean:16:8: warning: declaration uses `sorry`
+chapters/43-macros/exercises/05-ex2m-three-divisibility-pull-requests/contract/DivisorContract.lean:20:8: warning: declaration uses `sorry`
+as expected: sorry seven_dvd thirteen_dvd eleven_dvd

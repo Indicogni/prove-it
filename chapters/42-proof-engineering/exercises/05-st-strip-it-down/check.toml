@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 42-05-st (read the proof state). The state to read is demos/DayEndStuck.lean at anchor d1; answers
+# in solutions/…/ANSWERS.toml. The statement keeps a long context on purpose, so the hypothesis
+# check is off for it: three of its hypotheses are not needed, and the item asks which.
+expect     = "sorry day_end day_end_witness"
+goal       = "pass"
+locked     = ["day_end", "day_end_witness"]
+witness    = ["day_end_witness"]
+witness_applies = { day_end_witness = "day_end" }
+hypotheses = { off = ["day_end"], reason = "the long context is the point of the item: hw, hn and hlog are deliberately unneeded" }

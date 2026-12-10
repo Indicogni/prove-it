@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 43-01-ex2 · Model answer
+
+`spec_for x in [lo, hi], clamp lo hi x = x` expands to `∀ x, lo ≤ x → x ≤ hi → clamp lo hi x = x`, and that expansion is what Lean stored as the statement of `clamp_inside`; `#check @clamp_inside` shows it, with no trace of `spec_for` and with `x` among the arguments after `lo` and `hi`. So the proof introduces `x` and the two bounds, unfolds `clamp`, and `grind` uses the bounds to rule out both outer branches. `clamp_seven` applies `clamp_inside` with the arguments in the expansion's order: `0`, `10`, `7`, then a proof of `0 ≤ 7` and a proof of `7 ≤ 10`. If the macro wrote `$lo < $x` instead of `$lo ≤ $x`, the text of both theorems would stay the same, but `clamp_inside` would say less (the ends would be excluded) and `clamp_seven` would need proofs of strict bounds. Neither theorem says anything about inputs outside the range, which is where the clamp does its work.

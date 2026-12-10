@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 40-05 warm-up (fade stage IV, blank proofs): one fact in three designs. The VecS statement is the
+# equality of batches (well typed because `append` adds `n + m`); the Vec statement compares the
+# lists underneath, because the equality of vectors is ill typed (40-04); the List statement needs
+# no index at all. No hypotheses, so no witness.
+expect     = "sorry VecS.append_nil Vec.toList_append_nil list_append_nil"
+goal       = "pass"
+locked     = ["VecS.append_nil", "Vec.toList_append_nil", "list_append_nil"]
+witness    = "none reason=no hypotheses beyond values of the types"
+hypotheses = "all-used"

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 44-02 (worked examples, COMMIT, the isDefEq table that recalls 07, figure I127): whnf, inferType,
+# isDefEq (0 + n is not n), building the swap proof with mkAppM, mkAppM with a missing argument,
+# a quotation elaborated into a term.
+expect = "pass"

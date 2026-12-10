@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-22 `witness_applies` does not see a theorem used through a structure projection
 
-Status: open (engine owner). Not blocking: the chapter 22 gate, twin, review and AI item ship their witnesses without `witness_applies`. Recorded 2026-12-02 by the chapter 22 gate builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner). Not blocking: the chapter 22 gate, twin, review and AI item ship their witnesses without `witness_applies`. Recorded 2026-12-02 by the chapter 22 gate builder.
 
 ## Evidence
 
@@ -38,3 +38,7 @@ Add `witness_applies` for the five witnesses above (gate: `{ peak_run_witness = 
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Resolved in `tools/Grade/Witness.lean` (`appliedHead?`): `witness_applies` looks through a structure projection whose major argument is the theorem (`(thm …).holds`, `.1`), `Iff.mp`/`Iff.mpr`, `Eq.mp`/`Eq.mpr`, `Eq.symm` and `Eq.trans` to their first explicit argument. The items may carry `witness_applies` again.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done (`Grade.appliedHead?`). No engine item open.

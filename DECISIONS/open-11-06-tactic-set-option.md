@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-11-06 `set_option pp.… in` inside a tactic block
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (engine owner: a tactic registry entry and its demo; integrator: the schedule row). Not blocking: no 11-06 item requires the form. Recorded 2026-12-01 by the 11-06 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (engine owner: a tactic registry entry and its demo; integrator: the schedule row). Not blocking: no 11-06 item requires the form. Recorded 2026-12-01 by the 11-06 lesson builder.
 
 ## Evidence
 
@@ -41,3 +41,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 ## Chapter applied (2026-12-01, fixer round 3)
 
 `11-ai1` denies the new entry with `tactics_deny = ["set-option-pp"]` (the entry id; the display name `set_option` does not match a deny). Scratch probe and verdicts: `open-11-gate-requests.md`, "Chapter applied".
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

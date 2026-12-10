@@ -1,0 +1,13 @@
+41-gate  IntQuot.lean  (theorem intRel_equiv, theorem rel_ref, theorem rel_family, theorem kill_sum, theorem kill_trunc, theorem kill_family, theorem add_respects, def IntRel, def add, def neg)
+elaborated: no errors
+chapters/41-under-the-hood/gate/IntQuot.lean:18:4: warning: declaration uses `sorry`
+chapters/41-under-the-hood/gate/IntQuot.lean:23:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/gate/IntQuot.lean:45:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/gate/IntQuot.lean:51:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/gate/IntQuot.lean:57:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/gate/IntQuot.lean:63:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/gate/IntQuot.lean:69:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/gate/IntQuot.lean:76:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/gate/IntQuot.lean:84:4: warning: declaration uses `sorry`
+chapters/41-under-the-hood/gate/IntQuot.lean:90:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry IntRel intRel_equiv intSetoid MyInt mk zero one rel_ref rel_family kill_sum kill_trunc kill_family add_respects add neg); fill the GAP regions next

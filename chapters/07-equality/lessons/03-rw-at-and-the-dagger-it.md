@@ -69,8 +69,8 @@ id: b
 kind: choice
 prompt: The context holds `hk : n = 2 * k` and `hn : n + 1 = 9`, and the goal is `2 * k + 1 = 9`. You type `rw [hk] at hn`. What is in the context afterwards, besides `n` and `k`?
 choice: x | `hk`, `hn : n + 1 = 9` as before, and a rewritten copy of `hn` beside it. | misc=rw-at-adds-copy
-choice: y | `hk` as before, and `hn : 2 * k + 1 = 9`; the old `hn` is gone. | correct
 choice: z | `hn : 2 * k + 1 = 9`, and `hk` rewritten as well, to `2 * k = 2 * k`. | misc=rw-at-everywhere
+choice: y | `hk` as before, and `hn : 2 * k + 1 = 9`; the old `hn` is gone. | correct
 feedback: x | The rewritten fact takes the old name, `hn`, and the old fact is removed, because nothing else mentions it. You never see two copies here.
 feedback: y | Right. One `hn`, rewritten, and `hk` untouched. The lab's `fwd` shows the context before and after the step.
 feedback: z | `at hn` names the hypotheses to rewrite, and only those. The equation `hk` and the goal stay as they were.

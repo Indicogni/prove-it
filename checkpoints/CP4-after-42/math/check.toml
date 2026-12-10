@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (what each theorem is built to catch) are in the protected mirror, never here,
+# because this file ships to learners: solutions/checkpoints/CP4-after-42/math/Hidden.lean
+expect           = "sorry"
+goal             = "pass"
+locked           = ["period_parity", "period_flat", "period_late", "period_pairs", "period_cyc", "not_period_parity_four", "not_period_late_one", "not_period_parity_zero", "not_period_ramp", "not_period_cyc_double", "period_unique", "period_repeat", "period_of_step"]
+learner_defs     = ["IsPeriod"]
+kills            = ["period_parity", "period_flat", "period_late", "period_pairs", "period_cyc", "not_period_parity_four", "not_period_late_one", "not_period_parity_zero", "not_period_ramp", "not_period_cyc_double", "period_unique", "period_repeat", "period_of_step"]
+vocabulary       = ["LT.lt", "LE.le", "Ne"]
+witness          = ["period_cyc_witness", "not_period_cyc_double_witness", "period_unique_witness", "period_repeat_witness", "period_of_step_witness"]
+witness_applies  = { period_cyc_witness = "period_cyc", not_period_cyc_double_witness = "not_period_cyc_double", period_unique_witness = "period_unique", period_repeat_witness = "period_repeat", period_of_step_witness = "period_of_step" }
+hypotheses       = "all-used"
+axioms           = "standard"
+search           = true
+hidden           = "Hidden.lean"
+banned           = "gate"

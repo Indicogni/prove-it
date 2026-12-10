@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Gate 41, part B. For each theorem of the project under audit/, the footprint category of its axiom
+# list, as `./prove axioms` prints it: one word from the table in gate/README.md, in lower case.
+
+[fee_zero]
+answer = ""
+
+[fee_le]
+answer = ""
+
+[fee_mono]
+answer = ""
+
+[reaches_or_under]
+answer = ""
+
+[two_zones_le]
+answer = ""
+
+[table_le_fifty]
+answer = ""

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 44-04 (COMMIT on axioms, REASON on proof size, read-state 44-04-st): the reflective term for chain is
+# sound applied to a formula and Eq.refl true; it rests on Classical.choice through sound; the
+# hand term needs no axiom; decide_prop refuses p → q with its own message.
+expect = "pass"

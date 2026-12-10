@@ -1,0 +1,7 @@
+41-under-the-hood/demos/KernelRejects  KernelRejects.lean
+elaborated: 1 error (line 15: (kernel) declaration type mismatch, 'KernelRejects.unchecked' has type)
+chapters/41-under-the-hood/demos/KernelRejects.lean:15:0: error: (kernel) declaration type mismatch, 'KernelRejects.unchecked' has type
+  True
+but it is expected to have type
+  False
+as expected: error kernel-type-mismatch

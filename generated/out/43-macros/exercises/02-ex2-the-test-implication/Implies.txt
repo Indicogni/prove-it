@@ -1,0 +1,4 @@
+43-02-ex2  Implies.lean  (theorem curry_law)
+elaborated: no errors
+chapters/43-macros/exercises/02-ex2-the-test-implication/Implies.lean:19:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry curry_law); fill the GAP regions next

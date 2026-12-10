@@ -1,0 +1,5 @@
+42-01-ex2m  FitTheBudget.lean  (theorem tri_add_le_below_30, theorem tri_1000)
+elaborated: no errors
+chapters/42-proof-engineering/exercises/01-ex2m-fit-the-budget/FitTheBudget.lean:24:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/exercises/01-ex2m-fit-the-budget/FitTheBudget.lean:30:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry tri_add_le_below_30 tri_1000); fill the GAP regions next

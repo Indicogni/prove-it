@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-capstone-blueprint Requests from the blueprint capstone, option (a)
 
-Status: open question (engine owner: §3, §6(c)); the rest is resolved, see the sections at the end: §1 by the integrator's CI `math` job, §2 by the site owner, §4 needs nothing now, §5 by ruling 0007 #2, §6(a) and (b) by the engine owner, §7 by ruling 0008 #1. Recorded 2026-12-02 by the capstone builder; updated the same day by the capstone's master fixer and its menu fixer.
+Status: engine side triaged 2026-12-08, engine requests resolved 2026-12-08 (Mastery pre-flight) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open question (engine owner: §3, §6(c)); the rest is resolved, see the sections at the end: §1 by the integrator's CI `math` job, §2 by the site owner, §4 needs nothing now, §5 by ruling 0007 #2, §6(a) and (b) by the engine owner, §7 by ruling 0008 #1. Recorded 2026-12-02 by the capstone builder; updated the same day by the capstone's master fixer and its menu fixer.
 
 ## 1. CI owner: no CI job checks the math capstone
 
@@ -85,3 +85,18 @@ AUTHORING §16.1 step 14 builds `blueprint` "(option (a) first)" inside Release 
 ## Capstone fixer, menu and statement fixes (2026-12-02)
 
 §7: ruled in `DECISIONS/0008-owner-rulings-blueprint-menu.md` #1. Option (b) is built and ships in Release 2 (`math/capstones/blueprint/monotone/`, `capstone.toml` `one_of = [["primes", "monotone"]]`); (c) waits for its `Archive` redesign check and (d) for the `^` row of `open-30-requests.md` §16.1, both due by Release 3. §3 (the known survivor `cheats/C1`) applies to option (b) too: a dead `have` naming node 1 or node 4 would meet `names_used` the same way; no attack is recorded for it, since the engine request is the same.
+
+## §3, Phase 3 content fixer (2026-12-08): can the item design close C1?
+
+The Phase 3 gate left "Blueprint cheat C1 still passes `gate-attacks.mjs --math`" as open advice: close it in the item design if possible, else document it. Three designs were weighed; none closes it, so C1 stays a `KNOWN SURVIVOR` and this request stays with the engine owner.
+
+- **Lock the main theorem's last line** (`exact ⟨p, lt_of_prime_dvd_four_mul_factorial_sub_one n p hp hd, hp, h3⟩` outside the GAPs). Node 5 would then do the work by construction. It takes the main theorem's proof from the learner, which ruling 0007 #2 leaves to them ("then the statements and the proofs"), so it is not the fixer's to change.
+- **`constructs_deny_by_name` on the main theorem** for the lemmas the inline bound uses (`Nat.dvd_factorial`, `Nat.dvd_one`, `Nat.dvd_add_right`). C1 as written would fail, but the same bypass passes with the bound moved into a learner helper of another name, cited by the main theorem, plus the dead `have` naming node 5; `forbid_local` cannot name a helper it does not know. It would refuse the attack, not the gap, and could refuse an honest proof that uses one of those lemmas in the main theorem.
+- **A hidden check on the proof term** (a `#eval` in `Hidden.lean` that drops unused `have` bindings and looks for node 5). It catches C1, but a citation that is used and then thrown away (`(node5 …, inline).2`) passes, so it is the dead-binding analysis of the request in a weaker form, inside one item.
+
+The record stays as it is: `BRIEF.md` ("The result follows the blueprint") says what the grader checks, and `cheats/C1/WHAT.md` starts `KNOWN SURVIVOR` and names §3.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §3 **resolved 2026-12-08**: cheat C1 (`have _h5 := lt_of_prime_dvd_four_mul_factorial_sub_one` with the bound proved inline) is refused on a scratch copy: "`exists_prime_mod_four_eq_three_gt` must use `lt_of_prime_dvd_four_mul_factorial_sub_one` … an unused `have` does not count". Restore step (capstone owner): drop `KNOWN SURVIVOR` from `cheats/C1/WHAT.md` and the `BRIEF.md` sentence that the grader checks names only.
+- §6 (c) (print the "Try this" suggestions of `exact?`, `apply?`, `rw?` in `./prove goals`): **deferred, later**. Reason: the Infoview and `lake env lean` show them; the capstone README says so.

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 44-04 (REASON, misconception tag reflection-skips-kernel; figure I129): a tactic that skips the
+# decider builds `sound env f (Eq.refl true)` for p → q, and the kernel refuses it with an
+# application type mismatch whose expected type is `Formula.taut … = true`: the kernel computed taut.
+# The kernel refuses `claim`, and Lean keeps it as an axiom so the rest of the file is checked:
+# `#print axioms` lists it, and since 2026-12-09 so do `./prove axioms` and this verdict.
+expect = "axioms KernelRunsTaut.claim"

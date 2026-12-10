@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 43-02-st. Each comes from the generated outputs and states of
+# demos/GroupingStates.lean (pinned with #guard_msgs; anchors r1 and l1).
+
+[left_value]
+answer = "false"
+lesson = "43-02"
+hint = "under infixl the chain is (false ==> false) ==> false: work out the inner implication first, then the outer one"
+
+[right_term]
+answer = ["implies a (implies (and b c) d)", "GroupingStates.implies a (GroupingStates.implies (and b c) d)"]
+lesson = "43-02"
+hint = "copy the term printed by the #check in the RightAssoc section, where pp.notation is off, and leave out the type after the colon"
+
+[left_inside]
+answer = "!a || b"
+lesson = "43-02"
+hint = "read the goal after the unfold step of chain_left (anchor l1), not the one before it: before the unfold, the two left-hand chains print the same"
+
+[curry_holds]
+answer = "infixr"
+lesson = "43-02"
+hint = "only one of the two theorems in the demo states the curry law and is proved; which section is it in?"

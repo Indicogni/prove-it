@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. Which theorem's axiom line names `sorryAx`? Write its name without the namespace.
+[rests_on_sorry]
+answer = ""
+
+# 2. Which of `and_swap` (ReflectAxioms), `double_21` (Simprocs) and `gcd_12_18` (GcdSimproc) rests on `Classical.choice`?
+[rests_on_choice]
+answer = ""
+
+# 3. Which theorem pinned in these four demos depends on no axioms at all? Write its name without the namespace.
+[rests_on_none]
+answer = ""
+
+# 4. Which single axiom does `double_21` in demos/Simprocs.lean rest on?
+[double_axiom]
+answer = ""
+
+# 5. In TacticTests, which test notices the admitted goal? Write `message` (test 1) or `axioms` (test 2).
+[catching_test]
+answer = ""
+
+# 6. On which line of demos/LyingSimproc.lean is the kernel error?
+[kernel_line]
+answer = ""
+
+# 7. What does that line hold? Write `theorem` (the theorem's name), `simp` (the simp step) or `simproc` (the simproc).
+[kernel_line_holds]
+answer = ""

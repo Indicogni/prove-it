@@ -1,0 +1,4 @@
+def NotationBeforeOmega.ModEq: axioms: none (within this file's allow-list)
+theorem NotationBeforeOmega.as_written: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)
+def NotationBeforeOmega.«term_≡_[MOD_]»: axioms: none (within this file's allow-list)
+theorem NotationBeforeOmega.unfolded: axioms: propext, Quot.sound (within this file's allow-list)

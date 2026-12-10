@@ -1,0 +1,1 @@
+def NandTable.nand: axioms: none (within this file's allow-list)

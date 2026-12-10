@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 46-01 (M56 revisit, the finiteness hypothesis): rank–nullity for any `V` does not elaborate;
+# Lean cannot find `Module.Finite K V`. Mathlib states the theorem with that instance argument
+# because `finrank` is 0 on spaces with no finite basis (demos/JunkFinrank).
+expect = "error failed-to-synthesize"
+version_scoped = true

@@ -1,0 +1,7 @@
+45-proofs-in-an-ai-world/examples/TopScorePlan  TopScorePlan.lean
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/examples/TopScorePlan.lean:17:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/examples/TopScorePlan.lean:21:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/examples/TopScorePlan.lean:25:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/examples/TopScorePlan.lean:30:8: warning: declaration uses `sorry`
+as expected: sorry best_is_max best_le best_mem le_best

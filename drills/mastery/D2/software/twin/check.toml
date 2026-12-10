@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Mastery drill D2, software variant, twin, graded like a gate. Maintainer notes (what each check is
+# built to catch) are in the protected mirror, never here, because this file ships to learners:
+# solutions/drills/mastery/D2/software/twin/Hidden.lean
+expect             = "sorry"
+goal               = "pass"
+locked             = ["earlier_irrefl", "earlier_trans", "earlier_total", "earlier_of_hour", "earlier_of_minute", "earlier_of_second", "spec_lastTrain"]
+learner_defs       = ["Time.earlier"]
+learner_statements = ["spec"]
+vocabulary         = ["Decidable.decide", "BEq.beq", "Nat", "if", "Time", "Time.hour", "Time.minute", "Time.second", "Time.earlier", "Span", "Span.opens", "Span.closes", "Span.allows", "Membership.mem", "List.instMembership", "List.Mem", "List.nil", "List.cons", "Prod", "Prod.fst", "Prod.snd", "Option.none", "Option.some", "Bool", "Bool.and", "Bool.or", "Bool.not", "and", "or", "not", "LT.lt", "LE.le", "Ne", "Nat.decEq", "instDecidableEqNat", "Nat.decLt", "Nat.decLe", "instDecidableEqBool", "instBEqOfDecidableEq", "instBEqNat"]
+mutation           = { spec = "spec", impl = "lastTrain", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = ["earlier_trans_witness", "earlier_of_hour_witness", "earlier_of_minute_witness", "earlier_of_second_witness"]
+witness_applies    = { earlier_trans_witness = "earlier_trans", earlier_of_hour_witness = "earlier_of_hour", earlier_of_minute_witness = "earlier_of_minute", earlier_of_second_witness = "earlier_of_second" }
+hypotheses         = "all-used"
+axioms             = "standard"
+search             = true
+banned             = "gate"

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 45-05-ex1 warm-up (stage IV: blank proofs of locked statements). One implication between magma
+# laws for every magma, one non-implication. The witness applies the implication to a magma that
+# meets its hypothesis.
+expect          = "sorry rightProj_assoc assoc_not_comm rightProj_assoc_witness"
+goal            = "pass"
+locked          = ["rightProj_assoc", "assoc_not_comm", "rightProj_assoc_witness"]
+witness         = ["rightProj_assoc_witness"]
+witness_applies = { rightProj_assoc_witness = "rightProj_assoc" }
+hypotheses      = "all-used"

@@ -46,8 +46,8 @@ id: b
 kind: choice
 prompt: The refund of {{lesson 11-01}} again. `decide` reports that `∀ balance < 4, ∀ amount < 4, ∀ cap < 4, balance ≤ cap → refund balance amount cap ≤ cap` is false. What do you know now?
 choice: x | Which input fails: the message names it. | misc=M97
-choice: y | That some input in the box fails. | correct
 choice: z | That most inputs below 4 fail, or `decide` would pass. | misc=refute-needs-many
+choice: y | That some input in the box fails. | correct
 choice: w | Nothing yet: `decide` gave up early. | misc=lean-is-wrong
 feedback: x | `decide` evaluates the whole bounded claim to one answer, true or false, and its message repeats the claim. It keeps no record of which case came out false. You find that input yourself.
 feedback: z | One input that keeps the hypothesis and breaks the conclusion is enough to make the claim false. `decide` says nothing about how many such inputs there are; there may be one.

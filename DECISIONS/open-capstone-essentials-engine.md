@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-capstone-essentials Engine requests from the essentials capstone builder
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). **Blocking: §1** (the definition of done for the capstone needs `./prove check --capstone essentials`, CURRICULUM §4.12, AUTHORING §7.10 "Capstones"). §2 to §8 are not blocking. §7 and §8 added 2026-12-01 by the essentials capstone fixer. Recorded 2026-12-01 by the essentials capstone builder. Simulation method and verdict lines: `AUDIT-LOG/essentials-capstone.md`.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). **Blocking: §1** (the definition of done for the capstone needs `./prove check --capstone essentials`, CURRICULUM §4.12, AUTHORING §7.10 "Capstones"). §2 to §8 are not blocking. §7 and §8 added 2026-12-01 by the essentials capstone fixer. Recorded 2026-12-01 by the essentials capstone builder. Simulation method and verdict lines: `AUDIT-LOG/essentials-capstone.md`.
 
 ## 1. `./prove check --capstone essentials` (blocking)
 
@@ -91,3 +91,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 - **§5:** **Deferred, with an estimate.** `./prove ai-check --against CONTRACT.lean` (statement drift per name, axioms, banned constructs, witnesses): about 300 lines; it lands before 26-05, the first lesson that needs it (§4.12).
 - **§7:** **Resolved.** `./prove hint capstone-essentials-sort 1` reads `capstones/essentials/HINTS.md`, records the level and prints no page line (selftest row 214). HINTS.md may restore the sentence about recorded levels.
 - **§8:** **Resolved.** `induction e` on an expression that is not a variable is read as its own form (shape item `(e)`), admitted only by the registry entry `induction-expr` (key `generalize`, 40-03): before it the line reads "this option is not available yet: `(e)` in `induction …`" (selftest row 229). The capstone can add sums mutant M7.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §5 done: `./prove ai-check --against` landed before 26-05 (2026-12-01, branch preparation; rows 248 to 252). No engine item open.

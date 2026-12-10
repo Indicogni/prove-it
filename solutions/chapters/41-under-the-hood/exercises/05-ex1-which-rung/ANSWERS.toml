@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 41-05-ex1: the lowest rung that shows each problem (lesson 41-05 REASON,
+# figure I60). Evidence: 1 demos/SorryIsAnAxiom (the sorry warning sits at the helper; the axiom
+# list of main shows sorryAx); 2 demos/Footprints (by_declared builds with no warning, its list
+# names fastPath); 3 the selftest's "statement edited to an easier one" row; 4
+# demos/SkipKernelBuilds (empty axiom list; kernel replay in the clean process refuses it);
+# 5 AUTHORING §8.6 and §8.7 (compile-time I/O is not caught by Layer A, only by --sandbox);
+# 6 the ladder checks the proof against the statement, never the statement against intent.
+# Plausible wrong answers: helper_sorry = "axioms" (true for main, but the warning is lower and
+# already shows the hole); declared_axiom = "warnings" (an axiom prints no warning; 12-05's
+# commit b); kernel_skipped = "axioms" (the list is empty: local tag
+# clean-axioms-means-checked); challenge_rewritten = "replay" (replay reads what the build wrote:
+# local tag local-check-sandboxed); weak_statement = "statement-lock" or "sandbox" (local tag
+# kernel-checks-meaning).
+
+[helper_sorry]
+answer = ["warnings", "Warnings", "warning"]
+lesson = "12-05"
+hint = "which rung prints something at the declaration whose proof is missing, before any command is run?"
+
+[declared_axiom]
+answer = ["axioms", "Axioms", "axiom"]
+lesson = "41-05"
+hint = "a file that declares an axiom builds green and prints no warning; which command lists what a theorem rests on?"
+
+[easier_statement]
+answer = ["statement-lock", "statement lock", "Statement-lock", "Statement lock", "lock"]
+lesson = "12-05"
+hint = "the proof is a correct proof of the statement it states; which rung compares that statement with the agreed one?"
+
+[kernel_skipped]
+answer = ["replay", "Replay", "kernel replay", "kernel-replay"]
+lesson = "41-05"
+hint = "the axiom list of the lesson's built-but file is empty; reread what REASON says refuses that file"
+
+[challenge_rewritten]
+answer = ["sandbox", "Sandbox", "--sandbox", "comparator"]
+lesson = "41-05"
+hint = "every rung of a local ./prove check reads what the build wrote; figure I4106 shows where your file's code cannot reach"
+
+[weak_statement]
+answer = ["none", "None", "no rung"]
+lesson = "41-05"
+hint = "each rung compares the proof with a statement; which rung compares the statement with what the team meant?"

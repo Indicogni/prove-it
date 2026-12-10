@@ -7,6 +7,7 @@
   "folder": "chapters/44-writing-tactics",
   "package": "core",
   "block": "mastery",
+  "part": "",
   "tags": [
     "mastery"
   ],
@@ -32,7 +33,118 @@
     "I126",
     "I127",
     "I128",
-    "I129"
+    "I129",
+    "I4402",
+    "I4403",
+    "I4404",
+    "I4405",
+    "I4406",
+    "I4407",
+    "I4408"
+  ],
+  "local_tags": [
+    {
+      "tag": "decide-lists-props",
+      "lesson": "44-01",
+      "belief": "`decide` fails on `∀ p q : Prop, p ∧ q → q ∧ p` because the statement is false, or because it has too many cases to try.",
+      "truth": "`decide` evaluates a `Decidable` instance to `true` or `false`. Instance search finds none for this statement; with `open Classical` it finds `Classical.propDecidable`, which is defined from an axiom, so evaluation gets stuck at `choice`. No algorithm decides every proposition (Church and Turing, 1936), so no instance that computes can exist for all of them."
+    },
+    {
+      "tag": "goal-is-text",
+      "lesson": "44-01",
+      "belief": "A goal is the text the Infoview shows, and a tactic reads that text.",
+      "truth": "A goal is an `Expr`, a tree of constructors; the Infoview prints it, and a tactic matches on the tree."
+    },
+    {
+      "tag": "eval-runs-any-monad",
+      "lesson": "44-01",
+      "belief": "`#eval` can run any of Lean's own programs, a tactic included.",
+      "truth": "`#eval` supplies the contexts of `MetaM` and of every layer under `TacticM`, but no goal list, so a `TacticM` program runs only inside a proof."
+    },
+    {
+      "tag": "isdefeq-is-provable-eq",
+      "lesson": "44-02",
+      "belief": "`isDefEq a b` asks whether `a = b` can be proved.",
+      "truth": "It asks whether the two terms compute to the same term, the check `rfl` makes: `0 + n` and `n` are provably equal but `isDefEq` says no."
+    },
+    {
+      "tag": "mkappm-unchecked",
+      "lesson": "44-02",
+      "belief": "Building a term puts pieces together and nothing checks it until the kernel.",
+      "truth": "`mkAppM` fills in the implicit arguments and checks each explicit argument's type as it builds; it stops at once on a mismatch."
+    },
+    {
+      "tag": "assign-checks",
+      "lesson": "44-03",
+      "belief": "`MVarId.assign` refuses a term of the wrong type.",
+      "truth": "`assign` records the term without a check; the kernel refuses the finished declaration, and Lean underlines the theorem's name, far from the tactic."
+    },
+    {
+      "tag": "tactic-sees-infoview",
+      "lesson": "44-03",
+      "belief": "A tactic sees the hypotheses the Infoview shows for the goal.",
+      "truth": "A tactic sees the local context it was started in, the theorem header's; `withMainContext` switches to the main goal's context, where `intro` put the new hypotheses. Without the switch, a search for `hp` after `intro hp` finds nothing (`demos/ForgotContext.lean`)."
+    },
+    {
+      "tag": "tactic-decides",
+      "lesson": "44-03",
+      "belief": "When a tactic reports the goal done, the theorem is proved.",
+      "truth": "A tactic only fills holes; the kernel checks the finished term and refuses a declaration whose term has the wrong type, and a tactic that reads the goal and fills nothing leaves it unsolved."
+    },
+    {
+      "tag": "reflection-skips-kernel",
+      "lesson": "44-04",
+      "belief": "A proof by reflection is trusted because a `Bool` function said `true`; the kernel is bypassed.",
+      "truth": "The kernel runs the function again when it checks `Eq.refl true`; what is trusted is the kernel, the soundness theorem's statement and the definitions, all checked."
+    },
+    {
+      "tag": "reflection-same-axioms",
+      "lesson": "44-04",
+      "belief": "A proof found by reflection uses the same axioms as a direct proof of the same statement.",
+      "truth": "It uses the axioms of the soundness theorem: truth tables over `Prop` need `Classical.choice`, even for a statement with an axiom-free proof."
+    },
+    {
+      "tag": "reflection-propext-only",
+      "lesson": "44-04",
+      "belief": "A proof by reflection rests on `propext` alone, as many `simp` proofs do: its only step is an equation the kernel computes.",
+      "truth": "It rests on the axioms of the soundness theorem. For propositions, `sound` reads each one as a truth value with `Classical.propDecidable`, so `Classical.choice` is among them (`demos/ReflectAxioms.lean`)."
+    },
+    {
+      "tag": "rows-per-atom",
+      "lesson": "44-04",
+      "belief": "A truth table has one row per atom.",
+      "truth": "It has one row per assignment of truth values: two choices for each atom, so the rows double with every atom."
+    },
+    {
+      "tag": "simproc-trusted",
+      "lesson": "44-05",
+      "belief": "A simproc that returns no proof is trusted by Lean.",
+      "truth": "`simp` records the step as holding by computation; the kernel checks it and refuses a false step."
+    },
+    {
+      "tag": "tests-check-axioms",
+      "lesson": "44-05",
+      "belief": "A tactic test that prints no error shows that the tactic proved the goal.",
+      "truth": "A test that checks messages can pass while the tactic admits the goal; pin `#print axioms` for a theorem the tactic proved."
+    },
+    {
+      "tag": "defeq-needs-values",
+      "lesson": "44-02",
+      "belief": "`isDefEq` can compare only terms whose variables have values; on a term with a free variable it stops with an error.",
+      "truth": "`isDefEq` works on open terms: it computes as far as the definitions allow and answers yes or no. `n + 0` computes to `n` although `n` has no value; `0 + n` is stuck, and the answer is a plain no."
+    },
+    {
+      "tag": "tactic-must-call-replace",
+      "lesson": "44-03",
+      "belief": "Lean requires every tactic to make certain calls, such as `replaceMainGoal` or `withMainContext`, and reports an error when one is missing.",
+      "truth": "Lean has no rule about which calls a tactic makes; it runs the program and looks at the term, the goal list and the messages it produced. A filled goal is dropped from the list when the next tactic asks for the main goal and at the end of the proof; `replaceMainGoal` is how new holes get onto the list, and `withMainContext` is how a tactic reaches the goal's hypotheses."
+    },
+    {
+      "tag": "simp-checks-steps",
+      "lesson": "44-05",
+      "belief": "`simp` checks each simproc step and stops with an error on the `simp` line when a step is false.",
+      "truth": "`simp` records a step that carries no proof as holding by computation, without a check; the kernel checks the finished declaration and refuses it, at the theorem's name."
+    }
   ],
   "lessons": [
     {
@@ -45,7 +157,28 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "(← e)",
+        "``n",
+        "m!",
+        "Lean.Expr",
+        "Lean.Expr.const",
+        "Lean.Expr.app",
+        "Lean.Expr.lam",
+        "Lean.Expr.forallE",
+        "Lean.Expr.isAppOfArity",
+        "Lean.Name",
+        "Lean.mkConst",
+        "Lean.mkApp2",
+        "Lean.Meta.MetaM",
+        "Lean.Elab.Tactic.TacticM",
+        "Lean.getConstInfo",
+        "Lean.ConstantInfo.type",
+        "Lean.ConstantInfo.value!",
+        "Lean.logInfo",
+        "Dvd.dvd",
+        "Eq"
+      ],
       "requires": [
         "02-06"
       ],
@@ -53,6 +186,9 @@
       "figures": [
         {
           "id": "I126"
+        },
+        {
+          "id": "I127"
         }
       ],
       "milestone": 0
@@ -67,12 +203,37 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
-      "requires": [],
+      "constructs": [
+        "elab",
+        "Lean.Meta.whnf",
+        "Lean.Meta.inferType",
+        "Lean.Meta.isDefEq",
+        "Lean.Meta.mkAppM",
+        "Lean.Elab.Term.elabTerm",
+        "Lean.throwError",
+        "Lean.indentExpr",
+        "Lean.Syntax",
+        "Lean.mkNatLit",
+        "Lean.mkApp",
+        "Lean.Expr.getArg!",
+        "And.left",
+        "And.right",
+        "True.intro",
+        "throwError"
+      ],
+      "requires": [
+        "09-06"
+      ],
       "misconceptions": [],
       "figures": [
         {
           "id": "I127"
+        },
+        {
+          "id": "I4402"
+        },
+        {
+          "id": "I4407"
         }
       ],
       "milestone": 0
@@ -87,12 +248,34 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "elab_rules",
+        "Lean.MVarId",
+        "Lean.Elab.Tactic.getMainGoal",
+        "Lean.MVarId.getType",
+        "Lean.MVarId.assign",
+        "Lean.Elab.Tactic.replaceMainGoal",
+        "Lean.Elab.Tactic.withMainContext",
+        "Lean.Meta.mkFreshExprMVar",
+        "Lean.Expr.mvarId!",
+        "Lean.LocalContext.findDeclM?",
+        "Lean.LocalDecl.type",
+        "Lean.LocalDecl.toExpr",
+        "Lean.mkArrow",
+        "Lean.LocalDecl.isImplementationDetail",
+        "`n",
+        "Lean.MonadLCtx.getLCtx",
+        "Unit",
+        "Iff"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
         {
           "id": "I128"
+        },
+        {
+          "id": "I4403"
         }
       ],
       "milestone": 0
@@ -107,12 +290,33 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "Lean.ToExpr",
+        "Lean.Expr.sort",
+        "Lean.Meta.mkEqRefl",
+        "Lean.Meta.mkListLit",
+        "Lean.Expr.hasLooseBVars",
+        "Array.findIdxM?",
+        "StateT.run",
+        "Lean.Level.zero",
+        "Lean.mkApp3",
+        "List.getD",
+        "Lean.Meta.check",
+        "Lean.MVarId.intro",
+        "Lean.MVarId.withContext",
+        "Lean.ToExpr.toExpr"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
         {
           "id": "I129"
+        },
+        {
+          "id": "I4404"
+        },
+        {
+          "id": "I4408"
         }
       ],
       "milestone": 0
@@ -127,14 +331,32 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
-      "requires": [],
+      "constructs": [
+        "simproc",
+        "grind_pattern",
+        "Lean.Meta.Simp.Step",
+        "Lean.Meta.Simp.Step.done",
+        "Lean.Meta.Simp.Step.continue",
+        "Lean.Expr.appArg!",
+        "Lean.Expr.nat?",
+        "Lean.MVarId.admit"
+      ],
+      "requires": [
+        "10-03"
+      ],
       "misconceptions": [
         {
           "id": "M8"
         }
       ],
-      "figures": [],
+      "figures": [
+        {
+          "id": "I4405"
+        },
+        {
+          "id": "I4406"
+        }
+      ],
       "milestone": 0
     }
   ]

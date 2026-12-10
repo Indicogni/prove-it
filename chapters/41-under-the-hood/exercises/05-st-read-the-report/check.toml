@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 41-05 read-the-state item: six answers about the generated ai-check report of report/TallyPR.lean
+# against report/CONTRACT.lean, graded against the protected ANSWERS.toml in the solutions mirror.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

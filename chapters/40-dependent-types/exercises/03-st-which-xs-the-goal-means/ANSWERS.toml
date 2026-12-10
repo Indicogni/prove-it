@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. After `generalize hk : n + m = k at xs` (anchor r1), how many vectors are in the context
+# (hypotheses whose type starts with `Vec`)? Write a number.
+[vectors_r1]
+answer = ""
+
+# 2. After r1, write the type of `xs` exactly as Lean prints it.
+[xs_type_r1]
+answer = ""
+
+# 3. After r1, one hypothesis other than `hk` still mentions `n + m`. Write its name.
+[untouched_r1]
+answer = ""
+
+# 4. In the `nil` case, write what `hk` says, exactly as Lean prints it.
+[hk_nil]
+answer = ""

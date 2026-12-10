@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 42-03-ex1 (warm-up, code), fade stage IV: blank proofs of two client facts. The file runs
+# against two versions of the library QuotaKit (check 19): version 1 is an ordinary file, version
+# 2 a module whose `remaining` goes through a helper private to the module. The witnesses apply
+# the theorems to quotas that meet their hypotheses.
+expect          = "sorry charge_fits nothing_left charge_fits_witness nothing_left_witness"
+goal            = "pass"
+locked          = ["charge_fits", "nothing_left", "charge_fits_witness", "nothing_left_witness"]
+witness         = ["charge_fits_witness", "nothing_left_witness"]
+witness_applies = { charge_fits_witness = "charge_fits", nothing_left_witness = "nothing_left" }
+hypotheses      = "all-used"
+libs            = ["QuotaKit.v1", "QuotaKit.v2"]

@@ -64,7 +64,8 @@ def runGrade (a : GradeArgs) : IO UInt32 := do
     -- an exception inside one check fails that check (closed) and keeps the others' findings
     findings := findings ++ (← try checkFor c ctx catch e =>
       pure #[Finding.mk' c .fail s!"engine error in check {c.slug}: {oneLine (toString e)}"])
-  let report : GradeReport := { v := gradeSchemaVersion, itemId := req.itemId, findings,
+  let uses ← if req.liveConstants then (try liveUses ctx catch _ => pure #[]) else pure #[]
+  let report : GradeReport := { v := gradeSchemaVersion, itemId := req.itemId, findings, uses,
                                 axioms := axiomRows ctx, elapsedMs := (← IO.monoMsNow) - t0 }
   emit report
   return 0

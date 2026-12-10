@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Two questions about the first line of try?'s list for `total_append` (step 1 of the README).
+# Write each answer between the quotes.
+
+# Which tactic in that line splits the proof into cases? Write its name.
+[splits]
+answer = ""
+
+# Delete `[= total]` from that line, so that it reads `(fun_induction total xs) <;> grind`, and run
+# the check. Does the line still close the goal? Write yes or no.
+[needs_eq]
+answer = ""

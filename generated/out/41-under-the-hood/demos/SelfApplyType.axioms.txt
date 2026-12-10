@@ -1,0 +1,2 @@
+def SelfApplyType.idSelf: axioms: sorryAx (uses sorry)
+def SelfApplyType.idType: axioms: none (within this file's allow-list)

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-33-01 `split` on the mastery-math path, a lab candidate that stops the worker, and the chapter's lab list
 
-Status: open (integrator: §1, **blocking**, escalated by the chapter 33 fixer, round 1, 2026-12-02, kept blocking in round 2 (§3 applied 2026-12-02); engine owner: §2, §4). Recorded 2026-12-02 by the 33-01 lesson builder. §1 is **blocking** for the definition of done (§16.2) in the narrow sense that the lesson introduces `split` while the 33-01 Core's reference cannot use it; the chapter ships the workaround below meanwhile.
+Status: engine side triaged 2026-12-08, engine requests resolved 2026-12-08 (Mastery pre-flight) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (integrator: §1, **blocking**, escalated by the chapter 33 fixer, round 1, 2026-12-02, kept blocking in round 2 (§3 applied 2026-12-02); engine owner: §2, §4). Recorded 2026-12-02 by the 33-01 lesson builder. §1 is **blocking** for the definition of done (§16.2) in the narrow sense that the lesson introduces `split` while the 33-01 Core's reference cannot use it; the chapter ships the workaround below meanwhile.
 
 ## 1. Integrator: the math `split` row must name `mastery-math`
 
@@ -109,3 +109,7 @@ A learner on Core and then Mathematics did lesson 10-05, and is refused by namin
 ## Integrator, branch fixes (2026-12-02)
 
 §1 resolved: the math `split` row names `mastery-math` beside `math-express`, and so do the 33-02 `termination_by`/`decreasing_by` entries (the generated construct registry now honours `also_introduced_in`, which it dropped before). `scripts/ci/split-check.mjs` now fails any `paths` list that names a path another path runs through (`math`, `math-express` inside `mastery-math`) without the outer one. Restore table applied: the solution of 33-01-ex2 uses `split`, the PRACTICE sentence and the 33-01-ex2 README sentence are gone, hints 1 and 3 and EXPLAIN describe `split`. `./prove check 33-01-ex2 --reference`: "goal met: pass … tactics within the 33-01 policy" (and `search = true` dropped). §4 follows from §1 for these two cases. Chapter applied.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §2 done (`dev labs` records a recursion-limit exception as the candidate's error). §4 **resolved 2026-12-08** (`Grade.notYet`): a refusal never names the lesson being graded as an introducing lesson, and the case where the item's own lesson is the only introduction reads "is introduced in this lesson on some paths only, not on every path through lesson NN-LL"; the path names were already dropped. The Mastery `closure` now also places 02-06 on `mastery-math` through math-express (`Course.closeRequires`).

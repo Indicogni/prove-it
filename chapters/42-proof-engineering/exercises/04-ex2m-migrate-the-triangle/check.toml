@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 42-04-ex2m (Core, math lens), fade stage IV: the learner states the closed forms as helper lemmas.
+# Graded against two versions of the triangular-number library (check 19, `libs`): version 2
+# renames one lemma and keeps a deprecated alias; version 3 deletes the alias and untags another
+# lemma. The learner file writes `import TriLib`.
+expect     = "sorry dvd_tri_two_mul succ_dvd_tri_two_mul_add_one"
+goal       = "pass"
+locked     = ["dvd_tri_two_mul", "succ_dvd_tri_two_mul_add_one"]
+witness    = "none reason=no hypotheses: each statement holds for every natural number k"
+hypotheses = "all-used"
+libs       = ["TriLib.v2", "TriLib.v3"]

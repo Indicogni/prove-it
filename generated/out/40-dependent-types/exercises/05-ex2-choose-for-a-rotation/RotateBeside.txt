@@ -1,0 +1,13 @@
+40-05-ex2  RotateBeside.lean  (theorem rotateBy_one, theorem rotateBy_two, theorem rotateBy_four, theorem rotateBy_one_pair, theorem rotateBy_zero, theorem rotateBy_nil, theorem length_rotateBy, theorem kills_dropFirst, def rotateBy, statement KeepsLength)
+elaborated: no errors
+chapters/40-dependent-types/exercises/05-ex2-choose-for-a-rotation/RotateBeside.lean:16:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2-choose-for-a-rotation/RotateBeside.lean:29:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2-choose-for-a-rotation/RotateBeside.lean:37:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2-choose-for-a-rotation/RotateBeside.lean:43:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2-choose-for-a-rotation/RotateBeside.lean:49:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2-choose-for-a-rotation/RotateBeside.lean:55:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2-choose-for-a-rotation/RotateBeside.lean:61:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2-choose-for-a-rotation/RotateBeside.lean:67:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2-choose-for-a-rotation/RotateBeside.lean:73:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex2-choose-for-a-rotation/RotateBeside.lean:79:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry rotateBy rotateBy_one rotateBy_two rotateBy_four rotateBy_one_pair rotateBy_zero rotateBy_nil KeepsLength length_rotateBy kills_dropFirst); fill the GAP regions next

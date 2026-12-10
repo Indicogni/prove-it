@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-11-03 Tactic Predictor runs search candidates in the whole file's environment
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Not blocking: worked around in the demo. Recorded 2026-12-01 by the 11-03 lesson builder.
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Not blocking: worked around in the demo. Recorded 2026-12-01 by the 11-03 lesson builder.
 
 ## Evidence
 
@@ -28,3 +28,7 @@ Run each candidate in the environment as it stood before the anchored declaratio
 Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
 
 - **Request:** **Resolved by documentation; a fix is estimated.** A Tactic Predictor candidate runs with the environment of its step's `ContextInfo`, which already holds the declaration being proved and the file's later declarations, so a search tactic can find them. `tools/ARCHITECTURE.md` §5 now says so and gives the rule the demo follows (anchors for search tactics in an `example`). Elaborating the file's prefix in a fresh environment instead is about 25 lines (`Worker.Predict`).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Resolved by documentation on 2026-12-01; the fix (run each Tactic Predictor candidate in the environment before its declaration, about 25 lines in `Worker.Predict`) is **deferred, later**. Reason: the demo works around it, and no Mastery chapter plans a Predictor on a later declaration.

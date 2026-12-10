@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-21 Integration: what still stops chapter 21 from passing CI
 
-Status: open (engine owner: §1, §2; §3 is a record; integrator: §4 to §6). **Blocking** for chapter 21's definition of done through §1 (`DECISIONS/open-21-registry.md`). Recorded 2026-12-02 by the chapter 21 integrator.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner: §1, §2; §3 is a record; integrator: §4 to §6). **Blocking** for chapter 21's definition of done through §1 (`DECISIONS/open-21-registry.md`). Recorded 2026-12-02 by the chapter 21 integrator.
 
 ## Evidence
 
@@ -65,3 +65,7 @@ All commands from the repository root on 2026-12-02, real tree unless a scratch 
 
 - §1: landed (open-21-registry.md resolution).
 - §2: `./prove dev vacuity` reports "not applicable" (exit 0) when a variant does not elaborate (`default` at `Fin cap`, `NonEmptyList α`; an ill-typed identity) and when the argument type depends on the definition's own parameters. `./prove dev vacuity 21-03-ex1 21-04-ex2 21-gate` exits 0.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1 and §2 done. No engine item open.

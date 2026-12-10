@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. After `intro n` (anchor i1), write the goal exactly as Lean prints it, without the ⊢.
+[goal_i1]
+answer = ""
+
+# 2. After `intro hn` (anchor i2), write the type of `hn` exactly as Lean prints it.
+[hn_type_i2]
+answer = ""
+
+# 3. After i2 the goal shows no arrow. How many more `intro` steps can you take before the goal is
+# `False`? Write a number.
+[intros_left_i2]
+answer = ""
+
+# 4. Which symbol in the goal at i2 hides that arrow? Write the symbol.
+[hiding_symbol_i2]
+answer = ""

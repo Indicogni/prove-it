@@ -1,0 +1,9 @@
+{
+  "_comment": "Lesson 42-05: the event-log blueprint at three stages. Statements first (every proof sorry), then the two leaves and the main theorem proved with the middle lemma still sorry (the main theorem blocked), then the finished file. No statement moves between stages.",
+  "title": "After any log, what remains is at most the limit",
+  "stages": [
+    "chapters/42-proof-engineering/examples/EventLogPlan.lean",
+    "chapters/42-proof-engineering/examples/EventLogLeaves.lean",
+    "chapters/42-proof-engineering/examples/EventLog.lean"
+  ]
+}

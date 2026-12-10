@@ -70,6 +70,7 @@ select.pt-case, select.pt-decl { min-height: 2.75rem; text-transform: none; lett
 .tp-res { margin: 0 0 .6rem; }
 .tp-res.r-closed .g { color: var(--good); }
 .tp-res.r-error .g { color: var(--bad); }
+.tp-res.r-dead-end .g { color: var(--warn); }
 .tp-table td { min-width: 12rem; }
 .tp-static + .tp-static { margin-top: 1rem; }
 

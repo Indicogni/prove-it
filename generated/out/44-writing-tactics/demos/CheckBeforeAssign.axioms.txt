@@ -1,0 +1,1 @@
+def CheckBeforeAssign.tacticClose_with_trivial: axioms: none (within this file's allow-list)

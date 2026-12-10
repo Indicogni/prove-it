@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Course text, not part of the project: a supplied file of the Gate 41 twin's audit (part B), checked here
+# as a file on its own. Judge the project with `./prove axioms`, as the twin README says.
+expect = "axioms Boxes.boxes_le_items Boxes.table_le_42._native.native_decide.ax_1"

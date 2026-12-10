@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-21 Registry entries chapter 21 needs, and one reading-only row
 
-Status: open, **BLOCKING** (engine owner: registry entries; integrator: one schedule row). Escalated to the engine owner as blocking for the third time by the chapter 21 fixer after review round 2 (2026-12-02): the chapter is not shippable until the five rows of "Round 2: the rows that block, exactly" land. Until the entries exist, every graded item whose learner regions write `if h :`, `.val`, `.property` or `Fin.ext` fails check 12 on the real tree (10 of 22). Recorded 2026-12-01 by the chapter 21 lead.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open, **BLOCKING** (engine owner: registry entries; integrator: one schedule row). Escalated to the engine owner as blocking for the third time by the chapter 21 fixer after review round 2 (2026-12-02): the chapter is not shippable until the five rows of "Round 2: the rows that block, exactly" land. Until the entries exist, every graded item whose learner regions write `if h :`, `.val`, `.property` or `Fin.ext` fails check 12 on the real tree (10 of 22). Recorded 2026-12-01 by the chapter 21 lead.
 
 ## Round 2: the rows that block, exactly
 
@@ -135,3 +135,7 @@ then apply the restore table (code spans to `{{name …}}`). Lesson 21-03 now sh
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Landed: the JSON block of "Request" as written, each entry with a demo region in `tools/registry/core/Constructs.lean`; `get-proof-explicit` shares the `xs[i]` key and does not count. Real tree: `./prove check chapters/21-invariants-in-types --reference` → "0 in starter state, 48 passed, 29 as expected, 0 not met"; `--gate 21 --reference` and `--twin` pass. Restore table applied (21-02 `{{name Subtype.val}}`, `{{name Subtype.property}}`; 21-03 `{{name Fin.ext}}`, `{{name Fin.val_inj}}`, `{{name Coe}}`); AUDIT-LOG/21.md has the pass lines. The `abbrev` reading-only row is the integrator's.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done: every entry of the request's JSON block is registered with a demo region; `./prove dev constructs --check` is clean. No engine item open.

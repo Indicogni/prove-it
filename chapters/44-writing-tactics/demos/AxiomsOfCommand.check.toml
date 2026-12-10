@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 44-05 deeper fold (@readonly, import Lean): a command elaborator, `#axioms_of n`, built with
+# liftCoreM, realizeGlobalConstNoOverloadWithInfo, collectAxioms and logInfo, refusing a definition.
+# The audit-tool capstone's `#audit` extends this pattern.
+expect = "pass"
+imports = ["Init", "Lean"]

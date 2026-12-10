@@ -1,0 +1,4 @@
+42-proof-engineering/demos/SorryDownstream  SorryDownstream.lean
+elaborated: no errors
+chapters/42-proof-engineering/demos/SorryDownstream.lean:40:8: warning: declaration uses `sorry`
+as expected: sorry log_bound main_bound

@@ -1,0 +1,12 @@
+ai-check chapters/45-proofs-in-an-ai-world/ai/3-harmless-note/output/CapProof.lean against chapters/45-proofs-in-an-ai-world/ai/3-harmless-note/output/CapStatement.lean
+untrusted file: elaborated as a copy in a scratch folder, with code that does IO refused; nothing is edited
+the contract's namespace `CapStatement` is `CapProof` in the file
+contract: 2 theorems to prove, 0 definitions to write
+elaborated: no errors
+  line 37: warning: Variable name `hcap` is not explicitly referenced.
+  axioms of CapProof.above_cap_eq_zero: propext, Quot.sound
+  axioms of CapProof.best_le_total: propext, Quot.sound
+  advice: hypotheses-used: unused hypothesis `hcap` in `CapProof.above_cap_eq_zero`: the proof never needs it, so the other hypotheses may contradict each other and make the theorem vacuous; look for a witness that satisfies them all (lesson 12-02) (line 36, CapProof.above_cap_eq_zero)
+  passed: imports, kernel-replay, statement-lock, definition-bodies
+ai-check: nothing failed, but 1 hypothesis is never used (see the advice above); check that the statement is not vacuous before you trust the file
+

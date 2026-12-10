@@ -1,0 +1,2 @@
+45-05-st  ANSWERS.toml  (first_decidable, goals_after_n2, new_hypothesis)
+starter state: no answer yet; write one for first_decidable, goals_after_n2, new_hypothesis

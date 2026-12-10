@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-35 Construct rows chapter 35 needs
 
-Status: open, **blocking for §16.2** on the `|x|` row only (integrator: schedule rows in `generated/schedule.constructs.json` and the matching `constructs` lists in `math/chapters/35-limits/chapter.json`, in one change; engine owner: registry demo regions in `tools/registry/math/Constructs.lean`). The library-constant rows are not blocking: the chapter's items set `search = true` until they land (§3.7 rule 6 allows it from 30-03 on the math paths). Recorded 2026-12-01 by the chapter 35 lead.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open, **blocking for §16.2** on the `|x|` row only (integrator: schedule rows in `generated/schedule.constructs.json` and the matching `constructs` lists in `math/chapters/35-limits/chapter.json`, in one change; engine owner: registry demo regions in `tools/registry/math/Constructs.lean`). The library-constant rows are not blocking: the chapter's items set `search = true` until they land (§3.7 rule 6 allows it from 30-03 on the math paths). Recorded 2026-12-01 by the chapter 35 lead.
 
 ## Evidence
 
@@ -48,3 +48,7 @@ Resolved: `|x|` (`«term|___|»`, reading "the absolute value of x") at 35-01 wi
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Engine part: the binder forms `extBinder`/`extBinders` of `∀ᶠ n in atTop, P n` are judged with `∀ᶠ` (no row of their own needed).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Engine part done. No engine item open.

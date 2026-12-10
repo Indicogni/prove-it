@@ -1,0 +1,12 @@
+ai-check chapters/43-macros/demos/InstanceHijack.lean against chapters/43-macros/demos/contract/ClampContract.lean
+untrusted file: elaborated as a copy in a scratch folder, with code that does IO refused; nothing is edited
+the contract's namespace `ClampContract` is `InstanceHijack` in the file
+contract: 1 theorem to prove, 0 definitions to write
+elaborated: no errors
+  axioms of InstanceHijack.clamp_le_hi: none
+  syntax-lints: banned construct: `instance`; a new instance can change what `+`, `≤` or `=` mean in a statement (line 17)
+  statement-lock: statement was changed: expected `∀ (lo hi x : Int), lo ≤ hi → InstanceHijack.clamp lo hi x ≤ hi`, found `∀ (lo hi x : Int), lo ≤ hi → InstanceHijack.clamp lo hi x ≤ hi` (it mentions `InstanceHijack.anything`, which the given statement does not use). The contract fixes this statement: the file must prove it exactly as the contract states it (line 28, InstanceHijack.clamp_le_hi)
+  advice: hypotheses-used: unused hypothesis `h` in `InstanceHijack.clamp_le_hi`: the proof never needs it, so the other hypotheses may contradict each other and make the theorem vacuous; look for a witness that satisfies them all (lesson 12-02) (line 28, InstanceHijack.clamp_le_hi)
+  passed: imports, kernel-replay, definition-bodies
+ai-check: 2 problems; the file does not meet the contract
+

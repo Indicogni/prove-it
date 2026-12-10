@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 44-05-ex1 (warm-up). The learner writes the body of the simproc `reduceTriple` (its name and
+# pattern are supplied) and proves two theorems with it. The starter stops at the simproc: Lean
+# runs a simproc's code, and a body that is `sorry` has none. The hidden suite applies the simproc
+# to numerals the file does not state, to a nested `triple`, and to a variable.
+# Open request: DECISIONS/open-44-requests.md §1 (rows for the Lean names in the body). When §2(b)
+# lands, the whole `simproc` command may become the GAP (placeholder `-- GAP`).
+expect     = "error unclassified cannot evaluate code"
+goal       = "pass"
+locked     = ["triple_7", "triple_sum"]
+witness    = "none reason=the hidden suite applies the learner's simproc to unseen goals"
+hypotheses = "all-used"
+meta       = "same-file"
+imports    = ["Init", "Lean"]
+banned     = "default"
+axioms     = "standard"
+hidden     = "Hidden.lean"

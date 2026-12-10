@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 43-03-ex2m (core, math). The learner declares a tactic for divisibility goals with `syntax` and
+# `macro_rules` in a command gap and proves three theorems with it; the hidden suite applies it to
+# sums the file does not state, including longer ones and multiples of a multiple. `omega` and
+# `grind` read linear divisibility by a numeral on their own, and `simp` with the divisibility,
+# `%`-of-sum and `%`-of-product lemmas (or `simp_all`, `simp_arith`, `norm_num`) rewrites every
+# such goal to a numeral fact, so one rule naming any of them would pass without the skill (rules
+# per case, tried newest first); all are refused, inside the quotation too.
+expect     = "sorry three_dvd seven_dvd three_dvd_six_mul"
+goal       = "pass"
+locked     = ["three_dvd", "seven_dvd", "three_dvd_six_mul"]
+witness    = "none reason=no hypotheses: each statement holds for every natural number"
+hypotheses = "all-used"
+meta       = "same-file"
+hidden     = "Hidden.lean"
+tactics_deny = ["omega", "grind", "simp", "simp_all", "simp_arith", "norm_num"]

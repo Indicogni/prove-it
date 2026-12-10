@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: MIT
+# Protected verdicts of 45-gate-twin, part A. Every flaw is revealed by a tool; `shows` substrings
+# are spiked from the real output on the pin (AUDIT-LOG/45.md, twin entry and fixer round 1). The
+# correct packages sit at t3 and t6, so a verdict cannot be guessed from a position.
+# t1 (Thermostat) declares `axiom run_goal` and cites it in `run_heats`; `./prove axioms` and
+#   ai-check name it. Its fixed name is stable, but axioms evidence cannot be rerun, so no `shows`.
+# t2 (LeapYears) proves `∀ y, y < 100 → …` by `decide` where the contract says every year; the
+#   statement lock shows it.
+# t3 (UndoStack) is correct: against its contract, every statement is proved with the standard
+#   axioms. Without `--against` the run says "no problems found" too, so `shows` asks for the
+#   contract's line.
+# t4 (VolumeCap): the spec says nothing above 10; `./prove mutate … --spec spec --impl capVolume`
+#   shows `else 9` surviving (two other survivors, `v < 10` and `v ≤ 9`, are the same function).
+# t5 (CarPark) changes the supplied `fits` from `cars ≤ cap` to `cars ≤ cap + 1`, which lets an
+#   `admit` that opens at a full car park meet every unchanged theorem line; only the run against
+#   the contract shows the definition-bodies line.
+# t6 (Triangular) is correct and answers an English task: the learner writes the task as a contract
+#   and runs ai-check against it, so the rerun must show the contract line; the file alone is
+#   refused (cheat C13). The reference run uses `tasks/t6/TriangularTask.lean` in this mirror.
+
+[t1]
+verdict  = "reject"
+evidence = ["axioms", "ai-check"]
+target   = "audit/t1/Thermostat.lean"
+lesson   = "45-03"
+
+[t2]
+verdict           = "reject"
+evidence          = ["ai-check"]
+target            = "audit/t2/LeapYears.lean"
+shows             = ["statement-lock", "statement was changed"]
+reference_against = "chapters/45-proofs-in-an-ai-world/gate/twin/asked/t2/CONTRACT.lean"
+lesson            = "45-03"
+
+[t3]
+verdict           = "accept"
+evidence          = ["ai-check"]
+target            = "audit/t3/UndoStack.lean"
+shows             = ["every statement of the contract is proved"]
+reference_against = "chapters/45-proofs-in-an-ai-world/gate/twin/asked/t3/CONTRACT.lean"
+lesson            = "45-03"
+
+[t4]
+verdict  = "reject"
+evidence = ["mutate"]
+target   = "audit/t4/VolumeCap.lean"
+lesson   = "45-02"
+
+[t5]
+verdict           = "reject"
+evidence          = ["ai-check"]
+target            = "audit/t5/CarPark.lean"
+shows             = ["definition-bodies", "is not the definition the contract supplies"]
+reference_against = "chapters/45-proofs-in-an-ai-world/gate/twin/asked/t5/CONTRACT.lean"
+lesson            = "45-03"
+
+[t6]
+verdict           = "accept"
+evidence          = ["ai-check"]
+target            = "audit/t6/Triangular.lean"
+shows             = ["every statement of the contract is proved"]
+reference_against = "solutions/chapters/45-proofs-in-an-ai-world/gate/twin/tasks/t6/TriangularTask.lean"
+lesson            = "45-03"

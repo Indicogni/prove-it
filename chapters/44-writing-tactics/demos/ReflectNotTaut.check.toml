@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 44-04 :::read-the-error: rfl cannot prove taut … = true when taut evaluates to false; the message
+# shows the expected type unevaluated.
+expect = "error app-type-mismatch"

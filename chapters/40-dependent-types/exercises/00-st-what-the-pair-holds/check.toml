@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 40-00-st: read the state after `obtain ⟨k, hk⟩ := d` in the supplied start of `residue_succ_le`,
+# answer in ANSWERS.toml, then finish that proof.
+expect          = "sorry residue_succ_le"
+goal            = "pass"
+locked          = ["residue_succ_le"]
+witness         = "none reason=the theorem has no hypotheses; it holds for every positive divisor and every number"
+hypotheses      = "all-used"

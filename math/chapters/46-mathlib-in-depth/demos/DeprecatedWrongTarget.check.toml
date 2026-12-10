@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 46-02: Lean warns when a deprecated alias points at a declaration of another type.
+expect = "pass"
+version_scoped = true

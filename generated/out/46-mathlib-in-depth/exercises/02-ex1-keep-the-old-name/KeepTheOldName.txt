@@ -1,0 +1,4 @@
+46-02-ex1  KeepTheOldName.lean  (theorem parityCheck_apply, theorem parityCheck_surjective, theorem finrank_ker_parityCheck, def parity)
+elaborated: no errors
+math/chapters/46-mathlib-in-depth/exercises/02-ex1-keep-the-old-name/KeepTheOldName.lean:29:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry parity); fill the GAP regions next

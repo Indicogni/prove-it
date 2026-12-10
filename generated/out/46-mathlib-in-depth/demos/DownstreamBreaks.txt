@@ -1,0 +1,4 @@
+46-mathlib-in-depth/demos/DownstreamBreaks  DownstreamBreaks.lean
+elaborated: 1 error (line 41: Unknown identifier `pairSums_ker_dim`)
+math/chapters/46-mathlib-in-depth/demos/DownstreamBreaks.lean:41:69: error: Unknown identifier `pairSums_ker_dim`
+as expected: error unknown-identifier

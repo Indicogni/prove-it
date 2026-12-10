@@ -1,0 +1,4 @@
+40-dependent-types/demos/NofunNeedsArrow  NofunNeedsArrow.lean
+elaborated: 1 error (line 17: Missing cases:)
+chapters/40-dependent-types/demos/NofunNeedsArrow.lean:17:2: error: Missing cases:
+as expected: error missing-cases

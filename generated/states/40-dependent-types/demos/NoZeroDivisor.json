@@ -1,0 +1,28 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [12, 47, 12, 53],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text": "Tactic `decide` proved that the proposition\n  0 < 0\nis false",
+     "severity": "error",
+     "range": [12, 47, 12, 53]}],
+   "label": null,
+   "kind": "decide",
+   "failed": true,
+   "decl": "NoZeroDivisor.zeroDivisor",
+   "closed": [],
+   "before":
+   [{"text": "⊢ 0 < 0",
+     "target": "0 < 0",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "40-dependent-types/demos/NoZeroDivisor",
+ "decl": "NoZeroDivisor.zeroDivisor"}

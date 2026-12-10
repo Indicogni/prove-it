@@ -35,8 +35,8 @@ The first is a fact from school: of two numbers in a row, one is even, so their 
 id: a
 kind: choice
 prompt: `omega` stops on `2 ∣ n * (n + 1)`, "the product of two consecutive numbers is even", and prints "a possible counterexample may satisfy the constraints". What does this tell you about the claim?
-choice: x | The claim is false: `omega` found a counterexample. | misc=M72
 choice: y | Nothing yet: `omega` reads linear arithmetic only. | correct
+choice: x | The claim is false: `omega` found a counterexample. | misc=M72
 choice: z | The claim is true, so the message is a mistake in Lean or in `omega`. | misc=lean-is-wrong
 feedback: x | `omega` treats `n * (n + 1)` as one unknown number, as {{lesson 10-02}} showed for products. Its values are for that unknown, not for `n`. The reveal checks what such a value would have to be.
 feedback: y | Right. A failed tactic is a statement about the tactic and the goal; the claim may still be true. The reveal shows what `omega` was looking at, and REASON finishes the proof.

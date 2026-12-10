@@ -1,0 +1,4 @@
+43-macros/demos/HygieneIntro  HygieneIntro.lean
+elaborated: 1 error (line 15: Unknown identifier `h`)
+chapters/43-macros/demos/HygieneIntro.lean:15:8: error: Unknown identifier `h`
+as expected: error unknown-identifier

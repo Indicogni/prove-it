@@ -43,8 +43,8 @@ theorem B : ∃ m : Nat, ∀ n, m > n := by
 id: a
 kind: choice
 prompt: `∃ m : Nat, ∀ n, n * m = 0` puts the `∃` first, as B did. Is it true?
-choice: x | No: one `m` would have to work for every `n`, and `∃ … ∀ …` never manages that. | misc=exists-forall-always-false
 choice: y | Yes: one single `m` works for every `n`. | correct
+choice: x | No: one `m` would have to work for every `n`, and `∃ … ∀ …` never manages that. | misc=exists-forall-always-false
 choice: z | Only if read as `∀ n, ∃ m, n * m = 0`; the order is a matter of style. | misc=M18
 choice: w | Yes, with `m = 1`: one is the number that leaves every product alone. | misc=witness-looks-special
 feedback: x | B fails because of its body, `m > n`: once `m` is fixed, the sceptic answers `n = m`. Here the body is `n * m = 0`, and `m = 0` makes it true for every `n` at once. An `∃ … ∀ …` statement is true whenever one value serves every case.
@@ -57,8 +57,8 @@ feedback: w | The statement is true, but not with 1. At `m = 1` the body reads `
 id: b
 kind: choice
 prompt: Read this aloud: "there is a number `n` such that, if `n` is above 10, then `n` is below 5". In Lean, `∃ n : Nat, n > 10 → n < 5`. Can it be proved?
-choice: x | No: no number is above 10 and below 5. | misc=M85
 choice: y | Yes: any `n` with `n > 10` false makes the implication true; 7 works. | correct
+choice: x | No: no number is above 10 and below 5. | misc=M85
 choice: z | Yes, with `n = 11`: Lean checks only the part before the arrow. | misc=arrow-part-unchecked
 feedback: x | That is the statement with "and", `∃ n, n > 10 ∧ n < 5`, and it is false. The statement here has an arrow, and an arrow whose premise is false is true (05-05). So any `n` that is not above 10 is a witness.
 feedback: y | Right. At `n = 7` the implication reads `7 > 10 → 7 < 5`. Both sides are false; the premise is false, so the implication holds, and `decide` checks it. The statement is true and tells you nothing about numbers above 10.
@@ -363,7 +363,7 @@ This is milestone 3 of your own theorem. In {{lesson 03-04}} you wrote a claim f
 ./prove check my-proofs/MyProofs.lean
 ```
 
-If one of the two versions has a short proof or a short refutation, write it. A refutation of the swapped version is evidence that the order matters for your claim. Keep your own work in a private repository, never in a public fork of this course.
+If one of the two versions has a short proof or a short refutation, write it. A refutation of the swapped version is evidence that the order matters for your claim, and in the capstone, milestone 8 (`capstones/your-theorem/`), it counts as one of your kills. Keep your own work in a private repository, never in a public fork of this course.
 
 ## CARDS
 

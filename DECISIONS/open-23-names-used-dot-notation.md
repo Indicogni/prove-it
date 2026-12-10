@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-23 `names_used` misses dot notation and accepts an unused `have`
 
-Status: open, not blocking (the chapter's READMEs and hints steer learners to the forms the check sees). Recorded 2026-12-02 by the chapter 23 fixer (round 1). Owner: engine owner (`Grade.skillProblems`, `names_used`).
+Status: engine side triaged 2026-12-08, engine requests resolved 2026-12-08 (Mastery pre-flight) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open, not blocking (the chapter's READMEs and hints steer learners to the forms the check sees). Recorded 2026-12-02 by the chapter 23 fixer (round 1). Owner: engine owner (`Grade.skillProblems`, `names_used`).
 
 ## Evidence
 
@@ -33,3 +33,8 @@ The other direction is a false positive: a `have _ := UInt64.le_iff_toNat_le` li
 Selftest rows: the four answers above with the verdicts pass, pass, pass, refused; plus `have _ := UInt64.le_iff_toNat_le; exact h`, refused.
 
 **Round 2 (2026-12-02), chapter workaround.** A round-2 reviewer confirmed that an unused `have _x := @Lemma` followed by `grind` passes `names_used`. The chapter now denies `grind` on the gate, the twin, 23-01-ex1, 23-01-ex2, 23-01-ex2m, 23-04-ex1, 23-04-ex2 and 23-04-ex2m, and in `checksum_toNat` of 23-mx (`tactics_deny_by_name`); gate mutant M10 and twin mutant M8 record the attack and are refused. §2 (a dead `have` should not satisfy `names_used`) stays open: without `grind`, a dead `have` plus a proof by other library lemmas still passes the check.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- **Resolved 2026-12-08**: `names_used` reads the elaborated proof (the clean process reports each learner declaration's live constants, `GradeReport.uses`, after dead `have`/`let` bindings are removed): `UInt64.le_iff_toNat_le.mp h` counts as a use, `have _x := @UInt64.le_iff_toNat_le` followed by `exact h` does not ("… a name your proof writes but never uses (an unused `have`) does not count"). Checked on a scratch copy of `23-01-ex1`; selftest rows 291 and 292. A name that is not a constant (a hypothesis, a tactic word) keeps the written-word reading.
+- Restore step (chapter 23): the READMEs and hint 3 of 23-01-ex1 may allow the dotted `.mp` form, and the `grind` denials added only for this gap may be reviewed by the chapter owner.

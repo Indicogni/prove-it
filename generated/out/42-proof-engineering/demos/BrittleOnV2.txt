@@ -1,0 +1,15 @@
+42-proof-engineering/demos/BrittleOnV2  BrittleOnV2.lean
+elaborated: 1 error (line 36: omega could not prove the goal:)
+chapters/42-proof-engineering/demos/BrittleOnV2.lean:36:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+  c - d - e - f ≥ 1
+where
+ c := ↑(remaining q)
+ d := ↑(remaining (charge (a + b) q))
+ e := ↑a
+ f := ↑b
+as expected: error omega-failed

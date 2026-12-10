@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 41-05-ex2m. Each footprint is pinned by #guard_msgs on #print axioms in
+# math/solutions/chapters/41-under-the-hood/residue/RealFootprintEvidence.lean, which copies the five
+# theorems of math/chapters/41-under-the-hood/examples/RealFacts.lean.
+# none: no axiom; constructive: within propext, Quot.sound; classical: Classical.choice present.
+# Plausible wrong answers: prime_seven = "none" (a fact about ℕ, settled by computation, yet
+# norm_num's primality proof reaches Classical.choice); int_add_comm = "classical" (the general
+# lemma, but over ℤ it stays within propext); real_add_comm = "constructive" (the same lemma as
+# over ℤ, but the instance for ℝ is classical); card_three = "none" (decide on a Finset reaches
+# propext and Quot.sound; a Finset is built on Multiset, a quotient of List).
+
+[prime_seven]
+answer = ["classical", "Classical"]
+lesson = "41-05"
+hint = "the statement is about ℕ, but a footprint depends on the proof and on every definition and instance the proof reaches; run ./prove axioms before you trust the type"
+
+[nat_add_comm]
+answer = ["none", "None"]
+lesson = "41-05"
+hint = "a lemma of core Lean about Nat, proved by induction in core; what would it need an axiom for?"
+
+[int_add_comm]
+answer = ["constructive", "Constructive"]
+lesson = "41-05"
+hint = "compare the list with the three standard names: which of them appear, and is Classical.choice one of them?"
+
+[real_add_comm]
+answer = ["classical", "Classical"]
+lesson = "41-05"
+hint = "the same lemma as for ℤ; what changes is the instance it uses, the addition on Mathlib's real numbers"
+
+[card_three]
+answer = ["constructive", "Constructive"]
+lesson = "41-05"
+hint = "decide computes, but a footprint counts every definition and instance the proof reaches; run ./prove axioms and check whether Classical.choice is in the list"

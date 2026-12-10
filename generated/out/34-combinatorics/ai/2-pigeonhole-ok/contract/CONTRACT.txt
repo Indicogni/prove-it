@@ -1,0 +1,4 @@
+34-combinatorics/ai/2-pigeonhole-ok/contract/CONTRACT  CONTRACT.lean
+elaborated: no errors
+math/chapters/34-combinatorics/ai/2-pigeonhole-ok/contract/CONTRACT.lean:14:8: warning: declaration uses `sorry`
+as expected: sorry six_jobs_share_a_shard

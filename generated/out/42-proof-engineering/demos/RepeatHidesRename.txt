@@ -1,0 +1,19 @@
+42-proof-engineering/demos/RepeatHidesRename  RepeatHidesRename.lean
+elaborated: 1 error (line 36: omega could not prove the goal:)
+chapters/42-proof-engineering/demos/RepeatHidesRename.lean:36:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  h ≥ 0
+  g ≥ 0
+  f ≥ 0
+  e ≥ 0
+  e - f + g + h ≤ 0
+  d ≥ 0
+  d - e ≥ 0
+  d - f + g + h ≤ -1
+where
+ d := ↑(remaining (charge b (charge a q)))
+ e := ↑c
+ f := ↑(remaining q)
+ g := ↑a
+ h := ↑b
+as expected: error omega-failed

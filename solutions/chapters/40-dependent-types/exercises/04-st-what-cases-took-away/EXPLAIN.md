@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 40-04-st · model answer
+
+`cases h` takes apart a proof of `p = q`. `Eq` has one constructor, which proves `p = p`, so Lean solves the equation by replacing `q` with `p` everywhere: `q` and `h` leave the context, and `ys` now has the type `Vec α p`, the same as `xs`. That is why the second line can work. `cases hxy` takes apart `HEq xs ys`; `HEq` also has one constructor, which relates a value to itself, so Lean replaces `ys` with `xs`, and `ys` and `hxy` leave. Both sides of the goal are now `Vec.cons a xs`, of type `Vec α (p + 1)`, and `rfl` closes it. In the other order, `cases hxy` first, Lean would have to solve an equation between the types `Vec α p` and `Vec α q`, with `p` and `q` still different variables, and it fails; the order of the two lines is the point of the proof.

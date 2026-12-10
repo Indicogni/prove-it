@@ -1,0 +1,2 @@
+theorem KernelRejects.one_eq_two: axioms: KernelRejects.unchecked (outside this file's allow-list (propext, Quot.sound, Classical.choice): KernelRejects.unchecked)
+axiom KernelRejects.unchecked: axioms: KernelRejects.unchecked (outside this file's allow-list (propext, Quot.sound, Classical.choice): KernelRejects.unchecked)

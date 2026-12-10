@@ -45,8 +45,8 @@ Two predictions. You can answer both from chapters 03 to 05.
 id: a
 kind: choice
 prompt: The goal is `∀ n : Nat, n < n + 1`. After `intro n`, someone types `decide`, because `decide` settles statements about numbers. What happens?
-choice: x | It succeeds: `decide` tries every value of `n`. | misc=forall-tests-cases
 choice: y | It fails: `n` is not a fixed number, so there is nothing to compute. | correct
+choice: x | It succeeds: `decide` tries every value of `n`. | misc=forall-tests-cases
 choice: z | It succeeds for the `n` Lean picked, say 0, and that is enough. | misc=M89
 feedback: x | `decide` computes one closed statement to `true` or `false`. After `intro n` the goal mentions `n`, a name with no value, so there is nothing to compute. Trying every value is not an option either: checking the natural numbers one at a time would never finish.
 feedback: y | Right. After `intro n`, `n` stands for any number at all, and `decide` has no value to compute with.

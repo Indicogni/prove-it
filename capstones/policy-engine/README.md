@@ -10,7 +10,7 @@ documents_minutes: 90
 
 Every call to a web API asks one question before it does anything: may this caller do this action to this resource? The code that answers sits in front of everything else, and a mistake in it is either an outage (it says no to everyone) or a breach (it says yes to someone it should not). It is also small, which makes it a good place to spend proofs.
 
-This capstone builds a small authorization engine for a code-hosting API, in the style of Cedar. Cedar is the language Amazon Web Services (AWS) designed for access-control policies, rules that say who may do what. AWS writes executable Lean models of Cedar's components, proves properties about them, and checks the Rust implementation against them with differential random testing. The language here is much smaller than Cedar's, and none of it is Cedar's code or Cedar's model; the rules it proves are the same kind of rule.
+This capstone builds a small authorization engine for a code-hosting API, in the style of Cedar. Cedar is the language Amazon Web Services (AWS) designed for access-control policies, rules that say who may do what. AWS writes executable Lean models of Cedar's components, proves properties about them, and checks the Rust implementation against them with differential random testing ([How We Built Cedar: A Verification-Guided Approach](https://arxiv.org/abs/2407.01688); [Lean FRO use case](https://lean-lang.org/use-cases/cedar/)). The language here is much smaller than Cedar's, and none of it is Cedar's code or Cedar's model; the rules it proves are the same kind of rule.
 
 You do four things, as you would on a real team:
 

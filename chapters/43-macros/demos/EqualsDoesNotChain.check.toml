@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# `infix:50 " = "` gives both sides level 51, so a finished `2 + 2 = 4` (level 50) cannot be the
+# left side of a second `=`: the parser stops at the second equals sign.
+expect = "parse-error unexpected token '='"

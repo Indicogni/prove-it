@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-22-04 Requests from lesson 22-04 (Sound and complete)
 
-Status: open (§1 applied by the integrator on 2026-12-02, see the end of this file; engine owner: §2 is already tracked by `DECISIONS/open-21-registry.md`). §2 is not blocking. Recorded 2026-12-02 by the 22-04 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (§1 applied by the integrator on 2026-12-02, see the end of this file; engine owner: §2 is already tracked by `DECISIONS/open-21-registry.md`). §2 is not blocking. Recorded 2026-12-02 by the 22-04 lesson builder.
 
 ## 1. Misconception placements for the two COMMIT distractors
 
@@ -45,3 +45,7 @@ The reference writes `_` for the target (`exact bsearch_complete arr _ 0 arr.siz
 None beyond `DECISIONS/open-21-registry.md` (`get-proof`, `«term__[_]»`, lesson 21-01).
 
 **Chapter applied (§1), 2026-12-02, chapter 22 integrator.** `{ "lesson": "22-04", "note": "revisit" }` added to `site/misconceptions/M2.json` and `site/misconceptions/M75.json`, and `{ "id": "M2", "note": "revisit" }`, `{ "id": "M75", "note": "revisit" }` to 22-04's `misconceptions` in `chapter.json`; both distractors keep their tags, and the build reports no 22-04 error. §2 is still open (tracked by `DECISIONS/open-21-registry.md`).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §2 done with open-21-registry. No engine item open.

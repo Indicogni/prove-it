@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Exercise 45-03-ex1, package a: the agent's reply, checked here as a file on its own. Both proofs
+# are `native_decide`, so each theorem depends on its own native axiom.
+expect = "axioms Sample.above_sample._native.native_decide.ax_1 Sample.total_sample._native.native_decide.ax_1"

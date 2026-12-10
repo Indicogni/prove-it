@@ -1,0 +1,6 @@
+41-under-the-hood/demos/SufficesTooStrong  SufficesTooStrong.lean
+elaborated: 1 error (line 21: Tactic `decide` proved that the proposition)
+chapters/41-under-the-hood/demos/SufficesTooStrong.lean:21:2: error: Tactic `decide` proved that the proposition
+  2 = 7
+is false
+as expected: error decide-failed

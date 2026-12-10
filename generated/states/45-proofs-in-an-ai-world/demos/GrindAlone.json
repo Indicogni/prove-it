@@ -1,0 +1,32 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "grind",
+   "range": [17, 2, 17, 7],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "`grind` failed\ncase grind\nxs : List Nat\nx : Nat\nh : x ∈ xs\nh_1 : total xs + 1 ≤ x\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] x ∈ xs\n    [prop] total xs + 1 ≤ x\n  [eqc] True propositions\n    [prop] total xs + 1 ≤ x\n    [prop] x ∈ xs\n  [cutsat] Assignment satisfying linear constraints\n    [assign] x := 1\n    [assign] total xs := 0",
+     "severity": "error",
+     "range": [17, 2, 17, 7]}],
+   "label": null,
+   "kind": "grind",
+   "failed": true,
+   "decl": "GrindAlone.le_total",
+   "closed": [],
+   "before":
+   [{"text": "xs : List Nat\nx : Nat\nh : x ∈ xs\n⊢ x ≤ total xs",
+     "target": "x ≤ total xs",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "List Nat", "names": ["xs"]},
+      {"value": null, "type": "Nat", "names": ["x"]},
+      {"value": null, "type": "x ∈ xs", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "45-proofs-in-an-ai-world/demos/GrindAlone",
+ "decl": "GrindAlone.le_total"}

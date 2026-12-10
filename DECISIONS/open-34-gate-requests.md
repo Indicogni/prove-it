@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-34 Gate, review, AI items and Mixed item: engine and integrator requests
 
-Status: open. §1 is **BLOCKING FOR CHAPTER RELEASE** (fixer round 1, 2026-12-02: every reference
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open. §1 is **BLOCKING FOR CHAPTER RELEASE** (fixer round 1, 2026-12-02: every reference
 passes with the workaround, so the definition of done holds item by item, but learners who write the
 notation 34-02 taught are refused; the chapter should not ship until it lands); §2 to §5 are not
 blocking. Recorded 2026-12-02 by the chapter 34 gate builder.
@@ -105,3 +105,7 @@ reversed, vacuous) is ready to build. Not blocking.
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 - §1: resolved with open-34-02-requests.md §1. §2: `rwa [rules]` without `at` (kind `Lean.Parser.Tactic.rwa`) is registered under the `rwa` key (entry `rwa-goal`).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1, §2 done. No engine item open.

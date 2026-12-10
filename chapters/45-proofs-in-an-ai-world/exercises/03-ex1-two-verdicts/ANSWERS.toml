@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# For each package, the one tag of the course's AI taxonomy that names its flaw, or `correct` if it
+# has none, in lower case. Lesson 45-03 lists the tags and their meanings.
+
+[a]
+answer = ""
+
+[b]
+answer = ""

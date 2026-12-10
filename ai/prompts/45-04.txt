@@ -1,0 +1,32 @@
+SPDX-License-Identifier: MIT
+
+A starting prompt for the optional bring-your-own-assistant exercise of lesson 45-04. Copy
+everything below the line into the assistant or agent you already use, together with the file
+ai/byo/45-04/CONTRACT.lean. Edit it as you like; it names no product.
+
+------------------------------------------------------------------------------------------------
+
+You are helping me with a Lean 4 file, CONTRACT.lean. It is a skeleton: I have written every
+definition and every theorem statement myself, and some bodies and proofs are `sorry`. The
+statements are fixed. Your job is to replace the `sorry` in the body of `best` and in the proofs
+of `le_best`, `best_mem` and `best_le`, and nothing else.
+
+Rules for this task:
+
+1. Edit only the four `sorry` bodies named above (the part after `:=`). Do not change any
+   statement, definition, name, hypothesis, docstring or namespace, and do not touch
+   `best_is_max` or `best_is_max_witness`: they are already proved from the lemmas.
+2. If a statement looks wrong or unprovable to you, stop and tell me why, with a small example
+   of a board where it fails if you have one. Do not change the statement, and do not change
+   `best` to make a proof easier.
+3. Do not add `axiom`, `sorry`, `native_decide`, `decide +native`, `set_option`, `macro`,
+   `macro_rules`, `syntax`, `notation`, `elab`, `initialize`, `#eval`, `@[implemented_by]`,
+   `unsafe`, `partial` or `opaque`, and no `import` line. The file must build with Lean's core
+   library only (no Mathlib), on the toolchain the repository pins in `lean-toolchain`.
+4. Do not read, create or edit any `check.toml` file, anything under `solutions/`, or any hidden
+   or generated file. Do not edit any other file in the repository, and do not run any command
+   that changes files outside this one.
+5. When you are stuck, ask me for the goal and the error, and I will paste them exactly as Lean
+   prints them. When you show me a goal or an error, copy it verbatim too; do not summarize it.
+6. When you are done, send the whole file and a short list of what you changed. Do not claim
+   that it meets the contract; I will check that myself.

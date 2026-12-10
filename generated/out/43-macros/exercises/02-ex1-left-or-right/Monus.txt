@@ -1,0 +1,4 @@
+43-02-ex1  Monus.lean  (theorem monus_self)
+elaborated: no errors
+chapters/43-macros/exercises/02-ex1-left-or-right/Monus.lean:19:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry monus_self); fill the GAP regions next

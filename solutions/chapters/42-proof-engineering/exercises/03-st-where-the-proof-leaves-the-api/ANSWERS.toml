@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 42-03-st. One string per answer (DECISIONS/open-07-01-answers-reference.md);
+# the README names the exact form asked for (the tactic without its comment; the name as the goal
+# shows it). Evidence: generated/states/42-proof-engineering/demos/ClientInternals.json, anchors
+# c1 (the goal after it mentions `gapOf`) and c2.
+
+[leaves_api]
+answer = "unfold Quota.remaining"
+
+[internal]
+answer = "gapOf"

@@ -1,0 +1,5 @@
+40-mx  RunningTotal.lean  (theorem sumAcc_eq, theorem sumAcc_zero)
+elaborated: no errors
+chapters/40-dependent-types/exercises/mx-a-running-total/RunningTotal.lean:35:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/mx-a-running-total/RunningTotal.lean:41:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry sumAcc_eq sumAcc_zero); fill the GAP regions next

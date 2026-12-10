@@ -1,0 +1,1 @@
+theorem CastAndHEq.cast_rfl: axioms: none (within the allow-list)

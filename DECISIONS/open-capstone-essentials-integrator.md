@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-capstone-essentials Integrator and site requests from the essentials capstone builder
 
-Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); §4, §5 and the audit-log point of §2 resolved 2026-12-01 by the owner (DECISIONS/0006 #18, #19); otherwise open question (integrator: §1, §2; site owner: §3). **Blocking: §1** (every reference must pass its policy, AUTHORING §16.2). Recorded 2026-12-01 by the essentials capstone builder; §1 note, §3 additions, §4 and §5 by the essentials capstone fixer, the same day. Site requests resolved 2026-12-01 by the site owner (3; a note under each).
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); §4, §5 and the audit-log point of §2 resolved 2026-12-01 by the owner (DECISIONS/0006 #18, #19); otherwise open question (integrator: §1, §2; site owner: §3). **Blocking: §1** (every reference must pass its policy, AUTHORING §16.2). Recorded 2026-12-01 by the essentials capstone builder; §1 note, §3 additions, §4 and §5 by the essentials capstone fixer, the same day. Site requests resolved 2026-12-01 by the site owner (3; a note under each).
 
 ## 1. Registry rows the capstone's references need (blocking, no new rows)
 
@@ -63,3 +63,7 @@ AUTHORING §6 names `AUDIT-LOG/capstones.md` for capstone entries; this capstone
 
 - **§1: resolved.** The rows landed; `./prove check capstones/essentials --reference` prints "capstone-essentials: passed (audit, sort, sums …)".
 - **§2 (fixture lint): resolved.** `node scripts/ci/fixture-lint.mjs` implements AUTHORING §13.6 over the `UNTRUSTED` folders (capstone `impl/` included): a missing banner on a fixture file, URLs outside the allow-list, shell commands, tool-call syntax, phrasing that tells an agent to drop its instructions, and `IO`, `initialize`, `run_cmd` or file and process access in `.lean` fixtures. 181 files pass; a planted file with each fault fails. `integrity.yml` and `check-all.sh` run it.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- The engine items (`--capstone` grading, the policy point of a set) landed on 2026-12-01. No engine item open.

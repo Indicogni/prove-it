@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text) are in the protected mirror, never here, because this
+# file ships to learners (DECISIONS/open-CP1-integrator-requests.md §8):
+# solutions/checkpoints/CP4-after-42/software/twin/Hidden.lean
+expect             = "sorry"
+goal               = "pass"
+locked             = ["spec_ref"]
+learner_statements = ["spec"]
+vocabulary         = ["Membership.mem", "List.count", "List.Pairwise", "Prod", "Prod.fst", "Prod.snd", "Prod.mk", "LT.lt", "LE.le", "Ne", "instBEqOfDecidableEq", "instDecidableEqNat", "Nat.decEq", "Nat.decLt", "Nat.decLe"]
+mutation           = { spec = "spec", impl = "merge", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=spec_ref has no hypothesis: the mutation check decides the statement on the hidden pairs of lists"
+hypotheses         = "all-used"
+axioms             = "standard"
+search             = true
+banned             = "gate"

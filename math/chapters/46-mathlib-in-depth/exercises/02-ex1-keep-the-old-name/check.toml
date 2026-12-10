@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 46-02-ex1 warm-up (code lens): the old name of a renamed public definition, kept to Mathlib's
+# standard. The region ships the old name's stub (`-- @shipped`, a `learner_defs` region); the
+# hidden fragment compiles a downstream use of the old name under `#guard_msgs` and runs `#lint`.
+# Mathlib names are unregistered constructs, so `search = true` (DECISIONS/open-46-requests.md §3).
+# The README's two checker limits (exact attribute form, header line kept) wait on
+# DECISIONS/open-46-requests.md §1 and §2.
+expect       = "sorry parity"
+goal         = "pass"
+locked       = ["parityCheck_apply", "parityCheck_surjective", "finrank_ker_parityCheck"]
+learner_defs = ["parity"]
+vocabulary   = ["KeepTheOldName.parityCheck"]
+witness      = "none reason=the locked theorems have no hypotheses; the hidden downstream check uses the learner's definition"
+hidden       = "Hidden.lean"
+search       = true
+constructs_deny        = ["Batteries.Tactic.Lint.nolint"]
+constructs_deny_reason = "write the docstring or fix what the linter reports: `@[nolint …]` is an exception a reviewer must accept, not a way to pass a review"

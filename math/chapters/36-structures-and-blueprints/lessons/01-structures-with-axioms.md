@@ -66,8 +66,8 @@ id: b
 kind: choice
 prompt: The next line is `rw [← MyGroup.inv_mul_cancel a]`, and the law says `a⁻¹ * a = 1`. What does the goal become?
 choice: x | An error: the goal has no `a⁻¹ * a` in it for the law to replace. | misc=rw-reverse-ignored
-choice: y | `a⁻¹ * a * b = a⁻¹ * a * c`: each `1` becomes `a⁻¹ * a`. | correct
 choice: z | `a⁻¹ * a * b = 1 * c`: only the first `1` is replaced. | misc=rw-first-match-only
+choice: y | `a⁻¹ * a * b = a⁻¹ * a * c`: each `1` becomes `a⁻¹ * a`. | correct
 choice: w | `a⁻¹ * (a * b) = a⁻¹ * (a * c)`: regrouped, ready for `h`. | misc=rw-regroups
 feedback: x | Without the arrow, `rw` would look for the law's left side, `a⁻¹ * a`, and fail here. The arrow turns the law round: Lean looks for its right side, `1`, and puts `a⁻¹ * a` in its place.
 feedback: y | Right. The arrow reads the law as `1 = a⁻¹ * a`, so Lean looks for `1` and replaces every copy. Since `*` groups to the left, `(a⁻¹ * a) * b` prints as `a⁻¹ * a * b`.

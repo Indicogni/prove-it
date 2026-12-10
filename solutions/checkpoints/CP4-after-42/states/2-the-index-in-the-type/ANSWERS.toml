@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of CP4 states task 2. Each answer is a list of the accepted spellings, with the
+# lesson to revisit and a hint that names where to look, never the answer.
+#
+# Maintainer notes (moved from the shipped check.toml, answer-leak lint): CP4 states task 2, the
+# motive of lesson 40-03 on a new surface. `rw [h] at hl` (line 30) abstracts `n` in
+# `@Vec.toList Nat (n + 2) f`, and the motive `fun _a => f.toList.length = _a + 2` does not
+# typecheck because `f : Vec Nat (n + 2)`. After the `have` on line 29, `hl` and `h` are linear facts
+# about the atom `f.toList.length` and `n`, so `omega` finishes (the reference); `rw [hl, h]` on the
+# goal works too, since it rewrites the length first. The second theorem, `frame_nonempty`, takes
+# `cases f`: the `nil` case cannot have type `Vec Nat (n + 2)`, so `cases` drops it (40-02).
+
+# attempt/FrameAttempt.lean, line 30: `rw [h] at hl`.
+[error_line]
+answer = ["30"]
+lesson = "40-03"
+hint   = "run ./prove goals on the attempt and find the first step that reports failed"
+
+[blocker]
+answer = ["f"]
+lesson = "40-03"
+hint   = "read the error's Application type mismatch: which argument does it say has the wrong type once n is replaced?"
+
+# After line 29, the `have`, one tactic finishes: `omega` reads `hl` and `h` as facts about two
+# numbers; `rw [hl, h]` rewrites the whole length first, so no hidden `n` is left to rewrite; `simp`
+# with both facts, and the term `h ▸ hl`, work too. `rw [h, hl]` does not: it rewrites `n` first and
+# meets the motive again. (Master fixer: the question asked for line 29, which is always the line
+# before `error_line`, so it gave its own answer; it now asks for the judgement itself.)
+[enough_after]
+answer = ["omega", "rw [hl, h]", "simp [hl, h]", "simp [h, hl]", "simp only [hl, h]", "simp only [h, hl]", "exact h ▸ hl"]
+lesson = "10-02"
+hint   = "list the hypotheses after the last line that ran; which tactic reads equations between sums of numbers and atoms, and does not need to look inside an atom? If you rewrite, which equation has to go first?"

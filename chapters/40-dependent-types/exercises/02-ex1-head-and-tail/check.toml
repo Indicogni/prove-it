@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 40-02-ex1 (warm-up, fade stage IV: blank proofs). Two locked facts about `head` and `tail` on a
+# vector of length `n + 1`. Neither statement has a hypothesis beyond its variables, so there is
+# nothing to witness.
+expect     = "sorry head_map cons_head_tail empty_reads_agree"
+goal       = "pass"
+locked     = ["head_map", "cons_head_tail", "empty_reads_agree"]
+witness    = "none reason=neither theorem has a hypothesis beyond its variables"
+hypotheses = "all-used"
+tactics_deny = ["omega", "grind", "simp_all", "try?"]

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-21-04 Vocabulary findings on a learner definition that failed to elaborate
 
-Status: open (engine owner). Not blocking. Recorded 2026-12-01 by the 21-04 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner). Not blocking. Recorded 2026-12-01 by the 21-04 lesson builder.
 
 ## Evidence
 
@@ -31,3 +31,7 @@ In check 11 (vocabulary), skip a learner definition that has an elaboration erro
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Resolved in `tools/Grade/Vocabulary.lean`: a learner definition with an elaboration error is skipped (its error and `sorry` report it), the arguments of `sorryAx` are never read, and generated auxiliaries (`.match_<n>`, `_sparseCasesOn_<n>`, `_proof_<n>`, `_unary`, `eq_<n>`) are followed as part of the definition that reaches them.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done (check 11 skips errored definitions and follows auxiliaries). No engine item open.

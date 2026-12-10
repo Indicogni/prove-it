@@ -1,0 +1,6 @@
+41-05-ex2  CountMultiples.lean  (def countBelowFast)
+elaborated: no errors
+chapters/41-under-the-hood/exercises/05-ex2-honest-implemented-by/CountMultiples.lean:15:4: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/05-ex2-honest-implemented-by/CountMultiples.lean:20:0: warning: `@[implemented_by]` was ignored while your file was checked: the course's checker compiles the definition as written, not the code the attribute names
+starter state: as shipped, as expected (sorry); fill the GAP regions next
+  advice: `@[implemented_by]` was ignored while your file was checked: the course's checker compiles the definition as written, not the code the attribute names (line 20)

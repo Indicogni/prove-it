@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-32 `show` is refused in every math item
 
-Status: open (engine owner). Not blocking for 32-01, which uses `change` instead; it will bite learners on every math path, who were taught `show` in 04-04. Recorded 2026-12-02 by the 32-01 builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner). Not blocking for 32-01, which uses `change` instead; it will bite learners on every math path, who were taught `show` in 04-04. Recorded 2026-12-02 by the 32-01 builder.
 
 ## Evidence
 
@@ -32,3 +32,7 @@ Input of `⊆`: in the editor table `\sub`, `\ss` and `\subseteq` all give `⊆`
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Resolved: the worker records a tactic another package declares `@[tactic_alt k]` for a tactic of the toolchain under `k`, so Mathlib's `show` is the 04-04 `show` (selftest row 274). Chapters may use `show` again.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done (row 274). No engine item open.

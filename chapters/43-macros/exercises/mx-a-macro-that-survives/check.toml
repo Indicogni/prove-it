@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 43-mx (Mixed, attached to 43-05; draws on 42-01 and 07-05/10-01): a tactic macro whose body
+# names the lemmas it rewrites with, used on three locked list-length facts and on hidden ones.
+# Tactics that depend on the tagged lemma sets are refused, inside the quotation too.
+expect          = "sorry append_cons_length three_lists pad_length"
+goal            = "pass"
+locked          = ["append_cons_length", "three_lists", "pad_length"]
+meta            = "same-file"
+hidden          = "Hidden.lean"
+witness         = ["pad_length_witness"]
+witness_applies = { pad_length_witness = "pad_length" }
+hypotheses      = "all-used"
+axioms          = "standard"
+tactics_deny    = ["simp", "simp?", "simp_all", "grind"]

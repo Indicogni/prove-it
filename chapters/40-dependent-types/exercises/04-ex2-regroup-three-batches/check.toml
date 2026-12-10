@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 40-04-ex2 core (code): one fact three ways. Two statements are supplied (`cast`, `HEq`: no row for
+# a learner to write them, open-40-construct-rows §3); the third, `SameReadings`, is the learner's,
+# killed on the supplied `appendBump` and applied by the hidden fragment at every three batches.
+expect     = "sorry append_assoc_cast append_assoc_heq SameReadings append_assoc_toList kills_appendBump"
+goal       = "pass"
+locked     = ["append_assoc_cast", "append_assoc_heq", "append_assoc_toList", "kills_appendBump"]
+learner_statements = ["SameReadings"]
+kills      = ["append_assoc_toList", "kills_appendBump"]
+hidden     = "Hidden.lean"
+vocabulary = ["RegroupBatches.Vec", "RegroupBatches.Vec.append", "RegroupBatches.Vec.toList", "List", "Nat"]
+witness    = "none reason=the locked theorems have no hypotheses; each holds for every three batches"
+hypotheses = "all-used"
+tactics_deny = ["grind", "simp_all", "try?"]

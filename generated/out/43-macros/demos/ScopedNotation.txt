@@ -1,0 +1,5 @@
+43-macros/demos/ScopedNotation  ScopedNotation.lean
+elaborated: 2 errors (line 17, column 10: expected token)
+chapters/43-macros/demos/ScopedNotation.lean:17:10: error: expected token
+chapters/43-macros/demos/ScopedNotation.lean:31:10: error: expected token
+as expected: parse-error

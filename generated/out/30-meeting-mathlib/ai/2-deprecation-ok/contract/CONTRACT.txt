@@ -1,0 +1,4 @@
+30-meeting-mathlib/ai/2-deprecation-ok/contract/CONTRACT  CONTRACT.lean
+elaborated: no errors
+math/chapters/30-meeting-mathlib/ai/2-deprecation-ok/contract/CONTRACT.lean:12:8: warning: declaration uses `sorry`
+as expected: sorry third_le

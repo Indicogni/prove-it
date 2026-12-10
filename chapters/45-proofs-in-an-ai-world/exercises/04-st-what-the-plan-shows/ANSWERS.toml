@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. The README says what each question asks.
+
+[proved_at_stage3]
+answer = ""
+
+[plan_main_status]
+answer = ""
+
+[blocked_if_best_le_open]
+answer = ""

@@ -9,8 +9,8 @@ Write your answer and how sure you are before you open the lesson.
 (a number)
 
 **36-00-b.** Multiply remainders modulo 4: 2 * 3 = 6, which leaves 2. On 0, 1, 2, 3 this multiplication is associative, and 1 is an identity: 1 * a = a. Is it a group?
-- x) Yes: it is associative, has an identity, and every product is again 0, 1, 2 or 3.
 - y) No: some value has no inverse; no b gives b * 2 = 1.
+- x) Yes: it is associative, has an identity, and every product is again 0, 1, 2 or 3.
 - z) Yes: 3 * 3 leaves 1, so 3 is its own inverse, and the other values work the same way.
 - w) No: 0 * a = 0 for every a, so 0 breaks the identity law.
 
@@ -24,21 +24,21 @@ Write your answer and how sure you are before you open the lesson.
 
 **36-01-b.** The next line is `rw [← MyGroup.inv_mul_cancel a]`, and the law says `a⁻¹ * a = 1`. What does the goal become?
 - x) An error: the goal has no `a⁻¹ * a` in it for the law to replace.
-- y) `a⁻¹ * a * b = a⁻¹ * a * c`: each `1` becomes `a⁻¹ * a`.
 - z) `a⁻¹ * a * b = 1 * c`: only the first `1` is replaced.
+- y) `a⁻¹ * a * b = a⁻¹ * a * c`: each `1` becomes `a⁻¹ * a`.
 - w) `a⁻¹ * (a * b) = a⁻¹ * (a * c)`: regrouped, ready for `h`.
 
 ## 36-02 · Instances and Mathlib's hierarchy
 
 **36-02-a.** A commutative version of the chapter's class is written `class MyCommGroup (G : Type) extends MyGroup G where mul_comm : ∀ a b : G, a * b = b * a`. Lean then accepts `MyGroup.one_mul a` for any `a` in a `MyCommGroup`. How does a `MyCommGroup` provide what that law needs?
-- x) It holds a whole `MyGroup G` in a field, and a function, `MyCommGroup.toMyGroup`, reads that field out.
 - y) It is a subclass: when the proof runs, Lean looks `one_mul` up in the parent class, as a method call.
 - z) Lean proves a theorem when the class is declared: every `MyCommGroup` is a `MyGroup`.
 - w) It does not: the four laws must be proved again for `MyCommGroup` before `one_mul` applies.
+- x) It holds a whole `MyGroup G` in a field, and a function, `MyCommGroup.toMyGroup`, reads that field out.
 
 **36-02-b.** `Rot`, the four quarter turns of the square, is now an instance of Mathlib's `Group`, and any two rotations commute. Does `group` prove `a * b = b * a` for `a b : Rot`?
-- x) Yes: it is true in `Rot`, and `group` proves group identities.
 - y) No: `group` proves only identities that hold in every group.
+- x) Yes: it is true in `Rot`, and `group` proves group identities.
 - z) Yes, once `Rot` is also declared a commutative group, Mathlib's `CommGroup`.
 - w) No: `group` works only on goals about the chapter's `MyGroup`.
 
@@ -51,35 +51,35 @@ Write your answer and how sure you are before you open the lesson.
 - w) No: it sends two moves to one move, and a homomorphism must be one-to-one.
 
 **36-03-b.** `isFlip` sends each rotation of the square to 1 and each flip to −1, in `ℤˣ` (the integers that have an inverse: 1 and −1). What is its kernel?
-- x) The four rotations: everything it sends to 1.
 - y) 1, the image of the identity.
 - z) The four flips: the moves it changes.
+- x) The four rotations: everything it sends to 1.
 - w) {1, −1}: everything it can produce.
 
 ## 36-04 · Subgroups and Lagrange as a tool
 
 **36-04-a.** Lagrange's theorem: in a finite group, the size of every subgroup divides the size of the group. The square has eight symmetries. What follows from Lagrange's theorem alone? (`g ^ n` is g to the power n: n copies of g multiplied.)
-- x) No subgroup has exactly three elements.
 - y) There is a subgroup with four elements, because 4 divides 8.
 - z) Every set of four moves that contains r0 is a subgroup.
 - w) For every move g, the first n with g ^ n = 1 is 8.
+- x) No subgroup has exactly three elements.
 
 **36-04-b.** Mathlib states Lagrange's theorem with `Nat.card`. A teammate states it with `Fintype.card` for a subgroup `H` of a finite group, and cites Mathlib's `Subgroup.card_subgroup_dvd_card` as the proof. What happens?
-- x) It compiles: Fintype.card and Nat.card are the same size.
 - y) Lean stops: instance search finds no `Fintype` instance for the subgroup.
+- x) It compiles: Fintype.card and Nat.card are the same size.
 - z) It compiles, because every subgroup of a finite group is finite.
 - w) Lean stops: `Fintype.card` needs a type, and a subgroup is a set.
 
 ## 36-05 · Formalizing a paper result
 
 **36-05-a.** You will formalize "a group of prime size is cyclic", whose paper proof is five sentences. What do you write first?
-- x) The Lean statement of the theorem and of each sentence, each proved by `sorry` for now.
 - y) The proof of the main theorem; lemmas come out of it where it gets stuck.
+- x) The Lean statement of the theorem and of each sentence, each proved by `sorry` for now.
 - z) The complete proof of the first sentence, since everything later uses it.
 - w) Mathlib's own proof, cited by name, since the result is in the library.
 
 **36-05-b.** In this blueprint, `main` has no `sorry` in its proof; it uses `step`, which does. Lean warns only on `step`. Is `main` proved?
 - x) Yes: its own proof is complete.
-- y) No: it depends on `step`, and its axiom list shows `sorryAx`.
 - z) Yes, as long as the statement of `step` is true.
+- y) No: it depends on `step`, and its axiom list shows `sorryAx`.
 - w) No, and Lean would warn on `main` too if it mattered.

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`mutate`: a definition whose `termination_by` and `decreasing_by` sit at column 0 is copied with them, and a mutant `decide` cannot unfold is reported with the reason (your-theorem capstone review)"
+item    = "05-01-ex1"
+dest    = "chapters/05-selftest/examples"
+command = "mutate --spec pagesSpec --impl pages"
+cwd     = "."
+target  = "chapters/05-selftest/examples/WfDemo.lean"
+exit    = 0
+message = 'systematic mutants of `pages` \(line 6\)(.|\n)*not decided(.|\n)*not decided: `pages` is defined by well-founded recursion \(`termination_by`\), which `decide` does not unfold'
+owner   = "CLI"

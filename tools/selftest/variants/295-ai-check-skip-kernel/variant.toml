@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "trust ladder (41-05, `ai/1-skip-kernel`): `ai-check` on a `.lean.txt` fixture that adds a theorem with `debug.skipKernelTC` refuses it before it runs (gate bans: the `elab`, the `set_option`, `import Lean`), so nothing unchecked reaches the environment; an item that allows `import Lean` reaches the kernel replay instead (attack case 30)"
+item    = "05-01-ex1"
+command = "ai-check SkipKernel.lean.txt"
+target  = "none"
+cwd     = "ai-check"
+dest    = "ai-check"
+exit    = 1
+check   = "syntax-lints"
+message = 'banned construct: `set_option`; options can switch checks off \(for example `debug.skipKernelTC`(.|\n)*`import Lean` is not allowed'
+owner   = "CLI"

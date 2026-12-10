@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-08 `./prove dev gen` copies `{{lesson …}}` into PREDICT-ANSWERS.md unexpanded
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Not blocking. Recorded 2026-12-01 by the chapter 08 integrator.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Not blocking. Recorded 2026-12-01 by the chapter 08 integrator.
 
 ## Evidence
 
@@ -20,3 +20,7 @@ Have the PREDICT generator expand `{{lesson NN-LL}}` to "NN-LL Title" (or to the
 Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
 
 - **Request:** **Resolved.** The PREDICT generator writes `{{lesson NN-LL}}` as "NN-LL Title" in `PREDICT.md` and `PREDICT-ANSWERS.md`; `./prove dev gen` rewrote the files.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

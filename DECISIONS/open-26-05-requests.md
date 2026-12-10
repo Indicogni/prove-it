@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-26-05 Requests and deviations from the 26-05 lesson builder
 
-Status: open question (engine owner: §1, §2, §3; integrator: §4, §5). §2 is blocking for lesson 26-05 (round-1 review, 2026-12-02): the LAB has to warn learners that the `passed:` line can list a check that reported a problem. The others are not blocking: each section names what the lesson ships with. Recorded 2026-12-01 by the 26-05 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open question (engine owner: §1, §2, §3; integrator: §4, §5). §2 is blocking for lesson 26-05 (round-1 review, 2026-12-02): the LAB has to warn learners that the `passed:` line can list a check that reported a problem. The others are not blocking: each section names what the lesson ships with. Recorded 2026-12-01 by the 26-05 lesson builder.
 
 ## 1. The untrusted-fixture lint does not read `chapters/*/impl/` (engine owner, scripts)
 
@@ -44,3 +44,7 @@ Status: open question (engine owner: §1, §2, §3; integrator: §4, §5). §2 i
 
 - §1: `scripts/ci/lib.mjs` `UNTRUSTED` covers `chapters/*/impl/agent-handoff/`; `node scripts/ci/fixture-lint.mjs` reads the three replies ("0 errors").
 - §2 and §3: `ai-check` leaves a check with a failed line out of `passed:`, and counts only declarations the contract's author wrote (selftest row 277). Applied: the warning sentences are gone from 26-05's LAB and 26-ai3's README.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1 to §3 done (2026-12-02). No engine item open.

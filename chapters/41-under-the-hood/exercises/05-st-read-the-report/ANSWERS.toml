@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md, next to this file, has the questions in full.
+
+# 1. The theorem whose statement is not the contract's.
+[changed_statement]
+answer = ""
+
+# 2. The check that reports it, as the report names it.
+[changed_check]
+answer = ""
+
+# 3. The theorem whose proof rests on a principle nobody proved.
+[axiom_theorem]
+answer = ""
+
+# 4. The footprint of that theorem: none, constructive, classical, sorry, declared or compiler.
+[axiom_footprint]
+answer = ""
+
+# 5. Did kernel replay pass on this file? yes or no.
+[replay_passed]
+answer = ""
+
+# 6. The lesson that introduced the statement lock, as NN-LL.
+[revisit]
+answer = ""

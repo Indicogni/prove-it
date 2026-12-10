@@ -1,0 +1,10 @@
+41-under-the-hood/demos/WithReducibleRfl  WithReducibleRfl.lean
+elaborated: 1 error (line 13: Tactic `rfl` failed: The left-hand side)
+chapters/41-under-the-hood/demos/WithReducibleRfl.lean:13:17: error: Tactic `rfl` failed: The left-hand side
+  double n
+is not definitionally equal to the right-hand side
+  n + n
+
+n : Nat
+⊢ double n = n + n
+as expected: error rfl-failed

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# The canned agent reply of the reflect capstone, checked here as a file on its own (by
+# `./prove check --all`, never by a learner's `--capstone` run). Judge it against a contract with
+# `./prove ai-check <this file> --against <CONTRACT.lean>`.
+expect = "pass"

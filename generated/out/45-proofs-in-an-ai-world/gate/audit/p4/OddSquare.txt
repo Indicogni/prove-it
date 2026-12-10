@@ -1,0 +1,4 @@
+45-proofs-in-an-ai-world/gate/audit/p4/OddSquare  OddSquare.lean
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/gate/audit/p4/OddSquare.lean:15:38: warning: Variable name `hodd` is not explicitly referenced.
+as expected: linter unusedVariables

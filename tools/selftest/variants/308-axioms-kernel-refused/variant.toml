@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row     = "`./prove axioms` on a file whose theorem the kernel refused (the arbiter's KR3.lean): it lists `bad` as `#print axioms` does (pinned in the file), for `bad` itself and for `uses_bad`, and fails"
+item    = "05-01-ex1"
+dest    = "chapters/05-selftest/demos"
+command = "axioms"
+cwd     = "chapters/05-selftest/demos"
+target  = "KernelRefused.lean"
+exit    = 1
+message = 'theorem uses_bad: axioms: bad \(outside the allow-list \(propext, Quot.sound, Classical.choice\): bad, a declaration the kernel refused\)'
+also    = 'axiom bad: axioms: bad \(the kernel refused this declaration on line 10;'
+absent  = '(bad|uses_bad): axioms: none'
+owner   = "CLI"

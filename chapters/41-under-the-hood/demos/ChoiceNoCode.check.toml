@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: MIT
+# 41-03 read-the-error (M23): a def that uses Classical.choice has no code; Lean asks for noncomputable.
+expect = "error needs-noncomputable"

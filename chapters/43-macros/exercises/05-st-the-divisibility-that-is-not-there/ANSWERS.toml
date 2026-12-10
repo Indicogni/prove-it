@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. Before `exact ha` (anchor c1), write the goal exactly as Lean prints it, without the ⊢.
+[goal_c1]
+answer = ""
+
+# 2. At the same point, write the type of `hb` exactly as Lean prints it.
+[hb_type_c1]
+answer = ""
+
+# 3. Which command in the file made the difference? Write its first word.
+[changed_by]
+answer = ""
+
+# 4. Write a Lean command that prints the statement of `after_sum` as Lean stored it.
+[confirm_command]
+answer = ""

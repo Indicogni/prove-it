@@ -1,0 +1,5 @@
+45-05-ex2m  FermatFourInt.lean  (theorem fermat_four_int, theorem fermat_twelve_int, theorem fermat_four_int_witness, theorem fermat_twelve_int_witness)
+elaborated: no errors
+math/chapters/45-proofs-in-an-ai-world/exercises/05-ex2m-fermat-four-over-the-integers/FermatFourInt.lean:14:8: warning: declaration uses `sorry`
+math/chapters/45-proofs-in-an-ai-world/exercises/05-ex2m-fermat-four-over-the-integers/FermatFourInt.lean:21:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry fermat_four_int fermat_twelve_int fermat_four_int_witness fermat_twelve_int_witness); fill the GAP regions next

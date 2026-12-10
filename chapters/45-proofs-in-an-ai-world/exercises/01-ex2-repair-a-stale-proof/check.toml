@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 45-01-ex2 core (code), M13 revisit. The assistant's reply is audit/StaleReply.lean (its own
+# sidecar pins its first error); the starter has the locked statements with blank proofs.
+# Finding the current names is the task, so `search` is on, and the search tactics are denied in
+# the answer (30-ai1 pattern). Each witness applies its theorem at a concrete board.
+expect          = "sorry board_length_pos best_of_length_zero board_length_pos_witness best_of_length_zero_witness"
+goal            = "pass"
+locked          = ["board_length_pos", "best_of_length_zero"]
+witness         = ["board_length_pos_witness", "best_of_length_zero_witness"]
+witness_applies = { board_length_pos_witness = "board_length_pos", best_of_length_zero_witness = "best_of_length_zero" }
+hypotheses      = "all-used"
+search          = true
+tactics_deny    = ["exact?", "apply?", "rw?", "simp?", "show_term", "try?"]
+# The repair must use the current names (fixer round 1): `grind`, `simp_all` or a case split
+# close both goals without them. Any current name of the second fact is accepted, including the
+# one `exact?` prints on this pin for `xs = []` (`List.eq_nil_iff_length_eq_zero`, fixer round 2).
+names_used      = { board_length_pos = ["List.length_pos_iff"], best_of_length_zero = [["List.length_eq_zero_iff", "List.eq_nil_of_length_eq_zero", "List.eq_nil_iff_length_eq_zero"]] }

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-36 Requests from chapter 36 (algebraic structures and blueprints)
 
-Status: open. §2 with §10.1 is a **release blocker** (see "Release blocker (§2, §10.1)" in the fixer round 1 section, at the end): 36-01-ex2, 36-01-ex3, Gate 36 and its twin cannot pass check 12 until the `⁻¹` and `^` rows exist. §1 is resolved. §3 to §7 and §11 to §14 are not blocking (fixer round 2 re-measured the blocker and added §14): the chapter works around each one. Recorded 2026-12-01 by the chapter 36 lead.
+Status: engine side triaged 2026-12-08, engine requests resolved 2026-12-08 (Mastery pre-flight) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open. §2 with §10.1 is a **release blocker** (see "Release blocker (§2, §10.1)" in the fixer round 1 section, at the end): 36-01-ex2, 36-01-ex3, Gate 36 and its twin cannot pass check 12 until the `⁻¹` and `^` rows exist. §1 is resolved. §3 to §7 and §11 to §14 are not blocking (fixer round 2 re-measured the blocker and added §14): the chapter works around each one. Recorded 2026-12-01 by the chapter 36 lead.
 
 ## 1. Integrator and site owner: `part` in a branch chapter's README (blocking)
 
@@ -223,3 +223,11 @@ Status: open, **blocking** (AUTHORING §16.2). No `⁻¹` or `^` row exists yet 
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Engine owner, branch fixes: §3 (kinds) resolved (`fields-missing` and the math kinds; `group` made no progress still has none); §10.3 (vacuity) resolved with the "not applicable" cases; §10.5 (`show`) resolved; §9, §11, §14 open.
+
+## Site owner, 2026-12-08 (Mastery pre-flight): §1, the site half
+
+`part` is now optional in a chapter README when the chapter's `chapter.json` has none (or `""`), and still required, and compared, when it has one (`CHAPTER_KEYS` and `lintChapterFrontMatter` in `site/lib/lint.mjs`; test in `site/test/mastery.test.mjs`). The Mastery chapters' `chapter.json` files have no `part` key, so their READMEs may leave it out; the branch chapters' `"part": ""` keeps working.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §3, §9 (one-line marker), §10.3, §10.5 done (2026-12-02). §11 and §14 **resolved 2026-12-08** (`names_used` on the elaborated proof after dead-binding removal; rows 291, 292). Restore step (chapter 36, optional): the `tactics_deny` and `constructs_deny_by_name` lists added only against unused-`have` bypasses can be reviewed.

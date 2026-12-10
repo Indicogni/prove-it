@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 41-02-ex1 · Model answer
+
+The proof is one term: `Nat.rec (motive := fun k => double k = 2 * k) rfl (fun k ih => …) n`. The motive is the claim as a function of the number, so `Nat.rec` returns a proof of `double n = 2 * n` for the `n` given last. The zero case has type `double Nat.zero = 2 * Nat.zero`, and both sides compute to `0`, so `rfl` is a proof. The step receives `k` and `ih : double k = 2 * k`, the recursor's result for `k`, and must prove the claim for `Nat.succ k`; `double (Nat.succ k)` computes to `double k + 2` by the second equation of `double`, which `show` states, and `omega` finishes from `ih`. `induction n` builds the same shape with `Nat.recAux`, which is `Nat.rec` stated with `0` and `k + 1` (`demos/InductionWritesRec.lean`). It says nothing about the compiled `double`: the kernel computed with the definition, it never ran a program.

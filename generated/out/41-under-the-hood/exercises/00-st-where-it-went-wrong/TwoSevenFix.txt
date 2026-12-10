@@ -1,0 +1,4 @@
+41-00-st  TwoSevenFix.lean  (theorem two_eq_seven)
+elaborated: no errors
+chapters/41-under-the-hood/exercises/00-st-where-it-went-wrong/TwoSevenFix.lean:18:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry two_eq_seven); fill the GAP regions next

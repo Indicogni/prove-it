@@ -1,0 +1,3 @@
+45-proofs-in-an-ai-world/demos/FermatStatement  FermatStatement.lean
+elaborated: no errors
+goal met: pass  (no sorry)

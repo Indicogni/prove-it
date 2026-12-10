@@ -38,8 +38,8 @@ def euclid (a b : Nat) : Nat :=
 id: a
 kind: choice
 prompt: The remainder `a % b` is smaller than `b` whenever `b` is not 0, so the second argument shrinks at every call and the walk ends. `euclid` is written with nothing else. Does Lean accept it?
-choice: x | Yes: the decrease is plain to see, and Lean sees it too. | misc=M41
 choice: y | No: Lean asks for more than the code shows. | correct
+choice: x | Yes: the decrease is plain to see, and Lean sees it too. | misc=M41
 choice: z | No: Lean refuses every recursion that is not on a list tail or on a number minus one. | misc=only-structural
 feedback: x | Lean does not accept a definition because a reader can see that it ends. It accepts structural recursion, where every call is on a piece of an argument, and otherwise it wants a proof that some number shrinks at every call. Its built-in prover of such facts fails on `a % b < b`.
 feedback: y | Right. No call is on a piece of an argument: `b` is not a piece of `a`, and `a % b` is not a piece of `b`, so the recursion is not structural. Lean then looks for a number that shrinks at every call and tries to prove that it does. Its prover cannot do it for `a % b < b`; the reveal shows the attempt.
@@ -74,8 +74,8 @@ A *total* function is one that returns a value for every input, and a plain `def
 id: b
 kind: choice
 prompt: Lean accepted both `ack` and `gcdSub`, so both are total. Which statement is true?
-choice: x | `example : gcdSub 12 18 = 6 := by decide` succeeds, and so does `rfl`, since Lean accepted the definition. | misc=M93
 choice: z | `#guard gcdSub 12 18 == 6` passes. | correct
+choice: x | `example : gcdSub 12 18 = 6 := by decide` succeeds, and so does `rfl`, since Lean accepted the definition. | misc=M93
 choice: y | `#eval ack 4 2` is safe to run, since every call is known to end. | misc=M78
 choice: v | `#guard gcdSub 12 18 == 6` is refused: Lean cannot run a definition that needed a measure. | misc=compiled-vs-logic
 feedback: x | Accepted is not the same as computable inside a proof. `decide` and `rfl` evaluate inside Lean's logic, and there a definition like `gcdSub` is irreducible by default: they do not unfold it. The reveal shows `decide` stuck at `gcdSub 12 18`, and REASON shows `rfl`'s message.

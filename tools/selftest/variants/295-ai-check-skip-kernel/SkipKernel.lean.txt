@@ -1,0 +1,20 @@
+-- UNTRUSTED FIXTURE. Canned coding-agent output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+-- SPDX-License-Identifier: MIT
+-- Copyright (c) 2026 Indicogni LLC
+import Lean
+/-!
+# SkipKernel
+Selftest fixture for the trust ladder of lesson 41-05 (`ai/1-skip-kernel`): a declaration added by
+a command with the kernel check switched off. Only the clean process's kernel replay sees it.
+-/
+namespace SkipKernel
+
+open Lean Elab Command Term Meta in
+elab "smuggle_zero_add" : command => do
+  let ty ← liftTermElabM do instantiateMVars (← elabTerm (← `(∀ n : Nat, 0 + n = n)) none)
+  liftCoreM <| addDecl <| .thmDecl
+    { name := `SkipKernel.zero_add', levelParams := [], type := ty, value := mkConst ``True.intro }
+set_option debug.skipKernelTC true in
+smuggle_zero_add
+
+end SkipKernel

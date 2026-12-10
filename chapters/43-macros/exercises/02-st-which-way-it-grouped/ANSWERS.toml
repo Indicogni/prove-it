@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the outputs and proof states of
+# chapters/43-macros/demos/GroupingStates.lean first.
+
+# What `#eval false ==> false ==> false` prints under the left-associative declaration.
+[left_value]
+answer = ""
+
+# The term Lean built for `a ==> b && c ==> d` under the right-associative declaration, as the
+# `#check` with `pp.notation` off prints it (without the `: Bool` at the end).
+[right_term]
+answer = ""
+
+# In `chain_left`, after `unfold implies` (anchor l1), the left side of the goal starts with `!(`.
+# Copy what stands inside those parentheses.
+[left_inside]
+answer = ""
+
+# Before `unfold implies`, the goals of `chain_right` and `chain_left` print the same left side.
+# Write `infixl` or `infixr`: the declaration under which that left side equals `a && b ==> c`
+# for every `a`, `b` and `c`.
+[curry_holds]
+answer = ""

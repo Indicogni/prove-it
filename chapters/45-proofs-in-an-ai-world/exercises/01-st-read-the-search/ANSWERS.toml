@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Run, from the repository root:
+#   ./prove goals chapters/45-proofs-in-an-ai-world/examples/SearchGoal.lean --anchors
+#   ./prove check chapters/45-proofs-in-an-ai-world/demos/GrindAlone.lean
+
+# The goal after the step at anchor s2 (`simp only [total]`): copy the text after ⊢ as Lean prints
+# it, spaces included.
+[goal_after_s2]
+answer = ""
+
+# In the report of `grind` alone, under "Assignment satisfying linear constraints": the value it
+# assigns to `total xs`. Write a number.
+[grind_total]
+answer = ""
+
+# The value it assigns to `x`. Write a number.
+[grind_x]
+answer = ""
+
+# Take any board that has the score 1 on it. Its total is at least what number? Write a number.
+# (Compare it with the value grind assigned to `total xs` when `x` is 1.)
+[least_total]
+answer = ""

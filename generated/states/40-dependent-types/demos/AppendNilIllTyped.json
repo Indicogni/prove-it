@@ -1,0 +1,28 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "sorry",
+   "range": [27, 2, 27, 7],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "tacticSorry",
+   "failed": false,
+   "decl": "AppendNilIllTyped.append_nil",
+   "closed": ["g1"],
+   "before":
+   [{"text": "α : Type\nn : Nat\nxs : Vec α n\n⊢ sorry",
+     "target": "sorry",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Type", "names": ["α"]},
+      {"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "Vec α n", "names": ["xs"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "40-dependent-types/demos/AppendNilIllTyped",
+ "decl": "AppendNilIllTyped.append_nil"}

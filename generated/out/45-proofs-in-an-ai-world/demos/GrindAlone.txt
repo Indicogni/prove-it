@@ -1,0 +1,20 @@
+45-proofs-in-an-ai-world/demos/GrindAlone  GrindAlone.lean
+elaborated: 1 error (line 17: `grind` failed)
+chapters/45-proofs-in-an-ai-world/demos/GrindAlone.lean:17:2: error: `grind` failed
+case grind
+xs : List Nat
+x : Nat
+h : x ∈ xs
+h_1 : total xs + 1 ≤ x
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] x ∈ xs
+    [prop] total xs + 1 ≤ x
+  [eqc] True propositions
+    [prop] total xs + 1 ≤ x
+    [prop] x ∈ xs
+  [cutsat] Assignment satisfying linear constraints
+    [assign] x := 1
+    [assign] total xs := 0
+as expected: error grind-failed

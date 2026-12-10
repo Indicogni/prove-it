@@ -43,8 +43,8 @@ The result: *a group whose size is a prime `p` is cyclic.* Its paper proof has f
 id: a
 kind: choice
 prompt: You will formalize "a group of prime size is cyclic", whose paper proof is five sentences. What do you write first?
-choice: x | The Lean statement of the theorem and of each sentence, each proved by `sorry` for now. | correct
 choice: y | The proof of the main theorem; lemmas come out of it where it gets stuck. | misc=prove-main-first
+choice: x | The Lean statement of the theorem and of each sentence, each proved by `sorry` for now. | correct
 choice: z | The complete proof of the first sentence, since everything later uses it. | misc=prove-main-first
 choice: w | Mathlib's own proof, cited by name, since the result is in the library. | misc=library-always-there
 feedback: x | Right. Statements first: Lean checks that each one is well formed before you prove any of them, and the plan tells you which step to prove next. REASON builds it.
@@ -68,8 +68,8 @@ id: b
 kind: choice
 prompt: In this blueprint, `main` has no `sorry` in its proof; it uses `step`, which does. Lean warns only on `step`. Is `main` proved?
 choice: x | Yes: its own proof is complete. | misc=no-sorry-finished
-choice: y | No: it depends on `step`, and its axiom list shows `sorryAx`. | correct
 choice: z | Yes, as long as the statement of `step` is true. | misc=no-sorry-finished
+choice: y | No: it depends on `step`, and its axiom list shows `sorryAx`. | correct
 choice: w | No, and Lean would warn on `main` too if it mattered. | misc=sorry-warns-everywhere
 feedback: x | Its own proof is complete, and it cites `step`, whose proof is not. A proof is a chain of citations down to the axioms; one link missing anywhere leaves the whole chain open.
 feedback: y | Right. `#print axioms main` lists `sorryAx`, the axiom behind every `sorry`, reached through `step`. The reveal shows Lean's own output.
@@ -133,7 +133,7 @@ This is the standard corollary of Lagrange's theorem (for example in Dummit and 
 
 Each sentence becomes a **node**, a declaration with a name and a statement. An **edge** from one node to another says that the first one's proof uses the second. A **leaf** is a node whose proof uses no other node of the blueprint: here sentences 1, 2 and 3. A **blueprint** is the graph of nodes and edges, with each node's status.
 
-:::figure I113 caption="What you're looking at: the blueprint after the leaves are proved. Solid arrows were computed by ./prove deps; dotted arrows are planned, from the paper. Solid cards are proved, dotted ones sorry, the dashed main theorem blocked." misread="a node with no sorry is finished mathematics"
+:::figure I113 caption="What you're looking at: the blueprint after the leaves are proved. Solid arrows were computed by ./prove deps; dotted arrows are planned, from the paper. Solid cards are proved, dotted ones sorry, the accent-coloured main theorem blocked." misread="a node with no sorry is finished mathematics"
 
 :::two-handed code name="the stubbed module"
 You can write a module's interface before its code: every function with its signature and a placeholder body, such as `todo!()` in Rust or `raise NotImplementedError` in Python. The module compiles, callers compile against the signatures, and a search for the placeholder lists what is left. A function with no placeholder of its own that calls a stub is not finished either; a search for the placeholder misses it. In Lean, `sorry` is the placeholder, and it is tracked: every declaration that reaches it, directly or through another, carries `sorryAx` in its axiom list. And a Lean signature is the whole specification, not only the types of the inputs.
@@ -336,7 +336,7 @@ This is milestone 7 of your own theorem, on the mathematics path. In {{lesson 31
 4. **The main theorem.** Replace its `sorry` with a proof that cites your sentence statements by name. `./prove deps` should now show it blocked. If the citation fails, a statement is too weak: fix the statement, not the proof.
 5. **One leaf.** Prove one sentence that uses no other, and watch its status turn to proved.
 
-Keep a short `DECISIONS.md` beside the file: for each statement, the choice it fixes (which size function, which hypotheses, which library definition) and why. It is self-checked, and your own work stays in a private repository, never in a public fork of this course.
+Add to the `DECISIONS.md` in that folder: for each statement, the choice it fixes (which size function, which hypotheses, which library definition) and why. The capstone, milestone 8 (`capstones/your-theorem/`), carries this blueprint to its last stage, every node proved, with the `./prove deps` output of each stage. It is self-checked, and your own work stays in a private repository, never in a public fork of this course.
 
 ## CARDS
 

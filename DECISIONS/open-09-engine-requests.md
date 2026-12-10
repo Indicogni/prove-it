@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-09 Engine requests from chapter 09: proof terms inside definition bodies, and six message kinds
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Not blocking: the chapter works around both, as described under each request. Recorded 2026-12-01 by the chapter 09 lead.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Not blocking: the chapter works around both, as described under each request. Recorded 2026-12-01 by the chapter 09 lead.
 
 ## 1. A `decreasing_by` GAP fails the definition-body check (check 8)
 
@@ -66,3 +66,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 
 - **§1:** **Resolved.** Check 8 compares a definition's value up to its proofs (proof irrelevance): each subterm that is a proof is replaced by one placeholder in both files (`Grade.eraseProofs`). A `decreasing_by` GAP proved by `omega` now passes (selftest row 237, a planted `log2`).
 - **§2:** **Resolved.** Kinds `termination-unproved`, `decide-stuck`, `unfold-failed`, `not-monotone`, `index-unproved` and `partial-uninhabited` are in `generated/lean-kinds.json`.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

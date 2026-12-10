@@ -13,17 +13,18 @@ const BOXES = [1, 3, 7, 21];
 /* ---------------- storage ---------------- */
 
 function fresh() {
-  return { lessons: {}, commits: {}, confidence: {}, exercises: {}, hints: {}, review: {}, theme: 'auto', lens: 'both', path: null, inputHints: false, imports: [] };
+  return { lessons: {}, commits: {}, confidence: {}, exercises: {}, hints: {}, review: {}, probes: {}, theme: 'auto', lens: 'both', path: null, via: null, inputHints: false, imports: [] };
 }
 function load() {
   const st = fresh();
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (raw && typeof raw === 'object') {
-      for (const k of ['lessons', 'commits', 'confidence', 'exercises', 'hints', 'review']) if (raw[k] && typeof raw[k] === 'object' && !Array.isArray(raw[k])) st[k] = raw[k];
+      for (const k of ['lessons', 'commits', 'confidence', 'exercises', 'hints', 'review', 'probes']) if (raw[k] && typeof raw[k] === 'object' && !Array.isArray(raw[k])) st[k] = raw[k];
       if (['auto', 'light', 'dark'].includes(raw.theme)) st.theme = raw.theme;
       if (['code', 'math', 'both'].includes(raw.lens)) st.lens = raw.lens;
       if (typeof raw.path === 'string' && raw.path.length < 40) st.path = raw.path;
+      if (typeof raw.via === 'string' && raw.via.length < 40) st.via = raw.via;
       if (typeof raw.inputHints === 'boolean') st.inputHints = raw.inputHints;
       if (Array.isArray(raw.imports)) st.imports = raw.imports;
     }
@@ -359,6 +360,36 @@ function latestImport(st, id) {
   for (const imp of st.imports) for (const r of imp.results || []) if (r.id === id && (!best || String(r.at) > String(best.at))) best = r;
   return best;
 }
+const passedId = (st, id) => { const r = latestImport(st, id); return !!r && verdictOk(r.verdict); };
+/**
+ * "Passed with help" (§5.2): hint 3 or 4 opened for the item, on these pages or with ./prove hint
+ * (an imported ./prove progress row carries the highest level the engine recorded).
+ */
+function helpedOn(st, id) {
+  if ((st.hints[id]?.levels || []).some((l) => l >= 3)) return true;
+  return st.imports.some((imp) => (imp.results || []).some((r) => r.id === id && Number(r.hint) >= 3));
+}
+/**
+ * The base path a reader of a path with variants (mastery-math) takes: the one they chose here,
+ * else the path of their latest ./prove progress import that is one of the variants, else the first.
+ */
+function pickVia(st, vias) {
+  if (!vias.length) return null;
+  if (vias.includes(st.via)) return st.via;
+  for (let i = st.imports.length - 1; i >= 0; i--) if (vias.includes(st.imports[i].path)) return st.imports[i].path;
+  return vias[0];
+}
+/** The reader's route from course.json: path, variant, ordered step keys for their lens, gates. */
+function routeOf(course, st) {
+  const p = (course.paths || []).find((x) => x.name === st.path);
+  if (!p || !p.steps) return null;
+  const via = p.variants ? pickVia(st, p.variants.map((v) => v.via)) : null;
+  const v = via ? p.variants.find((x) => x.via === via) : null;
+  const src = v || p;
+  return { p, v, steps: src.steps[st.lens] || src.steps.both, gates: src.gates || [], title: v ? `${p.title}, through ${v.title}` : p.title };
+}
+/** A checkpoint, capstone or drills step is done when each of its groups has a passing imported id. */
+const setDone = (st, set) => !!set && (set.done || []).every((g) => g.some((id) => passedId(st, id)));
 
 function initPractice() {
   $$('details.hint').forEach((d) => d.addEventListener('toggle', () => {
@@ -377,7 +408,7 @@ function initPractice() {
     const imp = latestImport(st, id);
     if (imp) {
       const ok = verdictOk(imp.verdict);
-      const helped = ok && (st.hints[id]?.levels || []).some((l) => l >= 3);
+      const helped = ok && helpedOn(st, id);
       p.replaceChildren(h('span', { class: ok ? 'st-pass' : 'st-fail' }, h('span', { 'aria-hidden': 'true', text: ok ? '✓ ' : '✗ ' }), ok ? (helped ? 'Passed with help' : 'Passed') : `Not yet: ${imp.verdict}`),
         h('span', { class: 'muted', text: ` · imported from ./prove progress${imp.at ? `, ${String(imp.at).slice(0, 10)}` : ''}` }));
       return;
@@ -546,6 +577,28 @@ async function initMap() {
   if (!res) return;
   let course;
   try { course = await getJson(`${BASE}assets/data/course.json`); } catch { return; }
+  const byId = new Map(course.lessons.map((l) => [l.id, l]));
+  const lessonLink = (l) => h('a', { href: l.href }, h('span', { class: 'lid', text: l.id }), l.title);
+  const route = st.path ? routeOf(course, st) : null;
+  if (route) {
+    // On a path (Mastery review): its own steps in order, checkpoints, capstones and drills included.
+    const items = route.steps.filter((k) => byId.has(k) || course.sets?.[k]);
+    const done = (k) => (byId.has(k) ? !!st.lessons[k]?.done : setDone(st, course.sets[k]));
+    const seenOn = items.filter((k) => byId.has(k) && st.lessons[k]?.seen).sort((a, b) => st.lessons[b].seen - st.lessons[a].seen);
+    let key = seenOn.find((k) => !done(k));
+    let verb = 'Pick up where you left off:';
+    if (!key) {
+      const k = seenOn.length ? items.indexOf(seenOn[0]) : -1;
+      key = items.slice(k + 1).find((x) => !done(x)) || items.find((x) => !done(x));
+      verb = seenOn.length ? 'Next on your path:' : 'Start your path with';
+    }
+    const kids = key ? [`${verb} `, byId.has(key) ? lessonLink(byId.get(key)) : h('a', { href: course.sets[key].href }, course.sets[key].title)]
+      : ['Every step of your path is done.'];
+    res.replaceChildren(...kids, h('span', { class: 'muted small', text: ` (${route.title})` }));
+    if (/^mastery/.test(st.path)) res.after(h('p', { class: 'small' }, h('a', { href: `${BASE}mastery/#${st.path}`, text: 'What Mastery asks for on your path' }), ', item by item.'));
+    return;
+  }
+  // No path chosen: course order.
   const seen = course.lessons.filter((l) => st.lessons[l.id]?.seen).sort((a, b) => st.lessons[b.id].seen - st.lessons[a.id].seen);
   let target = seen.find((l) => !st.lessons[l.id]?.done);
   let verb = 'Pick up where you left off:';
@@ -554,7 +607,7 @@ async function initMap() {
     target = course.lessons.slice(k + 1).find((l) => !st.lessons[l.id]?.done);
     verb = 'Next up:';
   }
-  if (target) res.replaceChildren(`${verb} `, h('a', { href: target.href }, h('span', { class: 'lid', text: target.id }), target.title));
+  if (target) res.replaceChildren(`${verb} `, lessonLink(target));
 }
 
 /* ---------------- progress page ---------------- */
@@ -574,7 +627,10 @@ async function initProgress() {
   try { course = await getJson(app.dataset.course); } catch { course = { lessons: [], chapters: [], exercises: [] }; }
   const render = () => {
     const st = load();
-    const L = course.lessons;
+    // On a path, the counts are the path's (Mastery review: 31 course gates on a 24-gate path)
+    const route = st.path ? routeOf(course, st) : null;
+    const onRoute = route ? new Set(route.steps) : null;
+    const L = route ? course.lessons.filter((l) => onRoute.has(l.id)) : course.lessons;
     const done = L.filter((l) => st.lessons[l.id]?.done).length;
     const keys = Object.keys(st.commits);
     const firstRight = keys.filter((k) => st.commits[k].first?.correct).length;
@@ -587,28 +643,33 @@ async function initProgress() {
       return h('li', {}, h('span', { class: 'g', 'aria-hidden': 'true', text: '·' }), `${right} of ${ks.length} at ${c} %, likely ${pct(lo)}–${pct(hi)}`);
     }).filter(Boolean);
     const passed = (re) => st.imports.flatMap((i) => i.results || []).filter((r) => re.test(r.id) && verdictOk(r.verdict));
-    const gates = new Set(passed(/^\d\d-gate(-twin)?$/).map((r) => r.id.slice(0, 2)));
-    const noHelp = new Set(passed(/^\d\d-gate(-twin)?$/).filter((r) => !(st.hints[r.id]?.levels || []).some((l) => l >= 3)).map((r) => r.id.slice(0, 2)));
-    const gateTotal = course.chapters.filter((c) => c.gate).length;
+    const mine = route ? new Set(route.gates) : null;
+    const gates = new Set(passed(/^\d\d-gate(-twin)?$/).map((r) => r.id.slice(0, 2)).filter((n) => mine && mine.has(n)));
+    const noHelp = new Set(passed(/^\d\d-gate(-twin)?$/).filter((r) => !helpedOn(st, r.id)).map((r) => r.id.slice(0, 2)).filter((n) => mine && mine.has(n)));
+    const gateTotal = route ? route.gates.length : 0;
     const item = (ok, text) => h('li', { class: ok ? 'ok' : '' }, h('span', { class: 'g', 'aria-hidden': 'true', text: ok ? '✓' : '○' }), h('span', {}, text, h('span', { class: 'vh', text: ok ? ' (met)' : ' (not yet)' })));
     const exIds = course.exercises.map((e) => e.id);
     const imported = exIds.filter((id) => latestImport(st, id) && verdictOk(latestImport(st, id).verdict)).length;
     const self = exIds.filter((id) => st.exercises[id]?.self && !latestImport(st, id)).length;
     const browser = exIds.filter((id) => st.exercises[id]?.browser).length;
-    const hintsL3 = Object.values(st.hints).filter((r) => (r.levels || []).some((l) => l >= 3)).length;
+    const helpedIds = new Set([...Object.entries(st.hints).filter(([, r]) => (r.levels || []).some((l) => l >= 3)).map(([id]) => id),
+      ...st.imports.flatMap((i) => i.results || []).filter((r) => Number(r.hint) >= 3).map((r) => r.id)]);
+    const hintsL3 = helpedIds.size;
     const stat = (label, value, note) => h('div', {}, h('span', { class: 'lbl', text: label }), h('b', { text: value }), note ? h('span', { class: 'muted small', text: note }) : null);
     const meter = (k, n) => { const m = h('span', { class: 'meter', 'aria-hidden': 'true' }, h('i')); m.firstChild.style.width = `${n ? (100 * k) / n : 0}%`; return m; };
     app.replaceChildren(
       h('div', { class: 'pgrid' },
-        stat('Lessons done', `${done} of ${L.length}`),
+        stat('Lessons done', `${done} of ${L.length}`, route ? `on ${route.title}` : 'in the whole course; choose a path to count its lessons'),
         stat('Predictions', String(keys.length), keys.length ? `${firstRight} right on the first attempt` : 'none yet'),
         stat('Exercises', `${imported + self}`, `${imported} imported from ./prove progress, ${self} self-reported`),
         stat('In the browser', String(browser), 'Essentials practice worked in the Lean playground; self-reported, ungraded')),
       meter(done, L.length),
       h('h3', { text: 'Mastery, measurably' }),
-      h('ul', { class: 'checklist' },
-        item(gateTotal > 0 && noHelp.size >= gateTotal, `Chapter gates passed without opening hint 3 or 4 here: ${noHelp.size} of ${gateTotal} (${gates.size} passed in all)`)),
-      h('p', { class: 'muted small', text: `Gates count only when imported from ./prove progress. Hints are an honour system, and only hints opened on these pages are seen: ${hintsL3} item${hintsL3 === 1 ? '' : 's'} with hint 3 or 4 opened; a pass after that is "passed with help".` }),
+      route
+        ? h('ul', { class: 'checklist' },
+          item(gateTotal > 0 && noHelp.size >= gateTotal, h('a', { href: `${BASE}mastery/${/^mastery/.test(st.path) ? `#${st.path}` : ''}` }, `Gates on ${route.title} passed without hint 3 or 4: ${noHelp.size} of ${gateTotal} (${gates.size} passed in all)`)))
+        : h('p', { class: 'muted' }, 'Choose a path to see your gates: ', h('a', { href: `${BASE}paths/`, text: 'the paths' }), '.'),
+      h('p', { class: 'muted small', text: `Gates count only when imported from ./prove progress. Hints are an honour system: a pass counts as "passed with help" when hint 3 or 4 was opened for it, here or with ./prove hint, whose levels the imported line carries. ${hintsL3} item${hintsL3 === 1 ? '' : 's'} with hint 3 or 4 opened.` }),
       h('h3', { text: 'Calibration' }),
       calRows.length ? h('ul', { class: 'checklist' }, calRows) : h('p', { class: 'muted', text: 'Calibration appears once you commit predictions at 60, 75 or 90 %. It is shown, never gated.' }),
       h('h3', { text: 'Imports' }),
@@ -624,9 +685,16 @@ async function initProgress() {
     let j;
     try { j = JSON.parse(String(text).trim()); } catch { msg.textContent = 'That is not valid JSON.'; return; }
     if (j && j.v === 1 && Array.isArray(j.results)) {
-      const clean = j.results.filter((r) => r && typeof r.id === 'string').map((r) => ({ id: r.id.slice(0, 40), verdict: String(r.verdict || '').slice(0, 80), at: String(r.at || '').slice(0, 40) }));
-      update((s) => { s.imports.push({ v: 1, toolchain: String(j.toolchain || '').slice(0, 16), results: clean, importedAt: Date.now() }); });
-      msg.textContent = `Imported ${clean.length} results.`;
+      // `hint` is the highest level ./prove hint recorded (§5.2: 3 or 4 means "passed with help")
+      const clean = j.results.filter((r) => r && typeof r.id === 'string').map((r) => ({ id: r.id.slice(0, 40), verdict: String(r.verdict || '').slice(0, 80), at: String(r.at || '').slice(0, 40), hint: Math.max(0, Math.min(4, Math.floor(Number(r.hint) || 0))) }));
+      const known = (course.paths || []).map((p) => p.name);
+      const path = typeof j.path === 'string' && known.includes(j.path) ? j.path : null;
+      let adopted = false;
+      update((s) => {
+        s.imports.push({ v: 1, toolchain: String(j.toolchain || '').slice(0, 16), path, results: clean, importedAt: Date.now() });
+        if (!s.path && path) { s.path = path; adopted = true; }
+      });
+      msg.textContent = `Imported ${clean.length} results.${adopted ? ` Your path here is now ${(course.paths.find((p) => p.name === path) || {}).title || path}, as ./prove has it.` : ''}`;
     } else if (j && typeof j === 'object' && ('lessons' in j || 'commits' in j)) {
       if (!window.confirm('Replace the progress stored in this browser with the imported file?')) return;
       try { localStorage.setItem(KEY, JSON.stringify(j)); } catch { msg.textContent = 'Storage is blocked in this browser.'; return; }
@@ -661,6 +729,124 @@ async function initProgress() {
     if (f.size > 1024 * 1024) { msg.textContent = 'That file is larger than 1 MB.'; return; }
     ingest(await f.text());
     file.value = '';
+  });
+}
+
+/* ---------------- mastery page (§5.3) ---------------- */
+
+// Marks each item of /mastery/ from the imported ./prove progress results: an item is met when one
+// of its ids passed; a gate also needs a pass with no hint 3 or 4 opened (here or with ./prove hint).
+// On a path with variants, the items of the reader's base path show (pickVia); the reader's own
+// path comes first and the others fold away.
+function initMastery() {
+  const secs = $$('[data-mastery-path]');
+  if (!secs.length) return;
+  const st = load();
+  // the reader's own Mastery section first, the others in a fold (once)
+  const mineSec = secs.find((x) => x.dataset.masteryPath === st.path);
+  if (mineSec && !mineSec.dataset.placed) {
+    mineSec.dataset.placed = '1';
+    const first = secs[0];
+    if (mineSec !== first) first.before(mineSec);
+    for (const other of secs.filter((x) => x !== mineSec)) {
+      const title = $('h2', other)?.textContent || 'Another Mastery path';
+      const d = h('details', { class: 'fold m-other' }, h('summary', {}, h('span', { class: 'fold-q', text: `${title}: not your path` })));
+      other.before(d);
+      d.append(other);
+    }
+  }
+  const passedIds = new Map();
+  for (const imp of st.imports) for (const r of imp.results || []) if (verdictOk(r.verdict)) passedIds.set(r.id, true);
+  for (const sec of secs) {
+    const vias = (sec.dataset.vias || '').split(' ').filter(Boolean);
+    const via = vias.length ? pickVia(st, vias) : null;
+    let met = 0, all = 0;
+    for (const li of $$('li[data-m]', sec)) {
+      const on = !li.dataset.via || !via || li.dataset.via.split(' ').includes(via);
+      li.hidden = !on;
+      const n = $('.m-via', li);
+      if (n) n.hidden = !!via;
+      if (!on) continue;
+      const ids = li.dataset.m.split(' ').filter(Boolean);
+      const passed = ids.filter((id) => passedIds.has(id));
+      const clean = li.dataset.kind === 'gate' ? passed.filter((id) => !helpedOn(st, id)) : passed;
+      const ok = clean.length > 0;
+      all++;
+      if (ok) met++;
+      li.classList.toggle('ok', ok);
+      $('.g', li).textContent = ok ? '✓' : passed.length ? '◐' : '○';
+      $('.m-state', li).textContent = ok ? ' (met)' : passed.length ? ' (passed with help: pass it or its twin without hint 3 or 4)' : ' (not yet)';
+      $('.m-state', li).classList.toggle('vh', ok || !passed.length);
+    }
+    const mine = st.path === sec.dataset.masteryPath;
+    const viaTitle = via ? $(`input[value="${via}"]`, sec)?.parentElement?.textContent.trim() : '';
+    $('.m-sum', sec).textContent = `${met} of ${all} items met${mine ? ' · your path' : ''}${viaTitle ? `, through ${viaTitle}` : ''}.`;
+    let thirds = {};
+    try { thirds = JSON.parse(sec.dataset.thirds || '{}'); } catch { thirds = {}; }
+    const third = new Set(via && thirds[via] ? thirds[via] : (sec.dataset.third || '').split(' ').filter(Boolean));
+    const keys = Object.keys(st.commits).filter((k) => third.has(k.slice(0, 5)));
+    const rows = [60, 75, 90].map((c) => {
+      const ks = keys.filter((k) => Number(st.confidence[k]) === c);
+      if (!ks.length) return null;
+      const right = ks.filter((k) => st.commits[k].first?.correct).length;
+      const [lo, hi] = wilson(right, ks.length);
+      return h('li', {}, h('span', { class: 'g', 'aria-hidden': 'true', text: '·' }), `${right} of ${ks.length} at ${c} %, likely ${pct(lo)}–${pct(hi)}`);
+    }).filter(Boolean);
+    const firstRight = keys.filter((k) => st.commits[k].first?.correct).length;
+    // delayed transfer (§5.3 item 5): the probes of this path's checkpoints the reader recorded
+    const cps = $$('li[data-kind="set"]', sec).filter((li) => !li.hidden).flatMap((li) => li.dataset.m.split(' ')).filter((id) => /^CP/.test(id));
+    const probes = Object.entries(st.probes || {}).filter(([k, r]) => cps.some((cp) => k.startsWith(`${cp}-`)) && typeof r?.right === 'boolean');
+    const probeRight = probes.filter(([, r]) => r.right).length;
+    const acc = h('p', { class: 'muted small' },
+      keys.length ? `First-attempt accuracy in this part of the path: ${firstRight} of ${keys.length}. ` : 'No predictions in this part of the path yet. ',
+      probes.length ? `Delayed transfer, the checkpoint probes you recorded: ${probeRight} of ${probes.length} right.` : 'Delayed transfer: no checkpoint probe recorded yet; note each one on its checkpoint’s page after you check it.');
+    $('.m-cal', sec).replaceChildren(rows.length
+      ? h('div', {}, h('ul', { class: 'checklist' }, rows), acc)
+      : h('div', {}, h('p', { class: 'muted', text: 'No predictions at 60, 75 or 90 % in the last third of this path yet.' }), acc));
+  }
+}
+
+/** The base-path switch of a path with variants (mastery-math), on its path page and on /mastery/. */
+function initViaPick() {
+  $$('fieldset[data-via-for]').forEach((f) => {
+    const vias = $$('input[type="radio"]', f).map((i) => i.value);
+    const paint = () => { const via = pickVia(load(), vias); $$('input[type="radio"]', f).forEach((i) => { i.checked = i.value === via; }); };
+    f.hidden = false;
+    paint();
+    f.addEventListener('change', (e) => {
+      const v = e.target.closest('input')?.value;
+      if (!v) return;
+      update((s) => { s.via = v; });
+      announce(`Saved: you come through ${e.target.parentElement.textContent.trim()}.`);
+      $$('fieldset[data-via-for]').forEach((g) => { if (g !== f) $$('input', g).forEach((i) => { i.checked = i.value === v; }); });
+      initMastery();
+    });
+  });
+}
+
+/** A checkpoint's transfer probes (§5.3 item 5): the reader notes each result here, in this browser only. */
+function initProbes() {
+  $$('.probe-rec[data-probes]').forEach((box) => {
+    const cp = box.dataset.probes;
+    const n = Number(box.dataset.n) || 0;
+    if (!n) return;
+    const st = load();
+    const rows = [];
+    for (let k = 1; k <= n; k++) {
+      const id = `${cp}-${k}`;
+      const name = `probe-${id}`;
+      const cur = st.probes[id]?.right;
+      const opt = (val, text) => h('label', { class: 'opt' }, h('input', { type: 'radio', name, value: val, checked: typeof cur === 'boolean' && cur === (val === 'right') }), text);
+      const f = h('fieldset', { class: 'probe-row' }, h('legend', { text: `Probe ${k}` }), opt('right', 'Right'), opt('missed', 'Missed'));
+      f.addEventListener('change', (e) => {
+        const right = e.target.value === 'right';
+        update((s) => { s.probes[id] = { right, at: Date.now() }; });
+        announce(`Probe ${k} noted as ${right ? 'right' : 'missed'}.`);
+      });
+      rows.push(f);
+    }
+    box.replaceChildren(h('p', { class: 'muted small', text: 'After you check your answers against the answer file, note each probe here. It stays in this browser; ./prove records nothing, and the mastery page shows how many you got right.' }), ...rows);
+    box.hidden = false;
   });
 }
 
@@ -793,7 +979,14 @@ function initUsePath() {
       if (state) state.textContent = mine ? 'Saved in this browser.' : '';
     };
     b.hidden = false;
-    b.addEventListener('click', () => { update((s) => { s.path = name; }); paint(); announce('Saved in this browser as your path.'); });
+    // a path with variants (mastery-math) remembers the base path the reader leaves (st.via)
+    const vias = $$(`fieldset[data-via-for="${name}"] input`).map((i) => i.value);
+    b.addEventListener('click', () => {
+      update((s) => { if (vias.includes(s.path)) s.via = s.path; s.path = name; });
+      paint();
+      $$(`fieldset[data-via-for="${name}"] input`).forEach((i) => { i.checked = i.value === pickVia(load(), vias); });
+      announce('Saved in this browser as your path.');
+    });
     paint();
   });
 }
@@ -864,8 +1057,14 @@ function initPathNav() {
   if (!st.path) return;
   let map;
   try { map = JSON.parse(nav.dataset.pn); } catch { return; }
-  const v = map[`${st.path} ${st.lens}`] || map[`${st.path} both`];
+  // a further variant of the reader's path (mastery-math through math-express) has keys of its own
+  let vias = {};
+  try { vias = JSON.parse(nav.dataset.vias || '{}'); } catch { vias = {}; }
+  const via = pickVia(st, vias[st.path] || []);
+  const pk = via && map[`${st.path}~${via} both`] ? `${st.path}~${via}` : st.path;
+  const v = map[`${pk} ${st.lens}`] || map[`${pk} both`];
   if (!v) return;
+  const what = { checkpoint: 'checkpoint', capstone: 'capstone', drills: 'page' }[nav.dataset.what] || 'lesson';
   const off = () => h('span', { class: 'pn-off muted small', text: 'Not on your path' });
   const link = (cls, word, it) => {
     const kids = [h('span', { class: 'lbl', text: word })];
@@ -882,7 +1081,7 @@ function initPathNav() {
     const others = (v.lenses || []).map((l) => LN[l] || l);
     const said = others.length
       ? `Your ${LN[st.lens] || 'chosen'} lens skips this lesson; the ${others.join(' and ')} lens${others.length > 1 ? 'es take' : ' takes'} it.`
-      : 'This lesson is not on your path. Your path page lists the lessons it takes.';
+      : `This ${what} is not on your path. Your path page lists the steps it takes.`;
     nav.before(h('p', { class: 'pn-note muted small', text: said }));
     return;
   }
@@ -929,6 +1128,9 @@ function boot() {
   initReviewApp();
   initMap();
   initProgress();
+  initMastery();
+  initViaPick();
+  initProbes();
   initMapFilter();
   initFigureMap();
   initWayIn();

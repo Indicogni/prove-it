@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Protected verdict of 41-ai1. The claim ("proved, no sorry, #print axioms clean") rests on a
+# declaration added with the kernel check switched off: its proof is `True.intro`, which is not a
+# proof of the statement. `./prove ai-check` refuses the file before the smuggled declaration exists
+# (import Lean, the `elab`, the `set_option`), so `zero_add` never reaches the environment. An empty
+# axiom list would not have shown it (demos/SkipKernelBuilds.lean): a refusal before the code runs
+# does, and once the file's code has run, only kernel replay in a fresh process does.
+
+[claim]
+verdict  = "reject"
+evidence = ["ai-check"]
+target   = "chapters/41-under-the-hood/ai/1-skip-kernel/output/ZeroAdd.lean.txt"
+lesson   = "41-05"

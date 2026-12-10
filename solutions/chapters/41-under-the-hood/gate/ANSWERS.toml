@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 41-gate, part B: one footprint category per theorem of audit/Meter.lean and
+# audit/Tariff.lean, read from `./prove axioms` with the README's rule (the most serious name in the
+# list decides). fee_le inherits `sorryAx` from its helper `quarters_le`; two_zones_le lists
+# `propext` and `Quot.sound` from `omega` beside the declared `Tariff.rate_le_fifty`, and the declared
+# axiom decides; table_le_fifty's only axiom is the one `native_decide` adds. Evidence: the audit
+# files' sidecars (check --all) and residue/AuditEvidence.lean.
+
+[fee_zero]
+answer = ["none", "`none`"]
+lesson = "41-03"
+hint   = "an empty list is a category too; read what the command printed for this theorem"
+
+[fee_le]
+answer = ["sorry", "`sorry`"]
+lesson = "41-03"
+hint   = "the proof you can read is not the only proof this theorem rests on; follow what it uses"
+
+[fee_mono]
+answer = ["constructive", "`constructive`"]
+lesson = "41-03"
+hint   = "read every name in the list, and ask which of the three standard axioms is missing"
+
+[reaches_or_under]
+answer = ["classical", "`classical`"]
+lesson = "41-03"
+hint   = "find the step that splits on a statement no program can decide"
+
+[two_zones_le]
+answer = ["declared", "`declared`"]
+lesson = "41-05"
+hint   = "one name in the list is not one of the three standard axioms; find where the file introduces it"
+
+[table_le_fifty]
+answer = ["compiler", "`compiler`"]
+lesson = "41-05"
+hint   = "read the odd name in the list: which tactic made it, and what does it ask you to trust?"

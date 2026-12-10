@@ -68,8 +68,8 @@ id: b
 kind: choice
 prompt: The storage checks tokens. Node A gets token 1 and pauses; its lease expires; node B gets token 2 and writes. A wakes up and still believes it leads. What does fencing promise?
 choice: x | Only one of A and B believes it leads. | misc=fencing-stops-two-leaders
-choice: y | Once the storage accepts B's write, it refuses A's. | correct
 choice: z | Nothing more: A's lease has ended, so A sends no more writes. | misc=lease-expiry-stops-holder
+choice: y | Once the storage accepts B's write, it refuses A's. | correct
 feedback: x | Fencing changes nothing on the nodes. A was paused when its lease ended and nobody told it, so A still believes it leads. What changes is the storage's answer to A's write.
 feedback: y | Right. After B's write the fence is 2, and A's write carries token 1, which is below it.
 feedback: z | A cannot know its lease ended: it was paused, and an expiry is a timeout on the lock service, not a message to A ({{lesson 26-00}}). A wakes up and sends its write. Fencing exists for exactly that write.

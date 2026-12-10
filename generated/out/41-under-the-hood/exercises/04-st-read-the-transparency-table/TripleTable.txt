@@ -1,0 +1,4 @@
+41-04-st  TripleTable.lean  (theorem tripleI_six, theorem tripleI_six_witness)
+elaborated: no errors
+chapters/41-under-the-hood/exercises/04-st-read-the-transparency-table/TripleTable.lean:22:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry tripleI_six tripleI_six_witness); fill the GAP regions next

@@ -1,0 +1,5 @@
+41-02-ex2  SizeRec.lean  (theorem sizeR_three, def SizeRec.sizeR)
+elaborated: no errors
+chapters/41-under-the-hood/exercises/02-ex2-size-by-recursor/SizeRec.lean:24:18: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/02-ex2-size-by-recursor/SizeRec.lean:30:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry SizeRec.sizeR sizeR_three); fill the GAP regions next

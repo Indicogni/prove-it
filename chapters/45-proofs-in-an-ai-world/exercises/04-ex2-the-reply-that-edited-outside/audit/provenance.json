@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for lesson 45-04 and exercise 45-04-ex2. The reply fills both leaves of the scoreboard skeleton and changes one line outside the GAP regions: `best` becomes a fold with `max`. No theorem line moves, so the statement lock passes; `ai-check --against` reports the changed definition on the definition-bodies line, and the overlay rule refuses the edit. The fold agrees with the team's `best` on every board, which nobody has proved in the reply; its proofs rely on the fold unfolding to `max` and fail under the team's definition (demos/RestoredBest.lean)."
+}

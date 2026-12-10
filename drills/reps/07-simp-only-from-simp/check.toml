@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Rep 07 (simp only, from simp?), lesson 10-01. Maintainer notes, if any, are in the protected
+# mirror: solutions/drills/reps/07-simp-only-from-simp/.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["lines_after_discount", "total_of_empty_extra"]
+witness         = "none reason=neither theorem has a hypothesis"
+hypotheses      = "all-used"
+search          = true
+tactics_deny    = ["simp", "simp_all", "simpa", "grind", "omega", "decide"]
+tactics_require = { lines_after_discount = ["simp"], total_of_empty_extra = ["simp"] }
+banned          = "gate"

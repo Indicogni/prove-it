@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 44-01 :::read-the-error: #eval adapts MetaM and TermElabM programs to IO but has no goal list to
+# give a TacticM program. Kind `monad-eval` since open-44-requests §3.
+expect = "error monad-eval"

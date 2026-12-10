@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 45-01 (tactic mode, you are the proposer): the scoreboard goal x ≤ total xs at anchor s1 of examples/SearchGoal.lean (the first step) and the cons case at s2 (its first step). ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/45-proofs-in-an-ai-world/examples/SearchGoal.json.",
+  "mode": "tactic",
+  "anchors": [
+    {
+      "anchor": "s1",
+      "prompt": "You are the proposer. The goal is that a score on the board is at most the total. Which step do you send to Lean first: does it close the goal, make progress, or fail?",
+      "candidates": ["grind", "omega", "simp [total]", "induction xs", "exact?"]
+    },
+    {
+      "anchor": "s2",
+      "prompt": "Induction has split the board into its first score y and the rest ys, with ih about ys. Which step do you send next?",
+      "candidates": ["omega", "simp only [total]", "cases h", "grind", "grind [total]"]
+    }
+  ]
+}

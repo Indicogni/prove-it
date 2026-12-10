@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# 44-04-ex2 (core, code lens; stage IV). The learner writes the elaborator `decide_prop` in a command
+# GAP (and helpers, if wanted); the supplied reflection development (formula type, decider,
+# soundness theorem, reader) stays fixed. The locked theorems use the tactic, and the hidden suite
+# applies it to unseen goals, including three it must refuse on its own line.
+expect       = "sorry and_swap chain"
+goal         = "pass"
+locked       = ["and_swap", "chain"]
+witness      = "none reason=the hidden suite applies the learner's elaborator to unseen goals"
+hypotheses   = "all-used"
+meta         = "same-file"
+imports      = ["Init", "Lean"]
+banned       = "default"
+axioms       = "standard"
+hidden       = "Hidden.lean"
+names_used   = { and_swap = ["DecidePropTactic.sound"], chain = ["DecidePropTactic.sound"] }
+constructs_deny = ["cmd-macro", "cmd-macro-rules", "quot-tactic", "Lean.Elab.Tactic.evalTactic", "Lean.Elab.Tactic.evalTacticAt", "Lean.Elab.Tactic.evalTacticAtRaw"]
+constructs_deny_reason = "write decide_prop as a program that reads the goal and applies sound; a macro or a call to another tactic skips the reflection this exercise practises"

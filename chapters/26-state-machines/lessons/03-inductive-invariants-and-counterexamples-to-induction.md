@@ -53,8 +53,8 @@ id: b
 kind: choice
 prompt: You replace `leaders ≤ 1` by a stronger claim, prove that claim by the same induction, and get `leaders ≤ 1` from it at the end. Which claim makes the induction go through?
 choice: x | `inFlight + leaders ≤ 1` | misc=forgot-a-place
-choice: y | `server + inFlight + leaders ≤ 1` | correct
 choice: z | `server + inFlight + leaders = 1` | misc=conserved-exactly
+choice: y | `server + inFlight + leaders ≤ 1` | correct
 choice: w | `server ≤ 1 ∧ inFlight ≤ 1 ∧ leaders ≤ 1` | misc=bound-each-field
 choice: v | None of these: a stronger claim asks more of every step, so each fails where `leaders ≤ 1` failed. | misc=stronger-is-harder
 feedback: x | `grant` moves a copy from the server onto the network. This claim ignores the server, so it allows a state with a copy at the server and a leader. `grant` from there puts a second copy in play, and the claim breaks.

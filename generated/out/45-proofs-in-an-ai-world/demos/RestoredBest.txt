@@ -1,0 +1,17 @@
+45-proofs-in-an-ai-world/demos/RestoredBest  RestoredBest.lean
+elaborated: 2 errors (line 22: Type mismatch)
+chapters/45-proofs-in-an-ai-world/demos/RestoredBest.lean:22:14: error: Type mismatch
+  Nat.le_max_left x (best ys)
+has type
+  x ≤ max x (best ys)
+but is expected to have type
+  x ≤ best (x :: ys)
+chapters/45-proofs-in-an-ai-world/demos/RestoredBest.lean:23:46: error: Application type mismatch: The argument
+  Nat.le_max_right y (best ys)
+has type
+  best ys ≤ max y (best ys)
+but is expected to have type
+  best ys ≤ best (y :: ys)
+in the application
+  Nat.le_trans (ih hm) (Nat.le_max_right y (best ys))
+as expected: error type-mismatch

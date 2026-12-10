@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-05 (math package): Mathlib's statement of Fermat's Last Theorem on the pin, unfolded;
+# Mathlib's proof that the statement fails at n = 2 (so it says something); the n = 4 case and its
+# axioms. Version-scoped: Mathlib definitions can change between tags.
+expect = "pass"
+version_scoped = true

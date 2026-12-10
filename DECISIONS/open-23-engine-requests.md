@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-23 Engine requests for chapter 23 (bits, overflow and `bv_decide`)
 
-Status: open. §1 and §3 are no longer blocking (round 1, 2026-12-02: the two items that needed them were re-posed to pass under the standard axioms, below), but stay open so that the 64-bit graded versions can be restored. §2 is not blocking (the chapter pins the messages by `#guard_msgs`). §4 and §5 (round 2) are not blocking. Recorded 2026-12-01 by the chapter 23 lead. Owner: engine owner (§1–§3).
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open. §1 and §3 are no longer blocking (round 1, 2026-12-02: the two items that needed them were re-posed to pass under the standard axioms, below), but stay open so that the 64-bit graded versions can be restored. §2 is not blocking (the chapter pins the messages by `#guard_msgs`). §4 and §5 (round 2) are not blocking. Recorded 2026-12-01 by the chapter 23 lead. Owner: engine owner (§1–§3).
 
 ## 1. A `bv_decide` proof cannot pass any graded item (blocking)
 
@@ -79,3 +79,7 @@ The first two prefixes share "The prover found a"; match the longer one first.
 ## Chapter applied (chapter 23 fixer, round 3, 2026-12-02)
 
 §5: 23-05-ex2's `check.toml` sets `tactics_deny_by_name = { naive_ok_low_half = ["decide-kernel"] }`; the README says the grader refuses `decide +kernel` there. Reference passes; a copy with `decide +kernel` in g1 is refused ("`decide +kernel` is not allowed in this exercise (line 24, PickDecider.naive_ok_low_half)"). §4(b): 23-05-ex3 has `timeout = 240` with a `timeout_reason`; reference passes. §1 and §3 stay open only for a graded 64-bit Stretch, which the chapter has not re-posed.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1, §3, §4, §5 done (2026-12-02). §2's last kind, `bv-needs-import` (a probe file without the `Std.Tactic.BVDecide` import): **deferred, later**. Reason: the chapter pins that message with `#guard_msgs`, and no Mastery chapter needs it.

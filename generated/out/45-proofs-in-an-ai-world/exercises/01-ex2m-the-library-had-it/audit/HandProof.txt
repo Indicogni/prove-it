@@ -1,0 +1,13 @@
+45-proofs-in-an-ai-world/exercises/01-ex2m-the-library-had-it/audit/HandProof  HandProof.lean
+elaborated: 1 error (line 19: omega could not prove the goal:)
+chapters/45-proofs-in-an-ai-world/exercises/01-ex2m-the-library-had-it/audit/HandProof.lean:19:15: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+  c - e ≤ -1
+where
+ c := ↑a * ↑k
+ d := ↑b * ↑j
+ e := ↑(a * b) * ↑j
+as expected: error omega-failed

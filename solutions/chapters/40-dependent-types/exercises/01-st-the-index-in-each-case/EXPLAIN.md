@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 40-01-st · model answer
+
+`induction xs` leaves one goal for each constructor. In the case `nil`, `xs` is replaced by `Vec.nil` everywhere. In the case `cons`, the tail is a new vector whose length is a new number, and Lean shows both with daggers, `xs✝ : Vec α n✝`, because the teammate gave them no names; the vector `Vec.cons a✝ xs✝` then has length `n✝ + 1`, by the type of `cons`. The old `n` stays in the context, unconnected to the case. `case cons a xs ih =>` names the three most recent hypotheses with a dagger, the head, the tail and the induction hypothesis, and leaves `n✝` unnamed, which is fine because no step mentions it. After `show` states the computed form of both sides, `rw [ih]` closes the case; the case `nil` closes by `rfl`.

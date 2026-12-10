@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: MIT
+# Lesson 42-04 (M13): the Lean 3 name `nat.le_succ` is unknown; the Lean 4 name is `Nat.le_succ`.
+expect = "error unknown-identifier"

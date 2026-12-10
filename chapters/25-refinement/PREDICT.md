@@ -6,21 +6,21 @@ Write your answer and how sure you are before you open the lesson.
 ## 25-01 · Abstraction functions and the commuting square
 
 **25-01-a.** This `delete` removes the newest entry for the key instead of writing a delete marker. All three tests pass. After any sequence of `put` and `delete`, does `get` return what the model says?
-- x) Yes: the tests cover deleting a key, keeping other keys, and both orders.
 - y) No: some sequence of operations makes `get` disagree with the model.
+- x) Yes: the tests cover deleting a key, keeping other keys, and both orders.
 - z) Not settled: each operation can be checked on its own, but every sequence needs its own test.
 
 **25-01-b.** With the tombstone `delete`, the claim is `(s.delete k).view = s.view.delete k`, for every log `s` and key `k`. What does its proof need?
-- x) Nothing beyond `rfl`: both sides compute to the same function.
 - y) Induction on the log, because `view` reads the whole log.
+- x) Nothing beyond `rfl`: both sides compute to the same function.
 - z) `funext`, then a case split on whether the key asked about is `k`, because `rfl` cannot see inside an `if`.
 
 ## 25-02 · Ring buffer refines `List`
 
 **25-02-a.** A ring buffer computes its next slot as `(i + n) % cap`. From `hi : i < cap` and `hn : n < cap`, can `omega` prove `(i + n) % cap < cap`?
 - x) Yes: `omega` handles `%`.
-- y) No: `omega` cannot look inside `% cap` when `cap` is a variable.
 - z) No: the bound is false for some values the hypotheses allow.
+- y) No: `omega` cannot look inside `% cap` when `cap` is a variable.
 
 **25-02-b.** `wrapAdd 8 6 13`: one comparison, no division. It is meant for `i < cap` and `n ≤ cap`; here `n` is outside that range. What does it return?
 (a number)
@@ -31,29 +31,29 @@ Write your answer and how sure you are before you open the lesson.
 (a number)
 
 **25-03-b.** "`compact` changes the log and changes no read." Which statement should a team prove before shipping it?
-- x) None: compaction is internal, so there is nothing to prove.
 - y) `s.compact.view = s.view` for every log `s`.
+- x) None: compaction is internal, so there is nothing to prove.
 - z) `s.compact.log = s.log` for every log `s`.
 
 ## 25-04 · Fast code, slow spec
 
 **25-04-a.** `checksum_123` is proved. What does `#eval checksum [1, 2, 3]` print in the same file?
-- x) 6: the theorem says so.
 - y) Something other than 6: compiled code runs `checksumFast`, which drops the last byte.
+- x) 6: the theorem says so.
 - z) Nothing: Lean refuses to attach a function that computes something different.
 - w) An error at `#eval`: the compiler notices that the two functions disagree.
 
 **25-04-b.** What does `#print axioms checksum_123` list?
-- x) No axioms at all.
 - y) A native axiom, like the one `native_decide` adds, because compiled code is involved.
 - z) `sorryAx`, because nobody proved anything about `checksumFast`.
+- x) No axioms at all.
 
 ## 25-05 · Lean as an oracle
 
 **25-05-a.** The driver tried 1000 sequences of 3 requests, and on every one `Imp` replied exactly as the spec did, the spec the write log is proved to refine. What does that run establish about `Imp`?
 - x) It is correct: a thousand sequences passed, and the write log is proved against the same spec.
-- y) Agreement on the sequences it tried; it says nothing about any other sequence.
 - z) The run shows it is correct for every sequence of three requests.
+- y) Agreement on the sequences it tried; it says nothing about any other sequence.
 - w) It does what users of the store need, since it matches the spec.
 
 **25-05-b.** Cross out the requests of that 8-request sequence that the difference does not need: a request whose removal leaves the replies still differing. When no single request can go, how many are left?

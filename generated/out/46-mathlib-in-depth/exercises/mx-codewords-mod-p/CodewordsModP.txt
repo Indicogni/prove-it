@@ -1,0 +1,5 @@
+46-mx  CodewordsModP.lean  (theorem finrank_ker_sum3, theorem card_ker_sum3)
+elaborated: no errors
+math/chapters/46-mathlib-in-depth/exercises/mx-codewords-mod-p/CodewordsModP.lean:32:8: warning: declaration uses `sorry`
+math/chapters/46-mathlib-in-depth/exercises/mx-codewords-mod-p/CodewordsModP.lean:38:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry finrank_ker_sum3 card_ker_sum3); fill the GAP regions next

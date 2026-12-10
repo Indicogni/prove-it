@@ -34,8 +34,8 @@ id: a
 kind: choice
 prompt: A ring buffer computes its next slot as `(i + n) % cap`. From `hi : i < cap` and `hn : n < cap`, can `omega` prove `(i + n) % cap < cap`?
 choice: x | Yes: `omega` handles `%`. | misc=omega-knows-mod
-choice: y | No: `omega` cannot look inside `% cap` when `cap` is a variable. | correct
 choice: z | No: the bound is false for some values the hypotheses allow. | misc=false-not-unproved
+choice: y | No: `omega` cannot look inside `% cap` when `cap` is a variable. | correct
 feedback: x | `omega` handles `%` by a number, such as `% 60` in {{lesson 12-04}}. By a variable, describing `% cap` would need `cap` times an unknown quotient, a product of two unknowns, and products of unknowns are outside its territory ({{lesson 07-05}}).
 feedback: y | Right. `% cap` with a variable `cap` is a black box to `omega`: one more unknown number, about which it knows nothing. The statement is true, and the lesson proves it two other ways.
 feedback: z | A remainder is always below a positive divisor, and `i < cap` makes `cap` positive, so the bound holds for every value the hypotheses allow. The real reason `omega` fails is that it cannot see into `% cap`; it does print values that seem to break the bound, and REASON shows why they are not a counterexample.

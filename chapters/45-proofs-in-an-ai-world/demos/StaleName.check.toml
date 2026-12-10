@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-01 (M13 revisit, :::read-the-error): a library name common in code written for earlier
+# Lean versions does not exist on the pin. `exact?` finds the current way (lesson text, not here).
+expect = "error unknown-constant"
+version_scoped = true

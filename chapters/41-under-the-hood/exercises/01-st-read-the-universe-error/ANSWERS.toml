@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# 41-01-st. Write each answer between the quotes; ./prove check grades them. README.md has the
+# questions in full.
+
+# 1. The argument `natBox` has the type `Box`. On which floor does `Box` live?
+[argument_floor]
+answer = ""
+
+# 2. On which floor must the type of `twiceT`'s argument live?
+[parameter_floor]
+answer = ""
+
+# 3. `?m.1` in the message stands for a name in the definition of `twiceT`. Which one?
+[placeholder]
+answer = ""
+
+# 4. What do you write in place of `Type` in `{α : Type}` so that `twiceT` accepts an argument from
+# every floor, propositions included?
+[fix]
+answer = ""

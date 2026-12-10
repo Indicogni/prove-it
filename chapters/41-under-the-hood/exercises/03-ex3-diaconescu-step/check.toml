@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# 41-03 stretch (the chapter's only Stretch): Diaconescu's argument in two locked pieces, held to
+# the standard allow-list, since the argument uses choice by design. The library's classical
+# shortcuts would prove `em''` in one line, so they are refused, and `em''` must use
+# `picks_agree`. `grind` proves `p ∨ ¬p` classically by itself, so it is refused too. The witness
+# applies `picks_agree` to a proposition that holds. Known gap: names_used counts `picks_agree` in a
+# dead argument, so any classical closer still allowed here would pass beside it; none is known on
+# this pin (simp, simp_all, omega, decide fail; open-41-engine-requests §6(a)).
+expect          = "sorry picks_agree em'' picks_agree_witness"
+goal            = "pass"
+locked          = ["picks_agree", "em''"]
+witness         = ["picks_agree_witness"]
+witness_applies = { picks_agree_witness = "picks_agree" }
+hypotheses      = "all-used"
+axioms          = "standard"
+tactics_deny    = ["by_cases", "grind"]
+constructs_deny = ["Classical.em", "Classical.byContradiction", "Classical.propDecidable", "Classical.not_forall", "Classical.not_not", "Classical.byCases", "Classical.not_and_iff_not_or_not", "Classical.not_imp", "Classical.or_iff_not_imp_left", "Classical.or_iff_not_imp_right", "Classical.exists_or_forall_not", "Classical.dec", "Classical.decEq", "Classical.decPred", "Classical.decRel", "Classical.choice", "Decidable.em", "Decidable.byContradiction", "Decidable.not_not", "Decidable.byCases", "Or.elim3"]
+constructs_deny_reason = "this item rebuilds excluded middle from choice; the library's classical shortcuts already contain it"
+names_used      = { "em''" = ["picks_agree"] }

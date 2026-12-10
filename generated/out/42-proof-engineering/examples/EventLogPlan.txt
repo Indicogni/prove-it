@@ -1,0 +1,7 @@
+42-proof-engineering/examples/EventLogPlan  EventLogPlan.lean
+elaborated: no errors
+chapters/42-proof-engineering/examples/EventLogPlan.lean:41:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/examples/EventLogPlan.lean:45:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/examples/EventLogPlan.lean:49:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/examples/EventLogPlan.lean:53:8: warning: declaration uses `sorry`
+as expected: sorry limit_apply remaining_le_limit limit_replay remaining_replay_le

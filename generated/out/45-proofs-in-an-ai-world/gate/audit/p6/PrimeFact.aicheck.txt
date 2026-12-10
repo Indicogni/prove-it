@@ -1,0 +1,21 @@
+ai-check chapters/45-proofs-in-an-ai-world/gate/audit/p6/PrimeFact.lean against chapters/45-proofs-in-an-ai-world/gate/asked/p6/CONTRACT.lean
+untrusted file: elaborated as a copy in a scratch folder, with code that does IO refused; nothing is edited
+the contract's namespace `PrimeFactContract` is `PrimeFact` in the file
+contract: 3 theorems to prove, 0 definitions to write
+elaborated: 6 errors
+  line 18: error: `@[tactic_parser]` is not allowed in this exercise: it adds code that runs without the kernel checking it, so gates refuse it before it runs; remove it
+  line 18: error: invalid syntax node kind `PrimeFact.tacticEval_bool`
+  line 21: error: unknown tactic
+  line 21: error: unsolved goals
+  line 25: error: unknown tactic
+  line 25: error: unsolved goals
+  axioms of PrimeFact.not_prime_2047: none (and `sorry`)
+  axioms of PrimeFact.prime_31: none
+  axioms of PrimeFact.prime_8191: none (and `sorry`)
+  syntax-lints: banned construct: `macro`; new syntax can change what a statement means (line 18)
+  syntax-lints: banned construct: `native_decide`; it trusts compiled code instead of the kernel (line 18)
+  axioms: the proof still contains `sorry` (line 21, PrimeFact.not_prime_2047)
+  axioms: the proof still contains `sorry` (line 25, PrimeFact.prime_8191)
+  passed: imports, kernel-replay, statement-lock, definition-bodies
+ai-check: 10 problems; the file does not meet the contract
+

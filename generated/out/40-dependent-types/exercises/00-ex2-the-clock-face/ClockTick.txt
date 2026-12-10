@@ -1,0 +1,10 @@
+40-00-ex2  ClockTick.lean  (theorem tick_val, theorem tick_three, theorem tick_eleven, theorem tick_ne, theorem kills_fullTurn, def tick, statement MovesEveryHour)
+elaborated: no errors
+chapters/40-dependent-types/exercises/00-ex2-the-clock-face/ClockTick.lean:13:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/00-ex2-the-clock-face/ClockTick.lean:18:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/00-ex2-the-clock-face/ClockTick.lean:24:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/00-ex2-the-clock-face/ClockTick.lean:30:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/00-ex2-the-clock-face/ClockTick.lean:41:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/00-ex2-the-clock-face/ClockTick.lean:46:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/00-ex2-the-clock-face/ClockTick.lean:52:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry tick tick_val tick_three tick_eleven MovesEveryHour tick_ne kills_fullTurn); fill the GAP regions next

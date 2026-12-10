@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 43-04-ex2 (core, code). The learner writes a whole syntax category with two term-level doors in
+# a command gap, and proves two facts about `decision` without it; the hidden suite writes tables
+# in the learner's language and compares them with the lists they should be.
+expect     = "sorry port_23_refused first_rule_decides"
+goal       = "pass"
+locked     = ["port_23_refused", "first_rule_decides"]
+witness    = "none reason=the hidden suite applies the language to unseen tables; the locked statements have no hypotheses"
+hypotheses = "all-used"
+meta       = "same-file"
+hidden     = "Hidden.lean"

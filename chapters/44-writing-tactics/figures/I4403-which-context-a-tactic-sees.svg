@@ -1,0 +1,44 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img">
+  <title>A tactic searches the local context it runs in; withMainContext makes that the main goal's context</title>
+  <desc>Two local contexts side by side for the proof keep_first after intro hp _hq. On the left, the context the tactic starts in, the theorem's header: p q : Prop, and nothing else. On the right, the main goal's context, the one the Infoview shows: p q : Prop, hp : p, _hq : q, with goal: p. Above, the tactic hyp. A dashed arrow from hyp to the left context is labelled without withMainContext; it ends in a dashed failure note: nothing in that context has type p. A solid arrow from hyp to the right context is labelled withMainContext; it ends at hp : p, which closes the goal.</desc>
+  <defs>
+    <marker id="i4403ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <g class="fig-card"><rect x="110" y="8" width="80" height="28" rx="6"/></g>
+  <text class="fig-goal" x="150" y="26" text-anchor="middle">hyp</text>
+
+  <path class="fig-arrow dead" d="M116 36 L76 86" marker-end="url(#i4403ah)"/>
+  <text class="fig-failed" x="56" y="18" text-anchor="middle">without</text>
+  <text class="fig-failed" x="56" y="32" text-anchor="middle">withMainContext</text>
+  <path class="fig-arrow" d="M184 36 L224 86" marker-end="url(#i4403ah)"/>
+  <text class="fig-label" x="242" y="24" text-anchor="middle">withMainContext</text>
+
+  <text class="fig-muted" x="76" y="108" text-anchor="middle">where it started:</text>
+  <text class="fig-muted" x="76" y="122" text-anchor="middle">the header</text>
+  <g class="fig-card"><rect x="12" y="134" width="128" height="94" rx="6"/></g>
+  <text x="22" y="154">p q : Prop</text>
+  <text class="fig-muted" x="22" y="172">(nothing else)</text>
+
+  <text class="fig-muted" x="224" y="108" text-anchor="middle">the main goal,</text>
+  <text class="fig-muted" x="224" y="122" text-anchor="middle">as the Infoview shows</text>
+  <g class="fig-card"><rect x="160" y="134" width="128" height="94" rx="6"/></g>
+  <text x="170" y="154">p q : Prop</text>
+  <text class="fig-ink" x="170" y="172">hp : p</text>
+  <text x="170" y="190">_hq : q</text>
+  <path class="fig-line" d="M170 197 H278"/>
+  <text class="fig-goal" x="170" y="216">goal: p</text>
+
+  <path class="fig-arrow dead" d="M76 228 V256" marker-end="url(#i4403ah)"/>
+  <g class="fig-card failed"><rect x="12" y="260" width="128" height="44" rx="6"/></g>
+  <text class="fig-failed" x="76" y="278" text-anchor="middle">✗ nothing here</text>
+  <text class="fig-failed" x="76" y="294" text-anchor="middle">has type p</text>
+
+  <path class="fig-arrow" d="M224 228 V256" marker-end="url(#i4403ah)"/>
+  <g class="fig-card closed"><rect x="160" y="260" width="128" height="44" rx="6"/></g>
+  <text class="fig-closed" x="224" y="278" text-anchor="middle">hp : p fits</text>
+  <text class="fig-closed" x="224" y="294" text-anchor="middle">✓ closed</text>
+
+  <text class="fig-muted" x="150" y="322" text-anchor="middle">intro added hp to the goal's context only</text>
+</svg>

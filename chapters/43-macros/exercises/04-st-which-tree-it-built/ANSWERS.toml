@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the proof states of
+# chapters/43-macros/examples/FormulaTrees.lean first (the goal before each anchored step).
+
+# At anchor t1, the left side of the goal holds the value `[prop| 0 ∨ 1 ∧ 2]` became.
+# Which constructor of `Formula` is at its root? Write it with `Formula.` in front.
+[root_t1]
+answer = ""
+
+# At anchor t2, the left side holds the value `[prop| 0 → 1 → 2]` became. Its root is
+# `Formula.imp` with two arguments. Copy the second argument as the goal prints it.
+[second_arg_t2]
+answer = ""
+
+# At anchor t3, the left side holds the value `[prop| ¬ 0 ∧ 1]` became. Copy what `Formula.not`
+# is applied to.
+[not_applies_to_t3]
+answer = ""
+
+# In chapters/43-macros/demos/DslPrecedence.lean one `syntax` line declares a production without
+# a level, and the `¬` slot cannot use it. Copy that line exactly.
+[no_level_line]
+answer = ""

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# The numeral rule has the default level, below `max`, so it cannot fill the `formula:max` slot
+# after `¬`: a parse error at the numeral. DslPrecedenceFixed.lean declares it `syntax:max`.
+expect = "parse-error"

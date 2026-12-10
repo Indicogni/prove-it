@@ -1,0 +1,6 @@
+42-02-ex2  SealAndSurvive.lean  (theorem remaining_charge_example, theorem remaining_charge_charge, theorem remaining_charge_of_le)
+elaborated: no errors
+chapters/42-proof-engineering/exercises/02-ex2-seal-and-survive/SealAndSurvive.lean:19:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/exercises/02-ex2-seal-and-survive/SealAndSurvive.lean:25:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/exercises/02-ex2-seal-and-survive/SealAndSurvive.lean:32:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry remaining_charge_example remaining_charge_charge remaining_charge_of_le witness_charge_of_le); fill the GAP regions next

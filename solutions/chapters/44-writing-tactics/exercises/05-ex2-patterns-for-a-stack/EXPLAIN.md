@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 44-05-ex2 · model answer
+
+The four theorems state how `size` and `pop` behave after pushes, and each is proved by `grind` once two patterns tell it when to use the supplied lemmas: `size (push x s)` for `size_push` and `pop (push x s)` for `pop_push`. Each pattern mentions every variable of its lemma, so a match fixes them, and it appears in exactly the goals where the lemma helps; `size s` alone was refused because it leaves `x` open. `size_pop_of_eq` shows that matching works up to known equalities: `pop t` matches `pop (push x s)` once `t = push x s` is on the board. If `pop` were changed to drop the last item instead of the first, `pop_push` would be false and the supplied proof would fail. The proofs say nothing about speed: a pattern such as `push x s` would also work, and fire on every push in every later `grind` call in the file.

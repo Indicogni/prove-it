@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-32-05 `show` is refused in math files that import Mathlib's style linter (engine owner)
 
-Status: open; not blocking for 32-05 (its references use `change` or no restatement). Likely affects every math chapter. Recorded 2026-12-02 by the 32-05 builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open; not blocking for 32-05 (its references use `change` or no restatement). Likely affects every math chapter. Recorded 2026-12-02 by the 32-05 builder.
 
 ## Evidence
 
@@ -30,3 +30,7 @@ The refusal reaches items that import only `Mathlib.Data.Set.Image` and `Mathlib
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Resolved: see open-32-show-kind.md.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done (open-32-show-kind). No engine item open.

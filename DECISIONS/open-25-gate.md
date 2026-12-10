@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-25 Gate 25, its twin, the review, the Mixed item and the AI items: design record and engine requests
 
-Status: open (engine owner: §2, §3, §4; nothing blocking). Recorded 2026-12-01 by the chapter 25 gate builder. Every item ships and passes; the requests below would let three items say what the brief wanted in the simplest form, or make two messages clearer.
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner: §2, §3, §4; nothing blocking). Recorded 2026-12-01 by the chapter 25 gate builder. Every item ships and passes; the requests below would let three items say what the brief wanted in the simplest form, or make two messages clearer.
 
 ## 1. Deviations from the gate brief (recorded; no request)
 
@@ -61,3 +61,7 @@ where `checksumFixed` is in `learner_defs`: `./prove check 25-ai1 --reference` p
 
 - §3 (a): a `Prop` learner definition of a mutation item that is not its statement takes the kills-style probes (a refuted locked theorem or a failed hidden check). (b): `othersToSorry` puts the `helpers` region back to its placeholder too, and a variant that does not elaborate is "not applicable". (c): `defRegion?` matches the full name first, then the short name as written, then any `X.short`.
 - Found while testing: `planMutation` forbade `QuoteCache.quote` for the impl `Memo.quote`, so check 11 never refused the dotted implementation in `spec`; it now forbids the full dotted name. `./prove dev vacuity 25-gate` exits 0 with "mentions the implementation: caught".
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §2 done (open-21-02-one-line-marker), §3 done. §4 (the clean process stops on a `@[csimp]` theorem whose right side is a `learner_defs` function): **deferred, later**. Reason: it fails closed ("the clean grading process stopped without a report"), `@[csimp]` is banned in gates (§7.9), and the item ships without the attribute; the crash needs a reduced repro in `tools/selftest/redteam/` first.

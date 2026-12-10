@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 42-03-ex2m (core, math), fade stage IV: two locked statements that follow from a law the API
+# lacks; the learner states it in the helpers region. Against two versions of TriKit (check 19):
+# version 1 defines `tri` by recursion in an ordinary file, version 2 is a module that computes
+# it by the closed form through a private helper. The witness applies `tri_le_tri`.
+expect          = "sorry tri_two_mul tri_le_tri tri_le_tri_witness"
+goal            = "pass"
+locked          = ["tri_two_mul", "tri_le_tri", "tri_le_tri_witness"]
+witness         = ["tri_le_tri_witness"]
+witness_applies = { tri_le_tri_witness = "tri_le_tri" }
+hypotheses      = "all-used"
+libs            = ["TriKit.v1", "TriKit.v2"]

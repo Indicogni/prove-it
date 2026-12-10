@@ -1,0 +1,2 @@
+def AmbiguousNotation.«term_+++_»: axioms: none (within the allow-list)
+def AmbiguousNotation.«term_+++__1»: axioms: none (within the allow-list)

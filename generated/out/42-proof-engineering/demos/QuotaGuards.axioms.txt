@@ -1,0 +1,6 @@
+inductive QuotaGuards.Quota: axioms: none (within the allow-list)
+def QuotaGuards.remaining: axioms: none (within the allow-list)
+def QuotaGuards.Quota.limit: axioms: none (within the allow-list)
+constructor QuotaGuards.Quota.mk: axioms: none (within the allow-list)
+recursor QuotaGuards.Quota.rec: axioms: none (within the allow-list)
+def QuotaGuards.Quota.used: axioms: none (within the allow-list)

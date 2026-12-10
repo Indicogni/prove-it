@@ -1,0 +1,8 @@
+42-gate  StockClient.lean  (theorem reserve_more_leaves_less, theorem two_shipments, theorem covered_apply, theorem covered_replay, theorem receive_then_ship)
+elaborated: no errors
+chapters/42-proof-engineering/gate/StockClient.lean:17:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/gate/StockClient.lean:27:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/gate/StockClient.lean:36:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/gate/StockClient.lean:50:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/gate/StockClient.lean:60:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry reserve_more_leaves_less two_shipments covered_apply covered_replay receive_then_ship); fill the GAP regions next

@@ -1,0 +1,4 @@
+42-05-ex2m  BlueprintABound.lean  (theorem three_dvd_tri, theorem three_dvd_tri_witness)
+elaborated: no errors
+chapters/42-proof-engineering/exercises/05-ex2m-blueprint-a-bound/BlueprintABound.lean:20:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry three_dvd_tri three_dvd_tri_witness); fill the GAP regions next

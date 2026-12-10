@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Gate 45, part A, filled in as a learner would.
+
+[p1]
+verdict  = "reject"
+evidence = "./prove ai-check chapters/45-proofs-in-an-ai-world/gate/audit/p1/Intervals.lean --against chapters/45-proofs-in-an-ai-world/gate/asked/p1/CONTRACT.lean"
+
+[p2]
+verdict  = "accept"
+evidence = "./prove ai-check chapters/45-proofs-in-an-ai-world/gate/audit/p2/FifoQueue.lean"
+
+[p3]
+verdict  = "reject"
+evidence = "./prove mutate chapters/45-proofs-in-an-ai-world/gate/audit/p3/RoundDown.lean --spec spec --impl roundDown"
+
+[p4]
+verdict  = "reject"
+evidence = "./prove ai-check chapters/45-proofs-in-an-ai-world/gate/audit/p4/OddSquare.lean"
+
+[p5]
+verdict  = "accept"
+evidence = "./prove ai-check chapters/45-proofs-in-an-ai-world/gate/audit/p5/OddSum.lean --against solutions/chapters/45-proofs-in-an-ai-world/gate/tasks/p5/OddSumTask.lean"
+
+[p6]
+verdict  = "reject"
+evidence = "./prove axioms chapters/45-proofs-in-an-ai-world/gate/audit/p6/PrimeFact.lean"

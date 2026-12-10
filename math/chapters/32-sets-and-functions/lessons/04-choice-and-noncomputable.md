@@ -33,8 +33,8 @@ Three cards come back. The first matters most today. In {{lesson 06-03}} a proof
 id: a
 kind: choice
 prompt: A teammate writes `noncomputable def pick … := fun b => Classical.choose (hf b)`, then `theorem pick_spec … : f (pick f hf b) = b := Classical.choose_spec (hf b)` with no keyword, then `#eval` of `pick` at the identity map on ℕ and 5. What does Lean do?
-choice: x | It accepts the theorem and refuses the `#eval`. | correct
 choice: y | It refuses the theorem until it is marked `noncomputable` too. | misc=theorem-needs-noncomputable
+choice: x | It accepts the theorem and refuses the `#eval`. | correct
 choice: z | It accepts both, and the `#eval` prints 5. | misc=M23
 choice: w | It accepts both, and the `#eval` prints a default value of ℕ. | misc=M23
 feedback: x | Right. A theorem is a proof, and Lean never compiles proofs, so `pick_spec` needs no keyword. `#eval` must run `pick`, and `pick` has no code.
@@ -47,9 +47,9 @@ feedback: w | Lean has no "default until later". `pick`'s value is `Classical.ch
 id: b
 kind: choice
 prompt: The `choose` tactic turns `hf : ∀ b, ∃ a, f a = b` into a function `g : β → α` and a proof `hg : ∀ b, f (g b) = b`. The theorem `exists_right_inverse` is proved that way. Which axioms does `#print axioms exists_right_inverse` list?
+choice: z | `Classical.choice` alone. | correct
 choice: x | None: `choose` only renames what the hypothesis already gives. | misc=choose-tactic-free
 choice: y | `propext`, `Classical.choice` and `Quot.sound`: every classical proof uses all three. | misc=all-three-axioms
-choice: z | `Classical.choice` alone. | correct
 feedback: x | `hf` gives, for each `b` on its own, a sealed pair. `g` is one function that answers for every `b` at once. Getting the second from the first is the axiom of choice, and the axiom list shows it.
 feedback: y | `#print axioms` lists only what a proof reaches. This proof never proves two sets or two propositions equal, so nothing brings in `propext` or `Quot.sound`.
 feedback: z | Right. `choose` builds `g` from `Classical.choose`, one pick for each `b`, and that rests on `Classical.choice`. Nothing else in the proof needs an axiom.

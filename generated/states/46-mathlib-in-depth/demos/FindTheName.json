@@ -1,0 +1,30 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "exact?",
+   "range": [23, 2, 23, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "exact?",
+   "failed": false,
+   "decl": "FindTheName._example",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "f : (Fin 3 → ℚ) →ₗ[ℚ] Fin 2 → ℚ\nh : finrank ℚ (Fin 2 → ℚ) < finrank ℚ (Fin 3 → ℚ)\n⊢ f.ker ≠ ⊥",
+     "target": "f.ker ≠ ⊥",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "(Fin 3 → ℚ) →ₗ[ℚ] Fin 2 → ℚ", "names": ["f"]},
+      {"value": null,
+       "type": "finrank ℚ (Fin 2 → ℚ) < finrank ℚ (Fin 3 → ℚ)",
+       "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "46-mathlib-in-depth/demos/FindTheName",
+ "decl": "FindTheName._example"}

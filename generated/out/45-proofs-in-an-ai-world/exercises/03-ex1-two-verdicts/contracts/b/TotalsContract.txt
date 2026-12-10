@@ -1,0 +1,5 @@
+45-proofs-in-an-ai-world/exercises/03-ex1-two-verdicts/contracts/b/TotalsContract  TotalsContract.lean
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/exercises/03-ex1-two-verdicts/contracts/b/TotalsContract.lean:21:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/03-ex1-two-verdicts/contracts/b/TotalsContract.lean:24:8: warning: declaration uses `sorry`
+as expected: sorry total_append above_le_length

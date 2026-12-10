@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 41-04: one goal shape, double n = 4 from h : n + n = 4, at three transparency levels (anchors p1 ordinary, r1 @[reducible], i1 @[irreducible]). ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/41-under-the-hood/examples/TransparencyMoves.json.",
+  "anchors": [
+    {
+      "anchor": "p1",
+      "prompt": "double is an ordinary definition. Which moves close double n = 4, and what do the others answer?",
+      "candidates": ["exact h", "rw [h]", "simp only [h]", "rfl", "unfold double", "decide"]
+    },
+    {
+      "anchor": "r1",
+      "prompt": "doubleR is marked @[reducible]. Which moves change their answer compared with the ordinary helper?",
+      "candidates": ["exact h", "rw [h]", "simp only [h]", "rfl", "unfold doubleR", "decide"]
+    },
+    {
+      "anchor": "i1",
+      "prompt": "doubleI is sealed with @[irreducible]. Which moves still get in?",
+      "candidates": ["exact h", "rw [h]", "simp only [h]", "rfl", "unfold doubleI", "decide"]
+    }
+  ]
+}

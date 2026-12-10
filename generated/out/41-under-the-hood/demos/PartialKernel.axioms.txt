@@ -1,0 +1,2 @@
+opaque PartialKernel.countDown: axioms: none (within the allow-list)
+opaque PartialKernel.sealedThree: axioms: none (within the allow-list)

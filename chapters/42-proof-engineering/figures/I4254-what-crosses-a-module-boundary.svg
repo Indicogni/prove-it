@@ -1,0 +1,67 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 524" role="img">
+  <title>To a module importer, a public declaration sends its name and type; a definition's body crosses only when it is exposed, a proof never does, and a term-rfl theorem may unfold only exposed bodies. A plain importer still sees the public bodies</title>
+  <desc>Top, titled what a module importer sees: a fenced box, a module file with a public section, holding four declarations, each split into what crosses the boundary, on the left, and what stays inside, on the right. def remaining: its name and type cross; its body, limit minus used, stays inside. A theorem proved by tactics: its statement crosses; its proof always stays inside. A theorem proved by the term rfl: its statement crosses, and it is also offered to importers as an unfolding rule, so it may unfold only exposed bodies. A definition tagged expose: its name and type and its body all cross; nothing stays inside. The fence is the boundary as module importers see it. Below the fence, two importers. A module file that imports it receives names and types, the bodies of exposed definitions only, and never a proof. A plain file that imports it, outside the module system, receives the public names, their types and their bodies; private names are not visible to it. At the bottom: a module that imports with public import passes the imported names on to its own importers; a plain import keeps them for its proofs and private declarations.</desc>
+  <defs>
+    <marker id="ah4254" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">what a module importer sees</text>
+  <text class="fig-muted" x="150" y="31" text-anchor="middle">a module file, public section</text>
+  <rect class="fig-fence" x="8" y="40" width="284" height="216" rx="8"/>
+  <text class="fig-label" x="16" y="56">CROSSES</text>
+  <text class="fig-label" x="176" y="56">STAYS INSIDE</text>
+  <line class="fig-line" x1="168" y1="48" x2="168" y2="250"/>
+
+  <g class="fig-card"><rect x="16" y="64" width="144" height="34" rx="6"/></g>
+  <text class="fig-ink" x="24" y="78">def remaining</text>
+  <text class="fig-muted" x="24" y="92">name and type</text>
+  <g class="fig-card"><rect x="176" y="64" width="108" height="34" rx="6"/></g>
+  <text class="fig-muted" x="184" y="78">its body</text>
+  <text class="fig-muted" x="184" y="92">limit − used</text>
+
+  <g class="fig-card"><rect x="16" y="106" width="144" height="34" rx="6"/></g>
+  <text class="fig-ink" x="24" y="120">theorem … by …</text>
+  <text class="fig-muted" x="24" y="134">its statement</text>
+  <g class="fig-card"><rect x="176" y="106" width="108" height="34" rx="6"/></g>
+  <text class="fig-muted" x="184" y="120">its proof</text>
+  <text class="fig-muted" x="184" y="134">always</text>
+
+  <g class="fig-card"><rect x="16" y="148" width="144" height="46" rx="6"/></g>
+  <text class="fig-ink" x="24" y="162">theorem … := rfl</text>
+  <text class="fig-muted" x="24" y="176">statement, and an</text>
+  <text class="fig-muted" x="24" y="190">unfolding rule</text>
+  <text class="fig-ink" x="184" y="168">may unfold only</text>
+  <text class="fig-ink" x="184" y="184">exposed bodies</text>
+
+  <g class="fig-card"><rect x="16" y="202" width="144" height="46" rx="6"/></g>
+  <text class="fig-ink" x="24" y="216">@[expose] def</text>
+  <text class="fig-muted" x="24" y="230">name and type,</text>
+  <text class="fig-muted" x="24" y="244">and the body too</text>
+  <text class="fig-muted" x="184" y="230">nothing</text>
+
+  <path class="fig-arrow" d="M80 258 V284" marker-end="url(#ah4254)"/>
+  <path class="fig-arrow" d="M220 258 V284" marker-end="url(#ah4254)"/>
+
+  <g class="fig-card"><rect x="8" y="288" width="140" height="110" rx="8"/></g>
+  <text class="fig-label" x="16" y="306">A MODULE FILE</text>
+  <text class="fig-label" x="16" y="320">THAT IMPORTS IT</text>
+  <text class="fig-ink" x="16" y="340">names and types</text>
+  <text class="fig-ink" x="16" y="356">exposed bodies only</text>
+  <text class="fig-ink" x="16" y="372">no proofs</text>
+  <text class="fig-muted" x="16" y="388">the module system</text>
+
+  <g class="fig-card"><rect x="152" y="288" width="140" height="110" rx="8"/></g>
+  <text class="fig-label" x="160" y="306">A PLAIN FILE</text>
+  <text class="fig-label" x="160" y="320">THAT IMPORTS IT</text>
+  <text class="fig-ink" x="160" y="340">public names, types</text>
+  <text class="fig-ink" x="160" y="356">and their bodies</text>
+  <text class="fig-ink" x="160" y="372">no private names</text>
+  <text class="fig-muted" x="160" y="388">outside the system</text>
+
+  <line class="fig-line" x1="8" y1="414" x2="292" y2="414"/>
+  <text class="fig-goal" x="150" y="436" text-anchor="middle">passing names on</text>
+  <text class="fig-ink" x="16" y="458">public import: the imported names</text>
+  <text class="fig-ink" x="16" y="474">reach this file's importers too</text>
+  <text class="fig-ink" x="16" y="496">plain import: only for this file's</text>
+  <text class="fig-ink" x="16" y="512">proofs and private declarations</text>
+</svg>

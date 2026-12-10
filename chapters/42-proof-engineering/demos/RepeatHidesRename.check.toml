@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 42-01, source of the read-the-state item 42-01-st. Version 2 renamed `charge_charge` to
+# `charge_add` with no alias. `repeat rw [charge_charge]` swallows the unknown identifier and does
+# nothing; the error lands on `omega`, two lines below it.
+expect = "error omega-failed"

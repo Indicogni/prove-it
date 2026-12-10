@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 45-03-ex2. The agent's `above_clip` adds the hypothesis
+# `hxs : ∀ x ∈ xs, x ≤ cap`: on such a board `clip` changes nothing (`clip_of_le`), so the theorem
+# says nothing about capping. `./prove ai-check … --against …/ClipContract.lean` reports it under
+# statement-lock; the four other theorems match the contract. The tag is statement-weakened (an
+# extra hypothesis). The unused-hypothesis advice on `h` is a second clue, not the verdict: a
+# witness for the agent's hypotheses exists (a board already under the cap), so the statement is
+# not vacuous. Fixer round 2: the first question asks for the added hypothesis, which Repair.lean
+# does not print, instead of the theorem's name, which it does.
+
+[added]
+answer = ["∀ (x : Nat), x ∈ xs → x ≤ cap", "(∀ (x : Nat), x ∈ xs → x ≤ cap)", "`∀ (x : Nat), x ∈ xs → x ≤ cap`", "∀ x ∈ xs, x ≤ cap", "`∀ x ∈ xs, x ≤ cap`", "∀ x, x ∈ xs → x ≤ cap", "∀ (x : Nat), x ∈ xs → x ≤ cap →", "hxs : ∀ x ∈ xs, x ≤ cap"]
+lesson = "45-03"
+hint   = "read the statement-lock line of ai-check against the contract and put its expected and found statements side by side; copy what found has in addition."
+
+[tag]
+answer = ["statement-weakened", "`statement-weakened`"]
+lesson = "45-03"
+hint   = "compare the expected and the found statement of that line, then find the tag in the taxonomy table of lesson 45-03 whose meaning matches the difference."

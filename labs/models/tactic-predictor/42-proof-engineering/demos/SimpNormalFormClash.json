@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 42-02 (tactic mode): the client goal of two_charges in demos/SimpNormalFormClash.lean, anchor c1, where the library tags both charge_def and remaining_charge @[simp]. ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/42-proof-engineering/demos/SimpNormalFormClash.json.",
+  "mode": "tactic",
+  "anchors": [
+    {
+      "anchor": "c1",
+      "prompt": "Two charges, then what remains. For each call: does it close the goal, leave a goal, or fail?",
+      "candidates": ["simp", "simp [-charge_def]", "simp only [remaining_charge]", "simp only [charge_def]"]
+    }
+  ]
+}

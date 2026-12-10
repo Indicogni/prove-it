@@ -1,0 +1,5 @@
+45-04-ex2  TopScoreLeaves.lean  (theorem le_best, theorem best_mem, theorem best_is_max, theorem best_is_max_witness)
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/exercises/04-ex2-the-reply-that-edited-outside/TopScoreLeaves.lean:17:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/04-ex2-the-reply-that-edited-outside/TopScoreLeaves.lean:23:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry best_is_max best_is_max_witness best_mem le_best); fill the GAP regions next

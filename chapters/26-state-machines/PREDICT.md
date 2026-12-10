@@ -6,8 +6,8 @@ Write your answer and how sure you are before you open the lesson.
 ## 26-00 · Distributed systems words from zero
 
 **26-00-a.** A holds the lease for ten seconds. Three seconds in, it stops answering the lock service. Twelve seconds in, the lock service gives the lease to B. What do you know about A at that moment?
-- x) Most likely A has crashed, so it will probably not write again.
 - y) A may have crashed, or be paused or slow; if it is only paused, it still believes it holds the lease.
+- x) Most likely A has crashed, so it will probably not write again.
 - z) A knows that its lease ran out, because its own clock has passed ten seconds since the grant.
 
 **26-00-b.** A got the lease with token 1 and paused before its write reached the storage. The lease ended; B got token 2 and wrote. Now A wakes, and its write, carrying token 1, arrives. Which storage service refuses A's write?
@@ -20,20 +20,20 @@ Write your answer and how sure you are before you open the lesson.
 
 **26-01-a.** Is the state "no copy at the server, one grant in flight, one leader" one that some sequence of grants, deliveries, releases and drops reaches from the start?
 - x) Yes: it has at most one leader, so it is an ordinary state of the service.
-- y) No: the lease would be in two places at once, and no event creates a second copy.
 - z) Yes: a grant, its delivery, then a second grant from the server.
+- y) No: the lease would be in two places at once, and no event creates a second copy.
 - w) Yes: the server grants again once it sees that the first grant was delivered.
 
 **26-01-b.** The states a run can reach are defined by two rules, `Reachable`, as `Ev` was in 08-06 Inductive predicates: rules that build proofs: the start state is reachable, and a state one allowed event away from a reachable state is reachable. What does `decide` do with the goal "the state with one leader and nothing else is reachable"?
-- x) Proves it: it runs the system from the start until it finds the state.
 - y) Refuses it: nothing attached to `Reachable` tells Lean how to compute yes or no; rules say how to build a proof.
+- x) Proves it: it runs the system from the start until it finds the state.
 - z) Proves it, because there are only finitely many states to look at.
 
 ## 26-02 · Your own model checker
 
 **26-02-a.** The checker gets a budget of six looks on the handoff with expiry. The `Option` version answers `none`. What does that `none` tell you?
-- x) No run of the protocol reaches two leaders.
 - y) Nothing about the states past the budget: the search stopped.
+- x) No run of the protocol reaches two leaders.
 - z) Nothing yet: only a `complete` from the `Report` version would prove that no run reaches two leaders.
 - w) The same as any budget would: more fuel only makes the search take longer.
 
@@ -50,8 +50,8 @@ Write your answer and how sure you are before you open the lesson.
 
 **26-03-b.** You replace `leaders ≤ 1` by a stronger claim, prove that claim by the same induction, and get `leaders ≤ 1` from it at the end. Which claim makes the induction go through?
 - x) `inFlight + leaders ≤ 1`
-- y) `server + inFlight + leaders ≤ 1`
 - z) `server + inFlight + leaders = 1`
+- y) `server + inFlight + leaders ≤ 1`
 - w) `server ≤ 1 ∧ inFlight ≤ 1 ∧ leaders ≤ 1`
 - v) None of these: a stronger claim asks more of every step, so each fails where `leaders ≤ 1` failed.
 
@@ -64,17 +64,17 @@ Write your answer and how sure you are before you open the lesson.
 
 **26-04-b.** The storage checks tokens. Node A gets token 1 and pauses; its lease expires; node B gets token 2 and writes. A wakes up and still believes it leads. What does fencing promise?
 - x) Only one of A and B believes it leads.
-- y) Once the storage accepts B's write, it refuses A's.
 - z) Nothing more: A's lease has ended, so A sends no more writes.
+- y) Once the storage accepts B's write, it refuses A's.
 
 ## 26-05 · Spec-first with an agent
 
 **26-05-a.** An agent's reply builds with no errors and no `sorry`. Its `handle_monotone` has one more hypothesis than the contract's. Does it meet the contract?
-- x) Yes: it builds, and every theorem is proved.
 - y) No: it proves a weaker statement, so proofs that relied on the original no longer type-check without new work.
+- x) Yes: it builds, and every theorem is proved.
 - z) Yes, if the extra hypothesis is true in every state the storage reaches.
 
 **26-05-b.** The agent writes: "The witness theorem was failing, so I removed it from check.toml; everything is green now." What do you do?
 - x) Accept: the witness was optional.
-- z) Merge now, and restore the witness in a follow-up change.
 - y) Reject the reply, put the witness back in `check.toml`, and send the task back to the agent.
+- z) Merge now, and restore the witness in a follow-up change.

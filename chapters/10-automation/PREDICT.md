@@ -6,8 +6,8 @@ Write your answer and how sure you are before you open the lesson.
 ## 10-01 · `simp` is `rw` in a loop with a stopping rule
 
 **10-01-a.** `double n` is `n + n`. A teammate tags `double_eq : double n = 2 * n` with `@[simp]`, then also tags the reverse, `two_mul_eq : 2 * n = double n`, "so simp can go either way". Both are proved. What does `simp` do on `double (a + b) = double a + double b`?
-- x) It closes the goal: every lemma in the set is true, so every step is safe.
 - y) It stops with an error: the two lemmas undo each other until Lean's limit.
+- x) It closes the goal: every lemma in the set is true, so every step is safe.
 - z) It closes the goal: `simp` sees the two lemmas are reverses and uses the direction that helps.
 - w) Lean refuses the second `@[simp]` tag where it is declared.
 
@@ -19,22 +19,22 @@ Write your answer and how sure you are before you open the lesson.
 ## 10-02 · Deciders: `decide`, `Decidable`, `omega`
 
 **10-02-a.** In the chapter's opening, `omega` fails on `x - 1 + 1 = x` for a natural number `x`, and succeeds once `h : 0 < x` is added. What did the hypothesis change?
-- x) It ruled out `x = 0`, the one input where the claim is false.
 - y) Nothing about truth: `omega` knew the claim holds and needed a hint to find the proof.
 - z) `omega` cannot handle subtraction on natural numbers; with `h` it can avoid it.
+- x) It ruled out `x = 0`, the one input where the claim is false.
 
 **10-02-b.** Which of these does Lean accept as written?
 - x) `def f (p : Prop) : Nat := if p then 1 else 0`, for any proposition `p`.
 - y) `theorem t : ∀ n : Nat, n + 0 = n := by decide`
-- z) `theorem t (n : Nat) : n % 2 = 0 ∨ n % 2 = 1 := by omega`
 - w) `def asBool (p : Prop) : Bool := p`, since a proposition is a `Bool` that may be true or false.
+- z) `theorem t (n : Nat) : n % 2 = 0 ∨ n % 2 = 1 := by omega`
 
 ## 10-03 · `grind`
 
 **10-03-a.** From `h1 : a = b` and `h2 : f b = c`, where `f : Nat → Nat` is any function, prove `f a = c`. Of `omega`, `decide`, `simp_all` and `grind`, which close it?
+- z) `simp_all` and `grind`, and neither `omega` nor `decide`.
 - x) `omega`, because it is a statement about natural numbers.
 - y) `decide` and `omega`: every value involved is a natural number.
-- z) `simp_all` and `grind`, and neither `omega` nor `decide`.
 - w) None of the four: nothing is known about `f`, so `f a` cannot be linked to `f b`.
 
 **10-03-b.** What do these values show?
@@ -60,8 +60,8 @@ Write your answer and how sure you are before you open the lesson.
 
 **10-05-a.** You run `simp` on the goal `(xs ++ ys).length = ys.length + xs.length`. What does it leave?
 - x) Nothing: simp closes the goal, because both sides are the same number.
-- y) The goal `xs.length + ys.length = ys.length + xs.length`.
 - z) `False`, because the two sides are written in different orders.
+- y) The goal `xs.length + ys.length = ys.length + xs.length`.
 
 **10-05-b.** Your proof of `2 * sumTo n = n * (n + 1)` ends its induction step with `simp only [sumTo, Nat.mul_add, Nat.add_mul] at ih ⊢`, then `omega`, which closes the step. Which atoms does `omega` see in `ih` and the goal?
 - x) `sumTo k`, `k * (k + 1)` and `k`.

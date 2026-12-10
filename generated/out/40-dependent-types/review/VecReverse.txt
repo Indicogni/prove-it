@@ -1,0 +1,9 @@
+40-review  VecReverse.lean  (theorem reverse_correct)
+elaborated: 1 error (line 59: Tactic `rewrite` failed: Did not find an occurrence of the pattern)
+chapters/40-dependent-types/review/VecReverse.lean:59:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Vec.reverse ?xs).toList.length
+in the target expression
+  (Vec.cons 1 (Vec.cons 2 (Vec.cons 3 Vec.nil))).reverse.toList = [3, 2, 1]
+
+⊢ (Vec.cons 1 (Vec.cons 2 (Vec.cons 3 Vec.nil))).reverse.toList = [3, 2, 1]
+starter state: as shipped, as expected (error rewrite-no-occurrence); fill the GAP regions next

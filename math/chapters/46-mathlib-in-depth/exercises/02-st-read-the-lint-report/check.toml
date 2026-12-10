@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 46-02-st read the output: eight answers (seven about pinned outputs of demos/LintReport.lean,
+# demos/DeprecatedWrongTarget.lean and demos/PrTitle.lean, one naming question). Graded against the protected
+# ANSWERS.toml in the solutions mirror. No .lean file of its own.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

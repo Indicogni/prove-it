@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# 44-02-ex2 (core, code lens). The learner writes the term elaborator `mp%` in a command gap: whnf
+# of the type of `h` must be a `forallE`; isDefEq checks the argument against its binder type; the
+# result is `mkApp h a`. The theorems that use it are course text (open-44-requests §2b fallback),
+# so the starter stops where `mp%` is first used. A refused argument cannot be tested by a hidden
+# theorem (it would not elaborate); the README asks the learner to read their message in the editor.
+expect     = "error unknown-identifier"
+goal       = "pass"
+locked     = ["use_arrow", "use_implies"]
+witness    = "none reason=the hidden suite applies the learner's elaborator to unseen goals"
+hypotheses = "all-used"
+meta       = "same-file"
+imports    = ["Init", "Lean"]
+banned     = "default"
+axioms     = "standard"
+hidden     = "Hidden.lean"
+constructs_deny = ["cmd-macro", "quot-term"]
+constructs_deny_reason = "write the elaborator with elab and build the term with the functions of lesson 44-02; a macro that writes the term skips the checks this exercise practises"

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 40-03-st: read the states after `generalize hk : n + m = k at xs` (anchor r1) and in the `nil`
+# case of the supplied `cases`, answer in ANSWERS.toml, then finish both cases. The witness applies
+# the theorem to a real merged batch.
+expect          = "sorry length_pred_succ length_pred_succ_witness"
+goal            = "pass"
+locked          = ["length_pred_succ"]
+witness         = ["length_pred_succ_witness"]
+witness_applies = { length_pred_succ_witness = "length_pred_succ" }
+hypotheses      = "all-used"
+tactics_deny    = ["simp_all"]

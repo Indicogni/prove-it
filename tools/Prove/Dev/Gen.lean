@@ -143,7 +143,9 @@ def genChapter (c : Ctx) (k : Course) (dir : FilePath) (pkg : Package) (g : GenO
       answers := answers.push (q ++ s!"\nanswer: {right}\n" ++ "\n".intercalate
         ((fields b "feedback").toList.map fun f => let (k, v) := firstCell f; s!"- {k}: {v}") ++ "\n")
     for b in fencedBlocks text "card" do
-      cards := cards.push s!"### {id}-{field b "id"}\n**Q:** {field b "q"}\n**A:** {field b "a"}\n"
+      -- a card's `id` already names its lesson (`00-01-a`; open-site-mastery-preflight §4.3)
+      let cid := field b "id"
+      cards := cards.push s!"### {if cid.startsWith (id ++ "-") then cid else s!"{id}-{cid}"}\n**Q:** {field b "q"}\n**A:** {field b "a"}\n"
   -- a directive the terminal files cannot resolve would print raw (open-21-predict-answers-directives)
   for (what, xs) in [("PREDICT.md", predict), ("PREDICT-ANSWERS.md", answers)] do
     for x in xs do
@@ -220,6 +222,19 @@ def byNameProblems (cfg : CheckConfig) (solution : String) : Array String := Id.
       unless decls.any (nameMatches n ·) do ps := ps.push s!"`{k}` names `{n}`, which the solution does not declare"
   return ps
 
+/-- Commands of a `meta` item's hidden fragment that check 16 cannot lock: it compares each named
+hidden declaration with the course's compile, so an `example` or a `#guard` a learner
+`macro_rules` rewrites would pass unnoticed (regression red team, open item 3). Gate 43, Gate 44
+and `reflect` state each check as a named theorem. -/
+def metaHiddenProblems (fragment : String) : Array String :=
+  ((Text.splitLines (Text.blankCommentsAndStrings fragment)).zipIdx.filterMap fun (l, i) =>
+    let t := Text.trim l
+    if ["example", "#guard", "#eval", "#check", "#print"].any (fun k => t == k || t.startsWith (k ++ " ") || t.startsWith (k ++ "_"))
+    then some s!"hidden fragment line {i + 1}: `{(t.splitOn " ").headD t}` in a `meta` item is not locked by check 16 (a learner `macro_rules` can rewrite it); state the check as a named `theorem`"
+    else none)
+
+#guard (metaHiddenProblems "-- @fragment\ntheorem a : True := by trivial\nexample : True := by trivial\n#guard_msgs in #print axioms a").size == 2
+
 /-- Authoring lints on every item under a chapter folder. -/
 def lintItems (c : Ctx) (dir : FilePath) : IO (Array String) := do
   let mut ps := #[]
@@ -228,7 +243,12 @@ def lintItems (c : Ctx) (dir : FilePath) : IO (Array String) := do
     let .item f := j | continue
     match ← CheckConfig.load f.checkToml with
     | .error e => ps := ps.push s!"{f.relDir}/check.toml: {e}"
-    | .ok cfg => ps := ps ++ cfg.authoringProblems.map (s!"{f.relDir}/check.toml: " ++ ·)
+    | .ok cfg =>
+      ps := ps ++ cfg.authoringProblems.map (s!"{f.relDir}/check.toml: " ++ ·)
+      if cfg.metaMode != .none then
+        if let some h := cfg.hidden then
+          let hp := f.solutionDir / h
+          if ← hp.pathExists then ps := ps ++ (metaHiddenProblems (← IO.FS.readFile hp)).map (s!"{relOf c hp}: " ++ ·)
     for p in f.leanFiles do
       let sol := f.solutionFor p
       unless ← sol.pathExists do ps := ps.push s!"{relOf c p}: no solution at {relOf c sol}"; continue

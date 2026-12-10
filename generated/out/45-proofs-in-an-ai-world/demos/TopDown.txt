@@ -1,0 +1,5 @@
+45-proofs-in-an-ai-world/demos/TopDown  TopDown.lean
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/demos/TopDown.lean:17:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/demos/TopDown.lean:21:8: warning: declaration uses `sorry`
+as expected: sorry le_best best_le best_unique

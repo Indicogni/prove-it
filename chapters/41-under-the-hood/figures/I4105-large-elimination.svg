@@ -1,0 +1,45 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 474" role="img">
+  <title>A recursor may return data only when taking the value apart reveals nothing a proof could hide: Or (which side) and Exists (which witness) return propositions only</title>
+  <desc>Three rows, each a kind of inductive type with its recursor's motive on the right. Row one, data types such as Nat and Tree: a solid arrow to the box any Sort, with a check: may return data or proofs. Row two, labelled nothing to pick: And and False, with at most one constructor and every field a proof; a solid arrow to the box any Sort, with a check: may return data too. Row three has two labels: two constructors, Or, where the proof would reveal which side; and a data field, Exists, whose one constructor holds the witness w, which is data. From a proof of either: a solid arrow to Prop with a check, and a dashed arrow in the failure style to data, drawn as a dashed box, with a cross and the words: no data from the side or the witness. A note under it says: equal proofs, different answers, because any two proofs of one proposition are equal, so a value computed from the side or the witness could differ between them. Bottom line: data never depends on which proof.</desc>
+  <defs>
+    <marker id="i4105ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">what may a recursor return?</text>
+  <text class="fig-muted" x="150" y="34" text-anchor="middle">the motive's target, read from #check</text>
+
+  <rect class="fig-fill" x="6" y="44" width="288" height="96" rx="10"/>
+  <text class="fig-label" x="16" y="62">DATA: Nat, Tree</text>
+  <rect class="fig-fence" x="16" y="74" width="92" height="30" rx="8"/>
+  <text class="fig-ink" x="62" y="93" text-anchor="middle">a value</text>
+  <path class="fig-line-accent" d="M112 89 L186 89" marker-end="url(#i4105ah)"/>
+  <rect class="fig-fence" x="192" y="74" width="92" height="30" rx="8"/>
+  <text class="fig-ink" x="238" y="93" text-anchor="middle">any Sort</text>
+  <text class="fig-closed" x="150" y="126" text-anchor="middle">✓ may return data or proofs</text>
+
+  <rect class="fig-fill" x="6" y="150" width="288" height="112" rx="10"/>
+  <text class="fig-label" x="16" y="168">NOTHING TO PICK: And, False</text>
+  <rect class="fig-fence" x="16" y="180" width="92" height="30" rx="8"/>
+  <text class="fig-ink" x="62" y="199" text-anchor="middle">a proof</text>
+  <path class="fig-line-accent" d="M112 195 L186 195" marker-end="url(#i4105ah)"/>
+  <rect class="fig-fence" x="192" y="180" width="92" height="30" rx="8"/>
+  <text class="fig-ink" x="238" y="199" text-anchor="middle">any Sort</text>
+  <text class="fig-closed" x="150" y="232" text-anchor="middle">✓ may return data too</text>
+  <text class="fig-muted" x="150" y="250" text-anchor="middle">at most one case; fields are proofs</text>
+
+  <rect class="fig-fill" x="6" y="272" width="288" height="166" rx="10"/>
+  <text class="fig-label" x="16" y="290">TWO CONSTRUCTORS: Or (which side)</text>
+  <text class="fig-label" x="16" y="304">A DATA FIELD: Exists (which witness)</text>
+  <rect class="fig-fence" x="16" y="332" width="92" height="30" rx="8"/>
+  <text class="fig-ink" x="62" y="351" text-anchor="middle">a proof</text>
+  <path class="fig-line-accent" d="M112 340 L186 326" marker-end="url(#i4105ah)"/>
+  <rect class="fig-fence" x="192" y="312" width="92" height="28" rx="8"/>
+  <text class="fig-ink" x="238" y="330" text-anchor="middle">Prop ✓</text>
+  <path class="fig-arrow dead" d="M112 356 L186 372" marker-end="url(#i4105ah)"/>
+  <g class="fig-card failed"><rect x="192" y="358" width="92" height="28" rx="8"/></g>
+  <text class="fig-muted" x="238" y="376" text-anchor="middle">data</text>
+  <text class="fig-failed" x="150" y="406" text-anchor="middle">✗ no data from the side or the witness</text>
+  <text class="fig-muted" x="150" y="424" text-anchor="middle">equal proofs, different answers</text>
+
+  <text class="fig-goal" x="150" y="460" text-anchor="middle">data never depends on which proof</text>
+</svg>

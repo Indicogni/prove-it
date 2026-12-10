@@ -1,0 +1,4 @@
+41-under-the-hood/gate/audit/Meter  Meter.lean
+elaborated: no errors
+chapters/41-under-the-hood/gate/audit/Meter.lean:23:8: warning: declaration uses `sorry`
+as expected: sorry quarters_le fee_le

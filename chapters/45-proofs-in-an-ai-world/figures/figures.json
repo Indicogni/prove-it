@@ -67,6 +67,71 @@
         }
       ],
       "misread": "the assistant may change the statements"
+    },
+    {
+      "id": "I4501",
+      "title": "pass@k: many attempts, one checker",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "45-01"
+        }
+      ],
+      "misread": "a score at pass@k is the chance one attempt succeeds"
+    },
+    {
+      "id": "I4502",
+      "title": "An upper bound is not a maximum, and a common multiple is not the least",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "45-02"
+        }
+      ],
+      "misread": "every theorem the contract lists says what the top score is"
+    },
+    {
+      "id": "I4503",
+      "title": "Which check sees which flaw",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "45-03"
+        }
+      ],
+      "misread": "one tool catches every flaw"
+    },
+    {
+      "id": "I4504",
+      "title": "Where an agent's code runs, and what it can reach",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "45-04"
+        }
+      ],
+      "misread": "a dev container is a sandbox"
+    },
+    {
+      "id": "I4505",
+      "title": "An implication needs every magma; a non-implication needs one table",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "45-05"
+        }
+      ],
+      "misread": "checking one table proves a law holds in every magma"
     }
   ]
 }

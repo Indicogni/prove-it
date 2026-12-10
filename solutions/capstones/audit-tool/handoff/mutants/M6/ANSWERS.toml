@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+[tag]
+answer = "statement-weakened"
+
+[vacuous]
+answer = "inWindow_mono"
+
+[unused]
+answer = "hlen"
+
+[outside]
+answer = "0"

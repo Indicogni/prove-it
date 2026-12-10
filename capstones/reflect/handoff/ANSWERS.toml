@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Reflect capstone, part `handoff` (handoff/README.md, step 8).
+# tag: the one tag of the course's AI taxonomy that names the gap in the draft contract that let the
+#      reply through, in lower case and spelled as in the README's table, for example
+#      "statement-weakened".
+# row: the row the agent's function reports for `p → q` with two atoms (`p` is atom 0, `q` is
+#      atom 1), written as a Lean list, for example "[true, true]".
+# kernel: can a wrong row in the refusal message make `taut` prove a false statement? "yes" or "no".
+
+[tag]
+answer = ""
+
+[row]
+answer = ""
+
+[kernel]
+answer = ""

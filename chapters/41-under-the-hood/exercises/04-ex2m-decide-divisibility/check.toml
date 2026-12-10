@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# 41-04-ex2m core (math, stage IV): the learner states and proves `divides3_iff` in `helpers` (the
+# hidden fragment pins it, in either orientation), then settles three closed cases through it with
+# computation, one locked theorem per number, so that `names_used` applies to each number. `omega`
+# is refused in the three (it settles them without the restatement). `decide` is required only in
+# `not_divides`: in the two positive cases the `rfl` that `rw` tries after rewriting already
+# computes `123 % 3 = 0`, so a `decide` there has no goal left (AUDIT-LOG/41.md, fixer round 2).
+# Known gap (KNOWN SURVIVOR cheat C3): a dead `divides3_iff` argument still counts
+# (open-41-engine-requests §6(a)).
+expect          = "sorry divides_123 divides_2025 not_divides"
+goal            = "pass"
+locked          = ["divides_123", "divides_2025", "not_divides"]
+hidden          = "Hidden.lean"
+helpers_checked = ["divides3_iff"]
+witness         = "none reason=no locked statement has a hypothesis; the two closed cases are about fixed numbers"
+names_used      = { divides_123 = ["divides3_iff"], divides_2025 = ["divides3_iff"], not_divides = ["divides3_iff"] }
+tactics_require = { not_divides = ["decide"] }
+tactics_deny_by_name = { divides_123 = ["omega"], divides_2025 = ["omega"], not_divides = ["omega"] }
+hypotheses      = "all-used"

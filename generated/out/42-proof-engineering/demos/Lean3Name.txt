@@ -1,0 +1,4 @@
+42-proof-engineering/demos/Lean3Name  Lean3Name.lean
+elaborated: 1 error (line 10: Unknown identifier `nat.le_succ`)
+chapters/42-proof-engineering/demos/Lean3Name.lean:10:42: error: Unknown identifier `nat.le_succ`
+as expected: error unknown-identifier

@@ -1,0 +1,8 @@
+40-dependent-types/demos/ForgetTheRemainder  ForgetTheRemainder.lean
+elaborated: 1 error (line 23: omega could not prove the goal:)
+chapters/40-dependent-types/demos/ForgetTheRemainder.lean:23:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 1
+where
+ a := ↑j
+as expected: error omega-failed

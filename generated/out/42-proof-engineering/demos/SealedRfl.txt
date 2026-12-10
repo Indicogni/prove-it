@@ -1,0 +1,9 @@
+42-proof-engineering/demos/SealedRfl  SealedRfl.lean
+elaborated: 1 error (line 28: Tactic `rfl` failed: The left-hand side)
+chapters/42-proof-engineering/demos/SealedRfl.lean:28:2: error: Tactic `rfl` failed: The left-hand side
+  { used := 2, limit := 5 }.remaining
+is not definitionally equal to the right-hand side
+  3
+
+⊢ { used := 2, limit := 5 }.remaining = 3
+as expected: error rfl-failed

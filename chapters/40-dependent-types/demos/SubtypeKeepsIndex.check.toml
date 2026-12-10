@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 40-05 read-the-error. `VecS.nil.append xs : VecS α (0 + n)` and `xs : VecS α n`; `=` needs one
+# type, and `0 + n` does not compute to `n` for a variable `n` (07-01). Storing the length as a proof
+# beside a list does not remove the index from the type: `append_nil` (`n + 0`) is well typed and
+# provable, `nil_append` (`0 + n`) is not even a statement. The mirror of 40-04's AppendNilIllTyped.
+expect = "error type-mismatch"

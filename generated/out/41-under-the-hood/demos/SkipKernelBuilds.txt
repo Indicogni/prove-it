@@ -1,0 +1,4 @@
+41-under-the-hood/demos/SkipKernelBuilds  SkipKernelBuilds.lean
+elaborated: no errors
+goal met: pass  (no sorry; axioms: none)
+  advice: banned construct in graded work: a `debug.*` option; it can switch a check off for a declaration, which nothing in this output shows (line 15)

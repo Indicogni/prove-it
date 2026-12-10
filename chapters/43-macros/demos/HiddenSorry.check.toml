@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: MIT
+# The macro's `sorry` still produces the warning and `sorryAx`: a loud hiding place.
+expect = "sorry two_eq_three"

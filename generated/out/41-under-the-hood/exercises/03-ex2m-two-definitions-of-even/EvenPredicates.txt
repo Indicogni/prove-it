@@ -1,0 +1,5 @@
+41-03-ex2m  EvenPredicates.lean  (theorem evens_eq, theorem transport_even)
+elaborated: no errors
+chapters/41-under-the-hood/exercises/03-ex2m-two-definitions-of-even/EvenPredicates.lean:12:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/03-ex2m-two-definitions-of-even/EvenPredicates.lean:18:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry evens_eq transport_even transport_even_witness); fill the GAP regions next

@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: MIT
+# 41-04 transparency table (added by the 41-04 builder): rfl does not unfold an irreducible definition.
+expect = "error rfl-failed"

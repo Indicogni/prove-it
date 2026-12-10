@@ -7,6 +7,7 @@
   "folder": "chapters/42-proof-engineering",
   "package": "core",
   "block": "mastery",
+  "part": "",
   "tags": [
     "mastery"
   ],
@@ -37,7 +38,122 @@
     "I120",
     "I121",
     "I145",
-    "I164"
+    "I164",
+    "I4251",
+    "I4252",
+    "I4253",
+    "I4254",
+    "I4255"
+  ],
+  "local_tags": [
+    {
+      "tag": "error-line-is-cause",
+      "lesson": "42-01",
+      "belief": "The line Lean underlines is the line that needs fixing.",
+      "truth": "A non-terminal step above it may have left a different goal; the error appears where that difference first matters, often a line or more later (demos/QuotaHook, demos/BrittleOnV2)."
+    },
+    {
+      "tag": "budget-is-time",
+      "lesson": "42-01",
+      "belief": "A heartbeat budget is a time limit, so a faster machine gets more done inside it.",
+      "truth": "Heartbeats count Lean's own work (small memory allocations, in thousands), not seconds: the same Lean, file, options and way of running give the same count and the same verdict on any machine, fast or slow (demos/DecideBudget, demos/HeartbeatUnit)."
+    },
+    {
+      "tag": "simp-lemma-always-fires",
+      "lesson": "42-02",
+      "belief": "A true `@[simp]` lemma is used whenever its left side appears in the goal.",
+      "truth": "`simp` rewrites the inner terms first; another `@[simp]` lemma can rewrite the pattern away before it is reached, so the lemma never fires (demos/SimpNormalFormStuck)."
+    },
+    {
+      "tag": "seal-is-a-lock",
+      "lesson": "42-02",
+      "belief": "`@[irreducible]` makes a definition impossible to unfold.",
+      "truth": "`@[irreducible]` is a hint to the elaborator: `rfl` and `decide` stop at the definition by default, but `unfold`, `simp only [f]`, the library's lemmas and the kernel (`decide +kernel`) still see the body. Only a stronger wrapper such as Mathlib's `irreducible_def` hides it behind one generated lemma (demos/SealedRemaining, demos/SealedKernel, math demos/IrreducibleDefTri)."
+    },
+    {
+      "tag": "seal-is-cosmetic",
+      "lesson": "42-02",
+      "belief": "`@[irreducible]` changes nothing for proofs: whatever closed a goal before still closes it.",
+      "truth": "It changes what the elaborator unfolds by default: `rfl` and `decide` stop at the definition at default transparency, so proofs that worked by computation fail; proofs through the library's lemmas keep working (demos/SealedRemaining, demos/SealedRfl)."
+    },
+    {
+      "tag": "simp-searches-to-close",
+      "lesson": "42-02",
+      "belief": "`simp` keeps trying its lemmas, in whatever order works, until the goal closes.",
+      "truth": "`simp` rewrites with whichever tagged lemma matches first, inner terms first, and stops when no tagged lemma matches; it does not search for an order of rewrites that would close the goal (demos/SimpNormalFormStuck)."
+    },
+    {
+      "tag": "public-exports-body",
+      "lesson": "42-03",
+      "belief": "Marking a definition `public` in a module also exports its body.",
+      "truth": "A public declaration exports its type: for a definition its signature, for a theorem its statement. A definition's body crosses only when it is tagged `@[expose]`, and a theorem's proof never does (demos/ModuleExpose)."
+    },
+    {
+      "tag": "imports-are-global",
+      "lesson": "42-03",
+      "belief": "Once a file imports a module, its names can be used anywhere in the file, for any purpose.",
+      "truth": "In a `module` file, a plain `import` is private: its names may appear in proofs and private declarations, not in the type of a public one; `public import` is needed there (demos/PublicImport)."
+    },
+    {
+      "tag": "deprecated-is-broken",
+      "lesson": "42-04",
+      "belief": "A deprecated name no longer works.",
+      "truth": "It still works, with a warning that names the replacement, until a later release removes it; the warning is the migration guide (demos/DeprecatedRename, demos/CoreDeprecation)."
+    },
+    {
+      "tag": "sorry-blocks-use",
+      "lesson": "42-05",
+      "belief": "A declaration that uses a lemma proved by `sorry` cannot be used by others until that lemma is finished.",
+      "truth": "Lean accepts it with a warning on the `sorry` declaration only; `sorryAx` then appears in the axioms of everything that uses it, directly or through other declarations (demos/SorryDownstream)."
+    },
+    {
+      "tag": "paraphrase-is-enough",
+      "lesson": "42-05",
+      "belief": "A summary of an error message in your own words tells a helper as much as the message itself.",
+      "truth": "The message is the evidence: it names the goal, the terms a tactic treated as unknowns and the line. A summary is a guess about it and often hides the cause; post the message in full, with a file that reproduces it (demos/HookMwe)."
+    },
+    {
+      "tag": "clash-is-loop",
+      "lesson": "42-02",
+      "belief": "Two `@[simp]` lemmas that both match a goal undo each other, so `simp` loops.",
+      "truth": "Only a lemma and its reverse loop. An unfolding lemma and a push lemma for the same operation do not undo each other: the unfolding lemma rewrites the inner term first and `simp` stops with a goal left (demos/SimpNormalFormStuck)."
+    },
+    {
+      "tag": "rewrite-either-way",
+      "lesson": "42-02",
+      "belief": "`rw [← l]` and `rw [l]` both rewrite with `l`; the direction does not matter.",
+      "truth": "`rw [l]` turns the left side of `l` into its right side; `rw [← l]` looks for the right side and turns it into the left. If the goal holds only one of the two, only one direction finds anything (demos/SealedRemaining)."
+    },
+    {
+      "tag": "rfl-ignores-exports",
+      "lesson": "42-03",
+      "belief": "In a `module` file, how a public theorem is proved never matters to what the file exports.",
+      "truth": "A public theorem's proof stays private, but a theorem whose proof is the bare term `rfl` is registered as a definitional lemma that importers may use by unfolding, so it may unfold only exposed definitions; `by rfl` and `unfold … ; rfl` are ordinary private proofs (demos/ModuleExpose)."
+    },
+    {
+      "tag": "importers-recheck-proofs",
+      "lesson": "42-03",
+      "belief": "Every file that imports a module checks the module's proofs again, so a proof must make sense with only what the module exports.",
+      "truth": "Importers never re-check imported proofs; a module's proofs are checked once, in its own build. What importers receive is the statement (demos/ModuleExpose; reference manual, Modules and Visibility)."
+    },
+    {
+      "tag": "private-import-is-lint",
+      "lesson": "42-03",
+      "belief": "Using a privately imported name in an exported type is a style problem that earns a warning.",
+      "truth": "It is an error: importers could not read the exported type. Lean refuses the declaration and suggests `public import` (demos/PublicImport)."
+    },
+    {
+      "tag": "rename-restates",
+      "lesson": "42-04",
+      "belief": "A renamed lemma has a new statement, so code that uses the old name fails with a type mismatch.",
+      "truth": "A rename keeps the statement: the old name stays as a second theorem with the same statement, proved by the new one, and marked deprecated (demos/DeprecatedRename, demos/CoreDeprecation)."
+    },
+    {
+      "tag": "deletion-names-replacement",
+      "lesson": "42-04",
+      "belief": "When a deprecated alias is deleted, Lean's error still names the replacement.",
+      "truth": "The replacement was named by the alias; once the alias is deleted, Lean reports an unknown identifier and says nothing about the new name (demos/RenameOnV3)."
+    }
   ],
   "lessons": [
     {
@@ -53,8 +169,14 @@
         "repeat",
         "iterate"
       ],
-      "constructs": [],
-      "requires": [],
+      "constructs": [
+        "diagnostics",
+        "profiler",
+        "maxHeartbeats"
+      ],
+      "requires": [
+        "11-06"
+      ],
       "misconceptions": [
         {
           "id": "M44"
@@ -69,6 +191,9 @@
       "figures": [
         {
           "id": "I119"
+        },
+        {
+          "id": "I4253"
         },
         {
           "id": "I164"
@@ -87,7 +212,9 @@
       "experimental": false,
       "introduces": [],
       "constructs": [],
-      "requires": [],
+      "requires": [
+        "10-03"
+      ],
       "misconceptions": [],
       "figures": [
         {
@@ -109,10 +236,23 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "module",
+        "public",
+        "public section",
+        "public import",
+        "import all",
+        "attr-expose",
+        "lake test",
+        "lake lint",
+        "lake shake"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
+        {
+          "id": "I4254"
+        },
         {
           "id": "I120"
         }
@@ -129,7 +269,10 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "attr-deprecated",
+        "lake update"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -164,7 +307,16 @@
       "misconceptions": [],
       "figures": [
         {
+          "id": "I4255"
+        },
+        {
           "id": "I113"
+        },
+        {
+          "id": "I4251"
+        },
+        {
+          "id": "I4252"
         }
       ],
       "milestone": 0

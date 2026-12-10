@@ -1,0 +1,3 @@
+42-proof-engineering/demos/RenameOnV2  RenameOnV2.lean
+elaborated: no errors
+goal met: pass  (no sorry; axioms: propext, Quot.sound)

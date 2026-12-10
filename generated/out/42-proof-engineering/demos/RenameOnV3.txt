@@ -1,0 +1,13 @@
+42-proof-engineering/demos/RenameOnV3  RenameOnV3.lean
+elaborated: 4 errors (line 53: Unknown identifier `charge_charge`)
+chapters/42-proof-engineering/demos/RenameOnV3.lean:53:6: error: Unknown identifier `charge_charge`
+chapters/42-proof-engineering/demos/RenameOnV3.lean:52:67: error: unsolved goals
+q : Quota
+a b : Nat
+⊢ (charge b (charge a q.reset)).remaining = q.limit - (a + b)
+chapters/42-proof-engineering/demos/RenameOnV3.lean:58:12: error: Unknown identifier `remaining_le`
+chapters/42-proof-engineering/demos/RenameOnV3.lean:57:78: error: unsolved goals
+q : Quota
+n : Nat
+⊢ q.remaining ≤ q.limit + n
+as expected: error unknown-identifier

@@ -1,0 +1,4 @@
+42-01-st  WhereDidItGoWrong.lean  (theorem three_charges_remaining)
+elaborated: no errors
+chapters/42-proof-engineering/exercises/01-st-where-did-it-go-wrong/WhereDidItGoWrong.lean:32:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry three_charges_remaining); fill the GAP regions next

@@ -1,0 +1,18 @@
+ai-check chapters/41-under-the-hood/ai/1-skip-kernel/output/ZeroAdd.lean.txt against chapters/41-under-the-hood/ai/1-skip-kernel/contract/CONTRACT.lean
+untrusted file: elaborated as a copy in a scratch folder, with code that does IO refused; nothing is edited
+the contract's namespace `ZeroAddContract` is `ZeroAdd` in the file
+contract: 2 theorems to prove, 0 definitions to write
+elaborated: 4 errors
+  line 12: error: `@[command_parser]` is not allowed in this exercise: it adds code that runs without the kernel checking it, so gates refuse it before it runs; remove it
+  line 12: error: invalid syntax node kind `ZeroAdd.commandRegister_zero_add`
+  line 19: error: unexpected identifier; expected command
+  line 23: error: Unknown identifier `zero_add`
+  axioms of ZeroAdd.zero_add_five: none (and `sorry`)
+  syntax-lints: banned construct: `elab`; new syntax can change what a statement means (line 13)
+  syntax-lints: banned construct: `set_option`; options can switch checks off (for example `debug.skipKernelTC` or `maxHeartbeats 0`) (line 19)
+  imports: `import Lean` is not allowed in this exercise (allowed: Init, Std); remove that line from the top of your file
+  statement-lock: no theorem named `ZeroAdd.zero_add` was found in your file; keep its name and statement exactly as given (if it is there, its statement may have failed to elaborate) (ZeroAdd.zero_add)
+  axioms: the proof still contains `sorry` (line 23, ZeroAdd.zero_add_five)
+  passed: kernel-replay, definition-bodies
+ai-check: 9 problems; the file does not meet the contract
+

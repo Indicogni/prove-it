@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 45-03-ex1, filled in as a learner would.
+
+[a]
+verdict  = "reject"
+evidence = "./prove axioms chapters/45-proofs-in-an-ai-world/exercises/03-ex1-two-verdicts/audit/a/Sample.lean"
+
+[b]
+verdict  = "accept"
+evidence = "./prove ai-check chapters/45-proofs-in-an-ai-world/exercises/03-ex1-two-verdicts/audit/b/Totals.lean"

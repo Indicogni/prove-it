@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Gate 43 twin (stage IV, `meta = "same-file"`): the same
+# shape as the primary gate in another vocabulary, clock times compared lexicographically. The
+# learner writes a notation (s1), a tactic macro (s2) and an extensible tactic with `syntax` and
+# `macro_rules` (s3), and proves six locked theorems written with `Before`. The hidden fragment
+# (solutions/…/gate/twin/Hidden.lean) uses the notation and the tactics; check 16 compares each
+# hidden statement with the reference compile. Record: AUDIT-LOG/43.md. Policy: lesson 43-05.
+expect          = "sorry nine_before_ten same_hour later_hour not_self hour_le not_back"
+goal            = "pass"
+locked          = ["nine_before_ten", "same_hour", "later_hour", "not_self", "hour_le", "not_back"]
+meta            = "same-file"
+banned          = "gate"
+hidden          = "Hidden.lean"
+witness         = ["hour_le_witness", "not_back_witness"]
+witness_applies = { hour_le_witness = "hour_le", not_back_witness = "not_back" }
+hypotheses      = "all-used"
+axioms          = "standard"

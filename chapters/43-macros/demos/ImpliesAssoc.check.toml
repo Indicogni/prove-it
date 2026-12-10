@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# M81: under the left-associative declaration the same text states a false claim; `decide`'s
+# refutation is pinned with #guard_msgs, and error recovery leaves `curry_left` with a sorry.
+expect = "sorry curry_left"

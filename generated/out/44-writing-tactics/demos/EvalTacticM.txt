@@ -1,0 +1,7 @@
+44-writing-tactics/demos/EvalTacticM  EvalTacticM.lean
+elaborated: 1 error (line 12: Unable to synthesize `MonadEval` instance to adapt)
+chapters/44-writing-tactics/demos/EvalTacticM.lean:12:0: error: Unable to synthesize `MonadEval` instance to adapt
+  TacticM Unit
+to `IO` or `Command.CommandElabM`.
+as expected: error monad-eval
+  advice: banned construct in graded work: `import Lean`; a file that imports more than `Init` and `Std` can run code of its own while Lean reads it, and a check of the file on its own does not re-check its proofs in a clean process (line 3)

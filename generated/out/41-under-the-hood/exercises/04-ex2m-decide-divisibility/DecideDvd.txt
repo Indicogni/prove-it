@@ -1,0 +1,6 @@
+41-04-ex2m  DecideDvd.lean  (theorem divides_123, theorem divides_2025, theorem not_divides)
+elaborated: no errors
+chapters/41-under-the-hood/exercises/04-ex2m-decide-divisibility/DecideDvd.lean:20:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/04-ex2m-decide-divisibility/DecideDvd.lean:26:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/04-ex2m-decide-divisibility/DecideDvd.lean:32:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry divides_123 divides_2025 not_divides); fill the GAP regions next

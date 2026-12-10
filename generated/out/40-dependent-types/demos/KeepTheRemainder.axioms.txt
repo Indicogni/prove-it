@@ -1,0 +1,4 @@
+def KeepTheRemainder.side: axioms: none (within the allow-list)
+theorem KeepTheRemainder.side_right: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem KeepTheRemainder.side_right': axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+def KeepTheRemainder.side.match_1.splitter: axioms: none (within the allow-list)

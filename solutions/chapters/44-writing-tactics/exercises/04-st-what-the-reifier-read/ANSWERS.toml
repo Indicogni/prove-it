@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 44-04-st. Each comes from the pinned `#print` output of
+# demos/ReifyReadings.lean, its facts rows1 (eval 2), or demos/ReflectAxioms.lean (`#print axioms
+# and_swap`), with the lesson's account of which part the kernel evaluates.
+
+[index_q_twice]
+answer = "0"
+lesson = "44-04"
+hint = "the list after `sound` is the atom table in the order the reader met the atoms; count from 0"
+
+[index_app]
+answer = "1"
+lesson = "44-04"
+hint = "find `n = 2` in the list after `sound` in the term of `app_atoms`; positions count from 0"
+
+[rows_forall]
+answer = "2"
+lesson = "44-04"
+hint = "count the atoms in the list after `sound` for `forall_atom`; each atom doubles the rows"
+
+[kernel_runs]
+answer = ["Formula.taut", "taut", "ReifyReadings.Formula.taut"]
+lesson = "44-04"
+hint = "`Eq.refl true` has type `true = true`; the kernel must compute the other side of the expected equation until it is `true`"
+
+[classical_axiom]
+answer = "Classical.choice"
+lesson = "44-04"
+hint = "the soundness theorem reads each proposition with `Classical.propDecidable`, which is built from one of the three axioms"

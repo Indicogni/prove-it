@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 45-02 warm-up: two closed refutations about supplied wrong top scores. Each statement has no
+# hypothesis, so there is nothing to witness; a wrong board (one where the wrong version happens to
+# be right) fails at `decide`.
+expect     = "sorry kill_head kill_plus_one"
+goal       = "pass"
+locked     = ["kill_head", "kill_plus_one"]
+witness    = "none reason=both theorems are closed refutations with no hypotheses"
+hypotheses = "all-used"

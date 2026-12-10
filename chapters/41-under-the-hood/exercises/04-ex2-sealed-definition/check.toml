@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 41-04-ex2 core (code): three blank proofs about a supplied definition sealed with @[irreducible].
+# The item practises using a definition through its published lemma, so the moves that open a
+# definition by name are refused here.
+expect          = "sorry slots_zero slots_add_8 slots_mono slots_mono_witness"
+goal            = "pass"
+locked          = ["slots_eq", "slots_zero", "slots_add_8", "slots_mono", "slots_mono_witness"]
+witness         = ["slots_mono_witness"]
+witness_applies = { slots_mono_witness = "slots_mono" }
+tactics_deny    = ["unfold", "decide"]
+forbid_local    = { slots_zero = ["slots", "slots.eq_1", "slots.eq_def", "slots.eq_unfold"], slots_add_8 = ["slots", "slots.eq_1", "slots.eq_def", "slots.eq_unfold"], slots_mono = ["slots", "slots.eq_1", "slots.eq_def", "slots.eq_unfold"] }
+hypotheses      = "all-used"

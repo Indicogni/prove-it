@@ -425,4 +425,8 @@ example (xs : List Nat) : ⦃ True ⦄ vcgenSum xs ⦃ fun r => r = xs.sum ⦄ :
   · fun pref _ s => s = pref.sum
   all_goals grind
 
+-- @entry with_reducible
+example : (fun n : Nat => n) 3 = 3 := by
+  with_reducible rfl
+
 end Tactics

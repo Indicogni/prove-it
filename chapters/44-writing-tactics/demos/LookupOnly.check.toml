@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 44-03 (REASON, "The opening question, answered by search"): a lookup-only search fails on modus
+# ponens, which has a proof built from the rules of `→`, as well as on Peirce's law, which has no
+# intuitionistic proof. The failure on Peirce therefore says nothing about Peirce.
+expect = "pass"

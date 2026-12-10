@@ -1,0 +1,7 @@
+45-proofs-in-an-ai-world/demos/CapWitness  CapWitness.lean
+elaborated: 1 error (line 43: Tactic `decide` proved that the proposition)
+chapters/45-proofs-in-an-ai-world/demos/CapWitness.lean:36:5: warning: Variable name `hcap` is not explicitly referenced.
+chapters/45-proofs-in-an-ai-world/demos/CapWitness.lean:43:61: error: Tactic `decide` proved that the proposition
+  15 < best [3, 7, 5]
+is false
+as expected: error decide-failed

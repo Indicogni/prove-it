@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 40-02. Without `h :`, the split on the expression `k % 2` replaces it in the goal and records no
+# equation; in the second case the goal is about a fresh `j`, and nothing links `j` to `k`, so omega
+# finds a counterexample. The first case is `sorry` so that the file shows only that error.
+expect = "error omega-failed"

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 45-04-ex1 · Model answer
+
+`best_is_top` claims that on a board with at least one score, every score is at most the top score, and some score on the board is the top score. Its proof is `⟨fun x hx => le_best xs x hx, best xs, best_mem xs h, rfl⟩`: the first half is `le_best` applied to each score `x` and its membership proof `hx`; the second names `best xs` as the score, with `best_mem xs h` for its membership and `rfl` for the equation. It is the lesson's `best_is_max` in another shape, built from the same two lemmas: the plan of a skeleton is checked by assembling the main theorem from its lemmas, whatever shape it has. The hypothesis `h` is needed by `best_mem` only: on the empty board `best` is 0, and no score on it equals 0, so without `h` the second half would be false. The proof does not establish that `best` is the function the game uses, and it rests on the two lemmas, whose proofs are supplied.

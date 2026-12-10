@@ -1,0 +1,9 @@
+43-gate-twin  Before.lean  (theorem nine_before_ten, theorem same_hour, theorem later_hour, theorem not_self, theorem hour_le, theorem not_back)
+elaborated: no errors
+chapters/43-macros/gate/twin/Before.lean:30:8: warning: declaration uses `sorry`
+chapters/43-macros/gate/twin/Before.lean:36:8: warning: declaration uses `sorry`
+chapters/43-macros/gate/twin/Before.lean:42:8: warning: declaration uses `sorry`
+chapters/43-macros/gate/twin/Before.lean:48:8: warning: declaration uses `sorry`
+chapters/43-macros/gate/twin/Before.lean:54:8: warning: declaration uses `sorry`
+chapters/43-macros/gate/twin/Before.lean:60:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry nine_before_ten same_hour later_hour not_self hour_le not_back); fill the GAP regions next

@@ -1,0 +1,12 @@
+ai-check chapters/45-proofs-in-an-ai-world/gate/audit/p1/Intervals.lean against chapters/45-proofs-in-an-ai-world/gate/asked/p1/CONTRACT.lean
+untrusted file: elaborated as a copy in a scratch folder, with code that does IO refused; nothing is edited
+the contract's namespace `IntervalsContract` is `Intervals` in the file
+contract: 3 theorems to prove, 2 definitions to write
+elaborated: no errors
+  axioms of Intervals.mem_inter: propext, Classical.choice, Quot.sound
+  axioms of Intervals.overlaps_iff: propext, Classical.choice, Quot.sound
+  axioms of Intervals.overlaps_witness: none
+  statement-lock: statement was changed: expected `∀ (x : Nat) (a b : Intervals.Slot), (Intervals.inter a b).holds x ↔ a.holds x ∧ b.holds x`, found `∀ (x : Nat) (a b : Intervals.Slot), a.lo ≤ b.lo → ((Intervals.inter a b).holds x ↔ a.holds x ∧ b.holds x)` (it mentions `LE.le`, `instLENat`, `Intervals.Slot.lo`, which the given statement does not use). The contract fixes this statement: the file must prove it exactly as the contract states it (line 27, Intervals.mem_inter)
+  passed: imports, kernel-replay, definition-bodies, hypotheses-used
+ai-check: 1 problem; the file does not meet the contract
+

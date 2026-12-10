@@ -1,0 +1,36 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 352" role="img">
+  <title>The pair-sums map f(x, y, z) = (x + y, y + z) from ℚ³ to ℚ²: its kernel is a line through 0 in the source, every point of which f sends to 0 in the target; a vector off that line goes to a nonzero pair; and the range is all of ℚ², the whole target</title>
+  <desc>Two dashed fences, one above the other. The upper fence is the source ℚ³. Inside it, a long accent line runs diagonally through a dot labelled 0, with a second dot on the line labelled (1, −1, 1); the line is labelled "the kernel: a line through 0". A third dot off the line is labelled (1, 0, 0). From the kernel line, an arrow labelled f runs down to a dot labelled 0 in the lower fence, with the note "the whole line goes to 0". From the dot (1, 0, 0), a second arrow labelled f runs down to a dot labelled (1, 0) in the lower fence. The lower fence is the target ℚ², drawn shaded all over, with the label "the range: all of ℚ²". At the bottom, a muted line: every pair (a, b) is reached, from (a, 0, b).</desc>
+  <defs>
+    <marker id="i4605ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">f(x, y, z) = (x + y, y + z)</text>
+  <rect class="fig-fence" x="6" y="26" width="288" height="130" rx="8"/>
+  <text class="fig-label" x="16" y="43">source ℚ³</text>
+  <line class="fig-line-accent" x1="34" y1="140" x2="190" y2="52"/>
+  <circle class="fig-dot" cx="90" cy="108" r="4"/>
+  <text class="fig-ink" x="96" y="124">0</text>
+  <circle class="fig-dot" cx="146" cy="77" r="4"/>
+  <text class="fig-ink" x="138" y="68" text-anchor="end">(1, −1, 1)</text>
+  <text class="fig-label" x="200" y="54">the kernel,</text>
+  <text class="fig-label" x="200" y="68">a line</text>
+  <text class="fig-label" x="200" y="82">through 0</text>
+  <circle class="fig-dot" cx="250" cy="110" r="4"/>
+  <text class="fig-ink" x="250" y="128" text-anchor="middle">(1, 0, 0)</text>
+  <text class="fig-muted" x="150" y="176" text-anchor="middle">the whole line</text>
+  <text class="fig-muted" x="150" y="190" text-anchor="middle">goes to 0</text>
+  <rect class="fig-fill" x="6" y="200" width="288" height="110" rx="8"/>
+  <rect class="fig-fence" x="6" y="200" width="288" height="110" rx="8"/>
+  <text class="fig-label" x="16" y="217">target ℚ²</text>
+  <circle class="fig-dot" cx="78" cy="240" r="4"/>
+  <text class="fig-ink" x="78" y="260" text-anchor="middle">0</text>
+  <circle class="fig-dot" cx="218" cy="240" r="4"/>
+  <text class="fig-ink" x="218" y="260" text-anchor="middle">(1, 0)</text>
+  <path class="fig-arrow" d="M66 138 L76 230" marker-end="url(#i4605ah)"/>
+  <text class="fig-mid" x="60" y="176" text-anchor="end">f</text>
+  <path class="fig-arrow" d="M250 134 L222 230" marker-end="url(#i4605ah)"/>
+  <text class="fig-mid" x="246" y="176">f</text>
+  <text class="fig-goal" x="150" y="292" text-anchor="middle">the range: all of ℚ²</text>
+  <text class="fig-muted" x="150" y="334" text-anchor="middle">every pair (a, b) is reached, from (a, 0, b)</text>
+</svg>

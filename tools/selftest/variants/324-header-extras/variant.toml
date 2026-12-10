@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = 'a region marked `-- @header-extras` lets the learner write a doc comment (or an attribute) above the declaration header: the starter and the challenge leave such lines out, and the solution with them passes (open-46-requests §1; the authoring lint checks the planted starter)'
+item    = "05-01-ex2"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+message = 'goal met: pass'
+owner   = "CLI"

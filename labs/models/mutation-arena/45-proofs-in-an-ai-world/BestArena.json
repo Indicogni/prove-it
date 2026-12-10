@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "source": "labs/models/mutation-arena/45-proofs-in-an-ai-world/BestArena.lean",
+  "impl": "best",
+  "inputs": "inputs",
+  "mutants": "labs/models/mutation-arena/45-proofs-in-an-ai-world/BestArena/mutants",
+  "statements": [
+    { "name": "upperBound", "label": "every score is at most it" },
+    { "name": "upperAndSingleton", "label": "… and a one-score board shows that score" },
+    { "name": "upperAndBelowTotal", "label": "… and it is at most the total" },
+    { "name": "upperAndMember", "label": "… and it is one of the scores" }
+  ]
+}

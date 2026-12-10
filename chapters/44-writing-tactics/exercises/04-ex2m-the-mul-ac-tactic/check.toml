@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# 44-04-ex2m (core, math lens). The learner writes the elaborator `mul_ac` in a command GAP; the
+# supplied products-as-data development (MulTerm, denote, atomsOf, sound, reifyMul) stays fixed.
+# The locked theorem uses the tactic, and the hidden suite applies it to unseen products: two to six
+# factors, repeated factors, factors that are applications, factors introduced immediately before the tactic.
+expect     = "sorry rotate"
+goal       = "pass"
+locked     = ["rotate"]
+witness    = "none reason=the hidden suite applies the learner's elaborator to unseen goals"
+hypotheses = "all-used"
+meta       = "same-file"
+imports    = ["Init", "Lean"]
+banned     = "default"
+axioms     = "standard"
+hidden     = "Hidden.lean"
+constructs_deny = ["cmd-macro", "cmd-macro-rules", "quot-tactic", "Lean.Elab.Tactic.evalTactic"]
+constructs_deny_reason = "write the tactic as a program that reads the goal and fills it; a macro or a call to another tactic skips the skill this exercise practises"
+names_used = { rotate = ["MulAc.sound"] }

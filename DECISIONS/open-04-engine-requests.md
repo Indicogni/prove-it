@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-04 Engine requests from the chapter 04 lead
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); §1 resolved 2026-12-01 by the engine owner (below); otherwise open question (engine owner). Recorded 2026-11-30 by the chapter 04 lead. None of these blocks the chapter; each has a workaround in place.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); §1 resolved 2026-12-01 by the engine owner (below); otherwise open question (engine owner). Recorded 2026-11-30 by the chapter 04 lead. None of these blocks the chapter; each has a workaround in place.
 
 ## 1. Two message kinds for `generated/lean-kinds.json`
 
@@ -41,3 +41,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 
 - **§2:** **Resolved.** The binder steps of a several-name `intro` (and any binder identifier inside a step) fold into their parent step in `generated/states/` and in `./prove goals` (`Prove.stepperSteps`).
 - **§3:** **Resolved by documentation.** `./prove` prints at 100 columns (`Common.ppWidth`); `tools/ARCHITECTURE.md` §7 now states the rule: keep pinned outputs under 100 columns. Setting `format.width` in the root `lakefile.toml` would force a full rebuild of every builder's tree mid-round; it is recorded there as the later fix.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-03 Integrator requests from the chapter 03 lead
 
-Status: §3 applied 2026-12-01 by the chapter 05 fixer (I9 and I149 placed; the 05-06 caption no longer says "now active"); engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); §6 resolved 2026-12-01 by the owner (DECISIONS/0006 #6); §1 restore steps and §7 applied 2026-12-01 by the chapter 03 fixer, round 3 ("Chapter applied" notes under §1 and §7); otherwise open question (integrator). Recorded 2026-11-30 by the chapter 03 lead. Evidence comes from a policy spike: candidate references for the planned exercises, the review and the gate, graded with `./prove --root <scratch copy> check <ID> --reference` against the current registries and `site/paths.json`. Round 2 (2026-12-01): §1 is blocking; nothing else blocks the chapter.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: §3 applied 2026-12-01 by the chapter 05 fixer (I9 and I149 placed; the 05-06 caption no longer says "now active"); engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); §6 resolved 2026-12-01 by the owner (DECISIONS/0006 #6); §1 restore steps and §7 applied 2026-12-01 by the chapter 03 fixer, round 3 ("Chapter applied" notes under §1 and §7); otherwise open question (integrator). Recorded 2026-11-30 by the chapter 03 lead. Evidence comes from a policy spike: candidate references for the planned exercises, the review and the gate, graded with `./prove --root <scratch copy> check <ID> --reference` against the current registries and `site/paths.json`. Round 2 (2026-12-01): §1 is blocking; nothing else blocks the chapter.
 
 ## 1. Constants the chapter teaches but the registry does not list (BLOCKING)
 
@@ -104,3 +104,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 ## Chapter 05 fixer (2026-12-01)
 
 - **§3: resolved.** I9 is placed in 05-01 with §4's caption, which still reads correctly on the drawing. I149 is placed at the start of 05-06 "Four moves that look alike" with the caption "What you're looking at: the proof-patterns map from 03-04; the cards marked 05-02, 05-03 and 05-06 are this chapter's moves, and the counterexample card still waits for chapter 06." It does not call any card "now active", and it names the dashed counterexample card as later work. No I149b variant is needed.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side is open: §1 (term `rfl`/`trivial` message) landed on 2026-12-01; the other open items are the integrator's or the owner's.

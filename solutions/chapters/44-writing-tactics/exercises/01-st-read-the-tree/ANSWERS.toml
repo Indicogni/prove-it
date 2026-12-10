@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 44-01-st, read from the pinned tree in
+# chapters/44-writing-tactics/demos/DvdAddRightTree.lean (generated/out/…/DvdAddRightTree.txt says
+# it passes, so the pin is Lean's output). Plausible wrong answers and what they show:
+# conclusion_root = "Dvd.dvd" (the first `∣` read as the root; the `↔` is `Iff` applied to two
+# arguments); bvar2_in_h = "c" (counting from the outermost binder); bvar2_in_sum = "a" (the same
+# number read as the same variable in every place; under four binders it is b); forall_count = "3"
+# (only the braces) or "5" (the ↔ read as a binder); goal_list_monad = "MetaM" (the metavariable
+# context holds the holes, but which of them are the goals is TacticM's state). Round 3: the
+# question no longer lists CoreM and TermElabM, which moved to a deeper fold of 44-01.
+
+[conclusion_root]
+answer = ["Iff"]
+lesson = "44-01"
+hint = "the conclusion's top node is an `app` whose function part, followed down to the leaf, is a constant; read that leaf, not the first `Dvd.dvd` you meet"
+
+[bvar2_in_h]
+answer = ["a"]
+lesson = "44-01"
+hint = "count the binders that enclose the type of `h`, starting from the nearest at 0; `h` itself does not enclose its own type"
+
+[bvar2_in_sum]
+answer = ["b"]
+lesson = "44-01"
+hint = "in the conclusion one more binder encloses the term than in the type of `h`; count outward again from 0"
+
+[forall_count]
+answer = ["4", "four"]
+lesson = "44-01"
+hint = "count the lines that start with `forallE`; `↔` is not a binder"
+
+[goal_list_monad]
+answer = ["TacticM", "Lean.Elab.Tactic.TacticM"]
+lesson = "44-01"
+hint = "the goal list is what a tactic works on, and lesson 44-01 says which monad #eval cannot run for that reason"

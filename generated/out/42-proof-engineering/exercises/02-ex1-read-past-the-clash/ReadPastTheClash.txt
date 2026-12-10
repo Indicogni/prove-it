@@ -1,0 +1,6 @@
+42-02-ex1  ReadPastTheClash.lean  (theorem remaining_three_charges, theorem remaining_charge_after_reset, theorem remaining_charge_le_self)
+elaborated: no errors
+chapters/42-proof-engineering/exercises/02-ex1-read-past-the-clash/ReadPastTheClash.lean:46:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/exercises/02-ex1-read-past-the-clash/ReadPastTheClash.lean:53:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/exercises/02-ex1-read-past-the-clash/ReadPastTheClash.lean:60:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry remaining_three_charges remaining_charge_after_reset remaining_charge_le_self); fill the GAP regions next

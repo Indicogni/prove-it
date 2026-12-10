@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. After the step anchored p2, what does Lean write in place of `parity.range`?
+[range_after]
+answer = ""
+
+# 2. Which anchored step turns `h` from a statement about subspaces into a statement about numbers?
+[numbers_step]
+answer = ""
+
+# 3. The instance Lean could not find in demos/MissingFieldInstance.lean, as Lean prints it.
+[missing_instance]
+answer = ""

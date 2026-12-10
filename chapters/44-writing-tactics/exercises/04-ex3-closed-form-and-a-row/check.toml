@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: MIT
+# 44-04-ex3 (stretch, off the clock; stage IV). The closed form of the hook and a refusal that names
+# a row, moved out of the Core (fixer round 2): the learner writes the body of `Formula.falsifier`,
+# the elaborator `decide_prop` (introducing the leading `Prop` binders) and any helpers. The hidden
+# suite applies the tactic to unseen closed goals and evaluates the falsifier on literal formulas.
+# `vocabulary`: the falsifier folds over the rows; no `List.filter`/`List.head?` (their rows are on
+# the software branch only, open-44-requests §1b). The helpers region follows the supplied
+# `Formula.falsifier` (AUTHORING §7.5), so the falsifier's body needs no helper.
+# The refusal's wording is self-checked (a meta hidden suite cannot pin messages; open-44-requests
+# §12). `search = true`: finding API names is part of the Stretch.
+expect       = "sorry Formula.falsifier and_swap chain"
+goal         = "pass"
+learner_defs = ["Formula.falsifier"]
+vocabulary   = ["Formula", "Formula.evalB", "assignments", "Bool", "Option", "Option.some", "Option.none", "List", "List.foldr", "ite"]
+locked       = ["and_swap", "chain"]
+witness      = "none reason=the hidden suite applies the learner's elaborator to unseen goals"
+hypotheses   = "all-used"
+meta         = "same-file"
+search       = true
+imports      = ["Init", "Lean"]
+banned       = "default"
+axioms       = "standard"
+hidden       = "Hidden.lean"
+names_used   = { and_swap = ["DecidePropClosed.sound"], chain = ["DecidePropClosed.sound"] }
+constructs_deny = [
+  "cmd-macro",
+  "cmd-macro-rules",
+  "quot-tactic",
+  "quot-term",
+  "Lean.Elab.Tactic.evalTactic",
+  "Lean.Elab.Tactic.evalTacticAt",
+  "Lean.Elab.Tactic.evalTacticAtRaw",
+  "Lean.Elab.Term.runTactic",
+  "Lean.Elab.Tactic.grind",
+  "Lean.Meta.Grind.main",
+  "Lean.Syntax.node",
+  "Lean.mkNode",
+  "Lean.Parser.runParserCategory",
+]
+constructs_deny_reason = "write decide_prop as a program that reads the goal and applies sound; a macro or a call to another tactic skips the reflection this exercise practises"

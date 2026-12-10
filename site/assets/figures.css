@@ -108,6 +108,7 @@ svg.fig { font-family: var(--mono); }
 .fig-card rect { fill: var(--iv); stroke: var(--muted); stroke-width: 1; }
 .fig-card.closed rect { stroke: var(--good); stroke-width: 1.5; }
 .fig-card.failed rect { stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 4 2; }
+.fig-card.blocked rect { stroke: var(--accent); stroke-width: 1.5; }
 .fig .fig-goal { fill: var(--ink); font-weight: 600; }
 .fig .fig-mid { fill: var(--accent); font-weight: 700; }
 .fig .fig-muted, .fig-muted { fill: var(--muted); }
@@ -179,13 +180,14 @@ td.cc code, th.cc code { white-space: pre; overflow-wrap: normal; }
 .bp-layers { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; }
 .bp-row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
 .bp-node { position: relative; z-index: 1; flex: 0 1 15rem; min-width: 0; padding: .4rem .6rem; border: 2px solid var(--good); border-radius: 8px; background: var(--paper); font-size: .88rem; }
-.bp-node.st-sorry { border-style: dashed; border-color: var(--warn); }
-.bp-node.st-blocked { border-style: dotted; border-color: var(--muted); }
+/* §3.5: a hole still owed is a dotted, muted card; blocked takes its word and the accent, never the failure dash */
+.bp-node.st-sorry { border-style: dotted; border-color: var(--muted); }
+.bp-node.st-blocked { border-style: solid; border-color: var(--accent); }
 .bp-n { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .5rem; }
 .bp-name { overflow-wrap: anywhere; font-weight: 600; }
 .bp-st { font: 600 .66rem/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--good); white-space: nowrap; }
-.st-sorry .bp-st { color: var(--warn); }
-.st-blocked .bp-st { color: var(--muted); }
+.st-sorry .bp-st { color: var(--muted); }
+.st-blocked .bp-st { color: var(--accent); }
 .bp-uses, .bp-waits { margin: .2rem 0 0; font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; }
 .bp-stmt summary { cursor: pointer; font-size: .78rem; color: var(--muted); }
 .bp-stmt pre { margin: .3rem 0 0; font-size: .75rem; white-space: pre-wrap; overflow-wrap: anywhere; }

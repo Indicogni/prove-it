@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 46-02 (`:::deeper` or `:::preview` only; @readonly): the `alias` form Mathlib uses.
+expect = "pass"
+version_scoped = true

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 43-03-ex2m · Model answer
+
+`dvd_close` has one rule per reason a summand is divisible by `d`, plus a rule that splits a sum with `Nat.dvd_add` and calls `dvd_close` on both halves. The rule the lesson lacked covers `3 ∣ 6 * a`: `apply Nat.dvd_trans _ (Nat.dvd_mul_right _ _)` leaves `3 ∣ 6`, which `decide` closes, so 3 divides 6, which divides `6 * a`. The `decide` must be a step of its own: written as `(by decide)` inside an `exact`, its failure on `3 ∣ y` is reported as an error while the rule itself succeeds, so Lean never falls back to the next rule. The recursion ends because each call gets a smaller part of the sum, and on a single summand every rule closes the goal or fails. The theorems say only that these particular sums are divisible; the tactic says nothing about a sum with a summand that no rule covers, such as `x * y` with neither factor a multiple of `d`.

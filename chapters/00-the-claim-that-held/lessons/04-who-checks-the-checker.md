@@ -48,9 +48,9 @@ The second question is about a file you have not seen yet. Here is everything th
 id: b
 kind: choice
 prompt: The file builds with no errors, and the one warning in the checker's output is Lean's only message about the theorem clamp_le_hi. Is clamp_le_hi proved?
-choice: x | No: the theorem has no proof, and the warning is the only sign. | correct
 choice: y | Yes: warnings are about style; a file that builds has its proofs checked. | misc=warning-is-style
 choice: z | Yes: Lean checked the rest of the file, and the warning is about an unused placeholder name. | misc=sorry-unused-name
+choice: x | No: the theorem has no proof, and the warning is the only sign. | correct
 feedback: x | Right. The build went through, and the theorem has no proof. The warning is the one place that says so.
 feedback: y | Many warnings are style notes, and that habit is why this one gets skipped. This warning says that a proof is missing: `sorry` stands in for it, and there was nothing to check.
 feedback: z | `sorry` is not a name that went unused. It is the proof itself: a placeholder that closes the goal without any argument. Lean builds the file so that you can work on one proof while the rest still builds, and the warning is the only sign that this theorem has no proof.

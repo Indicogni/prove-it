@@ -33,8 +33,8 @@ In {{lesson 01-03}} (or {{lesson 01-00}} on the fast lane) you wrote functions a
 id: a
 kind: choice
 prompt: The goal is `(fun x : Nat => 0 + x) = (fun x => x)`. What does `rw [Nat.zero_add]` do?
-choice: x | It finds `0 + x` in the body of the function, rewrites it to `x`, and the goal closes. | misc=M35
 choice: y | Lean refuses: `x` names an input only inside the function, so `0 + ?n` finds no match. | correct
+choice: x | It finds `0 + x` in the body of the function, rewrites it to `x`, and the goal closes. | misc=M35
 choice: z | Lean refuses: `Nat.zero_add` is about numbers, and the two sides of this goal are functions. | misc=rw-checks-types
 feedback: x | The text `0 + x` is there; Lean even prints it in its answer. But `rw` must fill the hole `?n` with a term that makes sense in the goal's context, outside the function, and the name `x` has no meaning there. The reveal shows the refusal.
 feedback: y | Right. The `x` exists only inside the function, so there is no term in the context to put in the hole `?n`, and `rw` reports no occurrence.

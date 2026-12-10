@@ -1,0 +1,1 @@
+def UseBeforeDeclare.«term_≡₅_»: axioms: none (within this file's allow-list)

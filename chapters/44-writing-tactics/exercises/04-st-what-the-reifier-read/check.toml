@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 44-04-st (read the proof state). The terms to read are the pinned `#print`s of
+# demos/ReifyReadings.lean (twice, app_atoms, forall_atom). Answers in the protected ANSWERS.toml.
+# Plain core Lean: the learner writes, by hand, the term decide_prop built for `twice`.
+expect     = "sorry twice_by_hand"
+goal       = "pass"
+locked     = ["twice_by_hand"]
+names_used = { twice_by_hand = ["ReifierReadings.sound"] }
+witness    = "none reason=the locked statement has no hypotheses, only propositional variables"
+hypotheses = "all-used"
+axioms     = "standard"

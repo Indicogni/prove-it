@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 40-04 COMMIT b and REASON "the bill". All three moves fail: `rw [Nat.zero_add]` cannot abstract
+# `0 + n` because the proof inside the cast mentions it (motive), `simp` makes no progress, and the
+# cast does not compute away, because `Vec Nat (0 + n)` and `Vec Nat n` do not compute to one type.
+# What works: a bridge lemma for any `h : p = q` between variable lengths, proved by `cases h`
+# (demos/CastBridge.lean), or `grind` with the right lemmas (demos/GrindSeesThroughCast.lean).
+expect = "error rewrite-motive"

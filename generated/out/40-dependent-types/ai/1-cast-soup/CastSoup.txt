@@ -1,0 +1,6 @@
+40-ai1  CastSoup.lean  (theorem append_assoc_toList, theorem toList_cast, theorem toList_from_cast)
+elaborated: no errors
+chapters/40-dependent-types/ai/1-cast-soup/CastSoup.lean:72:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/ai/1-cast-soup/CastSoup.lean:79:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/ai/1-cast-soup/CastSoup.lean:86:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

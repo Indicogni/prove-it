@@ -1,0 +1,1 @@
+def GcdSubByEquation.gcdSub: axioms: propext, Quot.sound (within the allow-list)

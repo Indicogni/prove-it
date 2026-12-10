@@ -1,0 +1,4 @@
+45-02-st  TotalAboveMax.lean  (theorem bestMax_le_bestSum)
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/exercises/02-st-where-the-total-slips-through/TotalAboveMax.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry bestMax_le_bestSum); fill the GAP regions next

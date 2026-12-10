@@ -1,0 +1,4 @@
+46-02-ex2  DiffsApi.lean  (theorem diffs_apply, theorem diffs_surjective, theorem finrank_ker_diffs, def diffs)
+elaborated: no errors
+math/chapters/46-mathlib-in-depth/exercises/02-ex2-ready-for-review/DiffsApi.lean:39:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry finrank_ker_diffs); fill the GAP regions next

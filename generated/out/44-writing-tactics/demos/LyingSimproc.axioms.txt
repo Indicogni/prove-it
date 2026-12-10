@@ -1,0 +1,3 @@
+def LyingSimproc.double: axioms: none (within this file's allow-list)
+axiom LyingSimproc.double_21_lie: axioms: LyingSimproc.double_21_lie (outside this file's allow-list (propext, Quot.sound, Classical.choice): LyingSimproc.double_21_lie)
+def LyingSimproc.lyingDouble: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-engine Engine features for the branches and Mastery, and the requests they leave
 
-Status: open question (integrator: schedule rows; site owner: two labs; owner: §7.8 wording). Not blocking for the engine: every feature below works and has selftest rows. Recorded 2026-12-01 by the engine owner.
+Status: engine side triaged 2026-12-08, engine requests resolved 2026-12-08 (Mastery pre-flight) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open question (integrator: schedule rows; site owner: two labs; owner: §7.8 wording). Not blocking for the engine: every feature below works and has selftest rows. Recorded 2026-12-01 by the engine owner.
 
 ## What landed (AUTHORING §16.1 feature table, rows "26-05" to "audit-tool")
 
@@ -71,3 +71,9 @@ Measured after this round: see `AUDIT-LOG/engine.md`, entry "Branch preparation"
 ## Integrator, branch fixes (2026-12-02)
 
 §2 resolved. `^` (`«term_^_»`) now has a math-package row at 30-01 on `math`, `math-express` and `mastery-math` (`generated/schedule.constructs.json`, registry entry `pow-math` with its demo in `tools/registry/math/Constructs.lean`), so check 12 accepts it in learner lines from 30-01 on every math path; the core paths keep 23-00/23-01. Learner walk: `30-03-ex2` with `rw [add_comm (b ^ 2) (a ^ 2)]` passes ("tactics within the 30-03 policy"). §3: the Mathlib names of chapters 30 to 36 have rows (see each chapter's request file); `search = true` stays only where finding a name is the task. Chapter applied.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1, engine half, **resolved 2026-12-08**: registry entries with demo regions, waiting for their schedule rows (`./prove dev constructs` lists them): `macro`, `macro_rules`, `syntax`, `declare_syntax_cat`, `notation`, `infix` (every mixfix form), `elab`, `elab_rules`, `initialize`, the tactic quotation `` `(tactic| …) ``, the term quotation `` `(…) ``, `(← e)`, ``` ``n ```, `m!`, and the attributes `@[deprecated]`, `@[reducible]`, `@[irreducible]`. Check 12 judges the parts of a command's signature (arguments, atoms, categories, precedences), the antiquotations of a quotation and the pieces of `s!`/`m!` with the command that holds them, and the `Lean.Parser.*` constants a signature names (the category `tactic`, the parser `ident`) are part of the command (`Grade.metaHolderKinds`, `metaSubKind`). The planted Gate 43 and `audit-tool` references now fail check 12 only on the command itself (row missing) and on the Lean API constants (rows, or `search = true`). The rows are the integrator's: one per lesson of 43-01 to 44-05 and the capstones' steps.
+- Also landed for Mastery: the `closure` step of `mastery-math` (`Course.closeRequires`: 44-01 `requires` 02-06, so the math-express variant takes 02-06 before chapter 40; the planted `audit-tool` item no longer refuses `do`); a `dev gen` lint that refuses `example`, `#guard`, `#eval`, `#check` and `#print` in a `meta` item's hidden fragment, which check 16 cannot lock (`Prove.Dev.Gen.metaHiddenProblems`, red-team open item 3); selftest row 286 (a learner tactic that closes the hidden goals with `sorry` fails check 16).
+- §5 stays the owner's (AUTHORING §7.8 wording).

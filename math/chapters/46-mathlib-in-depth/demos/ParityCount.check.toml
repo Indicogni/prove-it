@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 46-01 code lens: anchors `words` and `passing` give `eval` facts (16 and 8 on this pin) for
+# a number commit; 8 = 2 ^ 3, the dimension of the kernel being 3.
+expect = "pass"
+version_scoped = true

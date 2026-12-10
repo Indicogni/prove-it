@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 40-00-st. The states are the ones `./prove goals` prints for the starter at
+# o1. Single strings or lists, no `lesson` field: `--reference` grades this file against itself.
+
+# 1. After `obtain ⟨k, hk⟩ := d` (anchor o1), one hypothesis is gone from the context. Write its name.
+[gone_o1]
+answer = "d"
+
+# 2. Write the name of the hypothesis that says the divisor is positive.
+[proof_name_o1]
+answer = "hk"
+
+# 3. Write the type of that hypothesis, exactly as Lean prints it.
+[proof_type_o1]
+answer = "0 < k"
+
+# 4. Before o1 the goal ended with `d.val`. Write what stands in that place after o1, exactly as
+# Lean prints it.
+[divisor_in_goal_o1]
+answer = "⟨k, hk⟩.val"

@@ -1,0 +1,2 @@
+theorem HiddenNative.big_power: axioms: HiddenNative.big_power._native.native_decide.ax_1 (outside this file's allow-list (propext, Quot.sound, Classical.choice): HiddenNative.big_power._native.native_decide.ax_1)
+def HiddenNative.tacticFast: axioms: none (within this file's allow-list)

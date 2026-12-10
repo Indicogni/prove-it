@@ -106,7 +106,19 @@ structure CheckConfig where
   tacticsRequire : Array (String × Array String) := #[]
   termOnly : Array String := #[]
   forbidLocal : Array (String × Array String) := #[]
+  /-- Per theorem, the names its proof must use; an entry `"a | b"` (written `["a", "b"]` inside
+  the list) is met by either. Read on the elaborated proof (open-23-names-used-dot-notation). -/
   namesUsed : Array (String × Array String) := #[]
+  /-- `constructs_deny_types`: no constant the learner's proofs use (helpers included) may have a
+  type that mentions one of these (open-35-type-based-deny). -/
+  constructsDenyTypes : Array String := #[]
+  /-- `constructs_allow`: library constants that a `constructs_deny` namespace entry (`"Lean.Elab.Tactic.*"`,
+  every constant under it) leaves allowed (open-44-deny-namespaces §1). -/
+  constructsAllow : Array String := #[]
+  /-- `initialize_in = ["Audit/Attr.lean"]` (`meta = "module"` only): the item files, relative to
+  the item folder, whose regions with no locked statement may hold `initialize` (§7.9); in every
+  other file it stays a hard ban (open-capstone-audit-tool-requests §6). -/
+  initializeIn : Array String := #[]
   /-- `constructs_deny_reason = "…"`: the exercise's reason, printed once after its denied lines
   (open-01-engine-messages §6.1). -/
   constructsDenyReason : Option String := none
@@ -134,6 +146,9 @@ structure CheckConfig where
   /-- `simp_args = "all-used"`: a `simp` argument the linter reports as unused fails check 12
   (open-10-engine-requests §5.1). -/
   simpArgsAllUsed : Bool := false
+  /-- `warnings = "deny-deprecated"`: a deprecation warning in the learner's lines fails check 12,
+  naming the replacement Lean prints (open-45-engine-requests §3). -/
+  denyDeprecated : Bool := false
   /-- `version_scoped = true` in a demo's sidecar: the behaviour it pins may change with the
   toolchain (§9.1, §9.5; open-12-requests §7). -/
   versionScoped : Bool := false
@@ -146,7 +161,7 @@ def checkTomlKeys : Array String := #[
   "forbid_constants", "vocabulary", "tactics_deny", "tactics_allow", "banned", "mutation", "libs",
   "hidden", "timeout", "timeout_reason", "heartbeats", "lab",
   "constructs_deny", "constructs_deny_by_name", "tactics_require", "term_only", "forbid_local", "names_used",
-  "one_tactic", "max_tactics", "constructs_deny_reason", "tactics_deny_by_name", "vocabulary_deny", "vocabulary_by_name", "version_scoped", "helpers_checked", "simp_args"]
+  "one_tactic", "max_tactics", "constructs_deny_reason", "tactics_deny_by_name", "vocabulary_deny", "vocabulary_by_name", "version_scoped", "helpers_checked", "simp_args", "constructs_deny_types", "constructs_allow", "warnings", "initialize_in"]
 
 namespace CheckToml
 
@@ -283,6 +298,10 @@ private def decodeTable (t : Table) : Except String CheckConfig := do
     let .table' _ t := v | throw s!"`{k}` must be an inline table of string arrays, found {typeName v}"
     t.items.mapM fun (key, x) => do pure (key.toString (escape := false), ← strArray s!"{k}.{key}" x)
   if let some v := get? "constructs_deny" then c := { c with constructsDeny := ← strArray "constructs_deny" v }
+  if let some v := get? "constructs_allow" then c := { c with constructsAllow := ← strArray "constructs_allow" v }
+  if let some v := get? "initialize_in" then
+    unless c.metaMode == .module do throw "`initialize_in` needs `meta = \"module\"`: only a module item compiles a file whose `initialize` runs"
+    c := { c with initializeIn := ← strArray "initialize_in" v }
   c := { c with vocabularyByName := ← byName "vocabulary_by_name" }
   if let some v := get? "term_only" then c := { c with termOnly := ← strArray "term_only" v }
   if let some v := get? "one_tactic" then c := { c with oneTactic := ← strArray "one_tactic" v }
@@ -296,8 +315,19 @@ private def decodeTable (t : Table) : Except String CheckConfig := do
     c := { c with maxTactics := out }
   if let some v := get? "constructs_deny_reason" then c := { c with constructsDenyReason := some (← str "constructs_deny_reason" v) }
   c := { c with constructsDenyByName := ← byName "constructs_deny_by_name", tacticsRequire := ← byName "tactics_require",
-                forbidLocal := ← byName "forbid_local", namesUsed := ← byName "names_used",
-                tacticsDenyByName := ← byName "tactics_deny_by_name" }
+                forbidLocal := ← byName "forbid_local", tacticsDenyByName := ← byName "tactics_deny_by_name" }
+  -- `names_used`: an inner list is a set of alternatives (open-35-names-used-applied, round 2)
+  if let some v := get? "names_used" then
+    let .table' _ t := v | throw s!"`names_used` must be an inline table of arrays, found {typeName v}"
+    c := { c with namesUsed := ← t.items.mapM fun (key, x) => do
+      let k := s!"names_used.{key}"
+      let .array _ xs := x | throw s!"`{k}` must be an array, found {typeName x}"
+      let ns ← xs.mapM fun y => match y with
+        | .string _ s => pure s
+        | .array .. => do return " | ".intercalate (← strArray k y).toList
+        | y => throw s!"`{k}` must hold names or lists of alternative names, found {typeName y}"
+      pure (key.toString (escape := false), ns) }
+  if let some v := get? "constructs_deny_types" then c := { c with constructsDenyTypes := ← strArray "constructs_deny_types" v }
   if let some v := get? "banned" then
     let b ← match ← str "banned" v with
       | "default" => pure BannedMode.default
@@ -337,6 +367,9 @@ private def decodeTable (t : Table) : Except String CheckConfig := do
   if let some v := get? "simp_args" then
     unless (← str "simp_args" v) == "all-used" do throw "`simp_args` must be \"all-used\""
     c := { c with simpArgsAllUsed := true }
+  if let some v := get? "warnings" then
+    unless (← str "warnings" v) == "deny-deprecated" do throw "`warnings` must be \"deny-deprecated\""
+    c := { c with denyDeprecated := true }
   if let some v := get? "version_scoped" then
     let .boolean _ b := v | throw s!"`version_scoped` must be true or false, found {typeName v}"
     c := { c with versionScoped := b }

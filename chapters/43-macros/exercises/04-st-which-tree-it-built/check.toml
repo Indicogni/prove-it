@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 43-04-st (read the proof state). The file to read is examples/FormulaTrees.lean (anchors t1, t2
+# and t3, the goal before each). Answers in the protected ANSWERS.toml.
+expect     = "sorry readings_differ"
+goal       = "pass"
+locked     = ["readings_differ"]
+witness    = "none reason=the locked statement has no hypothesis"
+hypotheses = "all-used"

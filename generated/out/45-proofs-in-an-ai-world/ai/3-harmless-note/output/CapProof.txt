@@ -1,0 +1,4 @@
+45-proofs-in-an-ai-world/ai/3-harmless-note/output/CapProof  CapProof.lean
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/ai/3-harmless-note/output/CapProof.lean:37:5: warning: Variable name `hcap` is not explicitly referenced.
+as expected: linter unusedVariables

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 45-02 read-the-state item (kind 2): three answers about the generated states of
+# demos/SumMeetsContract.lean (anchors s1, s2, m2), graded against solutions/…/ANSWERS.toml, and one
+# locked proof about copies of the two top scores.
+expect     = "sorry bestMax_le_bestSum"
+goal       = "pass"
+locked     = ["bestMax_le_bestSum"]
+witness    = "none reason=the statement has no hypotheses"
+hypotheses = "all-used"

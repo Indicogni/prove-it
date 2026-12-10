@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 42-04-ex2 · model answer
+
+A file that builds against version 1, 2 and 3 can cite only what all three share. The two renamed lemmas exist under no single name in all three, so the file restates them as its own helpers: merging two charges, proved from the definition of `charge`, which no version changed, and the bound on what remains, proved from the characterizing lemma `remaining_eq`. The three locked facts then cite the helpers and `remaining_charge`, a name every version kept. The deprecation warnings of version 2 never appear, because the file never uses an old name. The proofs say nothing about a version 4: a version that changes `charge`'s definition or `remaining_eq` would break the helpers, at the line that cites them, and once every team is on version 3 the helpers can give way to the library's own names.

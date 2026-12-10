@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# The chapter 45 hook and AI item 45-ai1: the contract handed to the agent. `best` and every proof are
+# `sorry` on purpose; the agent's reply is output/Scoreboard.lean.
+expect = "sorry best total_nil total_cons total_append best_nil best_singleton le_best best_le_total best_le_cons best_append_le above_best above_le_length above_append above_mono above_zero"

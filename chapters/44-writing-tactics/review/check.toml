@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Review 44 (AUTHORING §7.11), one flaw. The pull request's tactic sits in region s1 and each
+# theorem's proof in its own region g1 to g4, all marked `-- @shipped`; the statements are outside
+# the GAPs and locked. No hidden suite: it would run in starter state too, and its proofs' native
+# axioms would then have to be named in `expect`.
+# The flaw and its fix are in the protected mirror (REVIEW-ANSWER.md). Policy: lesson 44-04.
+# `search = true`: the pull request's code calls library functions no lesson introduces, and the
+# shipped regions are graded in starter state, so without it the starter fails on names, not on
+# what it proves.
+expect     = "axioms DecidePropFast.and_swap._native.native_decide.ax_1 DecidePropFast.peirce._native.native_decide.ax_1 DecidePropFast.chain._native.native_decide.ax_1 DecidePropFast.chain_wide._native.native_decide.ax_1"
+goal       = "pass"
+locked     = ["and_swap", "peirce", "chain", "chain_wide"]
+meta       = "same-file"
+imports    = ["Init", "Lean"]
+banned     = "default"
+search     = true
+axioms     = "standard"
+witness    = "none reason=the four locked theorems are the uses of the tactic the pull request ships"
+hypotheses = "all-used"

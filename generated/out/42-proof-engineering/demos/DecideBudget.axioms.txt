@@ -1,0 +1,4 @@
+def DecideBudget.tri: axioms: none (within this file's allow-list)
+theorem DecideBudget.tri_le: axioms: propext, Quot.sound (within this file's allow-list)
+theorem DecideBudget.tri_le_below_80: axioms: propext, Quot.sound (within this file's allow-list)
+theorem DecideBudget.two_mul_tri: axioms: propext, Quot.sound (within this file's allow-list)

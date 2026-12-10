@@ -49,9 +49,9 @@ feedback: w | A paper proof is rigorous when every step follows from the assumpt
 id: b
 kind: choice
 prompt: You type `theorem t : 3 | 12 := by decide`, using the vertical bar key on your keyboard. What happens?
+choice: z | Lean stops with a parse error before `decide` runs. | correct
 choice: x | Lean proves that 3 divides 12. | misc=M88
 choice: y | Lean proves "3 or 12", as `|` means "or" in many programming languages. | misc=bar-is-or
-choice: z | Lean stops with a parse error before `decide` runs. | correct
 feedback: x | The divides symbol `∣` and the keyboard bar `|` are two different characters that look alike. Lean never sees "divides" here.
 feedback: y | In Lean the keyboard bar is not "or". It starts one case of a `match`, as in the definitions by cases of chapter 02, and a case needs `=>` after its pattern.
 feedback: z | Right. Lean reads the keyboard bar as the start of a `match` case and stops when no `=>` follows.
@@ -386,7 +386,7 @@ The binders before the colon are the "for all" part, each `h` is one "if" part, 
 
 Read what the check says about your theorem, and find `sorryAx` in its axiom list: the hole, as in {{lesson 03-03}}.
 
-Compare your three versions. Which words of the sentence became binders, which became named hypotheses, and which became the type after the colon? Did writing the Lean line force you to decide something the sentence left open, such as the type of a number, or what happens at 0? Keep your own work in a private repository, never in a public fork of this course.
+Compare your three versions. Which words of the sentence became binders, which became named hypotheses, and which became the type after the colon? Did writing the Lean line force you to decide something the sentence left open, such as the type of a number, or what happens at 0? Write each decision down: the capstone, milestone 8 (`capstones/your-theorem/`), asks for the English and the Lean side by side in its `STATEMENTS.md`, and for each decision in its `DECISIONS.md`. Keep your own work in a private repository, never in a public fork of this course.
 
 ## CARDS
 

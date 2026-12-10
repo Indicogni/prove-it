@@ -1,0 +1,93 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Reflect capstone, part `tactic` (CURRICULUM §4.12, `reflect/`:
+# `meta = "same-file"`, §7.8). The file supplies the decider of part `decider` (the course's `evalB`,
+# `taut`) and `Formula.falsifier`; the learner proves `sound` again (the files do not import each
+# other), writes the reader and the elaborator `taut` (region s1, a command gap) and closes six
+# locked goals with it. The hidden fragment (solutions mirror) is appended to a copy of the learner
+# file: unseen tautologies with `¬`, `↔`, `True`, `False`, closed forms, repeated and compound atoms,
+# 8 and 12 atoms under the heartbeat budget, and six refusals graded as behaviour
+# (`fail_if_success taut`, then the goal closed another way; a meta hidden suite cannot pin the
+# message, open-44-requests §12). Each hidden theorem's axioms are checked against the standard
+# list, so a tactic that settles the decider with compiled code (`Lean.ofReduceBool`) or admits a
+# goal fails. `names_used`: each locked goal's proof term applies `sound`. `heartbeats`: the reference
+# needs under 5000 per declaration (AUDIT-LOG/reflect-capstone.md); a tactic that makes the
+# elaborator evaluate the decider (`Lean.Meta.check` on the term, as 44-04's `decide_prop` does)
+# exceeds the recursion depth or the budget at 8 atoms. `search = true`: finding API is part of
+# writing a tactic. `constructs_deny`: gate 44's list (the tactic builds its proof term itself),
+# plus the `simp`, `dsimp` and `grind` entry points the review found (each checked with `#check` on
+# the pin); no list is complete (DECISIONS/open-44-deny-namespaces.md), and BRIEF.md says so.
+expect          = "sorry sound em de_morgan iff_chain contrapositive constants le_or_not"
+goal            = "pass"
+locked          = ["sound", "em", "de_morgan", "iff_chain", "contrapositive", "constants", "le_or_not"]
+witness         = "none reason=the hidden suite applies the learner's tactic, and so sound, to unseen goals"
+hypotheses      = "all-used"
+meta            = "same-file"
+banned          = "gate"
+imports         = ["Init", "Lean"]
+search          = true
+axioms          = "standard"
+hidden          = "Hidden.lean"
+heartbeats      = 50000
+names_used      = { em = ["Taut.sound"], de_morgan = ["Taut.sound"], iff_chain = ["Taut.sound"], contrapositive = ["Taut.sound"], constants = ["Taut.sound"], le_or_not = ["Taut.sound"] }
+constructs_deny = [
+  "quot-tactic",
+  "quot-term",
+  "cmd-macro",
+  "cmd-macro-rules",
+  "Lean.Elab.Tactic.evalTactic",
+  "Lean.Elab.Term.elabTerm",
+  "Lean.Elab.Tactic.elabTerm",
+  "Lean.Elab.Term.runTactic",
+  "Lean.Elab.Tactic.runTermElab",
+  "Lean.Elab.Tactic.elabTermEnsuringType",
+  "Lean.Elab.Tactic.evalDecideCore",
+  "Lean.Elab.Tactic.evalDecide",
+  "Lean.Elab.Tactic.Omega.omegaDefault",
+  "Lean.Elab.Tactic.Omega.omegaTactic",
+  "Lean.Elab.Tactic.Omega.omega",
+  "Lean.Elab.Tactic.Omega.evalOmega",
+  "Lean.Meta.simp",
+  "Lean.Meta.simpGoal",
+  "Lean.Meta.simpTarget",
+  "Lean.Meta.simpTargetCore",
+  "Lean.Meta.Simp.main",
+  "Lean.Meta.Simp.mainCore",
+  "Lean.Meta.simpAll",
+  "Lean.Meta.simpStep",
+  "Lean.Meta.dsimp",
+  "Lean.Meta.dsimpGoal",
+  "Lean.Elab.Tactic.evalSimpAll",
+  "Lean.Elab.Tactic.dsimpLocation",
+  "Lean.Elab.Tactic.simpLocation",
+  "Lean.Elab.Tactic.evalSimp",
+  "Lean.Meta.Grind.main",
+  "Lean.Meta.Grind.GrindM.run",
+  "Lean.Meta.Grind.GrindM.runAtGoal",
+  "Lean.Elab.Tactic.grind",
+  "Lean.Elab.Tactic.evalGrind",
+  "Lean.Elab.Tactic.evalGrindCore",
+  "Lean.Elab.Tactic.evalGrindTrace",
+  "Lean.Elab.Tactic.evalGrindTraceCore",
+  "Lean.Elab.Tactic.Grind.evalGrindTactic",
+  "Lean.Parser.runParserCategory",
+  "Lean.Elab.Term.elabTermAndSynthesize",
+  "Lean.Elab.Term.elabTermEnsuringType",
+  "Lean.Elab.Tactic.evalTacticAt",
+  "Lean.Elab.Tactic.evalTacticAtRaw",
+  "Lean.Elab.Tactic.evalTacticSeq",
+  "Lean.Elab.Tactic.evalTacticSeq1Indented",
+  "Lean.Elab.Tactic.evalTacticSeqBracketed",
+  "Lean.Elab.Tactic.evalSeq1",
+  "Lean.Syntax.node",
+  "Lean.Syntax.node1",
+  "Lean.Syntax.node2",
+  "Lean.Syntax.node3",
+  "Lean.Syntax.node4",
+  "Lean.Syntax.node5",
+  "Lean.Syntax.node6",
+  "Lean.Syntax.node7",
+  "Lean.Syntax.node8",
+  "Lean.mkNode",
+  "Lean.mkNullNode",
+]
+constructs_deny_reason = "taut builds its proof term from sound itself: running another tactic, or the procedure behind one, is refused"

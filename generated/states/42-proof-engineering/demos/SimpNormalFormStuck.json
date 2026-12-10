@@ -1,0 +1,92 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "simp only [remaining, charge]",
+   "range": [29, 2, 29, 31],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "SimpNormalFormStuck.Quota.remaining_charge",
+   "closed": ["g1"],
+   "before":
+   [{"text": "n : Nat\nq : Quota\n⊢ (charge n q).remaining = q.remaining - n",
+     "target": "(charge n q).remaining = q.remaining - n",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "Quota", "names": ["q"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "n : Nat\nq : Quota\n⊢ q.limit - (q.used + n) = q.limit - q.used - n",
+     "target": "q.limit - (q.used + n) = q.limit - q.used - n",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "Quota", "names": ["q"]}],
+     "case": null}]},
+  {"tactic": "omega",
+   "range": [30, 2, 30, 7],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "omega",
+   "failed": false,
+   "decl": "SimpNormalFormStuck.Quota.remaining_charge",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "n : Nat\nq : Quota\n⊢ q.limit - (q.used + n) = q.limit - q.used - n",
+     "target": "q.limit - (q.used + n) = q.limit - q.used - n",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "Quota", "names": ["q"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "simp",
+   "range": [35, 2, 35, 6],
+   "part": "learner",
+   "new": ["g4"],
+   "n": 1,
+   "messages":
+   [{"text":
+     "unsolved goals\nq : Quota\nn m : Nat\n⊢ { used := q.used + n + m, limit := q.limit }.remaining = q.remaining - n - m",
+     "severity": "error",
+     "range": [34, 63, 35, 6]}],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "SimpNormalFormStuck.Quota.two_charges",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "q : Quota\nn m : Nat\n⊢ (charge m (charge n q)).remaining = q.remaining - n - m",
+     "target": "(charge m (charge n q)).remaining = q.remaining - n - m",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Quota", "names": ["q"]},
+      {"value": null, "type": "Nat", "names": ["n", "m"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "q : Quota\nn m : Nat\n⊢ { used := q.used + n + m, limit := q.limit }.remaining = q.remaining - n - m",
+     "target":
+     "{ used := q.used + n + m, limit := q.limit }.remaining = q.remaining - n - m",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Quota", "names": ["q"]},
+      {"value": null, "type": "Nat", "names": ["n", "m"]}],
+     "case": null}]}],
+ "mathlib": null,
+ "file": "42-proof-engineering/demos/SimpNormalFormStuck",
+ "decl": "SimpNormalFormStuck.Quota.remaining_charge"}

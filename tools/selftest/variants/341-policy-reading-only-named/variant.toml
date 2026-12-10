@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "a construct every row marks reading only (`abbrev`, 21-02) is refused as shown for reading only, never \"introduced in ,\" with an empty lesson (open-46-empty-lesson-name)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = 'is shown in 21-02 for reading only: no exercise asks you to write it, so it cannot be used here'
+absent  = 'introduced in ,'
+owner   = "GRADE"

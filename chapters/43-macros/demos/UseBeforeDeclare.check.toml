@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# The parser does not know `≡₅` until the notation command has run: a parse error on `early`,
+# while `late`, after the declaration, elaborates.
+expect = "parse-error"

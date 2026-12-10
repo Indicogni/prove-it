@@ -52,8 +52,8 @@ def LogStore.delete (s : LogStore) (k : String) : LogStore := ⟨dropNewest s.lo
 id: a
 kind: choice
 prompt: This `delete` removes the newest entry for the key instead of writing a delete marker. All three tests pass. After any sequence of `put` and `delete`, does `get` return what the model says?
-choice: x | Yes: the tests cover deleting a key, keeping other keys, and both orders. | misc=M73
 choice: y | No: some sequence of operations makes `get` disagree with the model. | correct
+choice: x | Yes: the tests cover deleting a key, keeping other keys, and both orders. | misc=M73
 choice: z | Not settled: each operation can be checked on its own, but every sequence needs its own test. | misc=square-per-op-is-enough-alone
 feedback: x | The tests sample three sequences, and each key in them is written once. A key written twice is in none of them, so none of them can see what happens to the older write. Passing tests say the code agrees with the model on those three sequences.
 feedback: y | Right. The reveal shows the sequence, and REASON shows how one statement per operation, plus induction, covers every sequence.
@@ -85,8 +85,8 @@ The claim for `delete` reads `(s.delete k).view = s.view.delete k`: delete, then
 id: b
 kind: choice
 prompt: With the tombstone `delete`, the claim is `(s.delete k).view = s.view.delete k`, for every log `s` and key `k`. What does its proof need?
-choice: x | Nothing beyond `rfl`: both sides compute to the same function. | correct
 choice: y | Induction on the log, because `view` reads the whole log. | misc=square-needs-induction
+choice: x | Nothing beyond `rfl`: both sides compute to the same function. | correct
 choice: z | `funext`, then a case split on whether the key asked about is `k`, because `rfl` cannot see inside an `if`. | misc=rfl-stops-at-if
 feedback: x | Right. Both sides compute to the same function of the key; LAB shows `rfl` closing it, and REASON shows the computation.
 feedback: y | `view` reads the whole log, but `delete` changes only its front, and the reading looks at the front first. Lean computes both sides one step and meets the same `if`, with the old log untouched in both. Induction is for statements about every sequence of operations, later in this lesson.

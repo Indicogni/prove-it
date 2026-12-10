@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the teammate's attempt,
+# chapters/41-under-the-hood/demos/SufficesTooStrong.lean, first.
+
+# The line number of the tactic after which the goal could no longer be proved: the number the
+# editor and `./prove goals` show for that line, digits only.
+[unprovable_at]
+answer = ""
+
+# Are the class of 2 and the class of 7, modulo 5, equal? Write yes or no, in lower case.
+[classes_equal]
+answer = ""
+
+# The library theorem the first step should have applied: its full name, as Lean writes it.
+[first_move]
+answer = ""

@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read chapters/44-writing-tactics/demos/DefEqTable.lean
+# first; README.md has the questions in full.
+
+# 1. Would Lean accept `example : [1, 2].length = 2 := rfl`? Write yes or no.
+[length_by_rfl]
+answer = ""
+
+# 2. What does isDefEq answer when it compares `2 * n` with `n + n`? Write true or false.
+[twice_defeq]
+answer = ""
+
+# 3. Write the result of whnf on `¬Both p q`, as the file prints it.
+[whnf_not_both]
+answer = ""
+
+# 4. Write the type inferType gives for `fun n => n + 1`.
+[lambda_type]
+answer = ""

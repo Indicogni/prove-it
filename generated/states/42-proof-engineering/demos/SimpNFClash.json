@@ -1,0 +1,57 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "simp only [remaining, charge]",
+   "range": [31, 2, 31, 31],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "SimpNFClash.Quota.remaining_charge",
+   "closed": ["g1"],
+   "before":
+   [{"text": "n : Nat\nq : Quota\n⊢ (charge n q).remaining = q.remaining - n",
+     "target": "(charge n q).remaining = q.remaining - n",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "Quota", "names": ["q"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "n : Nat\nq : Quota\n⊢ q.limit - (q.used + n) = q.limit - q.used - n",
+     "target": "q.limit - (q.used + n) = q.limit - q.used - n",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "Quota", "names": ["q"]}],
+     "case": null}]},
+  {"tactic": "omega",
+   "range": [32, 2, 32, 7],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "omega",
+   "failed": false,
+   "decl": "SimpNFClash.Quota.remaining_charge",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "n : Nat\nq : Quota\n⊢ q.limit - (q.used + n) = q.limit - q.used - n",
+     "target": "q.limit - (q.used + n) = q.limit - q.used - n",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "Quota", "names": ["q"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "42-proof-engineering/demos/SimpNFClash",
+ "decl": "SimpNFClash.Quota.remaining_charge"}

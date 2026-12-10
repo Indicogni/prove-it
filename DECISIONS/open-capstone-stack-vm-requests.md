@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-capstone-stack-vm Requests from the stack-VM capstone builder
 
-Status: open (engine owner §2, §3, §8 and §9, site owner §5 and §6); §1 and §4 resolved (below). None is blocking: every part of `capstones/stack-vm/` grades with the workarounds below, and `./prove check --capstone stack-vm --reference` passes. Recorded 2026-12-02 by the stack-VM capstone builder. Verdict lines and commands: `AUDIT-LOG/stack-vm-capstone.md`.
+Status: engine side triaged 2026-12-08, engine requests resolved 2026-12-08 (Mastery pre-flight) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner §2, §3, §8 and §9, site owner §5 and §6); §1 and §4 resolved (below). None is blocking: every part of `capstones/stack-vm/` grades with the workarounds below, and `./prove check --capstone stack-vm --reference` passes. Recorded 2026-12-02 by the stack-VM capstone builder. Verdict lines and commands: `AUDIT-LOG/stack-vm-capstone.md`.
 
 ## 1. Check 11 refuses a matcher that Lean shares with a supplied definition
 
@@ -85,3 +85,8 @@ Status: open (engine owner §2, §3, §8 and §9, site owner §5 and §6); §1 a
 
 - §3: resolved: the helpers region of a variant goes back to its placeholder, and a variant that does not elaborate is "not applicable" (`capstone-stack-vm-diff`'s `default` probes now say so).
 - Found by `./prove dev vacuity --all` once check 11 stopped reading `sorryAx` arguments: `capstone-stack-vm-fold`'s "inlines a copy of the implementation" probe had passed on that noise, since the shared vocabulary admits everything `optimize` needs. `capstones/stack-vm/fold/check.toml` now gives `spec` its own list (`vocabulary_by_name`: the types, `eval`, `size`, `isFolded` and the pair projections); the reference passes, the six attacks are refused, and the guard catches the copy.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1, §3, §4 done. §9 **resolved 2026-12-08**: `./prove check --capstone stack-vm --reference --sandbox` runs every part that passed through `lake comparator` (`Prove.Sandbox`; core items, Linux with `bwrap`): on the build machine `diff`, `handoff`, `refine`, `stretch` and `vm` print "checked in a sandbox: comparator accepts …", and `fold` (`learner_statements`) is said to be graded by Layer A only; exit 0. CI's `comparator` job runs `./prove check --all --sandbox`.
+- Deferred, later: §2 (several definitions in one statement region, or a supplied `main` after `helpers`; reason: the capstone's layout works, and the rule protects well-founded definitions, AUTHORING §7.5); §8 (`must_use` for learner statements; reason: with open-CP3S-requests §4's form checks, the hand mutants M8, M9 close the gap meanwhile).

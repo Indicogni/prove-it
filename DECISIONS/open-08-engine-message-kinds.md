@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-08 Message kinds chapter 08 quotes that `generated/lean-kinds.json` does not have
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Not blocking: each message is pinned today under `#guard_msgs` and quoted through the demo's `lean` fence. Recorded 2026-12-01 by the chapter 08 lead.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Not blocking: each message is pinned today under `#guard_msgs` and quoted through the demo's `lean` fence. Recorded 2026-12-01 by the chapter 08 lead.
 
 ## Evidence
 
@@ -29,3 +29,7 @@ Probes in `tools/registry/core/Kinds.lean` and rows in `generated/lean-kinds.jso
 Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
 
 - **Request:** **Resolved.** Kinds `induction-nested`, `rewrite-invalid-argument`, `invalid-alternative`, `alternative-missing`, `clear-failed` and `rewrite-equations-failed` are in `generated/lean-kinds.json`, each with a probe.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

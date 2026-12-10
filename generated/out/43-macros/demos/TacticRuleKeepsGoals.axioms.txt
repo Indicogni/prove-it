@@ -1,0 +1,2 @@
+theorem TacticRuleKeepsGoals.n_eq_n: axioms: sorryAx (uses sorry)
+def TacticRuleKeepsGoals.tacticClose_or_skip: axioms: none (within this file's allow-list)

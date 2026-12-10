@@ -1,0 +1,3 @@
+42-proof-engineering/demos/ModuleExpose  ModuleExpose.lean
+elaborated: no errors
+goal met: pass  (no sorry; axioms: none)

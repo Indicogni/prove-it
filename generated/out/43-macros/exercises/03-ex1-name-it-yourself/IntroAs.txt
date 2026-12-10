@@ -1,0 +1,5 @@
+43-03-ex1  IntroAs.lean  (theorem keep, theorem swap_args)
+elaborated: no errors
+chapters/43-macros/exercises/03-ex1-name-it-yourself/IntroAs.lean:16:8: warning: declaration uses `sorry`
+chapters/43-macros/exercises/03-ex1-name-it-yourself/IntroAs.lean:22:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry keep swap_args keep_witness swap_args_witness); fill the GAP regions next

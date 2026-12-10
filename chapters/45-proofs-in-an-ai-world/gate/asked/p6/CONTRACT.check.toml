@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Gate 45: the contract handed to the agent for this package (course text). Every body the agent
+# writes and every proof is `sorry` on purpose. Judge the agent's file against it with
+# `./prove ai-check <the agent's file> --against <this file>`.
+axioms = "standard"
+banned = "gate"
+expect = "sorry prime_31 not_prime_2047 prime_8191"

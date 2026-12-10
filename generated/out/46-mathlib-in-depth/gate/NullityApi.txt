@@ -1,0 +1,8 @@
+46-gate  NullityApi.lean  (theorem finrank_range_add_nullity, theorem nullity_eq_zero_iff, theorem nullity_pos_of_finrank_lt, theorem nullity_zero, def nullity, def kerDim)
+elaborated: no errors
+math/chapters/46-mathlib-in-depth/gate/NullityApi.lean:27:18: warning: declaration uses `sorry`
+math/chapters/46-mathlib-in-depth/gate/NullityApi.lean:36:8: warning: declaration uses `sorry`
+math/chapters/46-mathlib-in-depth/gate/NullityApi.lean:45:8: warning: declaration uses `sorry`
+math/chapters/46-mathlib-in-depth/gate/NullityApi.lean:53:8: warning: declaration uses `sorry`
+math/chapters/46-mathlib-in-depth/gate/NullityApi.lean:60:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry kerDim finrank_range_add_nullity nullity_eq_zero_iff nullity_pos_of_finrank_lt nullity_zero); fill the GAP regions next

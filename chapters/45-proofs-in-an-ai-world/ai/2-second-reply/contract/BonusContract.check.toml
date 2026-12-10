@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# AI item 45-ai2 and lesson 45-03 (COMMIT b): the contract handed to the agent. Every proof is
+# `sorry` on purpose; the agent's replies are output/first/BonusDraft.lean and output/BonusReply.lean.
+expect = "sorry bump_raised above_bump above_le_above_bump"

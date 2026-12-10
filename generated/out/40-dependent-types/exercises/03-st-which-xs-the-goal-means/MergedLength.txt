@@ -1,0 +1,4 @@
+40-03-st  MergedLength.lean  (theorem length_pred_succ)
+elaborated: no errors
+chapters/40-dependent-types/exercises/03-st-which-xs-the-goal-means/MergedLength.lean:30:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry length_pred_succ length_pred_succ_witness); fill the GAP regions next

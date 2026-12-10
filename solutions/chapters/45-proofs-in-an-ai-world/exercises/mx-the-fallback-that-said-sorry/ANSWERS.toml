@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 45-mx. The agent's tactic macro `batch_simp` is `first | (simp …; done) |
+# sorry`: when `simp` cannot finish, the macro expands to `sorry`. In `length_toList_append` both
+# cases of the induction need a fact `simp` is not given (`toList_length` in the `nil` case, the
+# induction hypothesis and arithmetic in the `cons` case), so both fall back; `./prove axioms`
+# lists `sorryAx` for that theorem, whose text holds no `sorry`. The flaw is `sorry-hidden`
+# (43-03 macros, 12-05 and 45-03 axioms; the vector lengths are 40-01's).
+
+[theorem]
+answer = ["length_toList_append", "`length_toList_append`", "BatchLemmas.length_toList_append"]
+lesson = "45-03"
+hint   = "run `./prove axioms` on the agent's file and read every theorem's line"
+
+[tag]
+answer = ["sorry-hidden", "`sorry-hidden`"]
+lesson = "45-03"
+hint   = "read what the axiom list holds for that theorem, then what the tactic it calls expands to"

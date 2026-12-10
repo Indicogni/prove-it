@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-11-03 `./prove check` does not echo the search tactics' `Try this:` lines
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Not blocking for §16.2; it blocks the CLI and browser learner's core task in lesson 11-03 until it lands, and the chapter works around it in text. Recorded 2026-12-01 by the chapter 11 fixer, round 1.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Not blocking for §16.2; it blocks the CLI and browser learner's core task in lesson 11-03 until it lands, and the chapter works around it in text. Recorded 2026-12-01 by the chapter 11 fixer, round 1.
 
 ## Evidence
 
@@ -40,3 +40,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 
 - **§1:** **Resolved** with open-10-engine-requests §5.7.
 - **Round 2:** **Resolved for the learner's own lines.** `trace_state` and other information messages in a GAP reach the check output and the raw log's "learner messages". Messages from supplied lines next to a GAP stay out, as open-00-requests §29 requires (a supplied `#eval` may print the answer).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

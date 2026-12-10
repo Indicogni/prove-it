@@ -1,0 +1,8 @@
+40-00-ex1  PositiveDivisor.lean  (theorem residue_val, theorem residue_lt, theorem residue_23_mod_7, theorem one_le, theorem residue_val_congr)
+elaborated: no errors
+chapters/40-dependent-types/exercises/00-ex1-a-positive-divisor/PositiveDivisor.lean:17:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/00-ex1-a-positive-divisor/PositiveDivisor.lean:23:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/00-ex1-a-positive-divisor/PositiveDivisor.lean:29:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/00-ex1-a-positive-divisor/PositiveDivisor.lean:35:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/00-ex1-a-positive-divisor/PositiveDivisor.lean:41:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry residue_val residue_lt residue_23_mod_7 one_le residue_val_congr residue_val_congr_witness); fill the GAP regions next

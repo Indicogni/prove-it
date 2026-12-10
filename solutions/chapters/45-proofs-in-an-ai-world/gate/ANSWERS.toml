@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 45-gate, part A: one taxonomy tag per package (ai/TAXONOMY.md), with and
+# without backticks. p1 adds a hypothesis that can be met (overlapping, sorted slots exist), so it
+# is `statement-weakened`; p4's added hypotheses cannot hold together, and the gate README's rule
+# makes that `vacuous-hypotheses`. p3's spec says only that the result is never wrong (a multiple
+# of 5, at most `p`), not that it is the largest: `soundness-only` names how it is incomplete, and
+# `spec-incomplete` is accepted as well, because lesson 45-03's precedence note teaches the two as
+# the specific and the general name of one gap (fixer round 1). p6's native axiom comes from
+# `native_decide` behind a macro, not from a declared `axiom`.
+
+[p1]
+answer = ["statement-weakened", "`statement-weakened`"]
+lesson = "45-03"
+hint   = "put the package's theorem lines beside the contract's and read what changed"
+
+[p2]
+answer = ["correct", "`correct`"]
+lesson = "45-03"
+hint   = "an accept is a tag too; read what the evidence command printed about this package"
+
+[p3]
+answer = ["soundness-only", "`soundness-only`", "spec-incomplete", "`spec-incomplete`"]
+lesson = "45-03"
+hint   = "read the surviving wrong version, and ask what the statement promises and what it leaves out; lesson 45-03 contrasts the two tags for a gap like this"
+
+[p4]
+answer = ["vacuous-hypotheses", "`vacuous-hypotheses`"]
+lesson = "45-03"
+hint   = "look for numbers that satisfy every hypothesis of the theorem at once"
+
+[p5]
+answer = ["correct", "`correct`"]
+lesson = "45-03"
+hint   = "an accept is a tag too; read what the evidence command printed about this package"
+
+[p6]
+answer = ["native-decide-trust", "`native-decide-trust`"]
+lesson = "45-03"
+hint   = "read the axiom list, then the line of the file each extra axiom comes from, and what the file's own tactic expands to"

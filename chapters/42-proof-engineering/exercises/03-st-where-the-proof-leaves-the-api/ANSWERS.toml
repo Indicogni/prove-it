@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the teammate's proof,
+# chapters/42-proof-engineering/demos/ClientInternals.lean, first.
+
+# The first tactic line after which the goal mentions a name that is not in the API:
+# copy the tactic, without the comment after it.
+[leaves_api]
+answer = ""
+
+# That name, written as the goal shows it.
+[internal]
+answer = ""

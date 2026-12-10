@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-25-ai1 The vocabulary check names an auto-generated `match` auxiliary
 
-Status: open (engine owner). Not blocking: `25-ai1` passes its reference, and the hidden check added in fixer round 1 refuses the copy whatever the vocabulary check says. Recorded 2026-12-02 by the chapter 25 fixer.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner). Not blocking: `25-ai1` passes its reference, and the hidden check added in fixer round 1 refuses the copy whatever the vocabulary check says. Recorded 2026-12-02 by the chapter 25 fixer.
 
 ## Evidence
 
@@ -22,3 +22,7 @@ A learner's `match` on an `Option String` inside `Imp.compact` (for example `fun
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Resolved: check 11 follows a reused matcher (`checksum.match_1`, `reply.match_1`) as part of the learner definition that reaches it. Applied: the matcher entries were dropped from the vocabularies of 25-05-ex2 and 26-02-ex2; both pass `--reference`.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done. No engine item open.

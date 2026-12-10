@@ -1,0 +1,4 @@
+46-ai1  CoordSum.lean  (theorem coordSum_apply)
+elaborated: 1 error (line 34: Unknown identifier `coordSum__apply`)
+math/chapters/46-mathlib-in-depth/ai/1-pr-autofix/CoordSum.lean:34:58: error: Unknown identifier `coordSum__apply`
+starter state: the AI item as shipped; judge it before you change anything

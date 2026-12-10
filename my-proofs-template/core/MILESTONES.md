@@ -33,4 +33,6 @@ A `CONTRACT.lean` for your system, or a blueprint for your result.
 
 ## 8 · capstone
 
-`capstones/your-theorem`, exported as a standalone project (`./prove my-proofs export <dir>`).
+The capstone `capstones/your-theorem/`: read its `README.md` and `BRIEF.md`. It asks for your claim proved, with a witness for every hypothesis and at least two kills; a blueprint (`BLUEPRINT.md`); a contract (`CONTRACT.lean`, required on the software path); `STATEMENTS.md`, the capstone's three sections at the end of `DECISIONS.md`, and `MEMO.md`, all in this folder; and the folder exported as a standalone project (`./prove my-proofs export <dir>`), built, checked with `./prove doctor --project <dir>`, and kept in a private repository. Score it yourself with `capstones/your-theorem/RUBRIC.md`.
+
+Write here the name of that private repository (not its contents), the date of your last `./prove doctor --project` run, and your score.

@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 40-05-st. The states are the ones `./prove goals` prints for the starter at
+# anchors c1 and c2. Single strings or lists, no `lesson` field: `--reference` grades this file
+# against itself (the 07-01-st workaround).
+
+# 1. After `cases xs` in `head_append` (anchor c1), how many goals are open? A number.
+[goals_c1]
+answer = "1"
+
+# 2. Write the case name of that goal (or of the first one, if there are several).
+[case_c1]
+answer = ["cons", "case cons"]
+
+# 3. After c1, the vector that `cases` took out of `xs` carries a `✝`. Write its type exactly as
+# Lean prints it.
+[rest_type_c1]
+answer = "Vec α n"
+
+# 4. After `cases xs` in `headOr_append` (anchor c2), write the case name of the first goal.
+[first_case_c2]
+answer = ["nil", "case nil"]
+
+# 5. In the goal named `nil` after c2, write the type of `h` exactly as Lean prints it.
+[nil_h_c2]
+answer = ["[] ≠ []", "¬[] = []"]

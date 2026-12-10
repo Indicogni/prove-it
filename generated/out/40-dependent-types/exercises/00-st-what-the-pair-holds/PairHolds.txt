@@ -1,0 +1,4 @@
+40-00-st  PairHolds.lean  (theorem residue_succ_le)
+elaborated: no errors
+chapters/40-dependent-types/exercises/00-st-what-the-pair-holds/PairHolds.lean:18:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry residue_succ_le); fill the GAP regions next

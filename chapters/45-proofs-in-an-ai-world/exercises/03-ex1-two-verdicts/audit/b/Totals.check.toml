@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: MIT
+# Exercise 45-03-ex1, package b: the agent's reply, checked here as a file on its own.
+expect = "pass"

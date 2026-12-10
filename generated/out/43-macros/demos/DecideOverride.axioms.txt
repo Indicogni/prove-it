@@ -1,0 +1,2 @@
+theorem DecideOverride.seven_dvd: axioms: sorryAx (uses sorry)
+theorem DecideOverride.two_add_two: axioms: sorryAx (uses sorry)

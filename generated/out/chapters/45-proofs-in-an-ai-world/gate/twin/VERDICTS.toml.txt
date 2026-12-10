@@ -1,0 +1,2 @@
+45-gate-twin  VERDICTS.toml  (t1, t2, t3, t4, t5, t6)
+starter state: no verdict yet; write `accept` or `reject` and the evidence command for t1, t2, t3, t4, t5, t6

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 45-05-ex2m core (math): two locked statements proved by applying Mathlib results; finding and
+# reading those results is the task, so `search = true`. The search tactics are refused.
+expect          = "sorry fermat_four_int fermat_twelve_int fermat_four_int_witness fermat_twelve_int_witness"
+goal            = "pass"
+locked          = ["fermat_four_int", "fermat_twelve_int", "fermat_four_int_witness", "fermat_twelve_int_witness"]
+witness         = ["fermat_four_int_witness", "fermat_twelve_int_witness"]
+witness_applies = { fermat_four_int_witness = "fermat_four_int", fermat_twelve_int_witness = "fermat_twelve_int" }
+hypotheses      = "all-used"
+search          = true
+tactics_deny    = ["exact?", "apply?", "rw?", "simp?", "hint", "show_term", "aesop"]

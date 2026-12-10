@@ -1,0 +1,3 @@
+theorem DvdCloseFails.not_every_sum: axioms: sorryAx (uses sorry)
+def DvdCloseFails.tacticDvd_close: axioms: none (within this file's allow-list)
+theorem DvdCloseFails.with_revert: axioms: sorryAx (uses sorry)

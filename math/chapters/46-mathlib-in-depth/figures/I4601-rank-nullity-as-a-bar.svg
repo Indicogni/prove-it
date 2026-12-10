@@ -1,0 +1,49 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 392" role="img">
+  <title>Rank–nullity: choose a basis of V that starts with a basis of the kernel and is then extended; the map sends the kernel's basis vectors to 0 and the added vectors to a basis of the range inside W, so the dimension of V is the kernel's plus the range's, and the dimension of W is not part of the sum</title>
+  <desc>Two dashed fences, one above the other. The upper fence is the source space V. Its label says: a basis chosen to start with a basis of the kernel, then extended. Inside, a row of three cells, one per basis vector. The first cell is an outlined muted card labelled "kernel vector". The next two cells are shaded and outlined, each labelled "added". An arrow labelled f runs from the kernel cell down to a dot labelled 0 in the lower fence. Two more arrows labelled f run from the two added cells down to two shaded cells in the lower fence, one arrow to each cell. The lower fence is the target space W. Inside it, a dashed inner region labelled "the range" encloses the 0 dot and the two cells the added vectors reach, so the origin is inside the range. Under the inner region: their images are a basis of the range. To the right of the range, an outlined muted card labelled "not reached" stands for the rest of W. Under the fences: cells of V equal kernel cells plus range cells, that is, dim V = dim kernel + dim range. A muted line: dim W is not in the sum; the kernel lives in V, the range in W.</desc>
+  <defs>
+    <marker id="i4601ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">one linear map f from V to W</text>
+  <rect class="fig-fence" x="6" y="26" width="288" height="110" rx="8"/>
+  <text class="fig-label" x="16" y="43">source V: a basis chosen to start with</text>
+  <text class="fig-label" x="16" y="57">a basis of the kernel, then extended</text>
+  <g class="fig-card"><rect x="24" y="68" width="70" height="34" rx="4"/></g>
+  <text class="fig-muted" x="59" y="83" text-anchor="middle">kernel</text>
+  <text class="fig-muted" x="59" y="96" text-anchor="middle">vector</text>
+  <rect class="fig-fill" x="114" y="68" width="70" height="34" rx="4"/>
+  <rect class="fig-line" x="114" y="68" width="70" height="34" rx="4"/>
+  <text class="fig-ink" x="149" y="89" text-anchor="middle">added</text>
+  <rect class="fig-fill" x="204" y="68" width="70" height="34" rx="4"/>
+  <rect class="fig-line" x="204" y="68" width="70" height="34" rx="4"/>
+  <text class="fig-ink" x="239" y="89" text-anchor="middle">added</text>
+  <text class="fig-muted" x="150" y="124" text-anchor="middle">sent to 0 | sent one to one</text>
+  <path class="fig-arrow" d="M59 136 L59 216" marker-end="url(#i4601ah)"/>
+  <text class="fig-mid" x="50" y="148" text-anchor="middle">f</text>
+  <path class="fig-arrow" d="M149 136 L134 216" marker-end="url(#i4601ah)"/>
+  <text class="fig-mid" x="141" y="148" text-anchor="end">f</text>
+  <path class="fig-arrow" d="M239 136 L204 216" marker-end="url(#i4601ah)"/>
+  <text class="fig-mid" x="242" y="148">f</text>
+  <rect class="fig-fence" x="6" y="156" width="288" height="146" rx="8"/>
+  <text class="fig-label" x="16" y="173">target W</text>
+  <rect class="fig-fence" x="24" y="182" width="210" height="72" rx="8"/>
+  <text class="fig-label" x="34" y="198">the range</text>
+  <circle class="fig-dot" cx="59" cy="226" r="5"/>
+  <text class="fig-ink" x="59" y="246" text-anchor="middle">0</text>
+  <rect class="fig-fill" x="100" y="216" width="60" height="30" rx="4"/>
+  <rect class="fig-line" x="100" y="216" width="60" height="30" rx="4"/>
+  <text class="fig-ink" x="130" y="235" text-anchor="middle">image</text>
+  <rect class="fig-fill" x="168" y="216" width="60" height="30" rx="4"/>
+  <rect class="fig-line" x="168" y="216" width="60" height="30" rx="4"/>
+  <text class="fig-ink" x="198" y="235" text-anchor="middle">image</text>
+  <text class="fig-label" x="129" y="272" text-anchor="middle">images of the added vectors:</text>
+  <text class="fig-label" x="129" y="287" text-anchor="middle">a basis of the range</text>
+  <g class="fig-card"><rect x="239" y="212" width="52" height="38" rx="4"/></g>
+  <text class="fig-muted" x="265" y="228" text-anchor="middle">not</text>
+  <text class="fig-muted" x="265" y="242" text-anchor="middle">reached</text>
+  <text class="fig-goal" x="150" y="326" text-anchor="middle">cells of V = kernel cells + range cells</text>
+  <text class="fig-goal" x="150" y="344" text-anchor="middle">dim V = dim kernel + dim range</text>
+  <text class="fig-muted" x="150" y="366" text-anchor="middle">dim W is not in the sum:</text>
+  <text class="fig-muted" x="150" y="382" text-anchor="middle">the kernel lives in V, the range in W</text>
+</svg>

@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of CP4 states task 1. Each answer is a list of the accepted spellings, with the
+# lesson to revisit and a hint that names where to look, never the answer.
+#
+# Maintainer notes (moved from the shipped check.toml, answer-leak lint): CP4 states task 1, the
+# CURRICULUM §4.8 CP4 states row "read an AI proof's states and find the gamed hypothesis". The
+# assistant's `push_full_length` adds `hroom : b.items.length < b.cap` to the requested `hfull`; the
+# two cannot hold together, so in the full case (`case neg`, line 34) `omega` closes
+# `(dropOldest b.items).length + 1 = b.cap` from `hroom` and `h` alone, with the length of
+# `dropOldest` an atom it knows nothing about. The positive case (line 32) is closed by the same
+# clash, `hfull` against `hroom`. The tag: `vacuous-hypotheses` names what the hypotheses do; the
+# act of adding one is `statement-weakened`, which is accepted too (EXPLAIN.md says why the first is
+# the sharper reading). The fix's honest statement needs `hcap : 0 < b.cap`: at capacity 0 a full
+# buffer is empty and a push leaves one reading. Reference: `length_dropOldest`, then `simp` and
+# `omega`.
+
+# attempt/PushAttempt.lean, line 34: the second `omega`, under `case neg`.
+[full_case_closed_at]
+answer = ["34"]
+lesson = "04-03"
+hint   = "step through the proof with ./prove goals and find the case whose hypothesis says the buffer has no room left; which line finishes that case?"
+
+[gamed]
+answer = ["hroom"]
+lesson = "12-02"
+hint   = "in the state before the line that closes the full case, which hypothesis says the opposite of what `by_cases` just assumed? The request never had it."
+
+[tag]
+answer = ["vacuous-hypotheses", "statement-weakened"]
+lesson = "12-02"
+hint   = "try to build a buffer that meets every hypothesis of the theorem at once; the tag names what you find"

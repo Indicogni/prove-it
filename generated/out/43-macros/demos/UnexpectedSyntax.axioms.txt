@@ -1,0 +1,3 @@
+def UnexpectedSyntax.tacticPick_: axioms: none (within this file's allow-list)
+theorem UnexpectedSyntax.three_eq_three: axioms: sorryAx (uses sorry)
+theorem UnexpectedSyntax.two_eq_two: axioms: none (within this file's allow-list)

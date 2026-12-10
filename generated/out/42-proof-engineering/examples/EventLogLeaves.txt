@@ -1,0 +1,4 @@
+42-proof-engineering/examples/EventLogLeaves  EventLogLeaves.lean
+elaborated: no errors
+chapters/42-proof-engineering/examples/EventLogLeaves.lean:50:8: warning: declaration uses `sorry`
+as expected: sorry limit_replay remaining_replay_le

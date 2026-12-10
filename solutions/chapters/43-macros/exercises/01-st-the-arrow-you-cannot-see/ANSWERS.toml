@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 43-01-st. The states are the ones `./prove goals … --anchors` prints for the
+# starter at i1 and i2.
+
+# 1. After `intro n` (anchor i1), write the goal exactly as Lean prints it, without the ⊢.
+[goal_i1]
+answer = "n > 0 → n - 1 ≠ n"
+lesson = "43-01"
+
+# 2. After `intro hn` (anchor i2), write the type of `hn` exactly as Lean prints it.
+[hn_type_i2]
+answer = "n > 0"
+lesson = "43-01"
+
+# 3. After i2 the goal shows no arrow. How many more `intro` steps can you take before the goal is
+# `False`? Write a number.
+[intros_left_i2]
+answer = ["1", "one"]
+lesson = "43-01"
+hint = "`≠` is `Ne`, and `Ne a b` is `a = b → False`: count the arrows in that."
+
+# 4. Which symbol in the goal at i2 hides that arrow? Write the symbol.
+[hiding_symbol_i2]
+answer = ["≠", "Ne"]
+lesson = "43-01"
+hint = "the goal at i2 has one symbol whose definition is an implication; lesson 43-01 lists what each symbol stands for."

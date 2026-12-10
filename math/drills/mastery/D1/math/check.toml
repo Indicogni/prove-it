@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Mastery drill D1, math variant, graded like a gate. Maintainer notes (what each theorem is built
+# to catch) are in the protected mirror, never here, because this file ships to learners:
+# math/solutions/drills/mastery/D1/math/Hidden.lean
+expect           = "sorry"
+goal             = "pass"
+locked           = ["sumFree_odds", "sumFree_oneModThree", "sumFree_upper", "not_sumFree_evens", "not_sumFree_one_two", "not_sumFree_three_five_eight", "not_sumFree_multiples", "zero_not_mem", "double_not_mem", "sumFree_mono", "schur_four", "schur_five"]
+learner_defs     = ["SumFree"]
+kills            = ["sumFree_odds", "sumFree_oneModThree", "sumFree_upper", "not_sumFree_evens", "not_sumFree_one_two", "not_sumFree_three_five_eight", "not_sumFree_multiples", "zero_not_mem", "double_not_mem", "sumFree_mono"]
+vocabulary       = ["Membership.mem", "Set", "Set.instMembership", "HAdd.hAdd", "HSub.hSub", "LT.lt", "LE.le", "Ne"]
+witness          = ["zero_not_mem_witness", "double_not_mem_witness", "sumFree_mono_witness", "not_sumFree_multiples_witness", "schur_five_witness"]
+witness_applies  = { zero_not_mem_witness = "zero_not_mem", double_not_mem_witness = "double_not_mem", sumFree_mono_witness = "sumFree_mono", not_sumFree_multiples_witness = "not_sumFree_multiples", schur_five_witness = "schur_five" }
+hypotheses       = "all-used"
+axioms           = "standard"
+search           = true
+imports          = ["Init", "Mathlib.Order.Interval.Set.Basic"]
+hidden           = "Hidden.lean"
+banned           = "gate"

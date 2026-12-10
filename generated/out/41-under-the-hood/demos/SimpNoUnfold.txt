@@ -1,0 +1,4 @@
+41-under-the-hood/demos/SimpNoUnfold  SimpNoUnfold.lean
+elaborated: 1 error (line 13: `simp` made no progress)
+chapters/41-under-the-hood/demos/SimpNoUnfold.lean:13:2: error: `simp` made no progress
+as expected: error simp-no-progress

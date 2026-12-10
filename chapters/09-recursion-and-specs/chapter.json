@@ -417,7 +417,8 @@
         "Array.toList",
         "List.toArray",
         "Array.push",
-        "Array.size"
+        "Array.size",
+        "Nat.dvd_gcd"
       ],
       "requires": [],
       "misconceptions": [

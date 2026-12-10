@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 44-03 (COMMIT, reveal b, figure I128): a tactic that assigns nothing leaves the goal unsolved; a
+# goal that is assigned but left in the list is dropped by Lean when the next tactic asks for the
+# main goal and at the end; new holes that never reach the list are out of reach of later tactics,
+# and the kernel refuses the declaration that still holds them.
+# The kernel refuses `forgot`, and Lean keeps it as an axiom so the rest of the file is checked:
+# `#print axioms` lists it, and since 2026-12-09 so do `./prove axioms` and this verdict.
+expect = "axioms GoalListBookkeeping.forgot"

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Gate 46, part B, answered (a hand mutant changes NullityApi.lean only).
+
+[name_le]
+answer = "nullity_le"
+
+[name_comp]
+answer = "nullity_comp_le"
+
+[name_pos_iff]
+answer = "nullity_pos_iff"

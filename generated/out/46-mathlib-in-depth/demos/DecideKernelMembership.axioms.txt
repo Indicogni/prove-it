@@ -1,0 +1,1 @@
+def DecideKernelMembership.parity: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

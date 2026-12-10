@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 41-02 read-the-error: the code generator does not support recursors; compiled code comes from the match version.
+# Kind `recursor-no-code` since open-41-engine-requests §1.
+expect = "error recursor-no-code"

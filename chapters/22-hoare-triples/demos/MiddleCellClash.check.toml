@@ -1,4 +1,4 @@
 # SPDX-License-Identifier: MIT
-# 22-04 display: the state before `simp [hEq] at hNe` in case3 of the completeness proof, with the
+# 22-04 display: the state before `simp [hEq] at hNe` in the step lemma findable_left, with the
 # unused hypotheses cleared (anchor k1), so the lesson can show it within the length limit.
 expect = "pass"

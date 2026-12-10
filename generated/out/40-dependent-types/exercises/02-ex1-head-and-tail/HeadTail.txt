@@ -1,0 +1,6 @@
+40-02-ex1  HeadTail.lean  (theorem head_map, theorem cons_head_tail, theorem empty_reads_agree)
+elaborated: no errors
+chapters/40-dependent-types/exercises/02-ex1-head-and-tail/HeadTail.lean:30:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/02-ex1-head-and-tail/HeadTail.lean:37:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/02-ex1-head-and-tail/HeadTail.lean:44:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry head_map cons_head_tail empty_reads_agree); fill the GAP regions next

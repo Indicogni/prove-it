@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Exercise 45-03-ex2: the contract handed to the agent. Every proof is `sorry` on purpose; the
+# agent's reply is audit/Clip.lean.
+expect = "sorry length_clip total_clip_le le_cap_of_mem_clip clip_of_le above_clip"

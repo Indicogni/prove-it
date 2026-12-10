@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 45-05-st (read the proof state): three answers about the states of examples/MagmaLaws.lean,
+# graded against the protected ANSWERS.toml, and one locked refutation.
+expect     = "sorry nand_not_assoc"
+goal       = "pass"
+locked     = ["nand_not_assoc"]
+witness    = "none reason=the statement is a closed negation with no hypotheses"
+hypotheses = "all-used"

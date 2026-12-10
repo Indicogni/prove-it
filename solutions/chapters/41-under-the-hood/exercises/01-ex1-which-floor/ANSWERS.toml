@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 41-01-ex1; residue/WhichFloorEvidence.lean pins what `#check` prints for
+# each term. Plausible wrong answers and what they show: pair_with_prop = "Type 1" or "Prop" (the
+# floor of a part read as the floor of the pair: `Prop` itself lives in `Type`); option_type =
+# "Type" (forgets that `Type` is a value one floor up); every_prop_or_not = "Type 1"
+# (forall-climbs); predicate_family = "Prop" (any arrow that ends in `Prop` read as a
+# proposition: here the result is a predicate, which is not a proposition); forall_types_eq =
+# "Type 1" (forall-climbs, over `Type`); sort_three = "Type 2" (the term read for its type).
+
+[pair_with_prop]
+answer = ["Type", "Type 0", "Sort 1"]
+lesson = "41-01"
+hint = "`Prop` is a type like `Nat`: on which floor do both parts of the pair live?"
+
+[option_type]
+answer = ["Type 1", "Sort 2"]
+lesson = "41-01"
+hint = "the value inside the option is a type; on which floor does `Type` live?"
+
+[nat_to_type]
+answer = ["Type 1", "Sort 2"]
+lesson = "41-01"
+hint = "a function that returns types; take the higher floor of the input's type and the output's type"
+
+[every_prop_or_not]
+answer = ["Prop", "Sort 0"]
+lesson = "41-01"
+hint = "the result `p ∨ ¬p` is a proposition, and a `∀` that ends in a proposition is a proposition"
+
+[predicate_family]
+answer = ["Type 1", "Sort 2"]
+lesson = "41-01"
+hint = "the result is `List α → Prop`, a predicate, not a proposition; so the rule for propositions does not apply"
+
+[forall_types_eq]
+answer = ["Prop", "Sort 0"]
+lesson = "41-01"
+hint = "what is the floor of `List α = List α`, the part after the comma?"
+
+[sort_three]
+answer = ["Type 3", "Sort 4"]
+lesson = "41-01"
+hint = "`Sort (n + 1)` is `Type n`; write `Sort 3` as a `Type` first, then go one floor up"

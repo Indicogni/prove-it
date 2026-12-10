@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 42-02-st. One string per answer; the learner file and the README name the
+# exact form (a lemma name without `Quota.`; a tactic without its comment).
+
+[fired]
+answer = "charge_def"
+
+[never_fired]
+answer = "remaining_charge"
+
+[remaining_gone]
+answer = "simp only [remaining]"

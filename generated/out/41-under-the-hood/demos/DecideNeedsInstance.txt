@@ -1,0 +1,7 @@
+41-under-the-hood/demos/DecideNeedsInstance  DecideNeedsInstance.lean
+elaborated: 1 error (line 12: failed to synthesize)
+chapters/41-under-the-hood/demos/DecideNeedsInstance.lean:12:2: error: failed to synthesize
+  Decidable (∃ k, 123 = 3 * k)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+as expected: error failed-to-synthesize

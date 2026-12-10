@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 45-03-ex2m · Model answer
+
+The English sentence starts with "for every n" and only then says "there is a prime": the prime may depend on `n`. The agent's statement starts with `∃ p` and puts `∀ n` inside it: one prime, chosen first, larger than every natural number. The words are the same and their order is not, so the agent's statement is about something other than what was meant, and the tag is `spec-mismatch`. The kill takes the prime the statement promises and asks the promise at `n = p`: it says `p < p`, which no number satisfies, so `intro ⟨p, _, hp⟩`, `have h := hp p` and `omega` close it (`exact Nat.lt_irrefl p (hp p)` in place of the last two lines works too). The English statement is Euclid's theorem and is true, so a false agent statement cannot be its formalization. The kill does not prove Euclid's theorem, and it says nothing about whether `IsPrime` is the right definition of a prime.

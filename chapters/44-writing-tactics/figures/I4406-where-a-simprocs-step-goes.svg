@@ -1,0 +1,55 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 446" role="img">
+  <title>A simproc's step without a proof leaves no trace in the term, so the kernel repeats the computation; a step with a proof puts the proof in the term for the kernel to check</title>
+  <desc>A flow from top to bottom. The first card is the goal x + double 21 = 42 + x. An arrow labelled simp visits each subterm leads to a card saying the subterm double 21 matches the pattern double _. An arrow labelled the simproc runs leads to a card holding the simproc's answer, the new term 42. From there two paths go down. The left path is labelled no proof: a claim that the two terms compute to the same value; its card says the step leaves no trace in the proof term. The right path is labelled with a proof p; its card says p goes into the proof term. Both paths lead into the kernel card, which checks the finished declaration: on the left by computing double 21 to 42 itself, on the right by checking p like any proof. A note at the bottom says that a false step is refused here, at the theorem's name, not at the simp line.</desc>
+  <defs>
+    <marker id="i4406ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <g class="fig-card"><rect x="40" y="8" width="220" height="30" rx="6"/></g>
+  <text class="fig-goal" x="150" y="27" text-anchor="middle">goal: x + double 21 = 42 + x</text>
+
+  <path class="fig-arrow" d="M150 38 V66" marker-end="url(#i4406ah)"/>
+  <text class="fig-label" x="142" y="56" text-anchor="end">simp visits subterms</text>
+
+  <g class="fig-card"><rect x="40" y="70" width="220" height="40" rx="6"/></g>
+  <text class="fig-goal" x="150" y="87" text-anchor="middle">double 21</text>
+  <text class="fig-muted" x="150" y="102" text-anchor="middle">matches the pattern double _</text>
+
+  <path class="fig-arrow" d="M150 110 V138" marker-end="url(#i4406ah)"/>
+  <text class="fig-label" x="160" y="128">the simproc runs</text>
+
+  <g class="fig-card"><rect x="40" y="142" width="220" height="40" rx="6"/></g>
+  <text class="fig-goal" x="150" y="159" text-anchor="middle">answer: 42</text>
+  <text class="fig-muted" x="150" y="174" text-anchor="middle">in place of double 21</text>
+
+  <path class="fig-arrow" d="M100 182 C100 196 76 200 76 214" marker-end="url(#i4406ah)"/>
+  <path class="fig-arrow" d="M200 182 C200 196 224 200 224 214" marker-end="url(#i4406ah)"/>
+
+  <g class="fig-card"><rect x="6" y="218" width="140" height="86" rx="6"/></g>
+  <text class="fig-goal" x="76" y="236" text-anchor="middle">no proof</text>
+  <text class="fig-muted" x="76" y="252" text-anchor="middle">a claim: both</text>
+  <text class="fig-muted" x="76" y="266" text-anchor="middle">compute to the</text>
+  <text class="fig-muted" x="76" y="280" text-anchor="middle">same value; no</text>
+  <text class="fig-muted" x="76" y="294" text-anchor="middle">trace in the term</text>
+
+  <g class="fig-card"><rect x="154" y="218" width="140" height="86" rx="6"/></g>
+  <text class="fig-goal" x="224" y="236" text-anchor="middle">with a proof p</text>
+  <text class="fig-muted" x="224" y="252" text-anchor="middle">p : double 21 = 42</text>
+  <text class="fig-muted" x="224" y="266" text-anchor="middle">goes into the</text>
+  <text class="fig-muted" x="224" y="280" text-anchor="middle">proof term</text>
+
+  <path class="fig-arrow" d="M76 304 C76 320 110 324 120 336" marker-end="url(#i4406ah)"/>
+  <path class="fig-arrow" d="M224 304 C224 320 190 324 180 336" marker-end="url(#i4406ah)"/>
+
+  <g class="fig-card"><rect x="6" y="340" width="288" height="58" rx="6"/></g>
+  <rect class="fig-line" x="6" y="340" width="288" height="58" rx="6"/>
+  <text class="fig-goal" x="150" y="358" text-anchor="middle">the kernel checks the declaration</text>
+  <text class="fig-muted" x="76" y="376" text-anchor="middle">computes double 21</text>
+  <text class="fig-muted" x="76" y="390" text-anchor="middle">to 42 itself</text>
+  <text class="fig-muted" x="224" y="376" text-anchor="middle">checks p like</text>
+  <text class="fig-muted" x="224" y="390" text-anchor="middle">any proof</text>
+
+  <text class="fig-muted" x="150" y="420" text-anchor="middle">a false step is refused here,</text>
+  <text class="fig-muted" x="150" y="434" text-anchor="middle">at the theorem's name, not at the simp line</text>
+</svg>

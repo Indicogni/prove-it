@@ -1,0 +1,8 @@
+40-04-ex2m  SumIgnoresCast.lean  (theorem sum_cast, theorem dvd_sum_cast, theorem sum_append_nil, theorem kills_appendBump, statement EmptyKeepsSum)
+elaborated: no errors
+chapters/40-dependent-types/exercises/04-ex2m-a-sum-ignores-the-cast/SumIgnoresCast.lean:34:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/04-ex2m-a-sum-ignores-the-cast/SumIgnoresCast.lean:40:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/04-ex2m-a-sum-ignores-the-cast/SumIgnoresCast.lean:54:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/04-ex2m-a-sum-ignores-the-cast/SumIgnoresCast.lean:59:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/04-ex2m-a-sum-ignores-the-cast/SumIgnoresCast.lean:65:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry sum_cast dvd_sum_cast EmptyKeepsSum sum_append_nil kills_appendBump sum_cast_witness dvd_sum_cast_witness); fill the GAP regions next

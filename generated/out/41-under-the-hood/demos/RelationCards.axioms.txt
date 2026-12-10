@@ -1,0 +1,2 @@
+def RelationCards.minuteSetoid: axioms: none (within the allow-list)
+def RelationCards.sameMinute: axioms: none (within the allow-list)

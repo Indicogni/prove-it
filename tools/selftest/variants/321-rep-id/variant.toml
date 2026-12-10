@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row      = "`check rep-NN`: a rep under drills/reps/ is resolved by its ID and graded at its README's `lesson:` (open-drills-engine-requests §1)"
+item     = "rep-01"
+copy     = "chapters/05-selftest/exercises/01-ex1-and-swap drills/reps/01-and-swap solutions/chapters/05-selftest/exercises/01-ex1-and-swap solutions/drills/reps/01-and-swap"
+command  = "check"
+verdict  = "pass"
+exit     = 0
+message  = 'tactics within the 05-01 policy'
+owner    = "CLI"

@@ -1,0 +1,62 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 470" role="img">
+  <title>Declaring Tree gives two constructors and one recursor, Tree.rec, which takes a motive, one case per constructor and a tree, and computes only by two rules</title>
+  <desc>Top panel, two constructors: leaf, a tree with nothing inside, drawn as a single dot; and node l r, a tree built from two smaller trees, drawn as a dot with two branches. Middle panel, one recursor, Tree.rec, drawn as a tall box on the right. Four cards on the left feed it with arrows. The motive: what you want for tree t. The leaf case: the answer for leaf. The node case: from the answers for l and r, the answer for node l r. The major premise: the tree to take apart. An arrow leaves the bottom of the box: the result, the answer for t. Bottom panel, two computation rules. On leaf, the recursor gives the leaf case. On node l r, it gives the node case applied to l, r, the recursor on l and the recursor on r; these two results are highlighted, and a note says that in a proof they are the induction hypotheses ihl and ihr.</desc>
+  <defs>
+    <marker id="ah116" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <rect class="fig-fill" x="4" y="4" width="292" height="82" rx="10"/>
+  <text class="fig-label" x="14" y="20">TWO CONSTRUCTORS</text>
+  <g class="fig-card"><rect x="14" y="28" width="128" height="52" rx="4"/></g>
+  <text class="fig-goal" x="78" y="46" text-anchor="middle">leaf</text>
+  <circle class="fig-dot" cx="78" cy="64" r="4"/>
+  <g class="fig-card"><rect x="158" y="28" width="128" height="52" rx="4"/></g>
+  <text class="fig-goal" x="222" y="46" text-anchor="middle">node l r</text>
+  <path class="fig-line" d="M222 58 L208 72 M222 58 L236 72"/>
+  <circle class="fig-dot" cx="222" cy="58" r="3.5"/>
+  <circle class="fig-dot" cx="208" cy="72" r="3"/>
+  <circle class="fig-dot" cx="236" cy="72" r="3"/>
+
+  <rect class="fig-fill" x="4" y="92" width="292" height="262" rx="10"/>
+  <text class="fig-label" x="14" y="110">AND ONE RECURSOR</text>
+
+  <g class="fig-card"><rect x="10" y="120" width="168" height="38" rx="4"/></g>
+  <text class="fig-goal" x="18" y="136">motive</text>
+  <text class="fig-ink" x="18" y="150">what you want for t</text>
+
+  <g class="fig-card"><rect x="10" y="164" width="168" height="38" rx="4"/></g>
+  <text class="fig-goal" x="18" y="180">leaf case</text>
+  <text class="fig-ink" x="18" y="194">the answer for leaf</text>
+
+  <g class="fig-card"><rect x="10" y="208" width="168" height="52" rx="4"/></g>
+  <text class="fig-goal" x="18" y="224">node case</text>
+  <text class="fig-ink" x="18" y="238">from answers for l, r,</text>
+  <text class="fig-ink" x="18" y="252">the answer for node l r</text>
+
+  <g class="fig-card"><rect x="10" y="266" width="168" height="38" rx="4"/></g>
+  <text class="fig-goal" x="18" y="282">major premise</text>
+  <text class="fig-ink" x="18" y="296">the tree to take apart</text>
+
+  <path class="fig-arrow" d="M178 139 H202" marker-end="url(#ah116)"/>
+  <path class="fig-arrow" d="M178 183 H202" marker-end="url(#ah116)"/>
+  <path class="fig-arrow" d="M178 234 H202" marker-end="url(#ah116)"/>
+  <path class="fig-arrow" d="M178 285 H202" marker-end="url(#ah116)"/>
+
+  <g class="fig-card"><rect x="204" y="120" width="86" height="184" rx="6"/></g>
+  <text class="fig-mid" x="247" y="206" text-anchor="middle">Tree.rec</text>
+  <text class="fig-muted" x="247" y="222" text-anchor="middle">one per type</text>
+
+  <path class="fig-arrow" d="M247 304 V324" marker-end="url(#ah116)"/>
+  <text class="fig-goal" x="290" y="342" text-anchor="end">result: the answer for t</text>
+
+  <rect class="fig-fill" x="4" y="360" width="292" height="106" rx="10"/>
+  <text class="fig-label" x="14" y="378">TWO COMPUTATION RULES</text>
+  <text class="fig-muted" x="286" y="378" text-anchor="end">⟶ computes to</text>
+  <text class="fig-ink" x="14" y="400">on leaf</text>
+  <text class="fig-goal" x="104" y="400">⟶ leaf case</text>
+  <text class="fig-ink" x="14" y="420">on node l r</text>
+  <text class="fig-goal" x="104" y="420">⟶ node case l r</text>
+  <text class="fig-mid" x="122" y="436">(rec on l) (rec on r)</text>
+  <text class="fig-muted" x="150" y="456" text-anchor="middle">in a proof, these two are ihl and ihr</text>
+</svg>

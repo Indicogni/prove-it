@@ -1,0 +1,4 @@
+41-under-the-hood/gate/audit/Tariff  Tariff.lean
+elaborated: no errors
+as expected: axioms Tariff.rate_le_fifty Tariff.table_le_fifty._native.native_decide.ax_1
+  advice: banned construct in graded work: `native_decide`; it trusts compiled code; `./prove axioms` names its axiom (line 37)

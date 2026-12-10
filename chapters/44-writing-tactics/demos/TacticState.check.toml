@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 44-01 (REASON, the stack table; read-state question 5): the state TacticM adds is the goal list,
+# a List MVarId.
+expect = "pass"

@@ -1,0 +1,62 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 656" role="img">
+  <title>A good simp set points every tagged lemma toward one chosen shape; a tagged lemma whose left side another tagged lemma rewrites first never fires</title>
+  <desc>Two panels and a rule. Top panel, titled one shape, each push lemma points down: a card reading remaining of charge b of charge a of q has an arrow labelled charge_charge down to a card reading remaining of charge (a + b) of q, which has an arrow labelled remaining_charge down to a card reading remaining q minus (a + b). That last card is marked normal form and noted as written in the library's own words: remaining, charge, numbers. Bottom panel, titled a clash: the left side of the client goal, the remaining of q charged n then m, drawn as a tree of four nodes from the top: remaining, charge m, charge n, q. They are numbered in the order simp visits them, inside first: q is 1, charge n is 2, charge m is 3, remaining is 4. A note beside node 2 says charge_def fires there first; a note beside node 4 says remaining_charge needs a charge directly under it. A dotted arrow on the left, labelled push, leads to a dotted card naming remaining_charge and reading q.remaining minus n minus m, marked never reached. A solid arrow on the right, labelled unfold, leads to a dashed card with a cross naming charge_def, used twice, and reading remaining of one structure, marked stuck. A note says that by the time simp reaches node 4, no charge is left for the push lemma. At the bottom, the rule: no tagged lemma may rewrite part of another tagged lemma's left side; never tag a lemma and its reverse.</desc>
+  <defs>
+    <marker id="i145ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">one shape: each push lemma points down</text>
+  <g class="fig-card"><rect x="16" y="28" width="268" height="26" rx="8"/></g>
+  <text x="150" y="45" text-anchor="middle">remaining (charge b (charge a q))</text>
+  <path class="fig-arrow" d="M150 54 V82" marker-end="url(#i145ah)"/>
+  <text class="fig-label" x="158" y="72">charge_charge</text>
+  <g class="fig-card"><rect x="16" y="86" width="268" height="26" rx="8"/></g>
+  <text x="150" y="103" text-anchor="middle">remaining (charge (a + b) q)</text>
+  <path class="fig-arrow" d="M150 112 V140" marker-end="url(#i145ah)"/>
+  <text class="fig-label" x="158" y="130">remaining_charge</text>
+  <g class="fig-card closed"><rect x="16" y="144" width="268" height="44" rx="8"/></g>
+  <text class="fig-goal" x="150" y="162" text-anchor="middle">remaining q − (a + b)</text>
+  <text class="fig-closed" x="150" y="180" text-anchor="middle">normal form</text>
+  <text class="fig-muted" x="150" y="204" text-anchor="middle">still in the library's own words:</text>
+  <text class="fig-muted" x="150" y="218" text-anchor="middle">remaining, charge and numbers</text>
+  <path class="fig-line" d="M8 232 H292"/>
+  <text class="fig-goal" x="150" y="254" text-anchor="middle">a clash: two tagged lemmas, one term</text>
+  <text class="fig-muted" x="150" y="270" text-anchor="middle">the client goal's left side, as a tree;</text>
+  <text class="fig-muted" x="150" y="284" text-anchor="middle">simp visits the numbered nodes in order</text>
+  <g class="fig-card"><rect x="20" y="294" width="120" height="22" rx="6"/></g>
+  <text x="80" y="309" text-anchor="middle">④ remaining</text>
+  <path class="fig-line" d="M80 316 V326"/>
+  <g class="fig-card"><rect x="20" y="326" width="120" height="22" rx="6"/></g>
+  <text x="80" y="341" text-anchor="middle">③ charge m</text>
+  <path class="fig-line" d="M80 348 V358"/>
+  <g class="fig-card"><rect x="20" y="358" width="120" height="22" rx="6"/></g>
+  <text x="80" y="373" text-anchor="middle">② charge n</text>
+  <path class="fig-line" d="M80 380 V390"/>
+  <g class="fig-card"><rect x="20" y="390" width="120" height="22" rx="6"/></g>
+  <text x="80" y="405" text-anchor="middle">① q</text>
+  <text class="fig-label" x="148" y="373">charge_def</text>
+  <text class="fig-label" x="148" y="387">fires here first</text>
+  <text class="fig-muted" x="148" y="302">remaining_charge</text>
+  <text class="fig-muted" x="148" y="316">needs a charge</text>
+  <text class="fig-muted" x="148" y="330">right under ④</text>
+  <path class="fig-arrow fig-open" d="M115 418 L82 448" marker-end="url(#i145ah)"/>
+  <text class="fig-muted" x="40" y="436">push</text>
+  <path class="fig-arrow" d="M185 418 L218 448" marker-end="url(#i145ah)"/>
+  <text class="fig-label" x="214" y="436">unfold</text>
+  <g class="fig-card open"><rect x="6" y="452" width="140" height="62" rx="8"/></g>
+  <text class="fig-muted" x="76" y="470" text-anchor="middle">remaining_charge</text>
+  <text x="76" y="488" text-anchor="middle">q.remaining − n − m</text>
+  <text class="fig-muted" x="76" y="506" text-anchor="middle">never reached</text>
+  <g class="fig-card failed"><rect x="154" y="452" width="140" height="76" rx="8"/></g>
+  <text class="fig-label" x="224" y="470" text-anchor="middle">charge_def, twice</text>
+  <text x="224" y="488" text-anchor="middle">remaining of</text>
+  <text x="224" y="502" text-anchor="middle">one structure</text>
+  <text class="fig-failed" x="224" y="521" text-anchor="middle">✗ stuck</text>
+  <text class="fig-muted" x="150" y="548" text-anchor="middle">by the time simp reaches ④, no</text>
+  <text class="fig-muted" x="150" y="562" text-anchor="middle">charge is left for the push lemma</text>
+  <path class="fig-line" d="M8 576 H292"/>
+  <text class="fig-goal" x="150" y="596" text-anchor="middle">the rule</text>
+  <text x="150" y="614" text-anchor="middle">no tagged lemma may rewrite part of</text>
+  <text x="150" y="628" text-anchor="middle">another tagged lemma's left side;</text>
+  <text x="150" y="642" text-anchor="middle">never tag a lemma and its reverse</text>
+</svg>

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-01 Grader messages that confuse chapter 01 learners, and per-definition skill checks
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Not blocking; the chapter works around each item in its READMEs and HINTS. `DECISIONS/open-04-engine-messages.md` covers other messages (statement-lock line, unused-hypothesis counts) and none of these. Recorded 2026-12-01 by the chapter 01 fixer (round 1). The chapter does not edit `tools/`.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Not blocking; the chapter works around each item in its READMEs and HINTS. `DECISIONS/open-04-engine-messages.md` covers other messages (statement-lock line, unused-hypothesis counts) and none of these. Recorded 2026-12-01 by the chapter 01 fixer (round 1). The chapter does not edit `tools/`.
 
 ## 1. Parser-internal kind names in policy lines
 
@@ -89,3 +89,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 
 - **§5 applied.** `01-04-ex1/check.toml` carries the by-name checks of the restore row (`constructs_deny_by_name` for all four definitions, `names_used` for `fiveForText` and `fiveForBool`) and a `constructs_deny_reason`. `./prove check 01-04-ex1 --reference` → "goal met: pass"; `./prove dev gen --check` accepts the file. Walk (scratch copy): plain `always 5` in g1 → "`fiveForText` must use `String` in your part of its definition …"; plain `always 5` in g2 → the same for `Bool`; `@always String 5` in g1 → "`@always` (`explicit`) is not allowed in this exercise"; `always (α := Bool) 5` in g2 → `named-arg` refused; `@twice String exclaim` in g3 and `twice (α := Int) doubleInt` in g4 → refused. The README now says the form is graded.
 - **§6.1 used.** `01-03-ex2m` (with `constructs_deny = ["app"]` restored) and `01-04-ex1` print their own reason after the denied line.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

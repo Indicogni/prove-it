@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = 'check 11: the same object, with a vocabulary that does not name it, is refused as one of the objects the locked theorems name'
+item    = "05-05-ex2"
+file    = "ObjK.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "vocabulary"
+message = '`shifted` uses `ObjK.sample`, one of the objects the locked theorems name'
+owner   = "GRADE"

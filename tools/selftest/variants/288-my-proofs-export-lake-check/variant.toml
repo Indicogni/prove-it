@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`my-proofs export` (core) writes the project's `lake-manifest.json`, so `lake check` (41-05) runs on it without a `lake build` outside its sandbox, and says so"
+item    = "05-01-ex1"
+copy    = "my-proofs-template/core my-proofs"
+command = "my-proofs export"
+cwd     = "."
+target  = ".prove-out/exp"
+exit    = 0
+message = 'trust: `lake check` in .prove-out/exp replays the whole project through the kernel in a sandbox'
+owner   = "CLI"

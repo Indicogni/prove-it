@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 43-05, `:::deeper` only (@readonly): no warning at all (pinned); only the axiom list shows the
+# native axiom. Version-scoped: worker suffix `…ax_1`, editor `…ax_1_1` on this pin (as in
+# 12-honest-statements/demos/NativeDecideAxiom), so the name is not pinned by #guard_msgs; prose
+# quotes it through {{fact 43-macros/demos/HiddenNative axioms}}.
+expect = "axioms HiddenNative.big_power._native.native_decide.ax_1"
+version_scoped = true

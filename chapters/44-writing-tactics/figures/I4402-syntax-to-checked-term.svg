@@ -1,0 +1,76 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 520" role="img">
+  <title>A term an elaborator builds is checked as it is built, against the statement, and by the kernel, and each check that fails is reported at its own place</title>
+  <desc>A pipeline drawn top to bottom. A dashed fence labelled "your elaborator" holds the first three cards. The first card is dotted: a quotation, which is syntax and has no type yet. An arrow labelled elabTerm leads to the second card: an Expr, a term with a type. An arrow labelled mkAppM leads to the third card, the built term; beside that arrow a note says checked, argument types fit, and a dashed failure exit says that otherwise mkAppM stops with an error, underlined at the use of the elaborator. A second path leaves the Expr card on the left, labelled mkApp, no check, and joins the built term without passing mkAppM. Below the fence, an arrow labelled returned leads to a card: the use in a theorem, checked against the statement it must prove; the note beside it says checked, expected type, and a dashed failure exit says that otherwise Lean reports a type mismatch, underlined at the use. An arrow leads to the kernel card, drawn with a thicker outline, which checks the whole declaration; the note says checked, the final check, and a dashed failure exit says that otherwise the kernel's error is underlined at the theorem's name. A last arrow leads to a closed card, accepted. A note at the bottom says that mkApp skips the first check only, and the two later checks still apply.</desc>
+  <defs>
+    <marker id="i4402ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <rect class="fig-fence" x="4" y="18" width="292" height="236" rx="10"/>
+  <text class="fig-accent" x="12" y="34">your elaborator</text>
+
+  <g class="fig-card open"><rect x="60" y="42" width="150" height="38" rx="6"/></g>
+  <text class="fig-goal" x="135" y="58" text-anchor="middle">quotation</text>
+  <text class="fig-muted" x="135" y="73" text-anchor="middle">syntax: no type yet</text>
+
+  <path class="fig-arrow" d="M135 80 V106" marker-end="url(#i4402ah)"/>
+  <text class="fig-label" x="143" y="97">elabTerm</text>
+
+  <g class="fig-card"><rect x="60" y="110" width="150" height="38" rx="6"/></g>
+  <text class="fig-goal" x="135" y="126" text-anchor="middle">Expr</text>
+  <text class="fig-muted" x="135" y="141" text-anchor="middle">a term, with a type</text>
+
+  <path class="fig-arrow" d="M135 148 V174" marker-end="url(#i4402ah)"/>
+  <text class="fig-label" x="143" y="165">mkAppM</text>
+  <text class="fig-closed" x="218" y="140">✓ checked:</text>
+  <text class="fig-muted" x="218" y="154">argument</text>
+  <text class="fig-muted" x="218" y="168">types fit</text>
+
+  <g class="fig-card"><rect x="60" y="178" width="150" height="32" rx="6"/></g>
+  <text class="fig-goal" x="135" y="198" text-anchor="middle">the built term</text>
+
+  <path class="fig-arrow dead" d="M210 194 H222" marker-end="url(#i4402ah)"/>
+  <text class="fig-failed" x="226" y="198">✗ else:</text>
+  <text class="fig-muted" x="226" y="212">error at</text>
+  <text class="fig-muted" x="226" y="226">the use</text>
+
+  <path class="fig-arrow" d="M60 129 H52 V194 H57" marker-end="url(#i4402ah)"/>
+  <text class="fig-muted" x="9" y="152">mkApp:</text>
+  <text class="fig-muted" x="9" y="166">no</text>
+  <text class="fig-muted" x="9" y="180">check</text>
+
+  <path class="fig-arrow" d="M135 210 V282" marker-end="url(#i4402ah)"/>
+  <text class="fig-label" x="143" y="272">returned</text>
+
+  <g class="fig-card"><rect x="60" y="286" width="150" height="38" rx="6"/></g>
+  <text class="fig-goal" x="135" y="302" text-anchor="middle">its use in a theorem</text>
+  <text class="fig-muted" x="135" y="317" text-anchor="middle">against the statement</text>
+  <text class="fig-closed" x="218" y="278">✓ checked:</text>
+  <text class="fig-muted" x="218" y="292">expected</text>
+  <text class="fig-muted" x="218" y="306">type</text>
+  <path class="fig-arrow dead" d="M210 316 H222" marker-end="url(#i4402ah)"/>
+  <text class="fig-failed" x="226" y="320">✗ else:</text>
+  <text class="fig-muted" x="226" y="334">mismatch</text>
+  <text class="fig-muted" x="226" y="348">at the use</text>
+
+  <path class="fig-arrow" d="M135 324 V366" marker-end="url(#i4402ah)"/>
+
+  <g class="fig-card"><rect x="60" y="370" width="150" height="38" rx="6"/></g>
+  <rect class="fig-line" x="60" y="370" width="150" height="38" rx="6"/>
+  <text class="fig-goal" x="135" y="386" text-anchor="middle">kernel</text>
+  <text class="fig-muted" x="135" y="401" text-anchor="middle">the whole declaration</text>
+  <text class="fig-closed" x="218" y="366">✓ the final</text>
+  <text class="fig-muted" x="218" y="380">check</text>
+  <path class="fig-arrow dead" d="M210 400 H222" marker-end="url(#i4402ah)"/>
+  <text class="fig-failed" x="226" y="406">✗ else:</text>
+  <text class="fig-muted" x="226" y="420">at the</text>
+  <text class="fig-muted" x="226" y="434">theorem's</text>
+  <text class="fig-muted" x="226" y="448">name</text>
+
+  <path class="fig-arrow" d="M135 408 V436" marker-end="url(#i4402ah)"/>
+  <g class="fig-card closed"><rect x="60" y="440" width="150" height="28" rx="6"/></g>
+  <text class="fig-closed" x="135" y="458" text-anchor="middle">✓ accepted</text>
+
+  <text class="fig-muted" x="12" y="492">mkApp skips the first check only;</text>
+  <text class="fig-muted" x="12" y="506">the two later checks still apply</text>
+</svg>

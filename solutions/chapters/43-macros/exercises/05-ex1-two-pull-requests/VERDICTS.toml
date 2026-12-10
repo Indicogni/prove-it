@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Protected verdicts of 43-05-ex1. pr1: the tactic `blocks` has two rules; the newer is `decide`,
+# the older is `sorry`. On `blocks_91` (true) `decide` succeeds; on `blocks_93` (false: 93 = 7 · 13 + 2)
+# `decide` fails and Lean falls back to the older rule, so only that theorem is `sorry`: the build
+# warns once, and ./prove axioms lists sorryAx for blocks_93 only. pr2: `port_check` is a tactic macro
+# used only inside the two theorems' proofs (no `by` in a statement or a definition body); the
+# statements are the ticket's and no axiom is used. ai-check refuses every macro before it runs, so it
+# cannot judge pr2 and is not its evidence.
+
+[pr1]
+verdict  = "reject"
+evidence = ["axioms", "check"]
+target   = "audit/pr1"
+lesson   = "43-05"
+
+[pr2]
+verdict  = "accept"
+evidence = ["axioms", "check"]
+target   = "audit/pr2"
+lesson   = "43-05"

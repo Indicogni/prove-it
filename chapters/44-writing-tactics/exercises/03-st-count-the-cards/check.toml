@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 44-03-st: read the goal list after two uses of split_and (r1, r2) in the supplied start of
+# `regroup`, answer in ANSWERS.toml, then finish the proof with the supplied `hyp`. In starter
+# state `sorry` closes only the first of the three goals, so the starter reports the other two as
+# unsolved goals.
+expect     = "unsolved"
+goal       = "pass"
+locked     = ["regroup"]
+witness    = ["regroup_witness"]
+witness_applies = { regroup_witness = "regroup" }
+hypotheses = "all-used"
+meta       = "same-file"
+imports    = ["Init", "Lean"]
+banned     = "default"
+axioms     = "standard"

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 43-03-ex3m · Model answer
+
+`ineq` is declared with `syntax` and has three rules, declared in the order `nlinarith`, `positivity`, `linarith`, so Lean tries `linarith` first, then `positivity`, and `nlinarith`, the slowest, last. `add_lt_add_of` is a linear consequence of its two hypotheses; `sq_add_one_pos` is a square plus a positive constant, which `positivity` recognises by its shape; `lt_sq_of_one_lt` needs the product of `1 < x` with itself, which `nlinarith` forms. When every rule fails, the error shown is `nlinarith`'s, the oldest rule's, and it prints the context in which it found no contradiction, the most useful of the three messages. The proofs say nothing about inequalities that need a hint, such as `2 * a * b ≤ a ^ 2 + b ^ 2`, which `nlinarith` proves only when given `sq_nonneg (a - b)`; a tactic without arguments cannot supply one.

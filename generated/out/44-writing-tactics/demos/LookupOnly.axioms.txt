@@ -1,0 +1,1 @@
+def LookupOnly.tacticHyp: axioms: none (within this file's allow-list)

@@ -1,0 +1,6 @@
+45-proofs-in-an-ai-world/exercises/01-ex2-repair-a-stale-proof/audit/StaleReply  StaleReply.lean
+elaborated: 3 errors (line 18: Unknown constant `List.length_pos_of_ne_nil`)
+chapters/45-proofs-in-an-ai-world/exercises/01-ex2-repair-a-stale-proof/audit/StaleReply.lean:18:8: error: Unknown constant `List.length_pos_of_ne_nil`
+chapters/45-proofs-in-an-ai-world/exercises/01-ex2-repair-a-stale-proof/audit/StaleReply.lean:22:13: error: Unknown constant `List.length_eq_zero.mp`
+chapters/45-proofs-in-an-ai-world/exercises/01-ex2-repair-a-stale-proof/audit/StaleReply.lean:22:2: error: `simp` made no progress
+as expected: error unknown-constant

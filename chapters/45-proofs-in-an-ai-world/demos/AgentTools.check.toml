@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-01 (REASON, deeper fold "Lean's own agent tools"): the `lean-beam` executables in the
+# pinned toolchain's `bin/` folder, listed by the toolchain itself and pinned. A stand-in for the
+# environment fact of `DECISIONS/open-45-engine-requests.md` §2 until `dev facts --env` lands.
+expect = "pass"

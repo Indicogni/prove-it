@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "math lens of Mastery (Gate 46, the 42 math Stretch): a math-package item at 46-02 passes on its reference against two library variants built on Mathlib (one renames a lemma and keeps a deprecated alias) and a hidden `#lint only docBlame` on the learner's namespace"
+item    = "46-02-ex1"
+command = "check"
+role    = "reference"
+verdict = "pass"
+exit    = 0
+message = 'hidden checks pass; passes against every library variant; tactics within the 46-02 policy'
+owner   = "CLI"
+needs   = "math"

@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MIT
+# Gate 46, stage IV: bring a supplied contribution to Mathlib's standard. Policy lesson 46-02 (README
+# `lesson:`). The definition and the old name's stub ship in `-- @shipped` regions (`learner_defs`;
+# the theorem-form alias waits for DECISIONS/open-46-requests.md §1); the four theorems are locked;
+# downstream compatibility and Mathlib's declaration linters are hidden checks. Library
+# names are the learner's to find, so `search` is on (search tactics stay refused). ANSWERS.toml
+# (three naming questions) is graded against the protected copy.
+# The README's checker limits: exact attribute form (DECISIONS/open-46-requests.md §2), no
+# linear-map helpers (§3); the lint-report note: DECISIONS/open-46-lint-failure-message.md
+# (truncation reproduced with mutant M7).
+expect          = "sorry kerDim finrank_range_add_nullity nullity_eq_zero_iff nullity_pos_of_finrank_lt nullity_zero"
+goal            = "pass"
+locked          = ["finrank_range_add_nullity", "nullity_eq_zero_iff", "nullity_pos_of_finrank_lt", "nullity_zero"]
+learner_defs    = ["nullity", "kerDim"]
+kills           = ["finrank_range_add_nullity", "nullity_eq_zero_iff", "nullity_pos_of_finrank_lt", "nullity_zero"]
+vocabulary      = ["NullityApi.nullity", "Module.finrank", "LinearMap.ker", "Membership.mem", "Submodule.module", "Submodule.addCommMonoid", "Submodule.setLike", "Subtype", "Submodule"]
+witness         = ["witness_pos"]
+witness_applies = { witness_pos = "nullity_pos_of_finrank_lt" }
+hypotheses      = "all-used"
+axioms          = "standard"
+search          = true
+hidden          = "Hidden.lean"
+banned          = "gate"
+constructs_deny        = ["Batteries.Tactic.Lint.nolint"]
+constructs_deny_reason = "write the docstring or fix what the linter reports: `@[nolint …]` is an exception a reviewer must accept, not a way to pass a review"

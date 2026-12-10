@@ -1,0 +1,4 @@
+def InductionIsRec.double: axioms: none (within the allow-list)
+theorem InductionIsRec.zero_add_inferred: axioms: none (within the allow-list)
+theorem InductionIsRec.zero_add_rec: axioms: none (within the allow-list)
+theorem InductionIsRec.zero_add_tac: axioms: none (within the allow-list)

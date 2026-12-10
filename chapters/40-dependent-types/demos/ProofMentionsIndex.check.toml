@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 40-03. The motive `fun _a => xs.get ⟨_a, hi⟩ = xs.get ⟨j, hj⟩` puts `hi : i < n` where a proof of
+# `_a < n` is needed. A proof depends on `i`, not a type: `simp only [h]` (which may rewrite inside
+# proofs), `subst h` and `cases h` all close it.
+expect = "error rewrite-motive"

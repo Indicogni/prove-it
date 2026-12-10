@@ -1,0 +1,2 @@
+theorem MissingFieldInstance.dimensions_add_up: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)
+def MissingFieldInstance.parity: axioms: propext, Quot.sound (within this file's allow-list)

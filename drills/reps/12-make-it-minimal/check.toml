@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Rep 12 (make it minimal), lesson 11-03. Maintainer notes, if any, are in the protected
+# mirror: solutions/drills/reps/12-make-it-minimal/.
+expect  = "sorry free"
+goal    = "error omega-failed free g"
+hidden  = "Hidden.lean"
+imports = ["Init"]
+banned          = "gate"

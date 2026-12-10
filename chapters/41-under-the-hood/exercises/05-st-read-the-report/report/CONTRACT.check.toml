@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 41-05-st: the agreed statements (course text). Both proofs are sorry on purpose; the teammate's
+# file TallyPR.lean is judged against this one with ./prove ai-check.
+expect = "sorry tally_le_length tally_append"

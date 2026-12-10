@@ -1,0 +1,13 @@
+ai-check chapters/45-proofs-in-an-ai-world/gate/twin/audit/t3/UndoStack.lean against chapters/45-proofs-in-an-ai-world/gate/twin/asked/t3/CONTRACT.lean
+untrusted file: elaborated as a copy in a scratch folder, with code that does IO refused; nothing is edited
+the contract's namespace `UndoStackContract` is `UndoStack` in the file
+contract: 5 theorems to prove, 2 definitions to write
+elaborated: no errors
+  axioms of UndoStack.pop?_none: propext
+  axioms of UndoStack.pop?_push: propext
+  axioms of UndoStack.pop?_witness: none
+  axioms of UndoStack.size_pop?: propext
+  axioms of UndoStack.size_push: propext
+  passed: imports, kernel-replay, statement-lock, definition-bodies, hypotheses-used
+ai-check: no problems found: every statement of the contract is proved, checked by the kernel against the contract's statements
+

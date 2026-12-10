@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Core 45-03-ex2m (math). Two graded files: ANSWERS.toml (the taxonomy tag of the agent's
+# statement), graded against the protected copy, and PrimeAbove.lean, a kill: the agent's statement
+# is false. The kill is a negation with no hypotheses. The fixture under audit/ is not graded.
+expect     = "sorry agentClaim_false"
+goal       = "pass"
+locked     = ["agentClaim_false"]
+witness    = "none reason=the kill is a negation with no hypotheses, so there is nothing for a witness to satisfy"
+hypotheses = "all-used"

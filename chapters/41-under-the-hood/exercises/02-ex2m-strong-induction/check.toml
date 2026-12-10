@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# 41-02 core, math lens: strong induction derived from `Nat.rec`, through the stated helper `holds_below`.
+# `holds_below` is its own locked theorem (the motive is stated for the learner); the deny lists
+# close the library principle and written well-founded recursion. Known gaps (KNOWN SURVIVOR cheats
+# C3, C4): a theorem that calls itself, with the required name in a dead argument, passes, because
+# names_used counts dead arguments and forbid_local cannot name the declaration itself
+# (open-41-engine-requests §4, §6).
+expect          = "sorry holds_below strong holds_below_witness strong_witness"
+goal            = "pass"
+locked          = ["holds_below", "strong"]
+witness         = ["holds_below_witness", "strong_witness"]
+witness_applies = { holds_below_witness = "holds_below", strong_witness = "strong" }
+hypotheses      = "all-used"
+names_used      = { holds_below = ["Nat.rec"], strong = ["holds_below"] }
+forbid_local    = { holds_below = ["strong"] }
+constructs_deny = ["Nat.strongRecOn", "WellFounded.fix", "termination_by", "decreasing_by", "Nat.lt_wfRel", "WellFounded.induction"]
+constructs_deny_reason = "build the proof from Nat.rec; well-founded recursion and the library's strong induction are the principle you are deriving"
+tactics_deny    = ["induction"]
+axioms          = "constructive"

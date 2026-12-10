@@ -1,0 +1,70 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 506" role="img">
+  <title>An extension only proposes; the kernel checks the finished declaration, and the axiom list records what was trusted</title>
+  <desc>Three cards at the top are untrusted programs: a tactic, which builds a term; a simproc, which claims a step; and a pattern, which picks a lemma that is already proved for grind to use, so at worst it makes grind slower or blind to that lemma. Arrows from all three lead down into one card, the kernel, which checks the finished declaration. The pattern's arrow is labelled grind's term: what grind builds reaches the kernel like any other term. From the kernel two arrows lead down. The left one is dashed and leads to a dashed card marked with a cross: refused, a type mismatch, when a claim is false. The right one leads to a card marked with a check: accepted, with an axiom list. An arrow from it leads to a table, the axiom list, which records what was trusted. Its four rows: none, the definitions alone; propext, Quot.sound, Classical.choice, the standard axioms; sorryAx, a goal was admitted; native axiom, compiled code was run. Notes under the table say that graded work refuses the last two rows, and that a test which reads only messages never sees this list.</desc>
+  <defs>
+    <marker id="i4405ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <text class="fig-muted" x="150" y="14" text-anchor="middle">untrusted programs: each only proposes</text>
+
+  <g class="fig-card"><rect x="6" y="24" width="82" height="72" rx="6"/></g>
+  <text class="fig-goal" x="47" y="42" text-anchor="middle">a tactic</text>
+  <text class="fig-muted" x="47" y="58" text-anchor="middle">builds</text>
+  <text class="fig-muted" x="47" y="72" text-anchor="middle">a term</text>
+
+  <g class="fig-card"><rect x="94" y="24" width="86" height="72" rx="6"/></g>
+  <text class="fig-goal" x="137" y="42" text-anchor="middle">a simproc</text>
+  <text class="fig-muted" x="137" y="58" text-anchor="middle">claims</text>
+  <text class="fig-muted" x="137" y="72" text-anchor="middle">a step</text>
+
+  <g class="fig-card"><rect x="186" y="24" width="108" height="72" rx="6"/></g>
+  <text class="fig-goal" x="240" y="42" text-anchor="middle">a pattern</text>
+  <text class="fig-muted" x="240" y="58" text-anchor="middle">picks a proved</text>
+  <text class="fig-muted" x="240" y="72" text-anchor="middle">lemma: at worst</text>
+  <text class="fig-muted" x="240" y="86" text-anchor="middle">slower or blind</text>
+
+  <path class="fig-arrow" d="M47 96 C47 114 90 122 108 132" marker-end="url(#i4405ah)"/>
+  <path class="fig-arrow" d="M137 96 C137 112 150 116 150 130" marker-end="url(#i4405ah)"/>
+  <path class="fig-arrow" d="M240 96 C240 114 210 122 194 130" marker-end="url(#i4405ah)"/>
+  <text class="fig-muted" x="272" y="116" text-anchor="middle">grind's</text>
+  <text class="fig-muted" x="272" y="130" text-anchor="middle">term</text>
+
+  <g class="fig-card"><rect x="60" y="136" width="180" height="60" rx="6"/></g>
+  <text class="fig-goal" x="150" y="154" text-anchor="middle">the kernel</text>
+  <text class="fig-muted" x="150" y="170" text-anchor="middle">checks the finished</text>
+  <text class="fig-muted" x="150" y="184" text-anchor="middle">declaration</text>
+
+  <path class="fig-arrow dead" d="M100 196 C100 210 74 214 74 228" marker-end="url(#i4405ah)"/>
+  <path class="fig-arrow" d="M200 196 C200 210 226 214 226 228" marker-end="url(#i4405ah)"/>
+
+  <g class="fig-card failed"><rect x="6" y="232" width="136" height="58" rx="6"/></g>
+  <text class="fig-failed" x="74" y="252" text-anchor="middle">✗ refused</text>
+  <text class="fig-muted" x="74" y="268" text-anchor="middle">a false claim:</text>
+  <text class="fig-muted" x="74" y="282" text-anchor="middle">type mismatch</text>
+
+  <g class="fig-card closed"><rect x="158" y="232" width="136" height="58" rx="6"/></g>
+  <text class="fig-closed" x="226" y="252" text-anchor="middle">✓ accepted</text>
+  <text class="fig-muted" x="226" y="268" text-anchor="middle">with an</text>
+  <text class="fig-muted" x="226" y="282" text-anchor="middle">axiom list</text>
+
+  <path class="fig-arrow" d="M226 290 V312" marker-end="url(#i4405ah)"/>
+
+  <g class="fig-card"><rect x="6" y="316" width="288" height="138" rx="6"/></g>
+  <text class="fig-goal" x="150" y="336" text-anchor="middle">the axiom list: what was trusted</text>
+  <path class="fig-line" d="M18 344 H282"/>
+  <text class="fig-ink" x="16" y="362">none</text>
+  <text class="fig-muted" x="128" y="362">the definitions alone</text>
+  <text class="fig-ink" x="16" y="384">propext,</text>
+  <text class="fig-ink" x="16" y="398">Quot.sound,</text>
+  <text class="fig-ink" x="16" y="412">Classical.choice</text>
+  <text class="fig-muted" x="128" y="398">the standard axioms</text>
+  <text class="fig-ink" x="16" y="430">sorryAx</text>
+  <text class="fig-muted" x="128" y="430">a goal was admitted</text>
+  <text class="fig-ink" x="16" y="448">native axiom</text>
+  <text class="fig-muted" x="128" y="448">compiled code was run</text>
+
+  <text class="fig-muted" x="150" y="472" text-anchor="middle">graded work refuses the last two rows;</text>
+  <text class="fig-muted" x="150" y="486" text-anchor="middle">a test that reads only messages</text>
+  <text class="fig-muted" x="150" y="500" text-anchor="middle">never sees this list</text>
+</svg>

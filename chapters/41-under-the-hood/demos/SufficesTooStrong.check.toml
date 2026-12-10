@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 41-00-st: the teammate's attempt. The failure is the point; the explanation is in the protected
+# mirror of the item (solutions/…/exercises/00-st-where-it-went-wrong/ANSWERS.toml).
+expect = "error decide-failed"

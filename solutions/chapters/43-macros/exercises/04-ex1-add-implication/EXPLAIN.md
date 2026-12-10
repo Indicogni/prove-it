@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 43-04-ex1 · model answer
+
+I proved that `p → p` evaluates to true under every assignment, for every formula `p`: unfolding `Formula.eval` leaves `!b || b = true` for the Boolean `b = p.eval v`, which holds whether `b` is true or false. The language part is not a theorem: my production puts `→` at level 25 with a level-26 slot on its left, so a chain groups to the right and `∧` and `∨` (35 and 30) take their arguments first, and my rule sends `[prop| p → q]` to `Formula.imp`. Swapping the two slot levels would make the arrow group to the left, and the hidden checks would catch it; changing `Formula.eval`'s implication row (say to `p.eval v || q.eval v`) breaks `imp_self`. Nothing here proves that my rule matches the text; the hidden checks compare a few translations with the trees they should be, and the theorem says nothing about any formula other than `p → p`.

@@ -51,8 +51,8 @@ The second question is about the first step of the lab's proof. On sets, `ext n`
 id: b
 kind: choice
 prompt: The lab proves `{n : ℕ | n % 2 = 0} = {n | Even n}` and starts with `ext n`. Which goal does Lean show after that line?
-choice: x | A statement about one new `n`: it is in the first set exactly when it is in the second. | correct
 choice: y | A statement about one new `n`, with the two conditions already out of their sets: its remainder is 0 exactly when it is even. | misc=ext-unfolds-membership
+choice: x | A statement about one new `n`: it is in the first set exactly when it is in the second. | correct
 choice: z | One statement about every `n` at once: for each of them, the remainder is 0 exactly when it is even. | misc=ext-keeps-forall
 choice: w | No goal at all: Lean refuses `ext n`, because the braces already use the name `n`. | misc=M19
 feedback: x | Right. `ext n` adds a new `n` to the context and asks whether it is in each set. The `n` inside each pair of braces is a different, bound variable that prints with the same letter.

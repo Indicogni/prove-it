@@ -29,3 +29,7 @@ lake build
 `./prove doctor --project <dir>` checks that the project's toolchain still equals the course pin. Lesson 09-06 walks through this, and adds an executable to `export/lakefile.toml`.
 
 `DECISIONS.md` is where you record modelling choices: what each definition models, what it leaves out, and what a proof about it does not establish.
+
+## Milestone 8: the capstone
+
+The own-work thread ends in the capstone `capstones/your-theorem/`, which turns this folder into a finished project: your claim proved and tested against wrong versions, a blueprint, a contract, four short documents and the export above. Its `templates/` go into this folder, next to your files: copy `BLUEPRINT.md`, `STATEMENTS.md` and `MEMO.md` (and `CONTRACT.lean` with its `CONTRACT.check.toml` if you have none), and add the three sections of its `DECISIONS.md` to the end of yours instead of copying it over. `capstones/your-theorem/worked/` shows two finished capstones, one per branch.

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-23-05 A Tactic Predictor candidate that hits max recursion stops the lab run
 
-Status: open, not blocking (the lesson works around it). Recorded 2026-12-02 by the 23-05 lesson builder. Owner: engine owner (`Prove.Dev.Labs`).
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open, not blocking (the lesson works around it). Recorded 2026-12-02 by the 23-05 lesson builder. Owner: engine owner (`Prove.Dev.Labs`).
 
 ## Evidence
 
@@ -28,3 +28,7 @@ Add `"decide"` back as the first candidate of `t3` in the model, rerun `./prove 
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Resolved in `tools/Worker/Predict.lean`: a candidate's runtime exception (maximum recursion, heartbeats) is caught and recorded as `error` with Lean's message; `dev labs` goes on with the next candidate.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done (`Worker.Predict` records the exception as the candidate's error). No engine item open.

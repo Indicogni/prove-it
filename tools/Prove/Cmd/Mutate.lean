@@ -81,6 +81,8 @@ def cmdMutate (c : Ctx) (args : List String) : IO UInt32 := do
   IO.println s!"{shown} mutant{if shown == 1 then "" else "s"}: {killed} killed, {survived} survived{if undecided == 0 then "" else s!", {undecided} not decided or not checked"}{if discarded == 0 then "" else s!"; {discarded} candidate{if discarded == 1 then "" else "s"} did not elaborate and {if discarded == 1 then "was" else "were"} discarded"}"
   if let some e := (res.extract 1 res.size).findSome? fun r => r.probeError.filter fun e => !Grade.evalProblemText e && !Grade.survivedText e then
     IO.println s!"not checked: `{spec}` could not be applied to an input ({Grade.oneLine e 200}); write it as `∀ x, …` about `f x`"
+  if undecided > 0 && (Text.splitLines block).any (fun l => (Text.trim l).startsWith "termination_by") then
+    IO.println s!"not decided: `{impl}` is defined by well-founded recursion (`termination_by`), which `decide` does not unfold (lesson 09-03); prove its tests with `decide +kernel`, and mutate a structurally recursive copy of it (a fuel argument, as in 09-03)"
   if survived > 0 then
     IO.println "a survivor is a wrong version your statement accepts, or a change that does not change the function on these inputs; read it and decide which"
   return exitPass

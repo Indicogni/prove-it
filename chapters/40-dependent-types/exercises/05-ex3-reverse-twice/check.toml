@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 40-05 Stretch (the chapter's one Stretch): `reverse_reverse` in the vector design, well typed with
+# no cast because `snoc` computes its index along its recursion. The helper `reverse_snoc` is locked
+# too, so the learner proves the lemma the main theorem needs. No hypotheses, so no witness.
+expect     = "sorry reverse_snoc reverse_reverse"
+goal       = "pass"
+locked     = ["reverse_snoc", "reverse_reverse"]
+witness    = "none reason=no hypotheses beyond a vector and a value"
+hypotheses = "all-used"
+tactics_deny = ["grind", "try?"]

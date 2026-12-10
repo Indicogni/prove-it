@@ -1,0 +1,2 @@
+41-gate  ANSWERS.toml  (fee_zero, fee_le, fee_mono, reaches_or_under, two_zones_le, table_le_fifty)
+starter state: no answer yet; write one for fee_zero, fee_le, fee_mono, reaches_or_under, two_zones_le, table_le_fifty

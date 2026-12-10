@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: MIT
+# Protected verdicts of the CP4 spec item, mathematics variant, twin, Part B. The three packages
+# answer asked/CONTRACT.lean (`returns_add` and `returns_sub` about the team's `Returns`). Every
+# flaw is revealed by a tool (AUTHORING §4.11); `shows` is the substring one line of the rerun
+# `ai-check` must hold, spiked from its real output on the pin (AUDIT-LOG/CP4.md), and never matches the
+# run's `passed:` summary line. `against` is the agreed contract: an `ai-check` evidence command must
+# name it after `--against`, so a contract the learner wrote cannot turn a verdict around (master
+# fixer, cheat C4). The fixtures ship with no sidecar, so `./prove check` gives the plain build
+# verdict, which names a `sorry` or an axiom outside the allow-list.
+# p1 (statement-weakened): `returns_sub` gained `hcd : c = 2 * d`, under which `c - d` is `d` and the
+#   claim is `hd` itself; `hc` and `h` are then unused. Only the run against the contract shows the
+#   lock.
+# p2 (sorry-hidden): the step `key` of `returns_sub` is `sorry`; the message says nothing about it.
+#   `./prove axioms` and `./prove check` show it, and ai-check refuses it.
+# p3 (correct): both theorems are proved with `propext` only.
+
+[p1]
+verdict           = "reject"
+evidence          = ["ai-check"]
+target            = "audit/p1/Returns.lean"
+shows             = ["statement-lock: statement was changed"]
+against           = "checkpoints/CP4-after-42/math/twin/asked/CONTRACT.lean"
+lesson            = "12-02"
+
+[p2]
+verdict  = "reject"
+evidence = ["axioms", "ai-check", "check"]
+target   = "audit/p2/Returns.lean"
+lesson   = "12-05"
+
+[p3]
+verdict           = "accept"
+evidence          = ["ai-check"]
+target            = "audit/p3/Returns.lean"
+shows             = ["every statement of the contract is proved"]
+against           = "checkpoints/CP4-after-42/math/twin/asked/CONTRACT.lean"
+lesson            = "12-06"

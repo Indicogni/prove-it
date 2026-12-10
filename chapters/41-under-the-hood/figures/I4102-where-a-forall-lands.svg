@@ -1,0 +1,54 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 470" role="img">
+  <title>A ∀ over every proposition is itself a proposition and stays on the Prop floor, while a function over every type lands one floor up, in Type 1</title>
+  <desc>Three floors drawn as bands, read from the bottom up, with the words "Type 2, Type 3, and so on: no top floor" above them. The bottom band, things that live in Prop (Sort 0), holds the propositions 2 + 2 = 4 and False and, in accent text, the statement ∀ p : Prop, p → p. A dashed fence around all three says that p ranges over all of these, this one too, and a two-line label above the statement, in accent text and inside the fence, says: ends in a proposition, so it stays here, in the same band as the propositions it ranges over. The middle band, things that live in Type (Sort 1), holds Nat, Bool, Prop and Nat → Prop inside a dashed fence that says α ranges over all of these. An arrow labelled "climbs: ranges over Type, which lives in Type 1" runs from that fence up to the top band, things that live in Type 1 (Sort 2), which holds Type, List Type and, in accent text, the type (α : Type) → α → α. Five lines at the bottom state the rule: stays, a ∀ that ends in a proposition is a proposition whatever it ranges over; climbs, any other lives on the higher of the floor where the bound type lives and the floor of its body.</desc>
+  <defs>
+    <marker id="i4102ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-muted" x="150" y="16" text-anchor="middle">Type 2, Type 3, and so on: no top floor</text>
+
+  <rect class="fig-fill" x="4" y="26" width="292" height="74" rx="10"/>
+  <text class="fig-label" x="14" y="44">LIVES IN TYPE 1 (SORT 2)</text>
+  <g class="fig-card"><rect x="14" y="58" width="46" height="26" rx="6"/></g>
+  <text class="fig-goal" x="37" y="75" text-anchor="middle">Type</text>
+  <g class="fig-card"><rect x="66" y="58" width="74" height="26" rx="6"/></g>
+  <text class="fig-goal" x="103" y="75" text-anchor="middle">List Type</text>
+  <g class="fig-card"><rect x="150" y="58" width="140" height="26" rx="6"/></g>
+  <text class="fig-mid" x="220" y="75" text-anchor="middle">(α : Type) → α → α</text>
+
+  <path class="fig-arrow" d="M264 160 V90" marker-end="url(#i4102ah)"/>
+  <text class="fig-label" x="256" y="112" text-anchor="end">climbs: ranges over Type,</text>
+  <text class="fig-label" x="256" y="126" text-anchor="end">which lives in Type 1</text>
+
+  <rect class="fig-fill" x="4" y="134" width="292" height="96" rx="10"/>
+  <text class="fig-label" x="14" y="152">LIVES IN TYPE (SORT 1)</text>
+  <rect class="fig-fence" x="10" y="160" width="280" height="62" rx="8"/>
+  <g class="fig-card"><rect x="18" y="168" width="38" height="26" rx="6"/></g>
+  <text class="fig-goal" x="37" y="185" text-anchor="middle">Nat</text>
+  <g class="fig-card"><rect x="62" y="168" width="44" height="26" rx="6"/></g>
+  <text class="fig-goal" x="84" y="185" text-anchor="middle">Bool</text>
+  <g class="fig-card"><rect x="112" y="168" width="44" height="26" rx="6"/></g>
+  <text class="fig-goal" x="134" y="185" text-anchor="middle">Prop</text>
+  <g class="fig-card"><rect x="162" y="168" width="80" height="26" rx="6"/></g>
+  <text class="fig-goal" x="202" y="185" text-anchor="middle">Nat → Prop</text>
+  <text class="fig-muted" x="18" y="212">α ranges over all of these</text>
+
+  <rect class="fig-fill" x="4" y="244" width="292" height="116" rx="10"/>
+  <text class="fig-label" x="14" y="262">LIVES IN PROP (SORT 0)</text>
+  <rect class="fig-fence" x="10" y="270" width="280" height="82" rx="8"/>
+  <g class="fig-card"><rect x="18" y="302" width="72" height="26" rx="6"/></g>
+  <text class="fig-goal" x="54" y="319" text-anchor="middle">2 + 2 = 4</text>
+  <g class="fig-card"><rect x="96" y="302" width="46" height="26" rx="6"/></g>
+  <text class="fig-goal" x="119" y="319" text-anchor="middle">False</text>
+  <g class="fig-card"><rect x="154" y="302" width="130" height="26" rx="6"/></g>
+  <text class="fig-mid" x="219" y="319" text-anchor="middle">∀ p : Prop, p → p</text>
+  <text class="fig-label" x="284" y="284" text-anchor="end">ends in a proposition,</text>
+  <text class="fig-label" x="284" y="297" text-anchor="end">so it stays here</text>
+  <text class="fig-muted" x="18" y="342">p ranges over all of these, this one too</text>
+
+  <text class="fig-ink" x="150" y="382" text-anchor="middle">stays: a ∀ that ends in a proposition</text>
+  <text class="fig-ink" x="150" y="396" text-anchor="middle">is a proposition, whatever it ranges over</text>
+  <text class="fig-ink" x="150" y="418" text-anchor="middle">climbs: any other lives on the higher of</text>
+  <text class="fig-ink" x="150" y="432" text-anchor="middle">the floor where the bound type lives</text>
+  <text class="fig-ink" x="150" y="446" text-anchor="middle">and the floor of its body</text>
+</svg>

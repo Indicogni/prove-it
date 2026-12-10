@@ -1,0 +1,2 @@
+41-01-ex1  ANSWERS.toml  (pair_with_prop, option_type, nat_to_type, every_prop_or_not, predicate_family, forall_types_eq, sort_three)
+starter state: no answer yet; write one for pair_with_prop, option_type, nat_to_type, every_prop_or_not, predicate_family, forall_types_eq, sort_three

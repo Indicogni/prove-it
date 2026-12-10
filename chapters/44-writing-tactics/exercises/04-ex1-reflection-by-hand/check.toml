@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 44-04-ex1 (warm-up). Proof by reflection written out: the learner applies the supplied soundness
+# theorem to an atom list, a formula value and `rfl`, so that Lean evaluates the decider. Plain
+# core Lean, no `import Lean`. `names_used` asks that each proof's term uses `sound`; a proof that
+# also carries a dead application of `sound` would satisfy it too (head-constant check requested:
+# DECISIONS/open-44-requests.md §13).
+expect     = "sorry peirce_by_hand curry_by_hand"
+goal       = "pass"
+locked     = ["peirce_by_hand", "curry_by_hand"]
+names_used = { peirce_by_hand = ["ReflectByHand.sound"], curry_by_hand = ["ReflectByHand.sound"] }
+witness    = "none reason=the locked statements have no hypotheses, only propositional variables"
+hypotheses = "all-used"
+axioms     = "standard"

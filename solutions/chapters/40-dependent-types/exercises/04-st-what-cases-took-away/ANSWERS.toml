@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 40-04-st. The states are the ones `./prove goals` prints for the starter at
+# anchors k1 and k2. Single strings or lists, no `lesson` field: `--reference` grades this file
+# against itself (the 07-01-st workaround, as 21-05-st).
+
+# 1. After `cases h` (anchor k1), one of the two length variables is gone. Write its name.
+[length_gone_k1]
+answer = "q"
+
+# 2. After k1, write the type of `ys`.
+[ys_type_k1]
+answer = "Vec α p"
+
+# 3. After `cases hxy` (anchor k2), one of the two batches is gone. Write its name.
+[batch_gone_k2]
+answer = "ys"
+
+# 4. After k2, both sides of the goal have one type. Write it.
+[goal_side_type_k2]
+answer = ["Vec α (p + 1)", "Vec α (p+1)", "Vec α p.succ", "Vec α (Nat.succ p)"]

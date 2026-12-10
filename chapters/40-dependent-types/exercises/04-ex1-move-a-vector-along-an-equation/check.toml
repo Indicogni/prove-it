@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 40-04-ex1 warm-up, three blank proofs (fade stage IV).
+expect          = "sorry toList_cast cast_self nil_append_heq toList_cast_witness"
+goal            = "pass"
+locked          = ["toList_cast", "cast_self", "nil_append_heq"]
+witness         = ["toList_cast_witness"]
+witness_applies = { toList_cast_witness = "toList_cast" }
+hypotheses      = "all-used"
+tactics_deny    = ["grind", "simp_all", "try?"]
+tactics_require = { toList_cast = ["cases"] }

@@ -136,18 +136,6 @@
       "truth": "Each axiom enters through its own door: `propext` and `Quot.sound` through `Set.ext`, `Classical.choice` through choice, `Quot.sound` alone through quotients. `#print axioms` lists only what a proof reaches."
     },
     {
-      "tag": "quotient-sound-gives-equality",
-      "lesson": "32-05",
-      "belief": "`Quotient.sound` turns the goal `⟦a⟧ = ⟦b⟧` into `a = b`.",
-      "truth": "It asks for `a ≈ b`, that `a` and `b` are related. Classes of different elements can be equal: the class of 2 is the class of 7 modulo 5 (`demos/QuotientParts.lean`)."
-    },
-    {
-      "tag": "quotient-is-subset",
-      "lesson": "32-05",
-      "belief": "A quotient picks one representative from each class, so it is a subset of the original type.",
-      "truth": "`Quotient s` is a new type whose values are whole classes. No representative is chosen; a function on it must give the same answer for every member of a class (`Quotient.lift`, figure I103)."
-    },
-    {
       "tag": "sets-never-compute",
       "lesson": "32-05",
       "belief": "A set is a predicate, so no question about it can be answered by running code.",
@@ -176,12 +164,6 @@
       "lesson": "32-04",
       "belief": "A theorem that uses `Classical.choose_spec`, or mentions a `noncomputable` definition, must be marked `noncomputable` too.",
       "truth": "Lean compiles definitions of data, never proofs. A theorem needs no marking; only a definition whose value Lean would have to compile does (`demos/ChoiceAxioms.lean`, `pick_spec`)."
-    },
-    {
-      "tag": "lift-needs-no-proof",
-      "lesson": "32-05",
-      "belief": "Any function on the elements gives a function on the classes.",
-      "truth": "`Quotient.lift f h` needs `h`, a proof that related elements give equal answers; a function that differs on one class has no such proof (figure I3204)."
     },
     {
       "tag": "tauto-avoids-classical",
@@ -392,6 +374,15 @@
       "misconceptions": [
         {
           "id": "M56"
+        },
+        {
+          "id": "M98"
+        },
+        {
+          "id": "M99"
+        },
+        {
+          "id": "M100"
         }
       ],
       "figures": [

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-11 Chapter 11 integrator: what the chapter waits on, and restore notes
 
-Status: §2 restore chapter applied 2026-12-01 (fixer round 3, below). Engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open (engine owner: §1, §2; site owner: §3; global data owner: §4). Not blocking for the prose or the site build; §1 is blocking for `--reference` on the 15 items listed there. Recorded 2026-12-01 by the chapter 11 integrator. Site requests resolved 2026-12-01 by the site owner (3, 5; a note under each).
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: §2 restore chapter applied 2026-12-01 (fixer round 3, below). Engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open (engine owner: §1, §2; site owner: §3; global data owner: §4). Not blocking for the prose or the site build; §1 is blocking for `--reference` on the 15 items listed there. Recorded 2026-12-01 by the chapter 11 integrator. Site requests resolved 2026-12-01 by the site owner (3, 5; a note under each).
 
 ## 1. Construct rows (integrator of the global schedule, engine owner)
 
@@ -72,3 +72,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 - **11-06-st.** It adds `lesson = "11-06"` and accepts `"head✝"` beside `"head"` for `still_dagger`.
 - **READMEs.** The 02-st and 05-st READMEs drop "case counts", and with it "in lowercase" and "capital letter", which the lists now cover.
 - **Verdicts.** `./prove check <ID> --reference` for each of the five → "goal met: every answer matches the protected answers". Starters → "starter state: no answer yet". On the scratch copy, `(d)`, `None`, `n = 5`, lowercase `c` and `head✝` were accepted, and a wrong `p4` printed "`p4`: `d` is not the answer … revisit 11-01" with the lesson link.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1 and §2 engine halves done (rows registered; answers under `--reference`). No engine item open.

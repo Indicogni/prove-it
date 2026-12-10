@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 42-01-ex1 (Warm-up): pin two simp calls against a copy of version 1 of the quota library. The
+# default simp set, a suggestion left in place, simp_all and grind are refused here (refusing simp
+# keeps the `only` form allowed), and each proof must cite the library lemmas it relies on.
+expect  = "sorry three_charges_bound reset_then_charge"
+goal    = "pass"
+locked  = ["Quota.three_charges_bound", "Quota.reset_then_charge"]
+witness = "none reason=no hypotheses: each statement holds for every quota and every amount"
+hypotheses = "all-used"
+tactics_deny = ["simp", "simp?", "simp_all", "grind"]
+names_used = { three_charges_bound = ["Quota.charge_charge", "Quota.remaining_charge"], reset_then_charge = ["Quota.remaining_reset"] }

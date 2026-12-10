@@ -1,0 +1,74 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 548" role="img">
+  <title>Each macro is expanded when the elaborator reaches it; the kernel never sees one</title>
+  <desc>A pipeline drawn top to bottom. At the top, your file is a stack of commands: a def, a notation, a theorem. Lean takes them in order, one command at a time. Each command goes into the parser, which holds a small box labelled syntax known so far. The parser's output is a syntax tree, which goes into the elaborator. Inside the elaborator box is a loop: for each piece of the tree, when the elaborator reaches it, it asks whether the piece is a macro. If yes, it expands the piece and looks again at the result. If no, it elaborates the piece: works out types, finds instances and runs tactics. A note inside the box says that a macro inside a tactic is expanded when that tactic runs. The elaborator's output is a term. The term goes into the kernel, drawn with a thicker outline, which checks the term and sees no notation and no macros. Below the kernel, the theorem is accepted. A feedback arrow runs from the elaborator out to the right, up, and back into the box syntax known so far; written along it: a notation or macro command adds syntax for later commands. A note at the bottom says that your program never runs in these steps: this is Lean reading the file.</desc>
+  <defs>
+    <marker id="i122ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <text class="fig-muted" x="86" y="14" text-anchor="middle">your file</text>
+  <g class="fig-card"><rect x="30" y="22" width="112" height="18" rx="4"/></g>
+  <text class="fig-ink" x="40" y="35">def …</text>
+  <g class="fig-card"><rect x="30" y="44" width="112" height="18" rx="4"/></g>
+  <text class="fig-ink" x="40" y="57">notation …</text>
+  <g class="fig-card"><rect x="30" y="66" width="112" height="18" rx="4"/></g>
+  <text class="fig-ink" x="40" y="79">theorem …</text>
+  <text class="fig-label" x="160" y="30">read in order,</text>
+  <text class="fig-label" x="160" y="44">one command</text>
+  <text class="fig-label" x="160" y="58">at a time</text>
+
+  <path class="fig-arrow" d="M86 84 V108" marker-end="url(#i122ah)"/>
+
+  <g class="fig-card"><rect x="12" y="112" width="148" height="62" rx="8"/></g>
+  <text class="fig-goal" x="86" y="130" text-anchor="middle">parser</text>
+  <g class="fig-card"><rect x="34" y="137" width="104" height="33" rx="4"/></g>
+  <text class="fig-ink" x="86" y="151" text-anchor="middle">syntax known</text>
+  <text class="fig-ink" x="86" y="165" text-anchor="middle">so far</text>
+
+  <path class="fig-arrow" d="M86 174 V198" marker-end="url(#i122ah)"/>
+  <text class="fig-muted" x="94" y="190">syntax tree</text>
+
+  <g class="fig-card"><rect x="12" y="202" width="188" height="170" rx="8"/></g>
+  <text class="fig-goal" x="106" y="220" text-anchor="middle">elaborator</text>
+  <text class="fig-muted" x="106" y="236" text-anchor="middle">each piece it reaches:</text>
+  <g class="fig-card"><rect x="22" y="246" width="70" height="20" rx="4"/></g>
+  <text class="fig-ink" x="57" y="260" text-anchor="middle">a macro?</text>
+  <path class="fig-arrow" d="M92 256 H120" marker-end="url(#i122ah)"/>
+  <text class="fig-label" x="106" y="250" text-anchor="middle">yes</text>
+  <g class="fig-card"><rect x="122" y="246" width="74" height="20" rx="4"/></g>
+  <text class="fig-ink" x="159" y="260" text-anchor="middle">expand it</text>
+  <path class="fig-arrow" d="M159 266 V280 H80 V270" marker-end="url(#i122ah)"/>
+  <text class="fig-label" x="134" y="294" text-anchor="middle">look again</text>
+  <path class="fig-arrow" d="M40 266 V302" marker-end="url(#i122ah)"/>
+  <text class="fig-label" x="47" y="292">no</text>
+  <g class="fig-card"><rect x="24" y="306" width="164" height="38" rx="4"/></g>
+  <text class="fig-ink" x="106" y="321" text-anchor="middle">elaborate it: types,</text>
+  <text class="fig-ink" x="106" y="336" text-anchor="middle">instances, tactics</text>
+  <text class="fig-muted" x="106" y="362" text-anchor="middle">in a tactic: when it runs</text>
+
+  <path class="fig-arrow" d="M106 372 V396" marker-end="url(#i122ah)"/>
+  <text class="fig-muted" x="114" y="388">a term</text>
+
+  <g class="fig-card"><rect x="32" y="400" width="148" height="44" rx="8"/></g>
+  <rect class="fig-line" x="32" y="400" width="148" height="44" rx="8"/>
+  <text class="fig-goal" x="106" y="418" text-anchor="middle">kernel</text>
+  <text class="fig-muted" x="106" y="434" text-anchor="middle">checks the term</text>
+  <text class="fig-tag" x="190" y="414">TERM ONLY</text>
+  <text class="fig-muted" x="190" y="428">no notation,</text>
+  <text class="fig-muted" x="190" y="442">no macros</text>
+
+  <path class="fig-arrow" d="M106 444 V468" marker-end="url(#i122ah)"/>
+  <g class="fig-card closed"><rect x="32" y="472" width="148" height="30" rx="8"/></g>
+  <text class="fig-closed" x="106" y="491" text-anchor="middle">✓ accepted</text>
+
+  <path class="fig-arrow" d="M200 320 H288 V154 H140" marker-end="url(#i122ah)"/>
+  <text class="fig-accent" x="282" y="174" text-anchor="end">a notation</text>
+  <text class="fig-accent" x="282" y="188" text-anchor="end">or macro</text>
+  <text class="fig-accent" x="282" y="202" text-anchor="end">command</text>
+  <text class="fig-accent" x="282" y="216" text-anchor="end">adds syntax</text>
+  <text class="fig-accent" x="282" y="230" text-anchor="end">for later</text>
+  <text class="fig-accent" x="282" y="244" text-anchor="end">commands</text>
+
+  <text class="fig-muted" x="12" y="526">your program never runs in these</text>
+  <text class="fig-muted" x="12" y="540">steps: this is Lean reading the file</text>
+</svg>

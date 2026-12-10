@@ -52,8 +52,8 @@ id: a
 kind: choice
 prompt: Lean accepts `collatzSteps` because it is marked `partial`, and `#eval` runs it. From `1` the walk takes no steps at all. Can you prove `collatzSteps 1 = 0`?
 choice: x | Yes, by `rfl`: Lean computes `collatzSteps 1`, as `#eval` did. | misc=M42
-choice: y | Yes: `unfold collatzSteps` opens the body, and the `if` gives `0`. | misc=M42
 choice: z | No: inside proofs `collatzSteps` is a name whose body Lean never shows. | correct
+choice: y | Yes: `unfold collatzSteps` opens the body, and the `if` gives `0`. | misc=M42
 choice: w | No: `partial` adds an axiom to the file, and that axiom blocks proofs. | misc=partial-adds-axiom
 feedback: x | `#eval` runs the compiled program. `rfl` asks a different question: does Lean's logic see both sides as the same term? For a `partial` function the logic has no body to compute with. REASON shows `rfl` refused.
 feedback: y | `unfold` replaces a name by its body, and it needs an equation to do that. A `partial` definition comes with none. The reveal shows `unfold` failing.
@@ -67,8 +67,8 @@ A second idea runs the walk with a budget: count the steps, but give up after a 
 id: b
 kind: choice
 prompt: With a budget of `100` steps, the budgeted count returns `none` for `27`. What does that tell you about the walk from `27`?
-choice: x | It never reaches `1`: a walk that long has entered a loop. | misc=M66
 choice: y | Either the walk is long, or it never ends. | correct
+choice: x | It never reaches `1`: a walk that long has entered a loop. | misc=M66
 choice: z | `27` is not a valid input for the count. | misc=none-means-invalid
 feedback: x | `none` is also what the function returns when the budget runs out, and a long walk is not a loop. The reveal raises the budget, and the same call answers.
 feedback: y | Right: `none` does not say which. One value stands for two different failures, and only one of them is a fact about `27`.

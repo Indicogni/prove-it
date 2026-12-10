@@ -27,12 +27,21 @@ private def strs? : Value → Option (Array String)
   | .array _ xs => xs.mapM fun | .string _ s => some s | _ => none
   | _ => none
 
+/-- The parts of a checkpoint that are variants of one item, a learner taking one of them
+(CURRICULUM §4.8: "software and math variants"; the site's `VARIANTS`, `site/lib/sets.mjs`). -/
+def variantParts : Array String := #["math", "software"]
+
 /-- The rule of a set: a capstone's `capstone.toml`, else every part (a checkpoint, a capstone
-without the file) or one of them (a drill's variants). -/
+without the file) or one of them (a drill's variants). A checkpoint's `software` and `math` parts are
+alternatives: one of them must pass, every other part is required (open-CP4-requests §1). -/
 def setRule (dir : FilePath) (drill capstone : Bool) (parts : Array String) : IO SetRule := do
   let p := dir / "capstone.toml"
   -- only a capstone has a rule file: a `capstone.toml` added to a checkpoint or drill is ignored
-  unless capstone && (← p.pathExists) do return if drill then { oneOf := #[parts] } else { required := parts }
+  unless capstone && (← p.pathExists) do
+    if drill then return { oneOf := #[parts] }
+    let vs := parts.filter variantParts.contains
+    if vs.isEmpty then return { required := parts }
+    return { required := parts.filter (!variantParts.contains ·), oneOf := #[vs.qsort (· < ·)] }
   let bad := fun (e : String) => IO.userError s!"course problem: {p}: {e}"
   let t ← match ← (loadToml (Lean.Parser.mkInputContext (← IO.FS.readFile p) p.toString)).toBaseIO with
     | .ok t => pure t
@@ -106,7 +115,20 @@ def cmdCheckSet (c : Ctx) (dir : FilePath) (args : List String) : IO UInt32 := d
     IO.println s!"{step'}: started at {← nowIso}; recorded in .prove-out/progress.json for your own timing (informational only, nothing was graded)"
     return exitPass
   let opts : CheckOpts := { keep := args.contains "--keep", reference := args.contains "--reference" }
-  let (code, rs) ← runJobs c (← setJobs c dir (some (args.contains "--twin"))) opts
+  -- a drill's variants sit in both packages (`software/` in core, `math/` under `math/`): grade the
+  -- drill folder of each (open-drills-engine-requests §2)
+  let dirs ← if !drill then pure #[dir] else
+    #[Package.core, .math].filterMapM fun p => do
+      let d := c.layout.pkgRoot p / "drills" / "mastery" / (dir.fileName.getD "")
+      return if ← d.isDir then some d else none
+  let jobs ← dirs.foldlM (fun acc d => return acc ++ (← setJobs c d (some (args.contains "--twin")))) #[]
+  -- a capstone with no part (`your-theorem`, CURRICULUM §4.12 "rubric only") is self-checked:
+  -- one line that says so, and no record (a verdict nobody can earn is noise on /progress/)
+  if capstone && jobs.isEmpty && (← mirrorParts c dir).isEmpty then
+    let rubric := if ← (dir / "RUBRIC.md").pathExists then s!"{rel}/RUBRIC.md" else s!"the rubric in {rel}"
+    IO.println s!"{step'}: self-checked: `./prove` grades no part of this capstone; score your work with {rubric}, after the checklist of commands at its top (nothing recorded)"
+    return exitPass
+  let (code, rs) ← runJobs c jobs opts
   let parts := rs.foldl (fun (acc : Array (String × Array ItemResult)) r =>
     if !((ItemId.parse? r.id).any (·.isPart)) then acc else
     let n := partName dir capstone r.id
@@ -115,7 +137,8 @@ def cmdCheckSet (c : Ctx) (dir : FilePath) (args : List String) : IO UInt32 := d
     | none => acc.push (n, #[r])) #[]
   let state := fun (xs : Array ItemResult) =>
     if xs.all fun r => r.met && !r.starter then "passed" else if xs.all fun r => r.met && r.starter then "in its starter state" else "not met"
-  let lost := (← mirrorParts c dir).filter fun n => !parts.any (·.1 == n)
+  let mirror ← dirs.foldlM (fun acc d => return acc ++ (← mirrorParts c d)) #[]
+  let lost := mirror.filter fun n => !parts.any (·.1 == n)
   let rule ← setRule dir drill capstone (parts.map (·.1) ++ lost)
   let passed := fun (n : String) => parts.any fun (m, xs) => m == n && state xs == "passed"
   let stateOf := fun (n : String) => ((parts.find? (·.1 == n)).map (state ·.2)).getD
@@ -125,6 +148,7 @@ def cmdCheckSet (c : Ctx) (dir : FilePath) (args : List String) : IO UInt32 := d
     s!"one of {", ".intercalate g.toList} must pass ({"; ".intercalate (g.toList.map fun n => s!"{n} {stateOf n}")})"
   let ok := !parts.isEmpty && missing.isEmpty && groups.isEmpty
   let what := if capstone then "the parts `./prove` grades; the rubric and the memo are yours to check"
+    else if drill then "one variant passing is the drill's rule; nothing in a drill is self-checked"
     else "the parts `./prove` grades; the README lists the parts you check yourself"
   IO.println (if ok then green c s!"{step'}: passed ({", ".intercalate ((parts.filter (passed ·.1)).map (·.1)).toList}; {what})"
     else red c s!"{step'}: not passed yet: {"; ".intercalate (missing ++ groups).toList}")

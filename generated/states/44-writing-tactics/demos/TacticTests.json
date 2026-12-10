@@ -1,0 +1,27 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "hyp_or_admit",
+   "range": [29, 2, 29, 14],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "tacticHyp_or_admit",
+   "failed": false,
+   "decl": "TacticTests.looks_fine",
+   "closed": ["g1"],
+   "before":
+   [{"text": "p q : Prop\nhp : p\n⊢ q",
+     "target": "q",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["p", "q"]},
+      {"value": null, "type": "p", "names": ["hp"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "44-writing-tactics/demos/TacticTests",
+ "decl": "TacticTests.looks_fine"}

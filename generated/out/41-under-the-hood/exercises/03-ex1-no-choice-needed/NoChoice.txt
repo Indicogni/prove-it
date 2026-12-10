@@ -1,0 +1,6 @@
+41-03-ex1  NoChoice.lean  (theorem not_not_em, theorem restate_or, theorem refactor_add)
+elaborated: no errors
+chapters/41-under-the-hood/exercises/03-ex1-no-choice-needed/NoChoice.lean:13:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/03-ex1-no-choice-needed/NoChoice.lean:20:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/03-ex1-no-choice-needed/NoChoice.lean:27:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry not_not_em restate_or refactor_add restate_or_witness refactor_add_witness); fill the GAP regions next

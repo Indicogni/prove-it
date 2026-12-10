@@ -1,0 +1,5 @@
+40-dependent-types/demos/InductionNeedsVariable  InductionNeedsVariable.lean
+elaborated: 1 error (line 22: Invalid target: Index in target's type is not a variable (consider using the `cases` tactic instead))
+chapters/40-dependent-types/demos/InductionNeedsVariable.lean:22:2: error: Invalid target: Index in target's type is not a variable (consider using the `cases` tactic instead)
+  n + 1
+as expected: error induction-index-not-variable

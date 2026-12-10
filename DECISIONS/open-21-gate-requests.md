@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-21-gate Requests from the chapter 21 gate builder
 
-Status: open (engine owner: §1, §2, §3). §1 is **blocking for CI** (`dev vacuity --all` exits 1 on
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner: §1, §2, §3). §1 is **blocking for CI** (`dev vacuity --all` exits 1 on
 `21-gate`); §2 and §3 are not blocking. Each section names the workaround the items ship with.
 Recorded 2026-12-01 by the chapter 21 gate builder. Every graded item of this file also waits on
 `DECISIONS/open-21-registry.md` (row `dite`, see the AUDIT-LOG entries).
@@ -90,3 +90,7 @@ report the real problem, and four vocabulary lines on top of it send a learner l
 
 - §1 and §2: resolved in `tools/Prove/Dev/Vacuity.lean`: "lists the reference objects: not applicable (the argument type `BoundedQueue cap` depends on `cap` …)", and a `default` or object listing that does not elaborate is "not applicable (the variant does not elaborate …)". `./prove dev vacuity 21-gate` exits 0.
 - §3 (vocabulary noise): check 11 skips a learner definition with an elaboration error, never reads the arguments of `sorryAx`, and follows the auxiliary `.match_<n>`, `_sparseCasesOn_<n>`, `_proof_<n>`, `_unary` and `eq_<n>` declarations a definition reaches as part of it.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1 to §3 done (2026-12-02 resolution). No engine item open.

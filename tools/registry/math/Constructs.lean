@@ -906,4 +906,78 @@ example (G : Type*) [Group G] : Subgroup G := ⊥
 -- @entry dist
 #check @Dist.dist
 
+-- Chapter 46 rows (integrator, 2026-12-09)
+
+-- @entry linear-map
+example : Type := (Fin 2 → ℚ) →ₗ[ℚ] ℚ
+
+-- @entry vec-notation
+example : Fin 3 → ℚ := ![1, 0, 1]
+
+-- @entry coe-sort
+example (f : (Fin 2 → ℚ) →ₗ[ℚ] ℚ) : Type := ↥(LinearMap.ker f)
+
+-- @entry LinearMap
+#check @LinearMap
+
+-- @entry Module
+#check @Module
+
+-- @entry Module.finrank
+#check @Module.finrank
+
+-- @entry FiniteDimensional
+#check @FiniteDimensional
+
+-- @entry Submodule
+#check @Submodule
+
+-- @entry LinearMap.ker
+#check @LinearMap.ker
+
+-- @entry LinearMap.range
+#check @LinearMap.range
+
+-- @entry LinearMap.mem_ker
+#check @LinearMap.mem_ker
+
+-- @entry LinearMap.mem_range
+#check @LinearMap.mem_range
+
+-- @entry LinearMap.map_add
+#check @LinearMap.map_add
+
+-- @entry LinearMap.map_smul
+#check @LinearMap.map_smul
+
+-- @entry LinearMap.ker_eq_bot
+#check @LinearMap.ker_eq_bot
+
+-- @entry LinearMap.range_eq_top
+#check @LinearMap.range_eq_top
+
+-- @entry LinearMap.finrank_range_add_finrank_ker
+#check @LinearMap.finrank_range_add_finrank_ker
+
+-- @entry Module.finrank_fin_fun
+#check @Module.finrank_fin_fun
+
+-- @entry Module.finrank_self
+#check @Module.finrank_self
+
+-- @entry Submodule.finrank_le
+#check @Submodule.finrank_le
+
+-- @entry finrank_top
+#check @finrank_top
+
+-- @entry finrank_bot
+#check @finrank_bot
+
+-- @entry cmd-lint
+#lint only simpNF in Nat
+
+-- @entry cmd-alias
+alias demo_add_comm := Nat.add_comm
+
 end ConstructsMath

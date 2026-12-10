@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-20-02 Library constants for lesson 20-02
 
-Status: open (integrator: construct rows; engine owner: none). Not blocking: every 20-02 item sets `search = true` (DECISIONS/open-20-requests.md §3). Recorded 2026-12-01 by the 20-02 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (integrator: construct rows; engine owner: none). Not blocking: every 20-02 item sets `search = true` (DECISIONS/open-20-requests.md §3). Recorded 2026-12-01 by the 20-02 lesson builder.
 
 ## Evidence
 
@@ -30,3 +30,7 @@ Not needed by 20-02 (remove from §3's 20-02 row if no other lesson uses them): 
 ## Integrator, branch fixes (2026-12-02)
 
 Resolved with the chapter's rows (see `open-20-requests.md`, integrator section): the names of this file have rows at their lesson, reading-only where this file says so, and the items dropped `search = true` (except 20-03-ex1). Chapter applied.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Registry entries for the landed rows exist (`./prove dev constructs --check` clean). No engine item open.

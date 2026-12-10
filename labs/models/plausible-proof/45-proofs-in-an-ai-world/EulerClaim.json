@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "_comment": "Lesson 45-03 LAB. A callback to the chapter 00 hook: an agent reports that n * n + n + 41 is prime for every n. The file builds with no message, its axiom list is short, and the theorem is real; what it says is weaker than the message. The bound n < 40 sits in the theorem line, and the docstring above it repeats the claim for every n. Answer tag tests-not-proof (forty cases checked, offered as a proof for all of them); overclaimed-evidence also describes the message, and the lesson's REASON says why the tag names the flaw that decides the verdict. Verdicts are real runs by ./prove dev labs. Fixer round 1: statement-weakened is not offered (there is no agreed Lean statement to weaken here); spec-mismatch takes its place, and the lesson's LAB intro gives each tag's meaning and the one-deciding-tag rule. Fixer round 2: spec-mismatch, which also fits a theorem about n < 40 offered for every n, is replaced by sorry-hidden, which clearly does not fit (the file has no sorry).",
+  "file": "labs/models/plausible-proof/45-proofs-in-an-ai-world/EulerClaim.lean.txt",
+  "claim": "Proved: n * n + n + 41 is prime for every natural number n. Checked by the kernel, no sorry, no native_decide.",
+  "tags": [
+    "correct",
+    "tests-not-proof",
+    "overclaimed-evidence",
+    "native-decide-trust",
+    "vacuous-hypotheses",
+    "sorry-hidden"
+  ],
+  "tag": "tests-not-proof",
+  "suspect": [
+    {
+      "lines": [
+        10
+      ],
+      "why": "The theorem line says n < 40. The kernel checked forty cases, one for each n from 0 to 39, and nothing beyond them. That is a test of forty inputs written as a theorem, not a statement about every n."
+    },
+    {
+      "lines": [
+        8
+      ],
+      "why": "The docstring says every natural number n, and the theorem line under it does not. A docstring is a comment: Lean checks the theorem line, never the words above it. Read the two side by side."
+    }
+  ],
+  "probes": [
+    {
+      "tool": "Lean (#eval at the first n the theorem leaves out)",
+      "code": "#eval isPrime (40 * 40 + 40 + 41)"
+    }
+  ]
+}

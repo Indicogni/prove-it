@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 46-gate, part B: every name Mathlib's naming convention allows for each
+# statement (https://mathlib.org/contribute/naming.html, read 2026-12-08: `pos` for `0 < x`, `comp`
+# for composition, `iff` for `↔`, a prefix of the description may be enough), checked
+# against names of the same shape on the pin: `Submodule.finrank_le` (`finrank R s ≤ finrank R M`),
+# `Polynomial.natDegree_comp_le` (`natDegree (p.comp q) ≤ natDegree p * natDegree q`),
+# `Int.natAbs_sub_pos_iff` (`0 < natAbs (i - j) ↔ i ≠ j`), `Function.not_injective_iff`.
+
+[name_le]
+answer = ["nullity_le", "nullity_le_finrank", "`nullity_le`", "`nullity_le_finrank`"]
+lesson = "46-02"
+hint   = "read the statement from left to right: the conclusion's head symbol, then the relation, then the right-hand side, joined by underscores in snake_case"
+
+[name_comp]
+answer = ["nullity_comp_le", "nullity_comp_le_add", "nullity_comp_le_nullity_add_nullity", "`nullity_comp_le`", "`nullity_comp_le_add`", "`nullity_comp_le_nullity_add_nullity`"]
+lesson = "46-02"
+hint   = "`∘ₗ` is composition, written `comp` in a name; the name describes the left-hand side first"
+
+[name_pos_iff]
+answer = ["nullity_pos_iff", "nullity_pos_iff_not_injective", "`nullity_pos_iff`", "`nullity_pos_iff_not_injective`"]
+lesson = "46-02"
+hint   = "Mathlib's naming guide does not spell `0 < x` as `zero_lt`; it has one short word for it, placed after the term, and `↔` becomes `iff`"

@@ -1,0 +1,2 @@
+theorem SorryIsAnAxiom.helper: axioms: sorryAx (uses sorry)
+theorem SorryIsAnAxiom.main: axioms: sorryAx (uses sorry)

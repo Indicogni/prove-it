@@ -1,15 +1,15 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 412" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 424" role="img">
   <title>An equivalence relation splits a type into blocks that do not overlap, and its quotient is a new type with one value for each whole block</title>
-  <desc>The natural numbers, related when they leave the same remainder on division by 5. Left panel, the type ℕ: five dashed fenced blocks, one per remainder from 0 to 4. Each block shows its first three numbers and an ellipsis, because each block goes on for ever: remainder 0 holds 0, 5, 10 and so on; remainder 2 holds 2, 7, 12 and so on. Every number lies in exactly one block. Right panel, the quotient, labelled a new type: five new points, one for each whole block, labelled the class of 0, the class of 1, and so on. In the block for remainder 2, two highlighted arrows lead from the number 2 and from the number 7 to the same point, labelled: the class of 2 equals the class of 7. Notes at the bottom: related numbers go to the same value, and no number is picked to stand for its block.</desc>
+  <desc>The natural numbers, related when they leave the same remainder on division by 5. Left panel, the type ℕ: five dashed fenced blocks, one per remainder from 0 to 4. Each block shows its first three numbers and an ellipsis, because each block goes on for ever: remainder 0 holds 0, 5, 10 and so on; remainder 2 holds 2, 7, 12 and so on. Every number lies in exactly one block. Right panel, the quotient, labelled a new type: five new points, one for each whole block, labelled the class of 0, the class of 1, and so on. In the block for remainder 2, two highlighted arrows start at the bottom edge of the block, one under the number 2 and one under the number 7, run below the block, and meet at the same point, labelled above it: the class of 2 equals the class of 7. Notes at the bottom: related numbers go to the same value, and no number is picked to stand for its block.</desc>
   <defs>
     <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
   </defs>
   <text class="fig-goal" x="150" y="18" text-anchor="middle">a relation splits a type into blocks</text>
   <text class="fig-muted" x="150" y="34" text-anchor="middle">here: same remainder on division by 5</text>
-  <rect class="fig-fill" x="6" y="46" width="172" height="316" rx="10"/>
+  <rect class="fig-fill" x="6" y="46" width="172" height="328" rx="10"/>
   <text class="fig-label" x="14" y="66">THE TYPE ℕ</text>
-  <rect class="fig-fill" x="198" y="46" width="96" height="316" rx="10"/>
+  <rect class="fig-fill" x="198" y="46" width="96" height="328" rx="10"/>
   <text class="fig-label" x="246" y="62" text-anchor="middle">QUOTIENT</text>
   <text class="fig-muted" x="246" y="76" text-anchor="middle">a new type</text>
   <rect class="fig-fence" x="14" y="78" width="156" height="46" rx="8"/>
@@ -36,28 +36,28 @@
   <text class="fig-mid" x="76" y="226" text-anchor="middle">7</text>
   <text class="fig-ink" x="112" y="226" text-anchor="middle">12</text>
   <text class="fig-muted" x="148" y="226" text-anchor="middle">…</text>
-  <path class="fig-line-accent" d="M40 230 Q 120 246 236 218" marker-end="url(#ah)"/>
-  <path class="fig-line-accent" d="M76 214 Q 150 198 236 212" marker-end="url(#ah)"/>
+  <path class="fig-line-accent" d="M40 236 C40 256, 170 256, 240 223" marker-end="url(#ah)"/>
+  <path class="fig-line-accent" d="M76 236 C76 246, 170 246, 238 212" marker-end="url(#ah)"/>
   <circle class="fig-accent" cx="246" cy="214" r="7"/>
-  <text class="fig-mid" x="246" y="236" text-anchor="middle">⟦2⟧ = ⟦7⟧</text>
-  <rect class="fig-fence" x="14" y="246" width="156" height="46" rx="8"/>
-  <text class="fig-muted" x="22" y="260">remainder 3</text>
-  <text class="fig-ink" x="40" y="282" text-anchor="middle">3</text>
-  <text class="fig-ink" x="76" y="282" text-anchor="middle">8</text>
-  <text class="fig-ink" x="112" y="282" text-anchor="middle">13</text>
-  <text class="fig-muted" x="148" y="282" text-anchor="middle">…</text>
-  <path class="fig-arrow" d="M172 270 L234 270" marker-end="url(#ah)"/>
-  <circle class="fig-dot" cx="246" cy="270" r="6"/>
-  <text class="fig-ink" x="270" y="274" text-anchor="middle">⟦3⟧</text>
-  <rect class="fig-fence" x="14" y="302" width="156" height="46" rx="8"/>
-  <text class="fig-muted" x="22" y="316">remainder 4</text>
-  <text class="fig-ink" x="40" y="338" text-anchor="middle">4</text>
-  <text class="fig-ink" x="76" y="338" text-anchor="middle">9</text>
-  <text class="fig-ink" x="112" y="338" text-anchor="middle">14</text>
-  <text class="fig-muted" x="148" y="338" text-anchor="middle">…</text>
-  <path class="fig-arrow" d="M172 326 L234 326" marker-end="url(#ah)"/>
-  <circle class="fig-dot" cx="246" cy="326" r="6"/>
-  <text class="fig-ink" x="270" y="330" text-anchor="middle">⟦4⟧</text>
-  <text class="fig-goal" x="150" y="384" text-anchor="middle">related numbers go to the same value</text>
-  <text class="fig-muted" x="150" y="402" text-anchor="middle">no number is picked to stand for a block</text>
+  <text class="fig-mid" x="246" y="200" text-anchor="middle">⟦2⟧ = ⟦7⟧</text>
+  <rect class="fig-fence" x="14" y="258" width="156" height="46" rx="8"/>
+  <text class="fig-muted" x="22" y="272">remainder 3</text>
+  <text class="fig-ink" x="40" y="294" text-anchor="middle">3</text>
+  <text class="fig-ink" x="76" y="294" text-anchor="middle">8</text>
+  <text class="fig-ink" x="112" y="294" text-anchor="middle">13</text>
+  <text class="fig-muted" x="148" y="294" text-anchor="middle">…</text>
+  <path class="fig-arrow" d="M172 282 L234 282" marker-end="url(#ah)"/>
+  <circle class="fig-dot" cx="246" cy="282" r="6"/>
+  <text class="fig-ink" x="270" y="286" text-anchor="middle">⟦3⟧</text>
+  <rect class="fig-fence" x="14" y="314" width="156" height="46" rx="8"/>
+  <text class="fig-muted" x="22" y="328">remainder 4</text>
+  <text class="fig-ink" x="40" y="350" text-anchor="middle">4</text>
+  <text class="fig-ink" x="76" y="350" text-anchor="middle">9</text>
+  <text class="fig-ink" x="112" y="350" text-anchor="middle">14</text>
+  <text class="fig-muted" x="148" y="350" text-anchor="middle">…</text>
+  <path class="fig-arrow" d="M172 338 L234 338" marker-end="url(#ah)"/>
+  <circle class="fig-dot" cx="246" cy="338" r="6"/>
+  <text class="fig-ink" x="270" y="342" text-anchor="middle">⟦4⟧</text>
+  <text class="fig-goal" x="150" y="396" text-anchor="middle">related numbers go to the same value</text>
+  <text class="fig-muted" x="150" y="414" text-anchor="middle">no number is picked to stand for a block</text>
 </svg>

@@ -1,0 +1,5 @@
+theorem StyleLinters.first_sum_zero: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+def StyleLinters.pairSums: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem StyleLinters.pairSums_apply_one: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem StyleLinters.pairSums_apply_one': axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem StyleLinters.pairSums_apply_zero: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

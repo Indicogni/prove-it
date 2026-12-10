@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 44-05 REASON (choosing a pattern): a pattern too specific to occur; grind's report lists the
+# pattern under its e-matching section and fails, because no term on the board matches it.
+expect = "error grind-failed"

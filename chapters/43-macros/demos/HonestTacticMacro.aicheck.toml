@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Course text: `./prove dev facts` runs `./prove ai-check` on HonestTacticMacro.lean against
+# contract/PortContract.lean and writes generated/out/43-macros/demos/HonestTacticMacro.aicheck.txt.
+# Lesson 43-05 quotes it: ai-check refuses the `macro` before the file runs, so the honest tactic
+# `port_check` is unknown at each use, while an `instance` (InstanceHijack) is only reported in
+# syntax-lints and still runs.
+against = "chapters/43-macros/demos/contract/PortContract.lean"

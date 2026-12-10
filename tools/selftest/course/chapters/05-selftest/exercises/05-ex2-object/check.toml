@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Planted item: an object the kills name (`sample`), allowed because the vocabulary names it
+# (rows 327, 328).
+expect       = "sorry shifted kills_len kills_two"
+goal         = "pass"
+learner_defs = ["shifted"]
+kills        = ["kills_len", "kills_two"]
+vocabulary   = ["sample", "List.length"]
+witness      = "none reason=the kills theorems are closed"
+search       = true

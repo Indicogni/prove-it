@@ -1,0 +1,55 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 444" role="img">
+  <title>A definition by match takes two roads, a recursor term for the kernel and a program for the machine; a definition written with the recursor gets only the first</title>
+  <desc>Top panel, a definition written with match, such as size. Two arrows leave it. Left road: the equation compiler turns it into a term with brecOn, built from Tree.rec; an arrow leads to the kernel, which computes with that term by the recursor's rules, as rfl and decide need; the card is marked with a check. Right road: the code generator compiles its own program from the match; an arrow leads to the machine, which runs that program, as #eval needs; the card is marked with a check. Bottom panel, a definition written directly with Tree.rec. Left road: the kernel computes by the rules, marked with a check. Right road, drawn dashed: the code generator has no code for a recursor, marked with a cross. A note says that a noncomputable def keeps such a definition for proofs, with no program. The last line says that rfl and #eval run on two different machines.</desc>
+  <defs>
+    <marker id="ah4103" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <rect class="fig-fill" x="4" y="4" width="292" height="230" rx="10"/>
+  <text class="fig-label" x="14" y="20">A DEFINITION WITH match</text>
+  <g class="fig-card"><rect x="60" y="30" width="180" height="26" rx="4"/></g>
+  <text class="fig-goal" x="150" y="47" text-anchor="middle">size, by match</text>
+  <path class="fig-arrow" d="M118 56 L82 84" marker-end="url(#ah4103)"/>
+  <path class="fig-arrow" d="M182 56 L218 84" marker-end="url(#ah4103)"/>
+
+  <g class="fig-card"><rect x="8" y="88" width="138" height="60" rx="4"/></g>
+  <text class="fig-muted" x="77" y="104" text-anchor="middle">equation compiler</text>
+  <text class="fig-goal" x="77" y="122" text-anchor="middle">a term with brecOn,</text>
+  <text class="fig-ink" x="77" y="138" text-anchor="middle">built from Tree.rec</text>
+  <path class="fig-arrow" d="M77 148 V166" marker-end="url(#ah4103)"/>
+  <g class="fig-card closed"><rect x="8" y="170" width="138" height="56" rx="4"/></g>
+  <text class="fig-muted" x="77" y="186" text-anchor="middle">kernel</text>
+  <text class="fig-ink" x="77" y="202" text-anchor="middle">computes by rules</text>
+  <text class="fig-closed" x="77" y="218" text-anchor="middle">✓ rfl, decide</text>
+
+  <g class="fig-card"><rect x="154" y="88" width="138" height="60" rx="4"/></g>
+  <text class="fig-muted" x="223" y="104" text-anchor="middle">code generator</text>
+  <text class="fig-goal" x="223" y="122" text-anchor="middle">its own program,</text>
+  <text class="fig-ink" x="223" y="138" text-anchor="middle">compiled from match</text>
+  <path class="fig-arrow" d="M223 148 V166" marker-end="url(#ah4103)"/>
+  <g class="fig-card closed"><rect x="154" y="170" width="138" height="56" rx="4"/></g>
+  <text class="fig-muted" x="223" y="186" text-anchor="middle">machine</text>
+  <text class="fig-ink" x="223" y="202" text-anchor="middle">runs the program</text>
+  <text class="fig-closed" x="223" y="218" text-anchor="middle">✓ #eval</text>
+
+  <rect class="fig-fill" x="4" y="242" width="292" height="176" rx="10"/>
+  <text class="fig-label" x="14" y="258">A DEFINITION WITH Tree.rec</text>
+  <g class="fig-card"><rect x="60" y="268" width="180" height="26" rx="4"/></g>
+  <text class="fig-goal" x="150" y="285" text-anchor="middle">sizeRec, by Tree.rec</text>
+  <path class="fig-arrow" d="M118 294 L82 320" marker-end="url(#ah4103)"/>
+  <path class="fig-arrow dead" d="M182 294 L218 320" marker-end="url(#ah4103)"/>
+
+  <g class="fig-card closed"><rect x="8" y="324" width="138" height="48" rx="4"/></g>
+  <text class="fig-muted" x="77" y="340" text-anchor="middle">kernel</text>
+  <text class="fig-closed" x="77" y="360" text-anchor="middle">✓ computes by rules</text>
+
+  <g class="fig-card failed"><rect x="154" y="324" width="138" height="48" rx="4"/></g>
+  <text class="fig-muted" x="223" y="340" text-anchor="middle">code generator</text>
+  <text class="fig-failed" x="223" y="360" text-anchor="middle">✗ no code for it</text>
+
+  <text class="fig-muted" x="150" y="392" text-anchor="middle">noncomputable def: kept for proofs,</text>
+  <text class="fig-muted" x="150" y="406" text-anchor="middle">with no program</text>
+
+  <text class="fig-goal" x="150" y="436" text-anchor="middle">rfl and #eval: two different machines</text>
+</svg>

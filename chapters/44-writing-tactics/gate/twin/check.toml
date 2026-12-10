@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: MIT
+# Gate 44, twin (stage IV, `meta = "same-file"`): the file supplies `ListTerm` and `ListTerm.denote`; the
+# learner writes the helpers, the tactic `append_norm` (region s1) and one call of it per locked
+# theorem. The hidden fragment (solutions mirror) applies `append_norm` to unseen goals.
+# `search = true`: finding API names is part of writing a tactic from a blank page.
+# `constructs_deny`: the tactic may not run another tactic or the procedure behind one. A name
+# list cannot be complete (no namespace-prefix deny yet: DECISIONS/open-44-deny-namespaces.md).
+# Design record, mutants, cheats and walks: AUDIT-LOG/44.md. Policy: lesson 44-05.
+expect          = "sorry t1 t2 t3 t4 t5"
+goal            = "pass"
+locked          = ["t1", "t2", "t3", "t4", "t5"]
+meta            = "same-file"
+banned          = "gate"
+imports         = ["Init", "Lean"]
+search          = true
+axioms          = "standard"
+hidden          = "Hidden.lean"
+witness         = "none reason=the hidden suite applies append_norm to unseen goals"
+hypotheses      = "all-used"
+constructs_deny = [
+  "quot-tactic",
+  "quot-term",
+  "cmd-macro",
+  "cmd-macro-rules",
+  "Lean.Elab.Tactic.evalTactic",
+  "Lean.Elab.Term.elabTerm",
+  "Lean.Elab.Tactic.elabTerm",
+  "Lean.Elab.Term.runTactic",
+  "Lean.Elab.Tactic.elabTermEnsuringType",
+  "Lean.Elab.Tactic.Omega.omegaDefault",
+  "Lean.Elab.Tactic.Omega.omegaTactic",
+  "Lean.Elab.Tactic.Omega.omega",
+  "Lean.Elab.Tactic.evalDecideCore",
+  "Lean.Meta.simp",
+  "Lean.Meta.simpGoal",
+  "Lean.Meta.simpTarget",
+  "Lean.Meta.Grind.main",
+  "Nat.Linear.Expr.eq_of_toNormPoly",
+  "Nat.Linear.Expr.eq_of_toNormPoly_eq",
+  "Nat.Linear.ExprCnstr.eq_of_toNormPoly_eq",
+  "Lean.Meta.AC.rewriteUnnormalized",
+  "Lean.Meta.AC.rewriteUnnormalizedRefl",
+  "Lean.Meta.AC.acRflTactic",
+  "Lean.Meta.AC.acNfTargetTactic",
+  "Lean.Meta.AC.acNfHypTactic",
+  "Lean.Meta.AC.acNfHypMeta",
+  "Lean.Meta.AC.buildNormProof",
+  "Lean.Meta.simpTargetCore",
+  "Lean.Meta.Simp.main",
+  "Lean.Elab.Tactic.simpLocation",
+  "Lean.Elab.Tactic.evalSimp",
+  "Lean.Elab.Tactic.evalGrind",
+  "Lean.Elab.Tactic.evalGrindCore",
+  "Lean.Elab.Tactic.evalGrindTrace",
+  "Lean.Elab.Tactic.evalGrindTraceCore",
+  "Lean.Elab.Tactic.Grind.evalGrindTactic",
+  "Lean.Elab.Tactic.evalDecide",
+  "Lean.Elab.Tactic.Omega.evalOmega",
+  "Lean.Parser.runParserCategory",
+  "Lean.Elab.Term.elabTermAndSynthesize",
+  "Lean.Elab.Term.elabTermEnsuringType",
+  "Lean.Elab.Tactic.grind",
+  "Lean.Elab.Tactic.evalTacticAt",
+  "Lean.Elab.Tactic.evalTacticAtRaw",
+  "Lean.Elab.Tactic.evalTacticSeq",
+  "Lean.Elab.Tactic.evalTacticSeq1Indented",
+  "Lean.Elab.Tactic.evalTacticSeqBracketed",
+  "Lean.Elab.Tactic.evalSeq1",
+  "Lean.Syntax.node",
+  "Lean.Syntax.node1",
+  "Lean.Syntax.node2",
+  "Lean.Syntax.node3",
+  "Lean.Syntax.node4",
+  "Lean.Syntax.node5",
+  "Lean.Syntax.node6",
+  "Lean.Syntax.node7",
+  "Lean.Syntax.node8",
+  "Lean.mkNode",
+  "Lean.mkNullNode",
+]
+constructs_deny_reason = "append_norm builds its proof term itself: running another tactic, or the procedure behind one, is refused"

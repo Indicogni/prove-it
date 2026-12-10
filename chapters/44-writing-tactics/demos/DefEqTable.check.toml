@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 44-02-st reads this file: isDefEq on a closed list length, on 2 * n against n + n, on n + 1
+# against Nat.succ n; whnf of Both p q and of its negation; inferType of a lambda.
+expect = "pass"

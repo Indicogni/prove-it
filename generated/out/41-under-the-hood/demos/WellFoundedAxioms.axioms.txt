@@ -1,0 +1,2 @@
+def WellFoundedAxioms.gcdFuel: axioms: none (within this file's allow-list)
+def WellFoundedAxioms.gcdSub: axioms: propext, Quot.sound (within this file's allow-list)

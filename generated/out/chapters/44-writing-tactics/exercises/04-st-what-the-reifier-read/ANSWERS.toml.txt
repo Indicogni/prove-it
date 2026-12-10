@@ -1,0 +1,2 @@
+44-04-st  ANSWERS.toml  (index_q_twice, index_app, rows_forall, kernel_runs, classical_axiom)
+starter state: no answer yet; write one for index_q_twice, index_app, rows_forall, kernel_runs, classical_axiom

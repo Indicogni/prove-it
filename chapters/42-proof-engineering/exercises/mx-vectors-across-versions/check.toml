@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 42-mx (Mixed, attached to 42-05): two client facts about a length-indexed vector library
+# (40-01), graded against two versions of it (check 19, `libs`): solutions/…/libs/VecLib.v1.lean
+# and VecLib.v2.lean. Version 2 renames the length lemma with no alias and untags `toList_map`.
+# Axioms stay standard (41-03): an `axiom` that restores the missing name is refused.
+expect     = "sorry map_toList_length toList_map_map"
+goal       = "pass"
+locked     = ["map_toList_length", "toList_map_map"]
+witness    = "none reason=no hypotheses: each statement holds for every function and every vector"
+hypotheses = "all-used"
+axioms     = "standard"
+libs       = ["VecLib.v1", "VecLib.v2"]

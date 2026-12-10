@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 44-01-ex2 (core, code lens): the number of leading forallE binders, a pure function on Expr,
+# graded by hidden theorems that the kernel evaluates with `decide` on literal trees. No theorem
+# is locked: the hidden suite is the test.
+expect       = "sorry hypCount"
+goal         = "pass"
+learner_defs = ["hypCount"]
+vocabulary   = ["Lean", "Nat", "Eq", "List", "Bool", "match", "constructors", "if"]
+imports      = ["Init", "Lean"]
+meta         = "none"
+banned       = "default"
+axioms       = "standard"
+hidden       = "Hidden.lean"
+witness      = "none reason=no theorem of its own: the hidden suite evaluates the function on literal trees"
+hypotheses   = "all-used"

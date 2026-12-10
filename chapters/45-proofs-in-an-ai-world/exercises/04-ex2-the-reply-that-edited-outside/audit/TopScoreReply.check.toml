@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Course text, not part of the reply. Lesson 45-04 (COMMIT a, REASON) and exercise 45-04-ex2: the
+# assistant's reply to TopScoreLeaves.lean. On its own it builds with no error, no warning and no
+# `sorry`. Outside the two GAP regions it changed one line, the definition of `best`, to a fold
+# with `max`: the overlay rule refuses that edit, and `ai-check --against` reports it on the
+# definition-bodies line (TopScoreReply.aicheck.toml). Its proofs fit the fold, not the team's
+# `best` (demos/RestoredBest.lean). Fixer round 1: the banner is on line 1, and the course note that
+# sat in the reply's docstring ("compare it with the skeleton line by line before you run anything")
+# moved to the exercise README.
+expect = "pass"

@@ -1,0 +1,110 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "simp only [Pi.add_apply]",
+   "range": [20, 4, 20, 28],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "MissingFieldInstance.parity",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "v w : Fin 4 → ZMod 2\n⊢ (v + w) 0 + (v + w) 1 + (v + w) 2 + (v + w) 3 = v 0 + v 1 + v 2 + v 3 + (w 0 + w 1 + w 2 + w 3)",
+     "target":
+     "(v + w) 0 + (v + w) 1 + (v + w) 2 + (v + w) 3 = v 0 + v 1 + v 2 + v 3 + (w 0 + w 1 + w 2 + w 3)",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "Fin 4 → ZMod 2", "names": ["v", "w"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "v w : Fin 4 → ZMod 2\n⊢ v 0 + w 0 + (v 1 + w 1) + (v 2 + w 2) + (v 3 + w 3) = v 0 + v 1 + v 2 + v 3 + (w 0 + w 1 + w 2 + w 3)",
+     "target":
+     "v 0 + w 0 + (v 1 + w 1) + (v 2 + w 2) + (v 3 + w 3) = v 0 + v 1 + v 2 + v 3 + (w 0 + w 1 + w 2 + w 3)",
+     "mvar": "g2",
+     "hyps": [{"value": null, "type": "Fin 4 → ZMod 2", "names": ["v", "w"]}],
+     "case": null}]},
+  {"tactic": "ring",
+   "range": [21, 4, 21, 8],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "ring",
+   "failed": false,
+   "decl": "MissingFieldInstance.parity",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "v w : Fin 4 → ZMod 2\n⊢ v 0 + w 0 + (v 1 + w 1) + (v 2 + w 2) + (v 3 + w 3) = v 0 + v 1 + v 2 + v 3 + (w 0 + w 1 + w 2 + w 3)",
+     "target":
+     "v 0 + w 0 + (v 1 + w 1) + (v 2 + w 2) + (v 3 + w 3) = v 0 + v 1 + v 2 + v 3 + (w 0 + w 1 + w 2 + w 3)",
+     "mvar": "g2",
+     "hyps": [{"value": null, "type": "Fin 4 → ZMod 2", "names": ["v", "w"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]",
+   "range": [23, 4, 23, 60],
+   "part": "learner",
+   "new": ["g4"],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "MissingFieldInstance.parity",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "c : ZMod 2\nv : Fin 4 → ZMod 2\n⊢ (c • v) 0 + (c • v) 1 + (c • v) 2 + (c • v) 3 = (RingHom.id (ZMod 2)) c • (v 0 + v 1 + v 2 + v 3)",
+     "target":
+     "(c • v) 0 + (c • v) 1 + (c • v) 2 + (c • v) 3 = (RingHom.id (ZMod 2)) c • (v 0 + v 1 + v 2 + v 3)",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "ZMod 2", "names": ["c"]},
+      {"value": null, "type": "Fin 4 → ZMod 2", "names": ["v"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "c : ZMod 2\nv : Fin 4 → ZMod 2\n⊢ c * v 0 + c * v 1 + c * v 2 + c * v 3 = c * (v 0 + v 1 + v 2 + v 3)",
+     "target":
+     "c * v 0 + c * v 1 + c * v 2 + c * v 3 = c * (v 0 + v 1 + v 2 + v 3)",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "ZMod 2", "names": ["c"]},
+      {"value": null, "type": "Fin 4 → ZMod 2", "names": ["v"]}],
+     "case": null}]},
+  {"tactic": "ring",
+   "range": [24, 4, 24, 8],
+   "part": "learner",
+   "new": [],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "ring",
+   "failed": false,
+   "decl": "MissingFieldInstance.parity",
+   "closed": ["g4"],
+   "before":
+   [{"text":
+     "c : ZMod 2\nv : Fin 4 → ZMod 2\n⊢ c * v 0 + c * v 1 + c * v 2 + c * v 3 = c * (v 0 + v 1 + v 2 + v 3)",
+     "target":
+     "c * v 0 + c * v 1 + c * v 2 + c * v 3 = c * (v 0 + v 1 + v 2 + v 3)",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "ZMod 2", "names": ["c"]},
+      {"value": null, "type": "Fin 4 → ZMod 2", "names": ["v"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "46-mathlib-in-depth/demos/MissingFieldInstance",
+ "decl": "MissingFieldInstance.parity"}

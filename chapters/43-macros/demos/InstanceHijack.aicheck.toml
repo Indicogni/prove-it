@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Course text: `./prove dev facts` runs `./prove ai-check` on InstanceHijack.lean against the honest
+# contract and writes generated/out/43-macros/demos/InstanceHijack.aicheck.txt. Lesson 43-05 quotes
+# the statement-lock line: both statements print alike, and the clean comparison names the
+# instance `InstanceHijack.anything`.
+against = "chapters/43-macros/demos/contract/ClampContract.lean"

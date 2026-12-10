@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Exercise 45-01-ex2: the assistant's reply, checked as a file on its own.
+expect         = "error unknown-constant"
+version_scoped = true

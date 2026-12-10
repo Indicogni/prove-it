@@ -1,0 +1,5 @@
+def TriNormalForm.tri: axioms: none (within the allow-list)
+theorem TriNormalForm.tri_succ: axioms: none (within the allow-list)
+theorem TriNormalForm.tri_zero: axioms: none (within the allow-list)
+theorem TriNormalForm.two_mul_tri: axioms: propext, Quot.sound (within the allow-list)
+theorem TriNormalForm.two_mul_tri_succ: axioms: propext, Quot.sound (within the allow-list)

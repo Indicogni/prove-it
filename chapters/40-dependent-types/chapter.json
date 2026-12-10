@@ -7,6 +7,7 @@
   "folder": "chapters/40-dependent-types",
   "package": "core",
   "block": "mastery",
+  "part": "",
   "tags": [
     "mastery"
   ],
@@ -27,16 +28,175 @@
     }
   ],
   "figures_home": [
+    "I4000",
+    "I75b",
+    "I76b",
     "I31",
+    "I4003",
     "I32",
+    "I4002",
     "I114",
-    "I115"
+    "I4001",
+    "I115",
+    "I4005"
+  ],
+  "local_tags": [
+    {
+      "tag": "subtype-checked-at-use",
+      "lesson": "40-00",
+      "belief": "A value of `{d : Nat // 0 < d}` is a number that Lean checks again, each time the value is used.",
+      "truth": "The proof is supplied once, when the value is built, and travels with the number; nothing checks it again (`demos/SubtypePieces.lean`, `demos/NoZeroDivisor.lean`)."
+    },
+    {
+      "tag": "subtype-is-annotation",
+      "lesson": "40-00",
+      "belief": "In `{d : Nat // 0 < d}` the condition is a comment for the reader; the value is a plain number.",
+      "truth": "The value is a pair: the number `d.val` and a proof `d.property` of `0 < d.val`; building one without the proof fails (`demos/NoZeroDivisor.lean`)."
+    },
+    {
+      "tag": "fin-numeral-refused",
+      "lesson": "40-00",
+      "belief": "`(7 : Fin 5)` is refused, because 7 is not below 5.",
+      "truth": "A numeral in `Fin 5` is read modulo 5: `(7 : Fin 5)` is the value 2. `Fin 0`, which has no values, refuses every numeral (`demos/FinPieces.lean`, `demos/NoNumeralInFinZero.lean`)."
+    },
+    {
+      "tag": "fin-numeral-clamps",
+      "lesson": "40-00",
+      "belief": "A numeral too large for `Fin n` becomes the largest value, `n - 1`.",
+      "truth": "It wraps: the numeral is read modulo `n`, so `(7 : Fin 5)` is 2 (`demos/FinPieces.lean`)."
+    },
+    {
+      "tag": "fin-is-plain-nat",
+      "lesson": "40-00",
+      "belief": "A value of `Fin 5` is a natural number with a promise attached, so the numeral `7` is the number 7.",
+      "truth": "A value of `Fin 5` is a structure: a number `val` and a proof `isLt` that it is below 5. A numeral is turned into such a value by reading it modulo 5, so `(7 : Fin 5)` is 2 (`demos/FinPieces.lean`)."
+    },
+    {
+      "tag": "subtype-is-set",
+      "lesson": "40-00",
+      "belief": "A value of `{d : Nat // 0 < d}` is a natural number that lies in the set `{d | 0 < d}`, so it can be used as a `Nat` with no conversion.",
+      "truth": "A `Set ℕ` is a subset whose members are naturals; the subtype `{d : Nat // 0 < d}`, written `↥S` for a set `S`, is a separate type whose values are pairs of a number and a proof, in bijection with the subset through `.val`. `three + 1` needs Lean to insert that conversion (`demos/SubtypeIsNotNat.lean`, `demos/SubtypePieces.lean`)."
+    },
+    {
+      "tag": "length-checked-at-run-time",
+      "lesson": "40-01",
+      "belief": "A vector's length in its type is checked when the program runs, like a bounds check.",
+      "truth": "Lean checks it when it checks the file, by computing with the index; a wrong length is a type error, and the compiled program carries no length check (`demos/WrongLength.lean`)."
+    },
+    {
+      "tag": "zero-add-computes",
+      "lesson": "40-01",
+      "belief": "For a variable `m`, Lean sees `0 + m` as `m` by computation.",
+      "truth": "`Nat.add` recurses on its second argument, so `m + 0` computes to `m` and `0 + m` does not; a type indexed by `0 + m` is not the type indexed by `m` until a proof connects them (07-01; `demos/AppendWrongOrder.lean`)."
+    },
+    {
+      "tag": "index-shown-computed",
+      "lesson": "40-01",
+      "belief": "`#check` shows a vector's length already computed, as a single numeral.",
+      "truth": "The index is a term and `#check` prints it as the constructors built it, `0 + 1 + 1`; Lean computes it only when it must compare two types (`demos/VecFamily.lean`)."
+    },
+    {
+      "tag": "vec-is-list",
+      "lesson": "40-01",
+      "belief": "`Vec α n` is `List α` with a comment about its length; Lean treats the two as one type.",
+      "truth": "`Vec α` is a family of types, one for each length; `Vec Nat 2` and `List Nat` are different types, connected by a function such as `toList` (`demos/VecFamily.lean`)."
+    },
+    {
+      "tag": "true-length-compiles",
+      "lesson": "40-01",
+      "belief": "If the length written in a definition's type is the true length of its result, Lean accepts the definition.",
+      "truth": "Lean compares the length each branch produces with the length the type states by computing, not by arithmetic: `n + m` is the true length of `append`, and both branches are refused because `0 + m` and `n + 1 + m` do not compute for a variable `m` (`demos/AppendWrongOrder.lean`, `demos/WhichSideComputes.lean`)."
+    },
+    {
+      "tag": "type-check-proves-arith",
+      "lesson": "40-01",
+      "belief": "When Lean compares two types, it proves equations such as `0 + m = m` between their indices, as `omega` would.",
+      "truth": "Lean compares two types by computing with their terms, not by proof search: `0 + m` does not compute to `m` for a variable `m`, so the types differ until you supply a proof (`demos/AppendWrongOrder.lean`, `demos/WhichSideComputes.lean`)."
+    },
+    {
+      "tag": "match-needs-every-constructor",
+      "lesson": "40-02",
+      "belief": "A `match` on a vector must list both constructors, or Lean reports missing cases.",
+      "truth": "Lean leaves out a constructor whose index cannot equal the index in the type: `nil` has length 0, which is never `n + 1`, so `head` lists `cons` only; writing the `nil` case is an error (`demos/HeadNoNil.lean`, `demos/ImpossibleNil.lean`)."
+    },
+    {
+      "tag": "omega-ignores-fin",
+      "lesson": "40-02",
+      "belief": "`omega` cannot reason about the bound inside a value of `Fin n`.",
+      "truth": "`omega` uses the bound of a `Fin` value it can see; it fails after `match … i.val` because no fact links the new variable to `i` (`demos/MatchForgetsFin.lean`)."
+    },
+    {
+      "tag": "rw-sees-display",
+      "lesson": "40-03",
+      "belief": "`rw` rewrites only what the goal displays, so a term hidden in an implicit argument is left alone.",
+      "truth": "`rw` abstracts every occurrence, implicit arguments included; `set_option pp.explicit true` shows them (`demos/HiddenIndex.lean`)."
+    },
+    {
+      "tag": "rw-direction-irrelevant",
+      "lesson": "40-03",
+      "belief": "If `rw [h]` fails with a motive error, `rw [← h]` fails the same way.",
+      "truth": "Each direction abstracts a different term; `rw [← h]` with `h : n = 2` abstracts `2`, which nothing depends on, and succeeds (`demos/RewriteBackwards.lean`)."
+    },
+    {
+      "tag": "rw-backwards-closes",
+      "lesson": "40-03",
+      "belief": "After `rw [← h]` turns `2` into `n`, `rw` closes `xs.toList.length = n` with its closing `rfl`.",
+      "truth": "`rw` tries `rfl` after rewriting, and `xs.toList.length = n` does not hold by computation for an unknown `xs`; the goal stays open until a lemma such as `toList_length` closes it (`demos/RewriteBackwards.lean`)."
+    },
+    {
+      "tag": "rw-changes-hypothesis-types",
+      "lesson": "40-03",
+      "belief": "`rw [h]` on the goal also changes the types of hypotheses that mention `n`, so `xs : Vec Nat n` becomes a `Vec Nat 2`.",
+      "truth": "`rw [h]` changes the goal only; `xs` keeps its type, and the rewritten goal must fit it, which is why the motive fails. `cases h` (or `subst h`) changes every type in the context at once (`demos/HiddenIndex.lean`, `examples/TwoValues.lean`)."
+    },
+    {
+      "tag": "motive-blocks-any-rewrite",
+      "lesson": "40-03",
+      "belief": "Once the goal holds a value whose type mentions `n`, every rewrite of that goal fails with a motive error.",
+      "truth": "Only what `rw` cuts out matters: `rw [← h]` with `h : n = 2` cuts out `2`, leaves every `n` in place, and its motive typechecks (`demos/RewriteBackwards.lean`)."
+    },
+    {
+      "tag": "eq-across-index",
+      "lesson": "40-04",
+      "belief": "`xs.append Vec.nil = xs` is a statement like any other, to be proved by induction.",
+      "truth": "The two sides have the types `Vec α (0 + n)` and `Vec α n`; `=` needs one type, so the statement does not typecheck (`demos/AppendNilIllTyped.lean`)."
+    },
+    {
+      "tag": "rw-unwraps-cast",
+      "lesson": "40-04",
+      "belief": "`rw [Nat.zero_add]` turns `0 + n` into `n` inside a cast, and the cast then has nothing left to do.",
+      "truth": "The proof inside the cast has a type that mentions `0 + n`, so abstracting `0 + n` gives a motive that is not type correct, and `rw` refuses (`demos/CastWontLeave.lean`)."
+    },
+    {
+      "tag": "rw-misses-cast-index",
+      "lesson": "40-04",
+      "belief": "`rw [Nat.zero_add]` finds no `0 + n` in a goal whose cast prints its proof as `⋯`, and reports that it found no occurrence.",
+      "truth": "`rw` works on the term, not on the display: it finds the `0 + n` in the type of the proof inside the cast, and fails because the goal with it cut out is not well typed (`demos/CastWontLeave.lean`)."
+    },
+    {
+      "tag": "subtype-erases-index",
+      "lesson": "40-05",
+      "belief": "Storing a list with a length proof, `{xs : List α // xs.length = n}`, removes the trouble with lengths like `0 + n`.",
+      "truth": "The length is still part of the type, so `Vec α (0 + n)` and `Vec α n` problems reappear; only a design with no length in the type (a plain `List` and theorems beside it) avoids them."
+    },
+    {
+      "tag": "snoc-length-stuck",
+      "lesson": "40-05",
+      "belief": "`snoc` returns `Vec α (n + 1)`, and `n + 1` is stuck the way `0 + n` is, so `reverse` built from `snoc` cannot promise `Vec α n`.",
+      "truth": "Addition takes its second number apart, and in `n + 1` that number is the constructor form `1`, so `n + 1` computes to the successor of `n`; each case of `snoc` builds exactly the length it promises, and `reverse : Vec α n → Vec α n` is accepted with no proof (`demos/ReverseWellTyped.lean`)."
+    },
+    {
+      "tag": "reverse-needs-cast",
+      "lesson": "40-05",
+      "belief": "Every equation about vectors whose length is rearranged, such as `xs.reverse.reverse = xs`, needs a cast, like `append` with the empty vector on the right.",
+      "truth": "A cast is needed only when the two lengths are different terms. `reverse` built from `snoc` has the type `Vec α n → Vec α n`, so both sides have the type `Vec α n` (`demos/ReverseWellTyped.lean`)."
+    }
   ],
   "lessons": [
     {
       "id": "40-00",
       "title": "Values that carry proofs: subtypes and `Fin` from zero",
-      "slug": "values-that-carry-proofs-subtypes-and",
+      "slug": "values-that-carry-proofs",
       "track": "mastery",
       "branch": "mastery",
       "lane": "bridge",
@@ -46,19 +206,24 @@
       "experimental": false,
       "introduces": [],
       "constructs": [
-        "Fin n"
+        "Fin n",
+        "{x : α // p x}",
+        ".val",
+        ".property",
+        "Fin.ext",
+        "Fin.val_inj"
       ],
       "requires": [],
       "misconceptions": [],
       "figures": [
         {
-          "id": "I33"
+          "id": "I4000"
         },
         {
-          "id": "I75"
+          "id": "I75b"
         },
         {
-          "id": "I76"
+          "id": "I76b"
         }
       ],
       "milestone": 0,
@@ -80,6 +245,9 @@
       "figures": [
         {
           "id": "I114"
+        },
+        {
+          "id": "I4001"
         }
       ],
       "milestone": 0
@@ -108,6 +276,9 @@
       "figures": [
         {
           "id": "I32"
+        },
+        {
+          "id": "I4002"
         }
       ],
       "milestone": 0
@@ -123,6 +294,7 @@
       "experimental": false,
       "introduces": [
         "generalize",
+        "subst",
         "conv"
       ],
       "constructs": [],
@@ -138,6 +310,9 @@
       "figures": [
         {
           "id": "I31"
+        },
+        {
+          "id": "I4003"
         }
       ],
       "milestone": 0
@@ -177,7 +352,10 @@
       "misconceptions": [],
       "figures": [
         {
-          "id": "I76"
+          "id": "I76b"
+        },
+        {
+          "id": "I4005"
         }
       ],
       "milestone": 0

@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# 40-02-ex2 (core, code lens; fade stage IV: blank page with the type supplied). The learner writes
+# `Vec.get` from prose and proves the locked theorems about it: two equations that fix its value on
+# every slot, one concrete batch, and `ReadsCopies`, a statement the learner writes (killed on the
+# supplied `getOrZero`, applied at every length by the hidden fragment). The vocabulary is the vector
+# type and what Lean's pattern matching on vectors and `Fin` compiles to.
+expect          = "sorry"
+learner_statements = ["ReadsCopies"]
+hidden          = "Hidden.lean"
+goal            = "pass"
+learner_defs    = ["Vec.get"]
+locked          = ["get_zero", "get_succ", "get_last", "get_replicate", "kills_getOrZero", "check_slot_zero"]
+kills           = ["get_zero", "get_succ", "get_last", "get_replicate", "kills_getOrZero"]
+witness         = ["get_succ_witness", "check_slot_zero_witness"]
+witness_applies = { get_succ_witness = "get_succ", check_slot_zero_witness = "check_slot_zero" }
+vocabulary      = ["SlotGet.Vec", "SlotGet.Vec.replicate", "SlotGet.Vec.casesOn", "SlotGet.Vec.below", "SlotGet.Vec.brecOn", "SlotGet.Vec.rec", "Fin", "Fin.mk", "Fin.val", "Fin.isLt", "Fin.casesOn", "Nat.casesOn", "Nat.zero", "Nat.succ", "Nat.le", "Nat.le.refl", "Nat.le.step", "Nat.le.casesOn", "Nat.decLt", "Nat.ctorIdx", "Eq.refl", "Eq.ndrec", "HEq", "HEq.refl", "False.elim"]
+hypotheses      = "all-used"
+tactics_require = { check_slot_zero = ["cases"] }
+tactics_deny_by_name = { check_slot_zero = ["omega"] }
+tactics_deny    = ["grind", "simp_all", "try?"]

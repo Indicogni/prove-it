@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Gate 45 twin, stage IV, the same shape as the primary.
+# Part A: VERDICTS.toml and ANSWERS.toml are graded against the protected copies in the solutions
+# mirror, which hold the reasons. Part B is one file: `spec` is a mutation statement decided on
+# Hidden.inputs against the hand mutants in the solutions mirror and the killable systematic
+# mutants of `evenDown`; `div` and `mod` are denied in `spec` only, as in the primary, so that a
+# copy of the implementation cannot stand in for the statement. `even_odd_clash` is locked and held
+# to the standard axioms. Part B mentions no audit package (fixer round 2): `evenDown` and the
+# parity clash appear in no package. Policy: lesson 45-05 on every Mastery path. Record: AUDIT-LOG/45.md.
+expect             = "sorry spec spec_ref even_odd_clash"
+goal               = "pass"
+locked             = ["spec_ref", "even_odd_clash"]
+learner_statements = ["spec"]
+vocabulary         = ["HAdd.hAdd", "HMul.hMul", "LE.le", "LT.lt", "Dvd.dvd"]
+mutation           = { spec = "spec", impl = "evenDown", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=spec_ref has no hypothesis (mutation decides the statement on Hidden.inputs), and even_odd_clash proves that its hypothesis cannot hold"
+hypotheses         = "all-used"
+axioms             = "standard"
+banned             = "gate"
+constructs_deny_by_name = { spec = ["div", "mod"] }

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 46-01 and 46-02: `FiniteDimensional.finrank` is gone from this pin (the dimension is
+# `Module.finrank`); older material and assistants trained on it still suggest the old name.
+expect = "error unknown-constant"
+version_scoped = true

@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text); the design record is AUDIT-LOG/41.md. Gate 41, stage IV
+# (fixer round 1): the file supplies the interface (the quotient plumbing `intSetoid`, `MyInt`,
+# `mk`, `zero`, `one`, and the types of the three definitions) and the kill theorems that pin the
+# learner's `IntRel` (§5.1 kind 5, with `add_respects` among them); the learner writes `IntRel`,
+# `add` and `neg`, states the six theorems the README names in `helpers`, and proves everything.
+# The hidden fragment pins each learner statement and computes through them. ANSWERS.toml
+# (part B) is graded against the protected copy. Policy: lesson 41-05 on both Mastery paths.
+expect          = "sorry IntRel intRel_equiv intSetoid MyInt mk zero one rel_ref rel_family kill_sum kill_trunc kill_family add_respects add neg"
+goal            = "pass"
+locked          = ["intRel_equiv", "rel_ref", "rel_family", "kill_sum", "kill_trunc", "kill_family", "add_respects"]
+learner_defs    = ["IntRel", "add", "neg"]
+kills           = ["intRel_equiv", "rel_ref", "rel_family", "kill_sum", "kill_trunc", "kill_family", "add_respects"]
+vocabulary      = ["Prod.fst", "Prod.snd"]
+vocabulary_by_name = { add = ["Quotient", "Quotient.lift₂", "Quotient.mk", "HasEquiv.Equiv", "intSetoid", "MyInt", "mk", "Prod", "Prod.mk", "Prod.fst", "Prod.snd", "Nat"], neg = ["Quotient", "Quotient.lift", "Quotient.mk", "HasEquiv.Equiv", "intSetoid", "MyInt", "mk", "Prod", "Prod.mk", "Prod.fst", "Prod.snd", "Nat"] }
+hidden          = "Hidden.lean"
+helpers_checked = ["add_mk", "neg_mk", "add_comm", "add_zero", "add_neg", "zero_ne_one"]
+witness         = ["add_respects_witness"]
+witness_applies = { add_respects_witness = "add_respects" }
+hypotheses      = "all-used"
+axioms          = "constructive"
+banned          = "gate"

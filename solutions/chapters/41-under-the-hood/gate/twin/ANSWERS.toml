@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 41-gate-twin, part B: one footprint category per theorem of
+# audit/Boxes.lean and audit/Shipping.lean, read from `./prove axioms` with the README's rule (the
+# most serious name in the list decides). cost_eq_formula's only axiom is `Quot.sound`, from
+# `funext`; two_orders_le lists `propext` and `Quot.sound` beside the declared `boxes_le_items`;
+# cost_split inherits `sorryAx` from its helper `cost_succ`. Evidence: the audit files' sidecars
+# (check --all) and residue/AuditEvidence.lean.
+
+[boxes_twelve]
+answer = ["none", "`none`"]
+lesson = "41-03"
+hint   = "an empty list is a category too; read what the command printed for this theorem"
+
+[some_empty_or_all_boxed]
+answer = ["classical", "`classical`"]
+lesson = "41-03"
+hint   = "find the step that splits on a statement no program can decide"
+
+[table_le_42]
+answer = ["compiler", "`compiler`"]
+lesson = "41-05"
+hint   = "read the odd name in the list: which tactic made it, and what does it ask you to trust?"
+
+[cost_eq_formula]
+answer = ["constructive", "`constructive`"]
+lesson = "41-03"
+hint   = "read every name in the list, and ask which of the three standard axioms is missing"
+
+[two_orders_le]
+answer = ["declared", "`declared`"]
+lesson = "41-05"
+hint   = "one name in the list is not one of the three standard axioms; find where the file introduces it"
+
+[cost_split]
+answer = ["sorry", "`sorry`"]
+lesson = "41-03"
+hint   = "the proof you can read is not the only proof this theorem rests on; follow what it uses"

@@ -23,6 +23,9 @@ open Lean Meta Common
 def dropDeadLets (e : Expr) : CoreM Expr :=
   Core.transform e (post := fun e => return match e with
     | .letE _ _ _ b _ => if b.hasLooseBVar 0 then .done e else .done (b.lowerLooseBVars 1 1)
+    -- a beta-redex is reduced, so a name passed to a function that ignores it (`(fun _ => p)
+    -- (sound …)`) is not a use (open-41-engine-requests §6 (a), open-44-requests §13)
+    | .app .. => if e.getAppFn.isLambda then .done e.headBeta else .done e
     | _ => .done e)
 
 def runMeta {α : Type} (env : Environment) (x : MetaM α) : IO α := do
@@ -53,6 +56,45 @@ def unusedHypotheses (env : Environment) (n : Name) : IO (Array String) := do
         unless body.containsFVar x.fvarId! || laterUse do
           out := out.push d.userName.eraseMacroScopes.toString
       return out
+
+/-- `GradeRequest.liveConstants`: for each learner declaration, the constants its value uses once
+dead `have`/`let` bindings are dropped (an unused `have _ := @lemma` is no use of `lemma`), through
+the graded module's own auxiliary declarations, with the `denyTypes` its live constants' types
+mention. Declarations of the graded module other than auxiliaries (the learner's helpers) are kept
+as names; the CLI follows them. -/
+def liveUses (c : GradeCtx) : IO (Array UseRow) := do
+  let mine := fun (n : Name) => c.graded.getModuleIdxFor? n == some c.gradedIdx
+  let deny := c.req.denyTypes.map (·.toName)
+  let mut rows := #[]
+  for d in c.gradedOut.learnerDecls do
+    let n := d.name.toName
+    let some ci := c.graded.find? n | continue
+    let some v := ci.value? (allowOpaque := true) | continue
+    let mut seen : Std.HashSet Name := {}
+    let mut live : Array Name := #[]
+    let mut todo := #[(← try runMeta c.graded (dropDeadLets v) catch _ => pure v)]
+    let mut fuel := 400
+    while fuel > 0 && !todo.isEmpty do
+      fuel := fuel - 1
+      let e := todo.back!
+      todo := todo.pop
+      for k in e.getUsedConstants do
+        if seen.contains k then continue
+        seen := seen.insert k
+        -- the file's own auxiliaries (`f.match_1`, `f._proof_1`, `_auxLemma`) are part of `f`
+        if mine k && userDecl k != k then
+          if let some kv := (c.graded.find? k).bind (·.value? (allowOpaque := true)) then
+            todo := todo.push (← try runMeta c.graded (dropDeadLets kv) catch _ => pure kv)
+        -- `X._simp_1`, the auxiliary lemma `simp [X]` elaborates through, is a use of `X`
+        -- (open-46-requests §13.2)
+        else live := live.push (match k with
+          | .str p l => if l.startsWith "_simp_" then p else k
+          | _ => k)
+    let hits := if deny.isEmpty then #[] else live.filterMap fun k =>
+      if mine k || c.challenge.getModuleIdxFor? k == some c.challengeIdx then none else
+      ((c.graded.find? k).bind fun ki => deny.find? (ki.type.getUsedConstants.contains ·)).map (k.toString, ·.toString)
+    rows := rows.push { decl := d.name, live := live.map (·.toString), typeHits := hits }
+  return rows
 
 def checkHypotheses : Check := fun c => do
   unless c.req.hypothesesAllUsed do

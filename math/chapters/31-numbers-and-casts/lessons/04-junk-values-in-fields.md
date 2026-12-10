@@ -411,7 +411,7 @@ Compare your answers with "31-04 check your explanation" in `math/chapters/31-nu
 
 ## YOUR THEOREM
 
-This is milestone 6 of your own theorem, on the math path: junk values and casts in your statement. In {{lesson 06-05}} you checked its quantifier order, and in {{lesson 12-06}} you audited it as a teammate would. Now read it as Lean reads its numbers. Open your folder in `math/my-proofs/` (run `./prove my-proofs init --math` if you have none) and work through four steps.
+This is milestone 6 of your own theorem, on the math path: junk values and casts in your statement. In {{lesson 06-05}} you checked its quantifier order, and in {{lesson 12-06}} you audited it as a teammate would. Now read it as Lean reads its numbers. Open your folder in `math/my-proofs/`. If you have none yet, your earlier milestones are in `my-proofs/`: create `math/my-proofs/`, copy your claim's file, `MILESTONES.md` and `DECISIONS.md` into it, then run `./prove my-proofs init --math`, which adds the template's other files and keeps yours. Then work through four steps.
 
 1. **List the dangerous operations.** Write down every division, subtraction, square root, logarithm and cast in your statement, and the type each one works in.
 2. **Name each junk input.** For each operation, the inputs where Lean's answer differs from paper's: a zero divisor; a subtraction in `ℕ` whose result would be negative; a negative number under a square root; a logarithm of a number that is not positive; a cast placed after a subtraction or division in `ℕ` instead of before it ({{lesson 31-02}}). Decide with the paper-reading rule of {{lesson 12-03}} whether each one needs a guard: false in Lean, misleading, or harmless.
@@ -425,7 +425,7 @@ Check it from the repository root:
 ./prove axioms math/my-proofs/MyProofs.lean
 ```
 
-In `math/my-proofs/MILESTONES.md`, under milestone 6, write each junk input with its outcome and the guard or cast you chose. Keep your own work in a private repository, never in a public fork of this course.
+In `math/my-proofs/MILESTONES.md`, under milestone 6, write each junk input with its outcome and the guard or cast you chose; the capstone, milestone 8 (`capstones/your-theorem/`), collects them in its `DECISIONS.md`. Keep your own work in a private repository, never in a public fork of this course.
 
 ## CARDS
 

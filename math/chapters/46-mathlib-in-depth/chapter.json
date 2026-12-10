@@ -28,12 +28,16 @@
       "tags": [
         "deprecated-name"
       ],
-      "revealed_by": "linter"
+      "revealed_by": "elab-error"
     }
   ],
   "figures_home": [
     "I160",
-    "I161"
+    "I161",
+    "I4601",
+    "I4602",
+    "I4603",
+    "I4605"
   ],
   "lessons": [
     {
@@ -46,12 +50,49 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "→ₗ[K]",
+        "![a, b, c]",
+        "↥",
+        "LinearMap",
+        "Module",
+        "Module.finrank",
+        "FiniteDimensional",
+        "Submodule",
+        "LinearMap.ker",
+        "LinearMap.range",
+        "LinearMap.mem_ker",
+        "LinearMap.mem_range",
+        "LinearMap.map_add",
+        "LinearMap.map_smul",
+        "LinearMap.ker_eq_bot",
+        "LinearMap.range_eq_top",
+        "LinearMap.finrank_range_add_finrank_ker",
+        "Module.finrank_fin_fun",
+        "Module.finrank_self",
+        "Submodule.finrank_le",
+        "finrank_top",
+        "finrank_bot"
+      ],
       "requires": [],
-      "misconceptions": [],
+      "misconceptions": [
+        {
+          "id": "M56",
+          "note": "revisit"
+        }
+      ],
       "figures": [
         {
+          "id": "I4605"
+        },
+        {
           "id": "I160"
+        },
+        {
+          "id": "I4603"
+        },
+        {
+          "id": "I4601"
         }
       ],
       "milestone": 0
@@ -66,15 +107,167 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "#lint",
+        "alias"
+      ],
       "requires": [],
-      "misconceptions": [],
+      "misconceptions": [
+        {
+          "id": "M69",
+          "note": "revisit"
+        }
+      ],
       "figures": [
         {
           "id": "I161"
+        },
+        {
+          "id": "I4602"
         }
       ],
       "milestone": 0
+    }
+  ],
+  "part": "",
+  "local_tags": [
+    {
+      "tag": "read-whole-area",
+      "lesson": "46-01",
+      "belief": "To use a Mathlib area you must first read it end to end, file by file.",
+      "truth": "You ask four questions in order (where it lives, which definition or structure carries the idea, which lemmas state what the definitions mean, which lemmas connect them to what you have) and stop as soon as your goal closes (figure I160)."
+    },
+    {
+      "tag": "textbook-hypotheses",
+      "lesson": "46-01",
+      "belief": "A Mathlib statement inherits the standing assumptions of a textbook chapter, such as \"let V be finite-dimensional\".",
+      "truth": "Every assumption is in the statement Lean checks, and `#check` shows them all; a source file may declare some once in a `variable` line above a section, but nothing comes from outside the file (demos/RankNullityNeedsFinite)."
+    },
+    {
+      "tag": "instance-everywhere",
+      "lesson": "46-01",
+      "belief": "If a fact is in Mathlib, Lean knows it in every file that imports some of Mathlib.",
+      "truth": "An instance or lemma is known only where the file that declares it is imported: with only `Mathlib.Data.ZMod.Basic`, Lean does not know that `ZMod 2` is a field (demos/MissingFieldInstance)."
+    },
+    {
+      "tag": "kernel-in-target",
+      "lesson": "46-01",
+      "belief": "The kernel and the range of a linear map are two parts of the same space, so their dimensions add up to the target's.",
+      "truth": "The kernel lives in the source and the range in the target; rank–nullity says their dimensions add up to the dimension of the source (figure I4601)."
+    },
+    {
+      "tag": "kernel-only-zero",
+      "lesson": "46-01",
+      "belief": "A linear map sends only the zero vector to zero, so its kernel holds one element.",
+      "truth": "Linearity forces f 0 = 0, nothing more: the parity check sends every word with an even number of ones to 0, half of all words (demos/ParityCount), and its kernel has dimension 3 (examples/ParityKernel)."
+    },
+    {
+      "tag": "lemma-name-wrong",
+      "lesson": "46-01",
+      "belief": "When Lean rejects a proof that cites a Mathlib lemma, the lemma's name must be wrong.",
+      "truth": "A wrong name gives an unknown-identifier error. \"failed to synthesize\" means Lean found the lemma and could not supply one of its instance arguments, such as `Module.Finite K V` (demos/RankNullityNeedsFinite)."
+    },
+    {
+      "tag": "green-means-ready",
+      "lesson": "46-02",
+      "belief": "A pull request whose build is green is ready to merge.",
+      "truth": "The build is one check of several: the linters, the naming convention, docstrings, deprecations for renamed shipped names and a reviewer's reading all come after it (figure I161, demos/LintReport)."
+    },
+    {
+      "tag": "rename-is-free",
+      "lesson": "46-02",
+      "belief": "Renaming a lemma to a better name only touches the file that declares it.",
+      "truth": "Every file that used the old name breaks; a deprecated alias keeps them compiling with a warning that names the new lemma (demos/DownstreamBreaks, demos/DeprecatedAlias)."
+    },
+    {
+      "tag": "alias-forever",
+      "lesson": "46-02",
+      "belief": "A deprecated alias keeps the old name working forever.",
+      "truth": "Mathlib removes deprecated declarations after a period (its `#clear_deprecations` command exists for that), so downstream code must move to the new name; demos/OldName shows a name that is gone."
+    },
+    {
+      "tag": "linters-check-everything",
+      "lesson": "46-02",
+      "belief": "If every linter passes, the contribution keeps everything that used to compile working.",
+      "truth": "Linters read the file in front of them. None of them knows which names downstream files use; a rename without an alias passes `#lint` and still breaks them (46-ai1)."
+    },
+    {
+      "tag": "linters-recheck-proofs",
+      "lesson": "46-02",
+      "belief": "Mathlib's linters re-check proofs and can find a proof error that Lean missed.",
+      "truth": "Lean's kernel (its proof checker) checks every proof term; the declaration linters read names, docstrings, attributes and the shape of statements, never whether a proof holds (demos/LintReport)."
+    },
+    {
+      "tag": "lint-needs-mathlib",
+      "lesson": "46-02",
+      "belief": "`#lint` runs only on files inside the Mathlib repository.",
+      "truth": "`#lint` comes from Batteries and runs in any file once Mathlib is imported, wherever the file lives; it lints the declarations of the current file (demos/LintAnywhere, demos/LintReport)."
+    },
+    {
+      "tag": "auto-deprecation",
+      "lesson": "46-02",
+      "belief": "When a lemma is renamed, Lean keeps the old name working by itself, with a warning.",
+      "truth": "Lean keeps no record of old names; the deprecation warning appears only when the library's author writes a deprecated alias (demos/DownstreamBreaks, demos/DeprecatedAlias)."
+    },
+    {
+      "tag": "rename-changes-type",
+      "lesson": "46-02",
+      "belief": "Renaming a lemma changes its statement, so downstream files fail with a type error.",
+      "truth": "A rename moves only the name; the statement is unchanged, and a downstream use of the old name fails earlier, with an unknown identifier (demos/DownstreamBreaks)."
+    },
+    {
+      "tag": "alias-checks-nothing",
+      "lesson": "46-02",
+      "belief": "A deprecated attribute is a label; Lean does not look at the lemma it names.",
+      "truth": "Lean compares the old name's type with the replacement's and warns when they differ (demos/DeprecatedWrongTarget)."
+    },
+    {
+      "tag": "alias-needs-same-proof",
+      "lesson": "46-02",
+      "belief": "An alias must cite, in its body, the same lemma its attribute names, or Lean refuses it.",
+      "truth": "The body and the attribute are separate: Lean accepts any proof of the old statement, and only warns when the named replacement has a different type (demos/DeprecatedWrongTarget)."
+    },
+    {
+      "tag": "count-arrangements",
+      "lesson": "46-01",
+      "belief": "Counting the words that pass means counting arrangements of their ones, so one word can be counted more than once.",
+      "truth": "Each word is one arrangement of its bits; the passing words are some of the words, never more (demos/ParityCount)."
+    },
+    {
+      "tag": "finrank-junk-holds",
+      "lesson": "46-01",
+      "belief": "Since `finrank` gives a space with no finite basis the value 0, rank–nullity stated with `finrank` still holds there.",
+      "truth": "With the junk value the formula can fail: for the constant-term map on polynomials, 1 plus the kernel's `finrank` is not 0 (demos/RankNullityFailsInfinite); Mathlib's lemma asks for `Module.Finite`."
+    },
+    {
+      "tag": "compiles-means-done",
+      "lesson": "46-02",
+      "belief": "Once downstream files compile again after a rename, the job is done.",
+      "truth": "They compile, and the alias's warning is their notice to move before the alias is deleted; a wrong replacement sends that notice to the wrong lemma (demos/DeprecatedWrongTarget)."
+    },
+    {
+      "tag": "instance-proves-all",
+      "lesson": "46-01",
+      "belief": "Instance search can supply any assumption written in square brackets, such as \"V is finite-dimensional\", for every space.",
+      "truth": "Instance search finds only instances that exist. For `Fin 3 → ℚ` one says the space is finite-dimensional; for an arbitrary `V` there is none to find, and none could exist, because some spaces have no finite basis (demos/RankNullityNeedsFinite, demos/JunkFinrank)."
+    },
+    {
+      "tag": "even-means-two-ones",
+      "lesson": "46-01",
+      "belief": "A four-bit word passes the parity check only when it has exactly two ones.",
+      "truth": "It passes when its number of ones is even: 0, 2 or 4, because 1 + 1 = 0 in `ZMod 2`, so `1111` sums to 0 too (demos/ParityCount)."
+    },
+    {
+      "tag": "every-word-passes",
+      "lesson": "46-01",
+      "belief": "The parity check sends every word, or all but the zero word, to 0.",
+      "truth": "A word with one or three ones sums to 1: `1110` fails the check (demos/ParityCount). Exactly the words with an even number of ones pass."
+    },
+    {
+      "tag": "lint-reads-tactics",
+      "lesson": "46-02",
+      "belief": "`#lint` reads how each proof was written and reports fragile tactics, such as a `simp` in the middle of a proof.",
+      "truth": "`#lint` runs declaration linters, which read finished declarations: names, docstrings, arguments, attributes. Tactic style is checked by other linters while each command compiles, and only when switched on (demos/StyleLinters, demos/LintReport)."
     }
   ]
 }

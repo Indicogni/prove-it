@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: MIT
+# Gate 45, part A. For each package under audit/, write verdict = "accept" or "reject", and
+# evidence = the one ./prove command whose output decides it, naming the package's Lean file from
+# the repository root.
+
+[p1]
+verdict  = ""
+evidence = ""
+
+[p2]
+verdict  = ""
+evidence = ""
+
+[p3]
+verdict  = ""
+evidence = ""
+
+[p4]
+verdict  = ""
+evidence = ""
+
+[p5]
+verdict  = ""
+evidence = ""
+
+[p6]
+verdict  = ""
+evidence = ""

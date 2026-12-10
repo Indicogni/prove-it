@@ -1,0 +1,4 @@
+41-03-st  EitherWay.lean  (theorem even_either_way)
+elaborated: no errors
+chapters/41-under-the-hood/exercises/03-st-where-choice-entered/EitherWay.lean:21:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry even_either_way even_either_way_witness); fill the GAP regions next

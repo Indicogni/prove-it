@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# 40-03 core (code lens), a definition item: the learner writes `Vec.last` from prose and proves
+# locked theorems about it. The kills (`last_single`, `last_cons`, `last_three`) pin the
+# definition down: a definition that returns the first value fails `last_three` and `last_cons`.
+# `last_le_sum` meets the index motive of `induction` (the length `n + 1` is not a variable), and
+# `config_last` meets the motive of `rw` (the size hides in the type of `buf`). The witness applies
+# `config_last` to a real buffer.
+expect          = "sorry Vec.last last_single last_cons last_three ReadsNewest last_snoc kills_first last_le_sum config_last config_last_witness"
+goal            = "pass"
+learner_defs    = ["Vec.last"]
+locked          = ["last_single", "last_cons", "last_three", "last_snoc", "kills_first", "last_le_sum", "config_last"]
+learner_statements = ["ReadsNewest"]
+hidden          = "Hidden.lean"
+kills           = ["last_single", "last_cons", "last_three", "last_snoc", "kills_first"]
+vocabulary      = ["NewestReading.Vec", "NewestReading.Vec.snoc", "NewestReading.Vec.nil", "NewestReading.Vec.cons", "NewestReading.Vec.last", "HEq", "HEq.refl", "Eq.refl", "Eq.ndrec", "False.elim", "Nat.add", "Nat.succ", "Nat.below", "Nat.brecOn", "Nat.ctorIdx", "Nat.Internal.elimOffset", "Nat.zero", "Nat.casesOn", "Nat.rec", "NewestReading.Vec.casesOn", "NewestReading.Vec.rec", "NewestReading.Vec.brecOn", "NewestReading.Vec.below"]
+witness         = ["config_last_witness"]
+witness_applies = { config_last_witness = "config_last" }
+hypotheses      = "all-used"

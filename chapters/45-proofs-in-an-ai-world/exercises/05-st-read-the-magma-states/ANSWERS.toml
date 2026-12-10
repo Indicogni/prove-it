@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. The states come from
+# chapters/45-proofs-in-an-ai-world/examples/MagmaLaws.lean, theorem comm_not_assoc: open it in the
+# editor, or run ./prove goals chapters/45-proofs-in-an-ai-world/examples/MagmaLaws.lean --anchors
+
+# After which anchor of comm_not_assoc can `decide` close the goal for the first time? Write the
+# anchor, for example "n1".
+[first_decidable]
+answer = ""
+
+# How many goals are open after the step anchored n2? Write a number.
+[goals_after_n2]
+answer = ""
+
+# The step anchored n2 adds one hypothesis. Copy its type as Lean prints it.
+[new_hypothesis]
+answer = ""

@@ -1,0 +1,7 @@
+41-03-ex4m  SumsOfClasses.lean  (theorem add3_mk, theorem two_add_two, theorem add3_assoc, def add3)
+elaborated: no errors
+math/chapters/41-under-the-hood/exercises/03-ex4m-sums-of-classes/SumsOfClasses.lean:26:4: warning: declaration uses `sorry`
+math/chapters/41-under-the-hood/exercises/03-ex4m-sums-of-classes/SumsOfClasses.lean:34:8: warning: declaration uses `sorry`
+math/chapters/41-under-the-hood/exercises/03-ex4m-sums-of-classes/SumsOfClasses.lean:41:8: warning: declaration uses `sorry`
+math/chapters/41-under-the-hood/exercises/03-ex4m-sums-of-classes/SumsOfClasses.lean:49:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry add3 add3_mk two_add_two add3_assoc); fill the GAP regions next

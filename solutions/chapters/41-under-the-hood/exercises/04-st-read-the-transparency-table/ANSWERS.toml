@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 41-04-st. Evidence for questions 1 to 5: residue/TableEvidence.lean (each
+# pair run on these definitions; failures pinned with #guard_msgs). Question 6 is the state
+# `./prove goals` prints for the starter at anchor u1.
+
+[exact_ordinary]
+answer = "closes"
+lesson = "41-04"
+hint   = "exact compares the hypothesis with the goal and may unfold an ordinary definition to do it"
+
+[rw_reducible]
+answer = "fails"
+lesson = "41-04"
+hint   = "rw looks for the left-hand side of h in the goal as written; does the goal show three copies of n?"
+
+[simp_reducible]
+answer = "closes"
+lesson = "41-04"
+hint   = "simp only matches its pattern up to reducible definitions"
+
+[simp_ordinary]
+answer = "fails"
+lesson = "41-04"
+hint   = "simp only matches up to reducible definitions only; triple is an ordinary one"
+
+[decide_irreducible]
+answer = "fails"
+lesson = "41-04"
+hint   = "decide evaluates by unfolding; what does @[irreducible] forbid?"
+
+[goal_after_unfold]
+answer = ["n + n + n = 6", "n+n+n = 6", "n + n + n=6", "n+n+n=6"]
+lesson = "41-04"
+hint   = "unfold replaces the name by its body; read the state at the end of the unfold line"

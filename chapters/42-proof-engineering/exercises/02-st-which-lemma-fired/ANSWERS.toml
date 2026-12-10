@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the proof states of `two_charges` in
+# chapters/42-proof-engineering/demos/SimpNormalFormClash.lean first.
+
+# The lemma the `simp` step (anchor c1) rewrote with: its name only, without `Quota.`.
+[fired]
+answer = ""
+
+# The lemma tagged `@[simp]` in that file that the `simp` step never used: its name only.
+[never_fired]
+answer = ""
+
+# The tactic after which the word `remaining` no longer appears in the goal: copy the tactic,
+# without the comment after it.
+[remaining_gone]
+answer = ""

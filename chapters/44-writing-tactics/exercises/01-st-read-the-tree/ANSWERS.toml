@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# 44-01-st. Write each answer between the quotes; ./prove check grades them. README.md has the
+# questions in full.
+
+# 1. Which constant sits at the root of the conclusion, the part below the last `forallE`?
+[conclusion_root]
+answer = ""
+
+# 2. In the binder type of `h`, which variable does `bvar 2` stand for?
+[bvar2_in_h]
+answer = ""
+
+# 3. In the conclusion, inside `b + c`, which variable does `bvar 2` stand for?
+[bvar2_in_sum]
+answer = ""
+
+# 4. How many `forallE` nodes does the tree hold? Write a number.
+[forall_count]
+answer = ""
+
+# 5. In which of the four monads does the state hold the list of goals?
+[goal_list_monad]
+answer = ""

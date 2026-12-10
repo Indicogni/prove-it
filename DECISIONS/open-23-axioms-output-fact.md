@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-23 No generated form renders a `./prove axioms` line
 
-Status: open, not blocking. Recorded 2026-12-02 by the chapter 23 fixer (round 1). Owner: engine owner (`./prove dev facts`) and site owner (a substitution or directive).
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open, not blocking. Recorded 2026-12-02 by the chapter 23 fixer (round 1). Owner: engine owner (`./prove dev facts`) and site owner (a substitution or directive).
 
 ## Evidence
 
@@ -18,3 +18,7 @@ Write `./prove axioms <file>` output for demos into `generated/out/<key>.axioms.
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Resolved: `./prove dev facts` writes `generated/out/<key>.axioms.txt` (the `./prove axioms` lines) for every demo, quotable with `:::expected <key>.axioms` or `{{output <key>.axioms}}`. Applied in 23-03's LAB: `:::expected 23-bits/demos/BvDecideFootprint.axioms` replaces the description of the line.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done (`generated/out/<key>.axioms.txt`). No engine item open.

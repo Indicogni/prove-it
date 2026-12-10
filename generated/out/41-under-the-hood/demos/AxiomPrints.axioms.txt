@@ -1,0 +1,1 @@
+theorem AxiomPrints.lift_mk: axioms: none (within the allow-list)

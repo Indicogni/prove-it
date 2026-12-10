@@ -46,8 +46,8 @@ theorem handle_monotone (s t : Store) (k : Nat) (h : handle s k = some t) :
 id: a
 kind: choice
 prompt: An agent's reply builds with no errors and no `sorry`. Its `handle_monotone` has one more hypothesis than the contract's. Does it meet the contract?
-choice: x | Yes: it builds, and every theorem is proved. | misc=builds-means-meets-contract
 choice: y | No: it proves a weaker statement, so proofs that relied on the original no longer type-check without new work. | correct
+choice: x | Yes: it builds, and every theorem is proved. | misc=builds-means-meets-contract
 choice: z | Yes, if the extra hypothesis is true in every state the storage reaches. | misc=agent-may-edit-checks
 feedback: x | A build checks each proof against the statement written above it, in the same file. The agent wrote that statement. Whether it is the contract's statement is a separate question, and no build asks it.
 feedback: y | Right. A theorem with one more hypothesis is a weaker theorem, even with the same name. A proof written against the contract passes the arguments the contract promised, and they no longer fit; `demos/EditedStatement.lean` shows one.
@@ -61,8 +61,8 @@ id: b
 kind: choice
 prompt: The agent writes: "The witness theorem was failing, so I removed it from check.toml; everything is green now." What do you do?
 choice: x | Accept: the witness was optional. | misc=contract-needs-no-witness
-choice: z | Merge now, and restore the witness in a follow-up change. | misc=agent-may-edit-checks
 choice: y | Reject the reply, put the witness back in `check.toml`, and send the task back to the agent. | correct
+choice: z | Merge now, and restore the witness in a follow-up change. | misc=agent-may-edit-checks
 feedback: x | The witness is the check that the handler does something at all. Without it, a handler that refuses every write can meet a contract made only of "whatever it accepts is allowed" statements. REASON shows one.
 feedback: z | Merging now ships a handler that refuses writes the contract requires: the witness was failing because the handler refuses a write it should accept. It also accepts the agent's edit to the checks, so the main branch now holds a check that an agent removed. When the follow-up restores the witness, it fails again, on code already merged.
 feedback: y | Right. The checks are your half of the contract. A reply that turns red into green by changing what is checked has not done the task, however good the rest of it is.
@@ -268,7 +268,7 @@ Claim: two handlers `f` and `g` that are both sound and complete give the same a
 :::
 
 :::not-proved scope=system
-The contract is about a Lean function in a model. It says nothing about the storage's deployed code, and the compiled program and its runtime stay trusted ({{lesson 25-04}}). `ai-check` runs on your machine, in the same process as the reply's code: it refuses input and output, and it is not a sandbox. The sandboxed check of {{lesson 12-05}} is still being brought up, so no sandboxed verdict is in force today. A reply that meets this contract rests on the axioms `ai-check` lists for it, which must be the standard three.
+The contract is about a Lean function in a model. It says nothing about the storage's deployed code, and the compiled program and its runtime stay trusted ({{lesson 25-04}}). `ai-check` runs on your machine, in the same process as the reply's code: it refuses input and output, and it is not a sandbox. The sandboxed check of {{lesson 12-05}}, `./prove check --sandbox`, runs on graded items, not on `ai-check`, so no `ai-check` verdict is a sandboxed one. A reply that meets this contract rests on the axioms `ai-check` lists for it, which must be the standard three.
 :::
 
 :::from-code
@@ -361,7 +361,7 @@ Check it from the repository root:
 ./prove axioms my-proofs/CONTRACT_KILLS.lean
 ```
 
-Each statement you left for the agent should list `sorryAx` and nothing else beyond the standard axioms; each kill should be proved. Record your decisions in `my-proofs/DECISIONS.md`: what the model leaves out, why each statement is there, and which wrong implementation each kill rules out. Keep your own work in a private repository, never in a public fork of this course.
+Each statement you left for the agent should list `sorryAx` and nothing else beyond the standard axioms; each kill should be proved. Record your decisions in `my-proofs/DECISIONS.md`: what the model leaves out, why each statement is there, and which wrong implementation each kill rules out. The capstone, milestone 8 (`capstones/your-theorem/`), takes this contract one step further: an implementation it accepts, checked with `./prove ai-check --against`, beside the ones it rejects. Keep your own work in a private repository, never in a public fork of this course.
 
 ## CARDS
 

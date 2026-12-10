@@ -164,6 +164,13 @@ structure GradeRequest where
   /-- `((first, last), lesson)`: hidden-fragment lines (1-based, in the fragment) that a
   `-- @lesson NN-LL` tag covers, for checks that are not declarations (`#guard_msgs`, `#guard`). -/
   lessonSpans : Array ((Nat × Nat) × String) := #[]
+  /-- Report each learner declaration's live constants (`GradeReport.uses`): `names_used` and the
+type-based deny read the elaborated proof, not the written words (open-23-names-used-dot-notation,
+open-35-type-based-deny). -/
+  liveConstants : Bool := false
+  /-- `constructs_deny_types`: a live constant whose type mentions one of these is reported in
+  `UseRow.typeHits`. -/
+  denyTypes : Array String := #[]
   /-- The checks to run, in order. -/
   checks : Array CheckId
   heartbeats : Nat
@@ -175,12 +182,22 @@ structure AxiomRow where
   axioms : Array String
   deriving Repr, BEq, Inhabited, ToJson, FromJson
 
+/-- The constants one learner declaration's elaborated value uses after dead `have`/`let`
+bindings are removed, following the file's own auxiliary declarations (`f.match_1`, `_proof_1`);
+`typeHits`: those whose type mentions a `denyTypes` constant, with it. -/
+structure UseRow where
+  decl : String
+  live : Array String
+  typeHits : Array (String × String) := #[]
+  deriving Repr, BEq, Inhabited, ToJson, FromJson
+
 structure GradeReport where
   v : Nat
   itemId : String
   findings : Array Finding
   axioms : Array AxiomRow
   elapsedMs : Nat
+  uses : Array UseRow := #[]
   deriving Repr, Inhabited, ToJson, FromJson
 
 namespace GradeReport

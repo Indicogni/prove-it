@@ -1,0 +1,2 @@
+theorem EqualsDoesNotChain.chained: axioms: sorryAx (uses sorry)
+theorem EqualsDoesNotChain.two_plus_two: axioms: none (within this file's allow-list)

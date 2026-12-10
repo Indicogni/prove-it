@@ -1,13 +1,9 @@
 22-hoare-triples/demos/OffByOneCaught  OffByOneCaught.lean
-elaborated: 1 error (line 58: unsolved goals)
-chapters/22-hoare-triples/demos/OffByOneCaught.lean:58:6: error: unsolved goals
+elaborated: 1 error (line 62: unsolved goals)
+chapters/22-hoare-triples/demos/OffByOneCaught.lean:62:2: error: unsolved goals
 case neg
 arr : Array Nat
-target hi✝ j lo hi : Nat
-hLo : lo < hi
-mid : Nat := lo + (hi - lo) / 2
-hlo : lo ≤ j
-hhi : j < hi
+target lo hi mid j : Nat
 hjm : ¬mid ≤ j
 ⊢ j < mid - 1
 as expected: unsolved

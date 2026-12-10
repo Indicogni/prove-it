@@ -1,0 +1,61 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 584" role="img">
+  <title>Your syntax rules extend Lean's own parser, so a small language becomes data while the file is read</title>
+  <desc>Three stages, top to bottom; a dashed region labelled "parsing: Lean's extended parser" holds only the first. First, the text [prop| ¬ 0 ∨ 1] in a card, read "not 0, or 1", in the language whose numerals are declared with syntax:max. An arrow labelled "parse in the category formula" leads to a parse tree. Its root is the door [prop| _ ], marked "term: the door", the one production of the category term that holds a formula. Below the door is the ∨ node, marked "or, level 30"; its left child is ¬, marked "not, max", over the atom 0, marked max; its right child is the atom 1, marked max. Outside the dashed region, an arrow labelled "macro_rules, one rule per production" leads to a card showing one rule step: [prop| p ∨ q] becomes Formula.or [prop| p] [prop| q]. An arrow labelled "repeated on the parts" leads to a tree of the same shape, made of data: the root is or; its left child is not over var 0; its right child is var 1. Below that tree, the words "the value: or (not (var 0)) (var 1)". An arrow labelled "eval, decide" ends at the words "a truth value, computed from data". A muted note at the bottom: read with the file: nothing is parsed at run time.</desc>
+  <rect class="fig-fence" x="6" y="22" width="288" height="230" rx="8"/>
+  <text class="fig-label" x="150" y="14" text-anchor="middle">parsing: Lean's extended parser</text>
+  <!-- the text -->
+  <g class="fig-card"><rect x="80" y="30" width="140" height="36" rx="6"/></g>
+  <text class="fig-goal" x="150" y="45" text-anchor="middle">[prop| ¬ 0 ∨ 1]</text>
+  <text class="fig-muted" x="150" y="60" text-anchor="middle">"not 0, or 1"</text>
+  <path class="fig-arrow" d="M150 66 V86"/>
+  <path class="fig-arrowhead" d="M145 84 L150 92 L155 84 Z"/>
+  <text class="fig-muted" x="158" y="76">parse in the</text>
+  <text class="fig-muted" x="158" y="88">category formula</text>
+  <!-- the parse tree, under the door -->
+  <path class="fig-line" d="M150 116 V132 M140 154 L100 176 M160 154 L200 176 M90 198 V220"/>
+  <g class="fig-card"><rect x="110" y="94" width="80" height="22" rx="6"/></g>
+  <text class="fig-goal" x="150" y="109" text-anchor="middle">[prop| _ ]</text>
+  <text class="fig-tag fig-muted" x="196" y="109">term: the door</text>
+  <g class="fig-card"><rect x="132" y="132" width="36" height="22" rx="6"/></g>
+  <text x="150" y="147" text-anchor="middle">∨</text>
+  <text class="fig-tag fig-muted" x="174" y="147">or, level 30</text>
+  <g class="fig-card"><rect x="72" y="176" width="36" height="22" rx="6"/></g>
+  <text x="90" y="191" text-anchor="middle">¬</text>
+  <text class="fig-tag fig-muted" x="66" y="191" text-anchor="end">not, max</text>
+  <g class="fig-card"><rect x="182" y="176" width="36" height="22" rx="6"/></g>
+  <text x="200" y="191" text-anchor="middle">1</text>
+  <text class="fig-tag fig-muted" x="224" y="191">max</text>
+  <g class="fig-card"><rect x="72" y="220" width="36" height="22" rx="6"/></g>
+  <text x="90" y="235" text-anchor="middle">0</text>
+  <text class="fig-tag fig-muted" x="66" y="235" text-anchor="end">max</text>
+  <!-- macro_rules: one rule step -->
+  <path class="fig-arrow" d="M150 252 V290"/>
+  <path class="fig-arrowhead" d="M145 288 L150 296 L155 288 Z"/>
+  <text class="fig-muted" x="158" y="268">macro_rules, one rule</text>
+  <text class="fig-muted" x="158" y="282">per production</text>
+  <g class="fig-card"><rect x="12" y="298" width="276" height="40" rx="6"/></g>
+  <text class="fig-ink" x="150" y="314" text-anchor="middle">[prop| p ∨ q] becomes</text>
+  <text class="fig-ink" x="150" y="330" text-anchor="middle">Formula.or [prop| p] [prop| q]</text>
+  <path class="fig-arrow" d="M150 338 V360"/>
+  <path class="fig-arrowhead" d="M145 358 L150 366 L155 358 Z"/>
+  <text class="fig-muted" x="158" y="355">repeated on the parts</text>
+  <!-- the value -->
+  <path class="fig-line" d="M140 390 L100 412 M160 390 L200 412 M90 434 V456"/>
+  <g class="fig-card"><rect x="126" y="368" width="48" height="22" rx="6"/></g>
+  <text x="150" y="383" text-anchor="middle">or</text>
+  <g class="fig-card"><rect x="66" y="412" width="48" height="22" rx="6"/></g>
+  <text x="90" y="427" text-anchor="middle">not</text>
+  <g class="fig-card"><rect x="170" y="412" width="60" height="22" rx="6"/></g>
+  <text x="200" y="427" text-anchor="middle">var 1</text>
+  <g class="fig-card"><rect x="60" y="456" width="60" height="22" rx="6"/></g>
+  <text x="90" y="471" text-anchor="middle">var 0</text>
+  <text class="fig-muted" x="150" y="498" text-anchor="middle">the value: or (not (var 0)) (var 1)</text>
+  <!-- eval / decide -->
+  <path class="fig-arrow" d="M150 504 V524"/>
+  <path class="fig-arrowhead" d="M145 522 L150 530 L155 522 Z"/>
+  <text class="fig-muted" x="158" y="518">eval, decide</text>
+  <text class="fig-goal" x="150" y="546" text-anchor="middle">a truth value, computed from data</text>
+  <text class="fig-muted" x="150" y="562" text-anchor="middle">read with the file:</text>
+  <text class="fig-muted" x="150" y="576" text-anchor="middle">nothing is parsed at run time</text>
+</svg>

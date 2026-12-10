@@ -1,0 +1,3 @@
+41-review  MinuteBuckets.lean  (theorem bucket_eq_or_ne)
+elaborated: no errors
+starter state: as shipped, as expected (axioms Classical.choice); fill the GAP regions next

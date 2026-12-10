@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text); the flaw and its fix are in the protected mirror
+# (solutions/chapters/41-under-the-hood/review/REVIEW-ANSWER.md). Review 41 (AUTHORING §7.11): one
+# flaw, in the teammate's proof; the statement is locked. The library's contract is the axiom line
+# below, as the review's own file says. Policy: lesson 41-05.
+expect     = "axioms Classical.choice"
+goal       = "pass"
+locked     = ["bucket_eq_or_ne"]
+witness    = "none reason=the statement has no hypotheses; it is a claim about every pair of buckets"
+hypotheses = "all-used"
+axioms     = "constructive"

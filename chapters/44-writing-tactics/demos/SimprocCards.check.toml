@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 44-05 #check cards (AUTHORING §3.7 rule 6) for Simp.Step.done, Simp.Step.continue, Simp.Result,
+# Expr.appArg!, Expr.nat?, and the type of core's Nat.reduceGcd (a dsimproc: no proof, by computation).
+expect = "pass"

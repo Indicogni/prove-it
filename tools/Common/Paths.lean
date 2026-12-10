@@ -144,6 +144,13 @@ def findChapterDir (l : Layout) (nn : Nat) : IO (Option (Package × FilePath)) :
   if let some d ← findChapterDirIn l second nn then return some (second, d)
   return none
 
+/-- Every folder of chapter `nn`, its default package's first: chapters 40 to 45 keep their
+math-lens items that need Mathlib under `math/chapters/` (lesson and chapter targets read both). -/
+def chapterDirs (l : Layout) (nn : Nat) : IO (Array FilePath) := do
+  let first := chapterPackage nn
+  let second := if first == .core then Package.math else .core
+  return ((← findChapterDirIn l first nn).toArray ++ (← findChapterDirIn l second nn).toArray)
+
 /-- Everything the engine needs to grade one item. All paths absolute. -/
 structure ItemFiles where
   id : ItemId
@@ -171,13 +178,14 @@ def ItemFiles.solutionFor (f : ItemFiles) (learner : FilePath) : FilePath :=
   | none => f.solutionDir / (learner.fileName.getD "")
 
 /-- The set folder of a checkpoint (`checkpoints/CP1-after-07`), a mastery drill
-(`drills/mastery/D1`) or a capstone (`capstones/essentials`, the longest name whose folder exists,
+(`drills/mastery/D1` of the package that holds the part: a drill's math variant is under `math/`),
+the reps folder (`drills/reps`, with the rep's folder name as the only word) or a capstone (`capstones/essentials`, the longest name whose folder exists,
 since a capstone name may hold `-`), with its package and the words of the path left for the
 part. `scope` and `path` as in `ItemKind.part`; for a checkpoint or drill `path` is all part. -/
 def setDir? (l : Layout) (scope path : String) : IO (Option (Package × FilePath × List String)) := do
+  let ws := if path.isEmpty then [] else path.splitOn "-"
   for pkg in [Package.core, .math] do
     let base := l.pkgRoot pkg
-    let ws := if path.isEmpty then [] else path.splitOn "-"
     if scope == "capstone" then
       for n in (List.range ws.length).reverse do
         let d := base / "capstones" / "-".intercalate (ws.take (n + 1))
@@ -185,8 +193,21 @@ def setDir? (l : Layout) (scope path : String) : IO (Option (Package × FilePath
     else if scope.startsWith "CP" then
       if let some d := (← listDir (base / "checkpoints")).find? (·.startsWith (scope ++ "-")) then
         return some (pkg, base / "checkpoints" / d, ws)
-    else if ← (base / "drills" / "mastery" / scope).isDir then
-      return some (pkg, base / "drills" / "mastery" / scope, ws)
+    else if scope == "rep" then
+      -- a rep is `drills/reps/NN-slug` of whichever package holds it (reps 13 to 15 need Mathlib)
+      if let some n := (← listDir (base / "drills" / "reps")).find? (·.startsWith (path ++ "-")) then
+        return some (pkg, base / "drills" / "reps", [n])
+    else
+      -- a drill's variants sit in both packages (`software/` in core, `math/` under `math/`,
+      -- open-drills-engine-requests §2): a part is in the package whose drill folder holds it
+      let d := base / "drills" / "mastery" / scope
+      if (← d.isDir) && (ws.isEmpty || (← (d / ws.headD "" / "check.toml").pathExists)) then
+        return some (pkg, d, ws)
+  -- a part no package holds: the first drill folder, so the caller names what is missing
+  if !scope.startsWith "CP" && scope != "capstone" && scope != "rep" then
+    for pkg in [Package.core, .math] do
+      let d := l.pkgRoot pkg / "drills" / "mastery" / scope
+      if ← d.isDir then return some (pkg, d, ws)
   return none
 
 /-- The folder of a part inside its set folder: `st<k>` is `states/<k>-…`, a last word `twin` is
@@ -207,7 +228,7 @@ def partDir (set : FilePath) (ws : List String) : IO FilePath := do
 def resolveItem (l : Layout) (id : ItemId) : IO (Except String ItemFiles) := do
   if let .part scope path := id.kind then
     let some (pkg, set, ws) ← setDir? l scope path
-      | return .error s!"no folder for {id} (looked under checkpoints/, capstones/ and drills/mastery/)"
+      | return .error s!"no folder for {id} (looked under checkpoints/, capstones/, drills/mastery/ and drills/reps/)"
     if ws.isEmpty then return .error s!"usage: {id} is a whole capstone; run ./prove check --capstone {(set.fileName.getD "")}"
     let dir ← partDir set ws
     unless ← (dir / "check.toml").pathExists do return .error s!"no folder for {id} under {(relativeTo? l.root set).getD set.toString}"
@@ -222,27 +243,32 @@ def resolveItem (l : Layout) (id : ItemId) : IO (Except String ItemFiles) := do
         return .error s!"usage: several folders start with {chapterDirPrefix id.chapter} ({", ".intercalate names.toList}); keep only the course's folder in chapters/ and move your copy somewhere else"
       return .error s!"no chapter folder for {id} (looked for chapters/{chapterDirPrefix id.chapter}…)"
   let (sub, name, exact) := id.location
-  let parent := if sub.isEmpty then chDir else chDir / sub
+  let under := fun (d : FilePath) => if sub.isEmpty then d else d / sub
+  -- the same chapter's folder in the other package too: a math-lens item of chapters 40 to 45
+  -- that needs Mathlib lives under `math/chapters/4x-…/` (AUTHORING §4.1; open-45-05-math-item-lookup)
+  let other := if pkg == .core then Package.math else .core
+  let dirs := #[(pkg, chDir)] ++ ((← findChapterDirIn l other id.chapter).map ((other, ·))).toArray
   -- several folders can start with the prefix (a learner's copy `01-ex1-AndSwap-old`, which sorts
   -- before the course's folder): the one with a solution mirror wins, as for chapter folders
-  let mut cands : Array String := #[]
-  if exact then
-    if ← (parent / name).isDir then cands := #[name]
-  else
-    for n in ← listDir parent do
-      if n.startsWith name && !n.startsWith "." && (← (parent / n).isDir) then cands := cands.push n
-  let mut mirrored : Array String := #[]
-  for n in cands do
-    let rel := (relativeTo? l.root (parent / n)).getD ""
-    if let some sol := solutionRelPath? rel then
-      if ← (l.root / sol).isDir then mirrored := mirrored.push n
+  let mut cands : Array (Package × FilePath) := #[]
+  for (p, d) in dirs do
+    let parent := under d
+    if exact then
+      if ← (parent / name).isDir then cands := cands.push (p, parent / name)
+    else
+      for n in ← listDir parent do
+        if n.startsWith name && !n.startsWith "." && (← (parent / n).isDir) then cands := cands.push (p, parent / n)
+  let mut mirrored := #[]
+  for (p, d) in cands do
+    if let some sol := solutionRelPath? ((relativeTo? l.root d).getD "") then
+      if ← (l.root / sol).isDir then mirrored := mirrored.push (p, d)
   let chosen := if h : cands.size = 1 then some cands[0] else if h : mirrored.size = 1 then some mirrored[0] else none
-  let some dirName := chosen
+  let parent := under chDir
+  let some (pkg, dir) := chosen
     | if cands.isEmpty then return .error s!"no folder for {id} under {parent}"
-      let rels := cands.map fun (n : String) => (relativeTo? l.root (parent / n)).getD n
+      let rels := cands.map fun (_, d) => (relativeTo? l.root d).getD d.toString
       return .error s!"usage: several folders could be {id} ({", ".intercalate rels.toList}); keep the course's folder and move your copies out of {(relativeTo? l.root parent).getD parent.toString}"
-  let dir := parent / dirName
-  let copies := (cands.filter (· != dirName)).map fun (n : String) => (relativeTo? l.root (parent / n)).getD n
+  let copies := (cands.filter (·.2 != dir)).map fun (_, d) => (relativeTo? l.root d).getD d.toString
   let some rel := relativeTo? l.root dir | return .error s!"{dir} is outside the course root"
   let names ← listDir dir
   -- dot-files (editor lock files such as `.#A.lean`) are never learner files

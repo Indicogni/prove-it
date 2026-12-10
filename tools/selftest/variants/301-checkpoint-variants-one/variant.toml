@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row      = "a checkpoint passes with one of its `software` and `math` variants passed and the other in its starter state, every other part passed (open-CP4-requests §1; CP4 master fixer)"
+item     = "CP1-software"
+command  = "check --checkpoint 1"
+target   = "none"
+copy     = "drills/mastery/D1/software checkpoints/CP1-after-07/software drills/mastery/D1/math checkpoints/CP1-after-07/math solutions/drills/mastery/D1/software solutions/checkpoints/CP1-after-07/software solutions/drills/mastery/D1/math solutions/checkpoints/CP1-after-07/math solutions/checkpoints/CP1-after-07/review checkpoints/CP1-after-07/review solutions/checkpoints/CP1-after-07/spec checkpoints/CP1-after-07/spec"
+exit     = 0
+message  = 'CP1: passed \(review, software, spec;'
+absent   = 'not passed yet'
+owner    = "CLI"

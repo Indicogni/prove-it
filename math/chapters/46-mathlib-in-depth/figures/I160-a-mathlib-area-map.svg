@@ -1,0 +1,50 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 492" role="img">
+  <title>You enter a Mathlib area by asking four questions in order; each answer hands the next question what it needs, a goal closes only once you have lemmas to apply, and a search hit can close it at any point; the rest of the area stays unread</title>
+  <desc>A column of four cards below a card labelled "your goal". Card 1, folder: which folder, which file? Card 2, definitions and structures: which definition or structure carries the idea? Card 3, API lemmas: what do the definitions mean? Card 4, bridge lemmas: how does the area connect to what you already have, with the main theorem used as a tool? The arrows between the cards are labelled with what each answer hands on: from the folder, a file to read; from the definitions, the names that lemma statements mention; from the API lemmas, statements you can rewrite with. From card 3 and from card 4 an arrow leads right to a green card "✓ closed". The first two cards have no such exit, because knowing a folder or a structure never closes a goal. On the right of the goal card, a side path labelled "search hit (exact?, Loogle)" leads to its own green card "✓ closed", reachable from any card. At the bottom a dotted box: the rest of the area stays unread; come back when a goal needs it.</desc>
+  <defs>
+    <marker id="i160ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">entering an area: four questions</text>
+  <g class="fig-card"><rect x="8" y="26" width="140" height="28" rx="6"/></g>
+  <text class="fig-goal" x="78" y="44" text-anchor="middle">your goal</text>
+  <path class="fig-arrow" d="M148 40 L214 40" marker-end="url(#i160ah)"/>
+  <text class="fig-tag" x="181" y="34" text-anchor="middle">search hit</text>
+  <g class="fig-card closed"><rect x="218" y="24" width="76" height="34" rx="6"/></g>
+  <text class="fig-closed" x="256" y="45" text-anchor="middle">✓ closed</text>
+  <text class="fig-muted" x="292" y="72" text-anchor="end">exact?, Loogle,</text>
+  <text class="fig-muted" x="292" y="85" text-anchor="end">at any card</text>
+  <path class="fig-arrow" d="M78 54 L78 76" marker-end="url(#i160ah)"/>
+  <g class="fig-card"><rect x="8" y="78" width="204" height="60" rx="8"/></g>
+  <text class="fig-label" x="18" y="95">1 folder</text>
+  <text class="fig-ink" x="18" y="111">which folder, which file?</text>
+  <text class="fig-muted" x="18" y="127">linear algebra folders</text>
+  <path class="fig-arrow" d="M78 138 L78 172" marker-end="url(#i160ah)"/>
+  <text class="fig-tag" x="88" y="159">hands on: a file to read</text>
+  <g class="fig-card"><rect x="8" y="174" width="204" height="72" rx="8"/></g>
+  <text class="fig-label" x="18" y="191">2 definitions and structures</text>
+  <text class="fig-ink" x="18" y="207">what carries the idea:</text>
+  <text class="fig-ink" x="18" y="221">a definition, a structure?</text>
+  <text class="fig-muted" x="18" y="237">vector space, linear map</text>
+  <path class="fig-arrow" d="M78 246 L78 280" marker-end="url(#i160ah)"/>
+  <text class="fig-tag" x="88" y="267">hands on: names lemmas mention</text>
+  <g class="fig-card"><rect x="8" y="282" width="204" height="60" rx="8"/></g>
+  <text class="fig-label" x="18" y="299">3 API lemmas</text>
+  <text class="fig-ink" x="18" y="315">what do definitions mean?</text>
+  <text class="fig-muted" x="18" y="331">in ker = sent to zero</text>
+  <path class="fig-arrow" d="M212 312 L226 312" marker-end="url(#i160ah)"/>
+  <g class="fig-card closed"><rect x="230" y="295" width="64" height="34" rx="6"/></g>
+  <text class="fig-closed" x="262" y="316" text-anchor="middle">✓ closed</text>
+  <path class="fig-arrow" d="M78 342 L78 376" marker-end="url(#i160ah)"/>
+  <text class="fig-tag" x="88" y="363">hands on: statements to rewrite</text>
+  <g class="fig-card"><rect x="8" y="378" width="204" height="60" rx="8"/></g>
+  <text class="fig-label" x="18" y="395">4 bridge lemmas</text>
+  <text class="fig-ink" x="18" y="411">how does it meet yours?</text>
+  <text class="fig-muted" x="18" y="427">onto, injective, numbers</text>
+  <path class="fig-arrow" d="M212 408 L226 408" marker-end="url(#i160ah)"/>
+  <g class="fig-card closed"><rect x="230" y="391" width="64" height="34" rx="6"/></g>
+  <text class="fig-closed" x="262" y="412" text-anchor="middle">✓ closed</text>
+  <rect class="fig-open" x="8" y="448" width="286" height="40" rx="8"/>
+  <text class="fig-muted" x="150" y="465" text-anchor="middle">the rest of the area stays unread:</text>
+  <text class="fig-muted" x="150" y="479" text-anchor="middle">come back when a goal needs it</text>
+</svg>

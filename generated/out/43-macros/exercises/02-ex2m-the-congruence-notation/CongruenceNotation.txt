@@ -1,0 +1,5 @@
+43-02-ex2m  CongruenceNotation.lean  (theorem mod_add_self, theorem mod_mul_self)
+elaborated: no errors
+chapters/43-macros/exercises/02-ex2m-the-congruence-notation/CongruenceNotation.lean:19:8: warning: declaration uses `sorry`
+chapters/43-macros/exercises/02-ex2m-the-congruence-notation/CongruenceNotation.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry mod_add_self mod_mul_self); fill the GAP regions next

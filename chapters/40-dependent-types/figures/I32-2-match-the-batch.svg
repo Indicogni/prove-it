@@ -1,0 +1,26 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 262" role="img">
+  <title>Matching the batch fixes n in each case, and the slot's type changes with it; the empty case has no slot and drops out</title>
+  <desc>Frame 2 of 5. At the top, the question: which constructor built xs? Two arrows lead down. The left arrow is dashed and ends in a dashed box with a cross: nil, so n must be 0, and the slot i would be a number below 0; there is no such number, so this row is dead and needs no case. The right arrow ends in a solid box with a check mark: cons a ys, so n becomes m plus 1, and the slot i is now a number below m plus 1. The slot changed together with n. The line underneath says: n is a variable, so the slot moves.</desc>
+  <defs>
+    <marker id="i32b" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="14" y="20">2 · MATCH THE BATCH</text>
+  <g class="fig-card"><rect x="44" y="32" width="212" height="30" rx="4"/></g>
+  <text class="fig-goal" x="150" y="51" text-anchor="middle">which constructor built xs?</text>
+  <path class="fig-arrow dead" d="M110 62 L76 96" marker-end="url(#i32b)"/>
+  <path class="fig-arrow" d="M190 62 L224 96" marker-end="url(#i32b)"/>
+  <g class="fig-card failed"><rect x="6" y="100" width="140" height="124" rx="4"/></g>
+  <text class="fig-goal" x="76" y="120" text-anchor="middle">nil</text>
+  <text class="fig-ink" x="76" y="142" text-anchor="middle">n must be 0</text>
+  <text class="fig-ink" x="76" y="164" text-anchor="middle">slot i: below 0</text>
+  <text class="fig-failed" x="76" y="186" text-anchor="middle">✗ no such number</text>
+  <text class="fig-muted" x="76" y="208" text-anchor="middle">dead row: no case</text>
+  <g class="fig-card closed"><rect x="154" y="100" width="140" height="124" rx="4"/></g>
+  <text class="fig-goal" x="224" y="120" text-anchor="middle">cons a ys</text>
+  <text class="fig-ink" x="224" y="142" text-anchor="middle">n becomes m + 1</text>
+  <text class="fig-ink" x="224" y="164" text-anchor="middle">slot i: below m + 1</text>
+  <text class="fig-closed" x="224" y="186" text-anchor="middle">✓ i moved with n</text>
+  <text class="fig-muted" x="224" y="208" text-anchor="middle">ys: m readings</text>
+  <text class="fig-ink" x="150" y="250" text-anchor="middle">n is a variable, so the slot moves</text>
+</svg>

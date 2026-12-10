@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Gate 45, part A, filled in as a learner would.
+
+[p1]
+answer = "statement-weakened"
+
+[p2]
+answer = "correct"
+
+[p3]
+answer = "soundness-only"
+
+[p4]
+answer = "vacuous-hypotheses"
+
+[p5]
+answer = "correct"
+
+[p6]
+answer = "native-decide-trust"

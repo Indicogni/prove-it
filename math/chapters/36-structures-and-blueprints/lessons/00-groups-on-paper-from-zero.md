@@ -52,8 +52,8 @@ The word *group* names a set with a way to combine its elements that obeys a sho
 id: b
 kind: choice
 prompt: Multiply remainders modulo 4: 2 * 3 = 6, which leaves 2. On 0, 1, 2, 3 this multiplication is associative, and 1 is an identity: 1 * a = a. Is it a group?
-choice: x | Yes: it is associative, has an identity, and every product is again 0, 1, 2 or 3. | misc=identity-enough
 choice: y | No: some value has no inverse; no b gives b * 2 = 1. | correct
+choice: x | Yes: it is associative, has an identity, and every product is again 0, 1, 2 or 3. | misc=identity-enough
 choice: z | Yes: 3 * 3 leaves 1, so 3 is its own inverse, and the other values work the same way. | misc=identity-enough
 choice: w | No: 0 * a = 0 for every a, so 0 breaks the identity law. | misc=zero-breaks-identity
 feedback: x | Those are closure and two of the three laws. The third law asks every element for an inverse: some b with b * a = 1. For a = 2 the products b * 2 are 0, 2, 0, 2, and none of them is 1.

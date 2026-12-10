@@ -1,0 +1,11 @@
+41-under-the-hood/demos/TwiceOnBox  TwiceOnBox.lean
+elaborated: 1 error (line 25: Application type mismatch: The argument)
+chapters/41-under-the-hood/demos/TwiceOnBox.lean:25:36: error: Application type mismatch: The argument
+  natBox
+has type
+  Box
+of sort `Type 1` but is expected to have type
+  ?m.1
+of sort `Type` in the application
+  twiceT (fun b => b) natBox
+as expected: error app-type-mismatch

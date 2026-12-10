@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-04 (REASON, "What to give the assistant"): `trace_state` prints the goal at its line as
+# a trace message in the build output, the route to an exact goal in a project with no anchors.
+expect = "sorry best_mem"

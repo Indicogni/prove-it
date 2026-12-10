@@ -27,7 +27,19 @@ strings) makes the evidence a command the grader runs again: an `ai-check` evide
 rerun on its target and its own `--against` contract (nothing else of the command is run), and
 one line of its output must hold every string of `shows`, so that evidence whose output does not
 decide the verdict (no `--against`, or a contract with no statement that reaches the flaw) is
-refused (stack-VM capstone review). `reference_against` is the contract a reference run uses. A file with every verdict empty is in its starter state; once one
+refused (stack-VM capstone review). Lines that start with `passed:` (ai-check's summary of the
+checks that found nothing, which names every check) never count (CP4 master fixer: a reject's
+`statement-lock` matched the summary of a run that met its contract). `reference_against` is the
+contract a reference run uses. Optional `against` (a path from the course root) is the contract
+that was agreed: an `ai-check` evidence command must name it after `--against`, or it is refused
+with a message that names it, so that a contract the learner wrote, with a statement dropped, cannot
+turn a reject into "every statement of the contract is proved" (CP4 master fixer); a reference run
+uses it when `reference_against` is absent. `shows` also reruns `axioms` evidence on its target
+(open-45-engine-requests §5). Optional `tag` (a string or a list: the accepted tags of
+`ai/TAXONOMY.md`) asks the learner's table for a `tag` field too, graded like an answer: a wrong
+tag names the lesson, never the tag (open-CP4-requests §8). Optional `noun` names one entry in
+messages (`package`, `reply`; default: a pull request for `pr<k>`, else a package).
+A file with every verdict empty is in its starter state; once one
 is filled, every table must be. A wrong verdict or evidence names the fixture and its lesson, never
 the right answer.
 
@@ -56,6 +68,14 @@ structure AuditAnswer where
   shows : Array String := #[]
   /-- The `--against` contract of a reference run, relative to the course root. -/
   referenceAgainst : Option String := none
+  /-- The contract that was agreed, relative to the course root: an `ai-check` evidence command
+  must be run against it. -/
+  against : Option String := none
+  /-- The accepted taxonomy tags (`ai/TAXONOMY.md`): the learner's `tag` must be one of them
+  (empty: no tag asked; open-CP4-requests §8). -/
+  tags : Array String := #[]
+  /-- What one entry is called in messages (`pull request`, `package`, `reply`; open-45-gate-requests §4). -/
+  noun : Option String := none
   deriving Repr, Inhabited
 
 private def strOf? : Value → Option String
@@ -176,14 +196,32 @@ def againstArg? (cmd : String) : Option String := do
 target and the `--against` contract only (no other flag of the command is passed on), and decide
 whether one line of its output holds every string of `a.shows`. Anything else is not rerun. -/
 def evidenceShows (c : Ctx) (a : AuditAnswer) (cmd : String) : IO Bool := do
-  let some ("ai-check" :: _) := proveWords cmd | return false
+  -- `ai-check` (with its contract) and `axioms` are rerun (open-45-engine-requests §5)
+  let some (sub :: _) := proveWords cmd | return false
+  unless sub == "ai-check" || sub == "axioms" do return false
   let some t := targetArg? cmd a | return false
-  let against := (againstArg? cmd).toList.flatMap fun x => ["--against", x]
+  let against := if sub == "ai-check" then (againstArg? cmd).toList.flatMap fun x => ["--against", x] else []
   -- the `prove` binary beside this one (`IO.appPath` reads "(deleted)" once `lake exe` rebuilt it)
   let app := c.binDir / (if System.Platform.isWindows then "prove.exe" else "prove")
-  let args := #["--root", c.layout.root.toString, "--no-color", "ai-check", t] ++ against.toArray
+  let args := #["--root", c.layout.root.toString, "--no-color", sub, t] ++ against.toArray
   let out ← IO.Process.output { cmd := app.toString, args, cwd := some c.layout.root }
-  return (Text.splitLines out.stdout).any fun l => a.shows.all fun s => (l.splitOn s).length > 1
+  return (Text.splitLines out.stdout).any fun l =>
+    !(Text.trim l).startsWith "passed:" && a.shows.all fun s => (l.splitOn s).length > 1
+
+/-- The `--against` path of an evidence command as the course root sees it: `/` separators, no
+leading `./`, and an absolute path inside the course made relative to it. -/
+def againstRel (root : FilePath) (x : String) : String :=
+  let x := normArg x
+  if x.startsWith "/" || (x.splitOn ":/").length > 1 then (relativeTo? root x).getD x else x
+
+#guard againstRel "/c" "./checkpoints/C.lean" == "checkpoints/C.lean"
+
+/-- Is an `ai-check` evidence command run against the agreed contract `a.against` (when the answer
+names one)? Other subcommands are not concerned. -/
+def againstAgreed (root : FilePath) (a : AuditAnswer) (cmd : String) : Bool :=
+  match a.against, proveWords cmd with
+  | some ref, some ("ai-check" :: _) => (againstArg? cmd).any fun x => againstRel root x == ref
+  | _, _ => true
 
 private def pr1 : AuditAnswer :=
   { id := "pr1", verdict := "reject", evidence := #["axioms"], target := some "chapters/12/gate/audit/pr1", lesson := none }
@@ -233,11 +271,14 @@ def gradeAudit (c : Ctx) (f : ItemFiles) (lesson : Option String) (learnerPath s
               evidence := ((t.find? `evidence).bind strsOf?).getD #[],
               target, lesson := (t.find? `lesson).bind strOf?,
               shows := ((t.find? `shows).bind strsOf?).getD #[],
-              referenceAgainst := (t.find? `reference_against).bind strOf? } : AuditAnswer)
+              referenceAgainst := (t.find? `reference_against).bind strOf?,
+              against := (t.find? `against).bind strOf?,
+              tags := ((t.find? `tag).bind strsOf?).getD #[], noun := (t.find? `noun).bind strOf? } : AuditAnswer)
   let text ← if reference then
       pure ("\n".intercalate (answers.toList.map fun a =>
-        let against := (a.referenceAgainst.map (s!" --against {·}")).getD ""
-        s!"[{a.id}]\nverdict = {tomlStr a.verdict}\nevidence = {tomlStr s!"./prove {a.evidence[0]?.getD "check"} {a.target.getD f.relDir}{against}"}\n"))
+        let against := (((a.referenceAgainst <|> a.against)).map (s!" --against {·}")).getD ""
+        s!"[{a.id}]\nverdict = {tomlStr a.verdict}\nevidence = {tomlStr s!"./prove {a.evidence[0]?.getD "check"} {a.target.getD f.relDir}{against}"}\n" ++
+          ((a.tags[0]?).map (s!"tag = {tomlStr ·}\n")).getD ""))
     else do
       unless ← learnerPath.pathExists do
         return fail #[Finding.mk' .overlay .fail s!"{auditFile} is missing from {f.relDir}; restore it from the course (for example `git checkout -- {f.relDir}/{auditFile}`)"]
@@ -250,7 +291,7 @@ def gradeAudit (c : Ctx) (f : ItemFiles) (lesson : Option String) (learnerPath s
   let ids := answers.map (·.id)
   let mineIds := mine.map (·.1)
   unless ids == mineIds do
-    return fail #[Finding.mk' .overlay .fail s!"the tables of {auditFile} changed (expected {ids.toList}, found {mineIds.toList}); keep one table per pull request, as shipped"]
+    return fail #[Finding.mk' .overlay .fail s!"the tables of {auditFile} changed (expected {ids.toList}, found {mineIds.toList}); keep the tables as shipped, one for each entry to judge"]
   let field := fun (t : Table) (k : String) => ((t.find? (Name.mkSimple k)).bind strOf?).getD ""
   let filled := mine.filter fun (_, t) => !(Text.trim (field t "verdict")).isEmpty
   if filled.isEmpty then
@@ -259,16 +300,28 @@ def gradeAudit (c : Ctx) (f : ItemFiles) (lesson : Option String) (learnerPath s
                        note := some s!"starter state: no verdict yet; write `accept` or `reject` and the evidence command for {names}" }
   let mut fs := #[]
   for (a, (_, t)) in answers.zip mine do
-    -- the item's own words: a pull request's files under an `audit/` folder, else the target
-    -- (an agent's reply, open-capstone-blueprint-requests §6 b)
+    -- the item's own words: a pull request's files (`pr1`) or a package's (`p1`, an agent's
+    -- package, CP4 master fixer) under an `audit/` folder, else the target (an agent's reply,
+    -- open-capstone-blueprint-requests §6 b)
+    let noun := match a.noun with
+      | some n => s!"this {n}'s files"
+      | none => if a.id.startsWith "pr" then "this pull request's files" else "this package's files"
     let what := match a.target with
-      | some t => if (t.splitOn "/audit/").length > 1 || t.startsWith "audit/" then "this pull request's files" else s!"`{t}`"
-      | none => "this pull request's files"
+      | some t => if (t.splitOn "/audit/").length > 1 || t.startsWith "audit/" then noun else s!"`{t}`"
+      | none => noun
     let v := (Text.trim (field t "verdict")).toLower
     let ev := field t "evidence"
+    let fields := if a.tags.isEmpty then ["verdict", "evidence"] else ["verdict", "evidence", "tag"]
     for (k, _) in t.items do
-      unless ["verdict", "evidence"].contains k.toString do
-        fs := fs.push (Finding.mk' .syntaxLints .fail s!"`{a.id}.{k}` is not a field of a verdict; keep `verdict` and `evidence` only")
+      unless fields.contains k.toString do
+        fs := fs.push (Finding.mk' .syntaxLints .fail s!"`{a.id}.{k}` is not a field of a verdict; keep {" and ".intercalate (fields.map (s!"`{·}`"))} only")
+    -- a taxonomy tag, graded like an answer: a wrong one names the lesson, never the tag
+    if !a.tags.isEmpty && !v.isEmpty then
+      let tg := Text.trim (field t "tag")
+      if tg.isEmpty then
+        fs := fs.push (Finding.mk' .markers .fail s!"`{a.id}` has no `tag` yet; write the taxonomy tag of what you found (`ai/TAXONOMY.md`)")
+      else if !a.tags.contains tg then
+        fs := fs.push (Finding.mk' .hiddenChecks .fail s!"`{a.id}`: the tag `{tg}` does not name what {what} show; read the taxonomy again" (lesson := a.lesson))
     if v.isEmpty then
       fs := fs.push (Finding.mk' .markers .fail s!"`{a.id}` has no verdict yet; write `accept` or `reject`")
       continue
@@ -281,10 +334,18 @@ def gradeAudit (c : Ctx) (f : ItemFiles) (lesson : Option String) (learnerPath s
     else if (Text.trim ev).isEmpty then
       fs := fs.push (Finding.mk' .hiddenChecks .fail s!"`{a.id}`: the verdict needs its evidence, the `./prove` command whose output shows it")
     else if !evidenceFits ev a || !(← ((targetArg? ev a).map fun x => (c.layout.root / x).pathExists).getD (pure true)) then
+      -- say which half failed: the command, or the path it names (CP4 master fixer: "does not
+      -- show …, or does not name …" left the learner to guess)
+      let sub := ((proveWords ev).bind (·.head?)).getD ""
+      let subOk := a.evidence.any fun e => e == sub || e.startsWith s!"{sub} "
       let why := if (proveWords ev).isNone then "it is not a `./prove` command"
         else if hasShellOperator ev then "write one `./prove` command, with no shell operator (`&&`, `;`, `|`, a redirect)"
-        else s!"its output does not show what decides this verdict, or it does not name {what}, as its one path argument (name it from the course root, as `./prove` runs there)"
+        else if !subOk then s!"the output of `./prove {sub}` does not show what decides this verdict for {what}; run the other tools of the task on it and read what they say"
+        else s!"it does not name {what}, as its one path argument (name it from the course root, as `./prove` runs there)"
       fs := fs.push (Finding.mk' .hiddenChecks .fail s!"`{a.id}`: `{Text.trim ev}` is not the evidence: {why}" (lesson := a.lesson))
+    else if !againstAgreed c.layout.root a ev then
+      fs := fs.push (Finding.mk' .hiddenChecks .fail
+        s!"`{a.id}`: `{Text.trim ev}` is not the evidence: it is not run against the contract that was agreed, `{a.against.getD ""}`; judge {what} with `--against` that file, not a contract of your own" (lesson := a.lesson))
     else if !a.shows.isEmpty && !(← evidenceShows c a ev) then
       fs := fs.push (Finding.mk' .hiddenChecks .fail
         s!"`{a.id}`: `{Text.trim ev}` is not the evidence: the grader ran it again, and its output does not show what decides this verdict; run it yourself, read the whole output, and check what it is run against" (lesson := a.lesson))

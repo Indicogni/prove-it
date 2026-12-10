@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 46-02 read-the-error: the rename without an alias breaks the downstream file (kind
+# `unknown-identifier`). The 46-ai1 fixture makes the same mistake.
+expect = "error unknown-identifier"
+version_scoped = true

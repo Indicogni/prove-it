@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 40-01 core, math lens (stage IV, a definition item graded by kills, §5.1): the learner writes
+# `Vec.sum` from prose, its type fixed in the starter, and proves two closed evaluations written
+# with constructors only, writes `AddsOverJoins` from its meaning (killed on the supplied
+# `Vec.largest`, applied by the hidden fragment), and proves `sum_append` and `sum_replicate`. `HEq`, `HEq.refl`, `Eq.refl` and
+# `Eq.ndrec` are in the vocabulary because Lean's compiled match on an indexed family uses them
+# (open-40-engine-requests §5).
+expect       = "sorry Vec.sum kills_three kills_empty AddsOverJoins sum_append kills_largest sum_replicate"
+goal         = "pass"
+learner_defs = ["Vec.sum"]
+locked       = ["kills_three", "kills_empty", "sum_append", "kills_largest", "sum_replicate"]
+learner_statements = ["AddsOverJoins"]
+hidden       = "Hidden.lean"
+kills        = ["kills_three", "kills_empty", "sum_append", "kills_largest", "sum_replicate"]
+vocabulary   = ["Vec", "Vec.nil", "Vec.cons", "Vec.sum", "Vec.append", "HEq", "HEq.refl", "Eq.refl", "Eq.ndrec"]
+witness      = "none reason=closed evaluations and statements with no hypotheses beyond vectors and numbers"
+hypotheses   = "all-used"

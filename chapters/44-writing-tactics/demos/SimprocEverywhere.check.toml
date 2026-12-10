@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 44-05 REASON (safety): `simproc` without a simp set joins the default simproc set, so every later
+# plain `simp` (here and in importing files) runs it; `simp only` runs it only when it is named.
+expect = "pass"

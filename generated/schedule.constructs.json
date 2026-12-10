@@ -631,7 +631,7 @@
         "Nat.dvd_zero",
         "Nat.dvd_mod_iff"
       ],
-      "text": "`Nat.gcd`, `Nat.gcd_dvd_left`, `Nat.gcd_dvd_right`, `Nat.dvd_gcd`, `Nat.dvd_zero`, `Nat.dvd_mod_iff` with `#check` cards; `Nat.gcd_dvd_left` and `Nat.gcd_dvd_right` again at 33-02 on math-express, which skips 09 (open-33-requests §1)",
+      "text": "`Nat.gcd`, `Nat.gcd_dvd_left`, `Nat.gcd_dvd_right`, `Nat.dvd_gcd`, `Nat.dvd_zero`, `Nat.dvd_mod_iff` with `#check` cards; `Nat.gcd_dvd_left` and `Nat.gcd_dvd_right` again at 33-02 on math-express, which skips 09 (open-33-requests §1); `Nat.dvd_gcd` again at 09-06 on mastery-math, whose math-express route gets 09-06 from the closure without 09-01 (open-site-variant-routes)",
       "also_introduced_in": [
         {
           "lesson": "33-02",
@@ -642,6 +642,15 @@
           "items": [
             "Nat.gcd_dvd_left",
             "Nat.gcd_dvd_right"
+          ]
+        },
+        {
+          "lesson": "09-06",
+          "paths": [
+            "mastery-math"
+          ],
+          "items": [
+            "Nat.dvd_gcd"
           ]
         }
       ]
@@ -953,9 +962,22 @@
         ".property",
         "abbrev"
       ],
-      "text": "subtypes `{x : α // p x}`, `.val`, `.property`; `abbrev` (reading only: it names a type and lets Lean see through the name; learners never write it in a graded region, open-21-registry)",
+      "text": "subtypes `{x : α // p x}`, `.val`, `.property`; `abbrev` (reading only: it names a type and lets Lean see through the name; learners never write it in a graded region, open-21-registry); the subtype, `.val` and `.property` again at 40-00 on mastery-math, which skips 21 (open-40-construct-rows §1)",
       "reading_only": [
         "abbrev"
+      ],
+      "also_introduced_in": [
+        {
+          "lesson": "40-00",
+          "paths": [
+            "mastery-math"
+          ],
+          "items": [
+            "{x : α // p x}",
+            ".val",
+            ".property"
+          ]
+        }
       ]
     },
     {
@@ -968,7 +990,7 @@
         "Fin.ext",
         "Fin.val_inj"
       ],
-      "text": "`Fin n`, the coercion arrow `↑`, `Coe` (with a note on `CoeFun`, `CoeSort`); `Fin.ext`, `Fin.val_inj`; `↑` again at 31-02 on the math paths, where casts are the subject (open-31-construct-rows §2)",
+      "text": "`Fin n`, the coercion arrow `↑`, `Coe` (with a note on `CoeFun`, `CoeSort`); `Fin.ext`, `Fin.val_inj`; `↑` again at 31-02 on the math paths, where casts are the subject (open-31-construct-rows §2); `Fin.ext`, `Fin.val_inj` again at 40-00 on mastery-math (open-40-construct-rows §1)",
       "also_introduced_in": [
         {
           "lesson": "31-02",
@@ -979,6 +1001,16 @@
           ],
           "items": [
             "↑"
+          ]
+        },
+        {
+          "lesson": "40-00",
+          "paths": [
+            "mastery-math"
+          ],
+          "items": [
+            "Fin.ext",
+            "Fin.val_inj"
           ]
         }
       ]
@@ -1139,9 +1171,77 @@
         "Quotient",
         "Quotient.mk",
         "Quotient.lift",
-        "Quotient.sound"
+        "Quotient.sound",
+        "Quotient.exact",
+        "Quotient.ind",
+        "Quotient.lift₂",
+        "Equivalence",
+        "Equivalence.refl",
+        "Equivalence.symm",
+        "Equivalence.trans",
+        "≈"
       ],
-      "text": "`Setoid`, `Quotient`, `Quotient.mk`, `Quotient.lift`, `Quotient.sound` (bridge for software paths)"
+      "text": "`Setoid`, `Quotient`, `Quotient.mk`, `Quotient.lift`, `Quotient.sound`, `Quotient.exact`, `Quotient.ind`, `Quotient.lift₂`, `Equivalence` with `refl`, `symm`, `trans`, each with a `#check` card; `≈` (bridge for software paths). On mastery-math the same names come from 32-05, `Quotient.lift₂` from 41-03 (open-41-construct-rows §1)",
+      "also_introduced_in": [
+        {
+          "lesson": "32-05",
+          "paths": [
+            "mastery-math"
+          ],
+          "items": [
+            "Setoid",
+            "Quotient",
+            "Quotient.mk",
+            "Quotient.lift",
+            "Quotient.sound",
+            "Quotient.exact",
+            "Quotient.ind",
+            "Equivalence",
+            "Equivalence.refl",
+            "Equivalence.symm",
+            "Equivalence.trans",
+            "≈"
+          ]
+        },
+        {
+          "lesson": "41-03",
+          "paths": [
+            "mastery-math"
+          ],
+          "items": [
+            "Quotient.lift₂"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "41-01",
+      "package": "core",
+      "items": [
+        "universe",
+        "Sort u"
+      ],
+      "text": "the command `universe` and the term `Sort u` (open-41-construct-rows §2)"
+    },
+    {
+      "lesson": "41-02",
+      "package": "core",
+      "items": [
+        "Nat.rec",
+        "noncomputable"
+      ],
+      "text": "`Nat.rec` with a `#check` card; `noncomputable`, met where the code generator refuses a recursor (32-04 on mastery-math; open-41-construct-rows §3)",
+      "also_introduced_in": [
+        {
+          "lesson": "32-04",
+          "paths": [
+            "mastery-math"
+          ],
+          "items": [
+            "noncomputable"
+          ]
+        }
+      ]
     },
     {
       "lesson": "41-03",
@@ -1149,9 +1249,28 @@
       "items": [
         "propext",
         "Quot.sound",
-        "Classical.choice"
+        "Classical.choice",
+        "Quot",
+        "Quot.mk",
+        "Quot.lift",
+        "Quot.ind",
+        "Nonempty",
+        "Classical.choose",
+        "Classical.choose_spec"
       ],
-      "text": "the three axioms `propext`, `Quot.sound`, `Classical.choice` (00-04 and 05-06 mention them, reading only)"
+      "text": "the three axioms `propext`, `Quot.sound`, `Classical.choice` (00-04 and 05-06 mention them, reading only); `Quot`, `Quot.mk`, `Quot.lift`, `Quot.ind`, `Nonempty`, `Classical.choose`, `Classical.choose_spec` with `#check` cards (the last two at 32-04 on mastery-math; open-41-construct-rows §3)",
+      "also_introduced_in": [
+        {
+          "lesson": "32-04",
+          "paths": [
+            "mastery-math"
+          ],
+          "items": [
+            "Classical.choose",
+            "Classical.choose_spec"
+          ]
+        }
+      ]
     },
     {
       "lesson": "30-01",
@@ -1696,6 +1815,267 @@
         "Nat.finite_of_card_ne_zero"
       ],
       "text": "`⊤` and `⊥` (read \"top\", \"bottom\": the whole group, the trivial subgroup); `IsCyclic`, `Subgroup.zpowers`, `Subgroup.eq_top_of_card_eq`, `Subgroup.eq_bot_of_card_eq`, `Subgroup.zpowers_eq_bot`, `Subgroup.mem_zpowers_iff`, `Nat.Prime.eq_one_or_self_of_dvd`, `Nat.finite_of_card_ne_zero`, each with a `#check` card"
+    },
+    {
+      "lesson": "41-04",
+      "package": "core",
+      "items": [
+        "attr-reducible",
+        "attr-irreducible",
+        "proof_irrel",
+        "isTrue",
+        "isFalse",
+        "Bool.Reflects"
+      ],
+      "text": "`@[reducible]` and `@[irreducible]` (registry keys `attr-reducible`, `attr-irreducible`); `proof_irrel`, `isTrue`, `isFalse`, `Bool.Reflects` with `#check` cards (open-41-construct-rows §4)"
+    },
+    {
+      "lesson": "42-01",
+      "package": "core",
+      "items": [
+        "diagnostics",
+        "profiler",
+        "maxHeartbeats"
+      ],
+      "text": "the options `diagnostics`, `profiler`, `maxHeartbeats`, written after `set_option` (01-04); the registry does not count them (open-42-integrator-requests §1)"
+    },
+    {
+      "lesson": "42-03",
+      "package": "core",
+      "items": [
+        "module",
+        "public",
+        "public section",
+        "public import",
+        "import all",
+        "attr-expose",
+        "lake test",
+        "lake lint",
+        "lake shake"
+      ],
+      "reading_only": [
+        "module",
+        "public",
+        "public section",
+        "public import",
+        "import all",
+        "attr-expose"
+      ],
+      "text": "the module system `module`, `public`, `public section`, `public import`, `import all`, `@[expose]` (reading only: no graded learner file can start with `module`; open-42-engine-requests §1); `lake test`, `lake lint`, `lake shake` (not counted)"
+    },
+    {
+      "lesson": "42-04",
+      "package": "core",
+      "items": [
+        "attr-deprecated",
+        "lake update"
+      ],
+      "text": "`@[deprecated]` (registry key `attr-deprecated`; also used in 46-02); `lake update` (not counted) (open-42-integrator-requests §1, open-46-requests §2)"
+    },
+    {
+      "lesson": "43-01",
+      "package": "core",
+      "items": [
+        "macro",
+        "`(…)",
+        "notation"
+      ],
+      "reading_only": true,
+      "text": "reading only: a `macro` with its term quotation and a `notation`, shown (and supplied in starters) before 43-02 and 43-03 teach them (open-43-construct-rows)"
+    },
+    {
+      "lesson": "43-02",
+      "package": "core",
+      "items": [
+        "notation",
+        "infix"
+      ],
+      "text": "`notation` and the operator commands `infix`, `infixl`, `infixr`, `prefix`, `postfix`, each with its precedence; notation a file declares is then usable in the file (open-43-engine-requests §1)"
+    },
+    {
+      "lesson": "43-03",
+      "package": "core",
+      "items": [
+        "macro",
+        "macro_rules",
+        "syntax",
+        "`(tactic| …)",
+        "`(…)"
+      ],
+      "text": "`macro`, `syntax` and `macro_rules` for tactics and terms, with tactic and term quotations and `$x` antiquotations"
+    },
+    {
+      "lesson": "43-04",
+      "package": "core",
+      "items": [
+        "declare_syntax_cat"
+      ],
+      "text": "`declare_syntax_cat`: a syntax category for a small language, read by `syntax` rules at chosen levels"
+    },
+    {
+      "lesson": "44-01",
+      "package": "core",
+      "items": [
+        "(← e)",
+        "``n",
+        "m!",
+        "Lean.Expr",
+        "Lean.Expr.const",
+        "Lean.Expr.app",
+        "Lean.Expr.lam",
+        "Lean.Expr.forallE",
+        "Lean.Expr.isAppOfArity",
+        "Lean.Name",
+        "Lean.mkConst",
+        "Lean.mkApp2",
+        "Lean.Meta.MetaM",
+        "Lean.Elab.Tactic.TacticM",
+        "Lean.getConstInfo",
+        "Lean.ConstantInfo.type",
+        "Lean.ConstantInfo.value!",
+        "Lean.logInfo",
+        "Dvd.dvd",
+        "Eq"
+      ],
+      "text": "`(← e)`, ``` ``n ```, `m!`; `Expr` and the four constructors the exercises write (`const`, `app`, `lam`, `forallE`), the monads `MetaM` and `TacticM` (`CoreM` and `TermElabM` only in a deeper fold), and the Lean API names of the lesson's `#check` cards, with `Dvd.dvd` and `Eq` (the constants behind `∣` and `=`, named by ``` ``Dvd.dvd ```) (open-44-requests §1, open-44-01-dvd-dvd-row)"
+    },
+    {
+      "lesson": "44-02",
+      "package": "core",
+      "items": [
+        "elab",
+        "throwError",
+        "Lean.Meta.whnf",
+        "Lean.Meta.inferType",
+        "Lean.Meta.isDefEq",
+        "Lean.Meta.mkAppM",
+        "Lean.Elab.Term.elabTerm",
+        "Lean.throwError",
+        "Lean.indentExpr",
+        "Lean.Syntax",
+        "Lean.mkNatLit",
+        "Lean.mkApp",
+        "Lean.Expr.getArg!",
+        "And.left",
+        "And.right",
+        "True.intro"
+      ],
+      "text": "`elab` (its term form first), `throwError m!\"…\"`; `whnf`, `inferType`, `isDefEq`, `mkAppM`, `elabTerm` and the API names of the lesson's `#check` cards; `And.left`, `And.right`, `True.intro`, which a name quotation such as ``` ``And.left ``` uses (open-44-requests §1, §7; open-44-gate-requests §1)"
+    },
+    {
+      "lesson": "44-03",
+      "package": "core",
+      "items": [
+        "elab_rules",
+        "`n",
+        "Lean.MVarId",
+        "Lean.Elab.Tactic.getMainGoal",
+        "Lean.MVarId.getType",
+        "Lean.MVarId.assign",
+        "Lean.Elab.Tactic.replaceMainGoal",
+        "Lean.Elab.Tactic.withMainContext",
+        "Lean.Meta.mkFreshExprMVar",
+        "Lean.Expr.mvarId!",
+        "Lean.MonadLCtx.getLCtx",
+        "Lean.LocalContext.findDeclM?",
+        "Lean.LocalDecl.type",
+        "Lean.LocalDecl.toExpr",
+        "Lean.mkArrow",
+        "Lean.LocalDecl.isImplementationDetail",
+        "Unit",
+        "Iff"
+      ],
+      "text": "`elab_rules`; the name literal `` `n `` (a new goal's name); goals as metavariables and the local context, with the API names of the lesson's `#check` cards (`getLCtx` is `Lean.MonadLCtx.getLCtx`); `Unit`, `Iff` (open-44-requests §1, open-44-03-requests §1-§2, open-44-gate-requests §2)"
+    },
+    {
+      "lesson": "44-04",
+      "package": "core",
+      "items": [
+        "Lean.ToExpr",
+        "Lean.ToExpr.toExpr",
+        "Lean.Meta.mkEqRefl",
+        "Lean.Meta.mkListLit",
+        "Lean.Expr.hasLooseBVars",
+        "Array.findIdxM?",
+        "StateT.run",
+        "Lean.Expr.sort",
+        "Lean.Level.zero",
+        "Lean.mkApp3",
+        "List.getD",
+        "Lean.Meta.check",
+        "Lean.MVarId.intro",
+        "Lean.MVarId.withContext"
+      ],
+      "text": "proof by reflection: `ToExpr` and `toExpr` (`Lean.ToExpr.toExpr`), `Expr.sort` (`Prop` written as a term, moved from 44-01 by the round-3 fixer), `mkEqRefl`, `mkListLit`, the reifier's helpers, `Lean.Meta.check`, `MVarId.intro`, `MVarId.withContext`, with `#check` cards (open-44-requests §1, open-44-04-reflection-requests §2)"
+    },
+    {
+      "lesson": "44-05",
+      "package": "core",
+      "items": [
+        "simproc",
+        "grind_pattern",
+        "Lean.Meta.Simp.Step",
+        "Lean.Meta.Simp.Step.done",
+        "Lean.Meta.Simp.Step.continue",
+        "Lean.Expr.appArg!",
+        "Lean.Expr.nat?",
+        "Lean.MVarId.admit"
+      ],
+      "text": "`simproc` and `grind_pattern`; `Simp.Step` with `done` and `continue`, `appArg!`, `nat?`, `MVarId.admit` (open-44-requests §1, §2; open-44-gate-requests §2)"
+    },
+    {
+      "lesson": "46-01",
+      "package": "math",
+      "items": [
+        "→ₗ[K]",
+        "![a, b, c]",
+        "↥",
+        "LinearMap",
+        "Module",
+        "Module.finrank",
+        "FiniteDimensional",
+        "Submodule",
+        "LinearMap.ker",
+        "LinearMap.range",
+        "LinearMap.mem_ker",
+        "LinearMap.mem_range",
+        "LinearMap.map_add",
+        "LinearMap.map_smul",
+        "LinearMap.ker_eq_bot",
+        "LinearMap.range_eq_top",
+        "LinearMap.finrank_range_add_finrank_ker",
+        "Module.finrank_fin_fun",
+        "Module.finrank_self",
+        "Submodule.finrank_le",
+        "finrank_top",
+        "finrank_bot"
+      ],
+      "reading_only": [
+        "↥"
+      ],
+      "text": "`→ₗ[K]` (linear map over K), the vector literal `![a, b, c]`, `↥` (reading only: Lean prints it before a subspace used as a type); the linear-algebra names of the lesson's `#check` cards (open-46-requests §3, open-46-01-vector-notation)"
+    },
+    {
+      "lesson": "46-02",
+      "package": "math",
+      "items": [
+        "#lint",
+        "alias"
+      ],
+      "reading_only": [
+        "alias"
+      ],
+      "text": "`#lint`; `alias` (reading only: Batteries' command, shown in `demos/AliasForm`); `@[deprecated]` comes from 42-04 (open-46-requests §3)"
+    },
+    {
+      "lesson": "capstone-audit-tool",
+      "package": "core",
+      "items": [
+        "initialize",
+        "elab",
+        "`n"
+      ],
+      "text": "`initialize`, for the one line of `Audit/Attr.lean` that registers the `@[audited]` attribute; no lesson's trunk teaches it; the `Deeper` fold of 45-03 (\"What an `initialize` line registers: an attribute\", `demos/InitializeAttr.lean`) shows it, and the capstone README makes that fold required reading (open-capstone-audit-tool-requests §1 (a)); `initialize` is allowed in that file only (`initialize_in`, §6). Also listed here, as the capstone writes them for the first time in a graded file (`BRIEF.md`, \"Required reading, and what it leaves to you\"): `elab` in its command form (`elab \"#audit\" : command`; introduced at 44-02 for terms and tactics, shown as a command in 44-05's `Deeper` fold) and the name literal `` `audited `` (introduced at 44-03)"
     }
   ]
 }

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 44-04-ex1 · model answer
+
+I proved Peirce's law, `((p → q) → p) → p`, and the curried rule `(p ∧ q → r) → p → q → r`, each by applying `sound` to the atom list, the formula of the statement, and `rfl`. `rfl` works because `Formula.taut` computes to `true` on these formulas: every row of the truth table makes them true. The statement says what I meant only because the formula, read through `Formula.eval` with those atoms, unfolds to the goal: with the atoms in the wrong order Lean reports a type mismatch between `Formula.eval [q, p] …` and the goal, and with a formula that is false in some row `rfl` itself fails. Changing `Formula.eval`'s atom row, or `sound`'s classical reading of each proposition, would break the bridge. What this does not establish: a constructive proof. Both theorems rest on `Classical.choice` through `sound`, although the curried rule has a proof with no axiom at all.

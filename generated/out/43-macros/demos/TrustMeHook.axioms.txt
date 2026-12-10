@@ -1,0 +1,2 @@
+theorem TrustMeHook.t: axioms: sorryAx (uses sorry)
+def TrustMeHook.tacticTrust_me: axioms: none (within this file's allow-list)

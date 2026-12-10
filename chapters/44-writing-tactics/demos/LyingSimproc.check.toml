@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 44-05 :::read-the-error and M8 callout: a simproc that claims a false step without a proof; the kernel
+# rejects the theorem ("(kernel) declaration type mismatch", kind since open-44-requests §3).
+expect = "error kernel-type-mismatch"

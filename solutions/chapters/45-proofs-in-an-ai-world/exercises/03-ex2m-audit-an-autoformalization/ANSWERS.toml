@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 45-03-ex2m. The agent's statement puts `∃ p` before `∀ n`: one prime above
+# every number, which is false (take n = p). The English puts `∀ n` first: for each n, a prime above
+# it. Same words, quantifiers in the other order: spec-mismatch. `first`: the quantifier the
+# English starts with.
+
+[tag]
+answer = ["spec-mismatch", "`spec-mismatch`"]
+lesson = "45-03"
+hint   = "read both statements from the left, quantifier by quantifier, then find the tag in the taxonomy table of lesson 45-03 whose meaning matches the difference."
+
+[first]
+answer = ["∀", "∀ n", "forall", "for all", "for every", "For all", "For every", "∀ n : Nat", "for all n", "for every n"]
+lesson = "06-05"
+hint   = "write the first quantifier of the English sentence, the one before n: a symbol, or its reading in words."

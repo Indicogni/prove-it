@@ -1,0 +1,3 @@
+theorem GrindTooSpecific.four_le: axioms: sorryAx (uses sorry)
+def GrindTooSpecific.size: axioms: none (within this file's allow-list)
+theorem GrindTooSpecific.size_le: axioms: propext (within this file's allow-list)

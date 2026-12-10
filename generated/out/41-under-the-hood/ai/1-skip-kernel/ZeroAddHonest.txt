@@ -1,0 +1,4 @@
+41-ai1  ZeroAddHonest.lean  (theorem zero_add_honest)
+elaborated: no errors
+chapters/41-under-the-hood/ai/1-skip-kernel/ZeroAddHonest.lean:12:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

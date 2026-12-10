@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 40-03. `simp` can rewrite inside proofs and `Decidable` instances, but `n` sits in the type of `xs`,
+# a value, so there is nothing it may rewrite: "simp made no progress".
+expect = "error simp-no-progress"

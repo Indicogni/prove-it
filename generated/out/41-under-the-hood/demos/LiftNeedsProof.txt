@@ -1,0 +1,17 @@
+41-under-the-hood/demos/LiftNeedsProof  LiftNeedsProof.lean
+elaborated: 1 error (line 19: omega could not prove the goal:)
+chapters/41-under-the-hood/demos/LiftNeedsProof.lean:19:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  0 ≤ d - 5*e ≤ 4
+  0 ≤ d - 2*f ≤ 1
+  5*c - 5*e + 2*f - 2*g ≤ -1
+  5*c + d - 5*e ≥ 0
+  0 ≤ 5*c + d - 5*e - 2*g ≤ 1
+where
+ c := ↑a / 5
+ d := ↑b
+ e := ↑b / 5
+ f := ↑b / 2
+ g := ↑a / 2
+as expected: error omega-failed

@@ -1,0 +1,1 @@
+opaque BadRecursion.bad: axioms: sorryAx (uses sorry)

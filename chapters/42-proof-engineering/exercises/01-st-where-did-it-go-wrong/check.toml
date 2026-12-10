@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 42-01-st (read the proof state). The teammate's proof is examples/ThreeChargesOnV1.lean (version
+# 1) and demos/RepeatHidesRename.lean (version 2); answers in the protected ANSWERS.toml. The fix
+# must name the lemmas it uses; `repeat` and the search tactics are refused, so every step reports
+# its own failure.
+expect     = "sorry three_charges_remaining"
+goal       = "pass"
+locked     = ["three_charges_remaining"]
+witness    = "none reason=no hypotheses: the statement holds for every quota and amounts"
+hypotheses = "all-used"
+tactics_deny = ["repeat", "simp", "simp_all", "grind"]
+names_used = { three_charges_remaining = ["charge_add", "remaining_charge"] }

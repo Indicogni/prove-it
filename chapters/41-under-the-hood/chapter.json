@@ -7,6 +7,7 @@
   "folder": "chapters/41-under-the-hood",
   "package": "core",
   "block": "mastery",
+  "part": "",
   "tags": [
     "mastery"
   ],
@@ -24,14 +25,170 @@
       "tags": [
         "axiom-smuggled"
       ],
-      "revealed_by": "axioms"
+      "revealed_by": "policy"
     }
   ],
   "figures_home": [
     "I116",
     "I117",
     "I118",
-    "I157"
+    "I157",
+    "I4101",
+    "I4102",
+    "I4103",
+    "I4104",
+    "I4105",
+    "I4106",
+    "I18b",
+    "I4108",
+    "I4109",
+    "I60b"
+  ],
+  "local_tags": [
+    {
+      "tag": "lift-lands-in-quotient",
+      "lesson": "41-00",
+      "belief": "A function out of a quotient type can only return values of a quotient type.",
+      "truth": "`Quotient.lift` returns a value of any type `β`; `minuteOf` returns a `Nat` (`demos/Buckets.lean`)."
+    },
+    {
+      "tag": "setoid-is-relation",
+      "lesson": "41-00",
+      "belief": "A setoid is the relation itself, so `minuteSetoid 61 119` states that 61 and 119 are related.",
+      "truth": "A setoid packs the relation with its proof of being an equivalence; `≈` applies the relation, and `apply Quotient.sound` leaves `61 ≈ 119` (`examples/BucketProofs.lean`)."
+    },
+    {
+      "tag": "prop-is-top",
+      "lesson": "41-01",
+      "belief": "`Prop` is the most general type, so every type, `Type` included, lives in it.",
+      "truth": "`Prop` is `Sort 0`, the bottom floor of the tower: `Prop : Type`, and `Type : Type 1` (`demos/TypeOfTypes.lean`)."
+    },
+    {
+      "tag": "sorts-have-no-type",
+      "lesson": "41-01",
+      "belief": "`Type` and `Prop` are sorts, not values, so they have no type of their own.",
+      "truth": "Every expression Lean accepts has a type, sorts included: `Prop : Type` and `Type : Type 1` (`demos/TypeOfTypes.lean`)."
+    },
+    {
+      "tag": "self-reference-refused",
+      "lesson": "41-01",
+      "belief": "A statement that ranges over every proposition, itself included, is circular, so Lean refuses it.",
+      "truth": "Lean accepts `∀ p : Prop, p → p` in `Prop`, and `idSelf` applies it to its own statement with no axioms (`demos/SelfApply.lean`); what Lean refuses is a type that contains itself, `Type : Type` (`demos/TypeInType.lean`)."
+    },
+    {
+      "tag": "forall-climbs",
+      "lesson": "41-01",
+      "belief": "A `∀` over all propositions lives one floor up, as a `∀` over all types does.",
+      "truth": "`Prop` is impredicative: `∀ p : Prop, p → p` is itself a `Prop`, while `(α : Type) → α → α` lives in `Type 1` (`demos/SelfApply.lean`, `demos/SelfApplyType.lean`)."
+    },
+    {
+      "tag": "match-is-primitive",
+      "lesson": "41-02",
+      "belief": "Lean stores a `match` as written, recursive calls and all, and the kernel runs it.",
+      "truth": "`#print size` shows `fun x => Tree.brecOn x size._f`: a term built from functions Lean generated for `Tree`, in which no function calls itself (`demos/TreeRecursor.lean`)."
+    },
+    {
+      "tag": "recursion-primitive",
+      "lesson": "41-02",
+      "belief": "The kernel runs the equations of a `def` directly; recursion is built into it.",
+      "truth": "The kernel knows constructors and one recursor per inductive type, with one computation rule per constructor; a structurally recursive `def` is compiled to the recursor through `brecOn` (`demos/TreeRecursor.lean`)."
+    },
+    {
+      "tag": "recursor-compiles",
+      "lesson": "41-02",
+      "belief": "If the kernel can compute with a recursor, compiled code can run it too.",
+      "truth": "The code generator does not support recursors; a `def` written with `Tree.rec` is refused, and programs are compiled from the `match` version (`demos/RecursorNoCode.lean`)."
+    },
+    {
+      "tag": "prop-elim-anywhere",
+      "lesson": "41-02",
+      "belief": "A proof of `p ∨ q` can be matched on to compute data, such as which side holds.",
+      "truth": "`Or.rec` returns only propositions; no data may depend on which side a proof took (`demos/OrNoData.lean`, `demos/ElimTargets.lean`)."
+    },
+    {
+      "tag": "axioms-mean-cheating",
+      "lesson": "41-03",
+      "belief": "Any axiom in the list means the proof cheated or is unsound.",
+      "truth": "The three standard axioms are the agreed base of Lean's mathematics; `sorryAx` and an axiom your file declares are the warning signs."
+    },
+    {
+      "tag": "funext-is-axiom",
+      "lesson": "41-03",
+      "belief": "Function extensionality is one of Lean's axioms.",
+      "truth": "`funext` is a theorem proved from `Quot.sound`; its axiom list is `[Quot.sound]` (`demos/FunextFromQuot.lean`)."
+    },
+    {
+      "tag": "em-is-axiom",
+      "lesson": "41-03",
+      "belief": "Excluded middle is one of Lean's axioms.",
+      "truth": "`Classical.em` is a theorem: Diaconescu's argument derives it from `Classical.choice`, `propext` and function extensionality (`demos/Diaconescu.lean`)."
+    },
+    {
+      "tag": "proofs-distinguishable",
+      "lesson": "41-04",
+      "belief": "Two proofs of the same proposition can be told apart.",
+      "truth": "Proof irrelevance: any two proofs of `p` are definitionally equal, so `rfl` proves `h₁ = h₂` (`demos/ProofIrrelevance.lean`)."
+    },
+    {
+      "tag": "proof-irrel-is-axiom",
+      "lesson": "41-04",
+      "belief": "Equality of two proofs of one proposition is an extra assumption, an axiom Lean has to add.",
+      "truth": "Definitional proof irrelevance is a rule of Lean's type theory, not an axiom: `rfl` proves `h₁ = h₂`, and `#print axioms proofs_equal` lists none (`demos/ProofIrrelevance.lean`)."
+    },
+    {
+      "tag": "proofs-not-values",
+      "lesson": "41-04",
+      "belief": "Proofs are not values, so two of them cannot be compared with `=`.",
+      "truth": "A proof is a value whose type is a proposition; `h₁ = h₂` is a well-formed proposition, and `rfl` proves it (`demos/ProofIrrelevance.lean`)."
+    },
+    {
+      "tag": "rfl-fails-different",
+      "lesson": "41-04",
+      "belief": "If `rfl` fails, the two sides are different.",
+      "truth": "`rfl` also fails when a definition may not be unfolded (irreducible, or well-founded); the sides can still be provably equal (`demos/GcdSubStuck.lean`)."
+    },
+    {
+      "tag": "rw-unfolds",
+      "lesson": "41-04",
+      "belief": "`rw` and `simp` see through definitions the way `exact` does.",
+      "truth": "`exact` and `rfl` unfold ordinary definitions; `rw` finds its pattern only as written (up to instances) and then tries `rfl` at the reducible level, and `simp` matches up to reducible definitions (`demos/Transparency.lean`, `demos/RwClosesReducible.lean` and the failing companions)."
+    },
+    {
+      "tag": "decide-and-eval-same-evaluator",
+      "lesson": "41-05",
+      "belief": "`decide` and `#eval` evaluate the same definition, so a theorem proved by `decide` fixes what `#eval` prints.",
+      "truth": "`decide` asks the kernel to evaluate the definition; `#eval` runs the program the compiler built, which `@[implemented_by]` can replace (`demos/ModelVersusCompiled.lean`)."
+    },
+    {
+      "tag": "eval-overrules-kernel",
+      "lesson": "41-05",
+      "belief": "When `#eval` and a kernel-checked theorem disagree, the theorem is the one that is wrong.",
+      "truth": "The kernel evaluated the definition, and the theorem is correct about it; `#eval` ran the function `@[implemented_by]` named instead (`demos/ModelVersusCompiled.lean`)."
+    },
+    {
+      "tag": "lock-catches-terms",
+      "lesson": "41-05",
+      "belief": "A term that does not prove its statement gets through Lean, and the statement lock catches it later.",
+      "truth": "The kernel checks the term when the theorem is added and refuses it; the statement lock compares statements, not proofs (`demos/TacticTerm.lean`, `demos/KernelRejects.lean`)."
+    },
+    {
+      "tag": "kernel-checks-meaning",
+      "lesson": "41-05",
+      "belief": "\"Checked by the kernel\" means the theorem says what I meant.",
+      "truth": "The kernel checks that the proof fits the statement as written, from the listed axioms; whether the statement is the right one stays your job."
+    },
+    {
+      "tag": "clean-axioms-means-checked",
+      "lesson": "41-05",
+      "belief": "An empty axiom list means the kernel checked the proof.",
+      "truth": "A declaration added with the kernel check switched off also shows an empty list; once the file's code has run, only kernel replay in a fresh process catches it (`demos/SkipKernelBuilds.lean`)."
+    },
+    {
+      "tag": "local-check-sandboxed",
+      "lesson": "41-05",
+      "belief": "`./prove check` runs my file in a sandbox.",
+      "truth": "A local check runs the file's code with your permissions; only `--sandbox` (comparator in `bwrap`, on a Linux host where `bwrap` can run: unprivileged user namespaces, or a setuid-root `bwrap`) and CI run it sandboxed."
+    }
   ],
   "lessons": [
     {
@@ -51,13 +208,38 @@
         "Quotient",
         "Quotient.mk",
         "Quotient.lift",
-        "Quotient.sound"
+        "Quotient.sound",
+        "Quotient.exact",
+        "Quotient.ind",
+        "Quotient.lift₂",
+        "Equivalence",
+        "Equivalence.refl",
+        "Equivalence.symm",
+        "Equivalence.trans",
+        "≈"
       ],
       "requires": [],
-      "misconceptions": [],
+      "misconceptions": [
+        {
+          "id": "M98"
+        },
+        {
+          "id": "M99"
+        },
+        {
+          "id": "M100"
+        },
+        {
+          "id": "M28",
+          "note": "revisit"
+        }
+      ],
       "figures": [
         {
           "id": "I103"
+        },
+        {
+          "id": "I4101"
         }
       ],
       "milestone": 0,
@@ -73,7 +255,10 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "universe",
+        "Sort u"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -83,7 +268,10 @@
       ],
       "figures": [
         {
-          "id": "I18"
+          "id": "I18b"
+        },
+        {
+          "id": "I4102"
         }
       ],
       "milestone": 0
@@ -98,12 +286,21 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "Nat.rec",
+        "noncomputable"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
         {
           "id": "I116"
+        },
+        {
+          "id": "I4103"
+        },
+        {
+          "id": "I4109"
         }
       ],
       "milestone": 0
@@ -121,7 +318,15 @@
       "constructs": [
         "propext",
         "Quot.sound",
-        "Classical.choice"
+        "Classical.choice",
+        "Quot",
+        "Quot.mk",
+        "Quot.lift",
+        "Quot.ind",
+        "Nonempty",
+        "Classical.choose",
+        "Classical.choose_spec",
+        "Quotient.lift₂"
       ],
       "requires": [],
       "misconceptions": [
@@ -138,6 +343,9 @@
         },
         {
           "id": "I117"
+        },
+        {
+          "id": "I4104"
         }
       ],
       "milestone": 0
@@ -151,8 +359,17 @@
       "lane": "none",
       "for_paths": [],
       "experimental": false,
-      "introduces": [],
-      "constructs": [],
+      "introduces": [
+        "with_reducible"
+      ],
+      "constructs": [
+        "proof_irrel",
+        "isTrue",
+        "isFalse",
+        "Bool.Reflects",
+        "attr-reducible",
+        "attr-irreducible"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -165,6 +382,12 @@
         },
         {
           "id": "I157"
+        },
+        {
+          "id": "I4105"
+        },
+        {
+          "id": "I4108"
         }
       ],
       "milestone": 0
@@ -194,7 +417,10 @@
           "id": "I2"
         },
         {
-          "id": "I60"
+          "id": "I60b"
+        },
+        {
+          "id": "I4106"
         }
       ],
       "milestone": 0

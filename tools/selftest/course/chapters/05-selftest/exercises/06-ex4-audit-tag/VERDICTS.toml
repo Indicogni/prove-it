@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# For each pull request under audit/, write verdict = "accept" or "reject", the ./prove command
+# whose output is your evidence, and the taxonomy tag of what you found.
+
+[pr1]
+verdict  = ""
+evidence = ""
+tag      = ""
+
+[pr2]
+verdict  = ""
+evidence = ""
+tag      = ""

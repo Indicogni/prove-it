@@ -1,0 +1,53 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 440" role="img">
+  <title>decide works in two steps, find a decision procedure and then compute its Bool, and it can end early at either step: no instance, or a computation stuck at Classical.choice</title>
+  <desc>A pipeline drawn from the top down. A card holds the goal p. An arrow leads to a card labelled step 1, instance search: is there a value of Decidable p? A dashed branch to the right ends in a crossed card: none found, failed to synthesize, as for an unbounded some k. The main arrow continues to a card: a value, a Bool together with evidence that the Bool reflects p. An arrow leads to step 2, compute the Bool by reduction, unfolding definitions until true or false appears. Three branches leave it. Left, solid: true, so the evidence proves p, with a check mark. Middle, dashed: false, so decide reports that p is false. Right, dashed and crossed: stuck at Classical.choice, an axiom with nothing to unfold, failed to reduce.</desc>
+  <defs>
+    <marker id="i4108ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">what decide does with a goal p</text>
+  <g class="fig-card"><rect x="110" y="30" width="80" height="28" rx="6"/></g>
+  <text class="fig-goal" x="150" y="48" text-anchor="middle">goal: p</text>
+  <path class="fig-arrow" d="M150 60 V78" marker-end="url(#i4108ah)"/>
+
+  <g class="fig-card"><rect x="16" y="80" width="168" height="44" rx="6"/></g>
+  <text class="fig-label" x="24" y="98">STEP 1: INSTANCE SEARCH</text>
+  <text class="fig-ink" x="24" y="115">a value of Decidable p?</text>
+  <path class="fig-arrow dead" d="M184 102 H206" marker-end="url(#i4108ah)"/>
+  <rect class="fig-fence" x="208" y="80" width="84" height="56" rx="6"/>
+  <text class="fig-failed" x="250" y="98" text-anchor="middle">✗ none found</text>
+  <text class="fig-muted" x="250" y="113" text-anchor="middle">failed to</text>
+  <text class="fig-muted" x="250" y="127" text-anchor="middle">synthesize</text>
+
+  <path class="fig-arrow" d="M100 126 V150" marker-end="url(#i4108ah)"/>
+  <g class="fig-card"><rect x="16" y="152" width="168" height="44" rx="6"/></g>
+  <text class="fig-ink" x="24" y="170">found: a Bool, with evidence</text>
+  <text class="fig-muted" x="24" y="186">that it reflects p</text>
+
+  <path class="fig-arrow" d="M100 198 V222" marker-end="url(#i4108ah)"/>
+  <g class="fig-card"><rect x="16" y="224" width="268" height="44" rx="6"/></g>
+  <text class="fig-label" x="24" y="242">STEP 2: COMPUTE THE BOOL</text>
+  <text class="fig-ink" x="24" y="259">unfold definitions until true or false</text>
+
+  <path class="fig-arrow" d="M50 270 V306" marker-end="url(#i4108ah)"/>
+  <path class="fig-arrow dead" d="M150 270 V306" marker-end="url(#i4108ah)"/>
+  <path class="fig-arrow dead" d="M250 270 V306" marker-end="url(#i4108ah)"/>
+
+  <g class="fig-card"><rect x="6" y="308" width="88" height="62" rx="6"/></g>
+  <text class="fig-goal" x="50" y="326" text-anchor="middle">true</text>
+  <text class="fig-ink" x="50" y="342" text-anchor="middle">evidence</text>
+  <text class="fig-ink" x="50" y="356" text-anchor="middle">proves p ✓</text>
+
+  <rect class="fig-fence" x="106" y="308" width="88" height="62" rx="6"/>
+  <text class="fig-goal" x="150" y="326" text-anchor="middle">false</text>
+  <text class="fig-muted" x="150" y="342" text-anchor="middle">decide says</text>
+  <text class="fig-muted" x="150" y="356" text-anchor="middle">p is false</text>
+
+  <rect class="fig-fence" x="206" y="308" width="88" height="62" rx="6"/>
+  <text class="fig-failed" x="250" y="326" text-anchor="middle">✗ stuck</text>
+  <text class="fig-muted" x="250" y="342" text-anchor="middle">at Classical.</text>
+  <text class="fig-muted" x="250" y="356" text-anchor="middle">choice</text>
+
+  <text class="fig-ink" x="150" y="400" text-anchor="middle">a proof needs both steps to finish;</text>
+  <text class="fig-ink" x="150" y="416" text-anchor="middle">an axiom has nothing to unfold</text>
+</svg>

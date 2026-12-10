@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-23 Integrator requests for chapter 23 (construct rows, wording, a waiver)
 
-Status: open. §1 has landed (see its first paragraph; the chapter's own reruns are left to record). §1 was **release-blocking** for §16.2: check 12 refuses `UInt64`, `UInt8`, `BitVec`, the bitwise operators and the `.toNat` lemmas, so `./prove check <ID> --reference` fails on policy for 23-01-ex1, 23-01-ex2, 23-01-ex2m, 23-03-ex2, 23-04-ex1, 23-04-ex2, 23-04-ex2m, 23-04-st, 23-05-ex3, 23-mx, 23-gate, 23-gate-twin and 23-review, and a learner who follows the lessons exactly cannot pass them. Chapter 23 is not done until §1 lands. §2–§4 are not blocking. Recorded 2026-12-01 by the chapter 23 lead. Owner: integrator (§1 rows and `chapter.json` lists in one change; the registry demo regions are the engine owner's, `tools/registry/core/Constructs.lean`).
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open. §1 has landed (see its first paragraph; the chapter's own reruns are left to record). §1 was **release-blocking** for §16.2: check 12 refuses `UInt64`, `UInt8`, `BitVec`, the bitwise operators and the `.toNat` lemmas, so `./prove check <ID> --reference` fails on policy for 23-01-ex1, 23-01-ex2, 23-01-ex2m, 23-03-ex2, 23-04-ex1, 23-04-ex2, 23-04-ex2m, 23-04-st, 23-05-ex3, 23-mx, 23-gate, 23-gate-twin and 23-review, and a learner who follows the lessons exactly cannot pass them. Chapter 23 is not done until §1 lands. §2–§4 are not blocking. Recorded 2026-12-01 by the chapter 23 lead. Owner: integrator (§1 rows and `chapter.json` lists in one change; the registry demo regions are the engine owner's, `tools/registry/core/Constructs.lean`).
 
 ## 1. Construct rows chapter 23 needs
 
@@ -63,3 +63,7 @@ Status: open. §1 has landed (see its first paragraph; the chapter's own reruns 
 ## Integrator, branch fixes (2026-12-02)
 
 §2: AUTHORING §12.8 and §12.11 reworded as proposed (and the §12.12 list). §3: M62's truth sharpened as proposed. §5: `decide-names-input` promoted to M97 (placed at 11-02, revisit at 23-02; its truth adds that `bv_decide` prints an assignment); both commits use `misc=M97` and the local tag is gone. §6: I26's 23-05 placement removed from chapter 10's register.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- The engine half of §1 (registry entries for the 23-0x rows) is done. No engine item open.

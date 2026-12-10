@@ -1,0 +1,2 @@
+def PrecedenceTooHigh.ModEq: axioms: none (within this file's allow-list)
+def PrecedenceTooHigh.«term_≡_[MOD_]»: axioms: none (within this file's allow-list)

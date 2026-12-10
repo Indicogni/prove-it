@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Checkpoint CP4, software variant, twin: the contract handed to the agents (course text). Every
+# body the agent writes and every proof is `sorry` on purpose. Judge an agent's file against it with
+# `./prove ai-check <the agent's file> --against <this file>`.
+axioms = "standard"
+banned = "gate"
+expect = "sorry recipients recipients_eq recipients_le"

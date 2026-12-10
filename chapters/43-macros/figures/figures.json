@@ -54,6 +54,58 @@
         }
       ],
       "misread": "a DSL needs a separate parser"
+    },
+    {
+      "id": "I4302",
+      "title": "Rules for one tactic, tried newest first",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "43-03"
+        }
+      ],
+      "misread": "a new rule replaces the old one"
+    },
+    {
+      "id": "I4301",
+      "title": "Three hiding places and the check that sees each",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "43-05"
+        }
+      ],
+      "misread": "a clean axiom list means an honest statement"
+    },
+    {
+      "id": "I4303",
+      "title": "Slot levels decide how a chain groups",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "43-02"
+        }
+      ],
+      "misread": "a chain of one operator always groups to the left"
+    },
+    {
+      "id": "I4304",
+      "title": "Inside the file and outside it",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "43-05"
+        }
+      ],
+      "misread": "the statement lock reads the file the way the file reads itself"
     }
   ]
 }

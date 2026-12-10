@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 41-03 core, math lens (Mathlib, stage IV: blank definition and blank proofs). The learner writes
+# `add3` with `Quotient.lift₂`, the one function of two classes the math path practises before
+# Gate 41, and proves the locked theorems. The kill refuses an `add3` that ignores an argument or
+# is constant. The vocabulary names `rem3Setoid`, which the kill names too, so `add3` may use it
+# (check 11 allows an object the vocabulary names exactly; DECISIONS/open-41-03-ex4m-reference.md).
+expect       = "sorry add3 add3_mk two_add_two add3_assoc"
+goal         = "pass"
+learner_defs = ["add3"]
+locked       = ["add3_mk", "two_add_two", "add3_assoc"]
+kills        = ["add3_mk"]
+vocabulary   = ["Quotient.lift₂", "Quotient.mk", "Quotient", "HasEquiv.Equiv", "Int", "sameRem3", "rem3Setoid", "Mod3"]
+witness      = "none reason=no hypotheses: add3_mk and add3_assoc hold for every argument, two_add_two is closed"
+hypotheses   = "all-used"
+tactics_deny = ["aesop", "exact?", "apply?", "hint", "decide"]
+axioms       = "constructive"

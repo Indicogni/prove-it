@@ -1,0 +1,5 @@
+41-03-ex3  DiaconescuStep.lean  (theorem picks_agree, theorem em'')
+elaborated: no errors
+chapters/41-under-the-hood/exercises/03-ex3-diaconescu-step/DiaconescuStep.lean:36:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/03-ex3-diaconescu-step/DiaconescuStep.lean:43:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry picks_agree em'' picks_agree_witness); fill the GAP regions next

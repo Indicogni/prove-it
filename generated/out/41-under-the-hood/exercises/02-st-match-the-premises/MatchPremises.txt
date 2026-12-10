@@ -1,0 +1,4 @@
+41-02-st  MatchPremises.lean  (theorem size_mirror)
+elaborated: no errors
+chapters/41-under-the-hood/exercises/02-st-match-the-premises/MatchPremises.lean:29:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry size_mirror); fill the GAP regions next

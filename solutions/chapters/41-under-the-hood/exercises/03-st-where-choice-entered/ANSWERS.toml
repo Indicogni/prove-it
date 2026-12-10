@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 41-03-st. The states are the ones `./prove goals --anchors` prints for the
+# starter; the footprint is the one `./prove axioms` prints for `even_either_way_split`.
+
+# 1. After r1, how many goals are open? Write a number.
+[goals_r1]
+answer = ["2", "two"]
+
+# 2. In the second goal after r1, write the type of `hf` exactly as Lean prints it.
+[hf_second]
+answer = "¬flag"
+
+# 3. Write the anchor of the step that brought `Classical.choice` into the footprint.
+[choice_step]
+answer = ["r1", "@at r1"]
+
+# 4. Write an equation of the form `n % 2 = _` that Lean can decide, to split on instead. The
+# prompt fixes the shape; the other decidable forms learners wrote before it did stay accepted.
+[split_on]
+answer = ["n % 2 = 0", "n % 2 = 1", "n%2 = 0", "n%2 = 1", "n % 2=0", "n % 2=1", "n%2=0", "n%2=1", "0 = n % 2", "1 = n % 2", "n % 2 ≠ 0", "n % 2 ≠ 1", "0 < n % 2", "n % 2 < 1", "2 ∣ n", "¬ 2 ∣ n", "¬2 ∣ n", "n % 2 == 0", "n % 2 == 1", "n % 2 != 0", "(n % 2 == 0) = true"]

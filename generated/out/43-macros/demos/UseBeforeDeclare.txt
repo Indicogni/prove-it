@@ -1,0 +1,4 @@
+43-macros/demos/UseBeforeDeclare  UseBeforeDeclare.lean
+elaborated: 1 error (line 11, column 10: expected token)
+chapters/43-macros/demos/UseBeforeDeclare.lean:11:10: error: expected token
+as expected: parse-error

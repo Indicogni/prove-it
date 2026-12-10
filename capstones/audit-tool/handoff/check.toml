@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Audit-tool capstone, hand-off part (CURRICULUM §4.12, "AI
+# handoff step"): a verdict with its evidence command on the canned agent reply (VERDICTS.toml),
+# four answers that compare the learner's `#audit` with `ai-check`, `./prove axioms` and Lean's
+# linter (ANSWERS.toml), graded against the protected copies; WindowFix.lean locks three theorems
+# that settle the two findings in Lean. Witnesses in the hidden fragment. The answer-bearing notes
+# are in the protected mirror. Policy: the capstone's step of the Mastery paths.
+expect             = "sorry inWindow_mono reply_lengths_clash before_not_inWindow"
+goal               = "pass"
+locked             = ["inWindow_mono", "reply_lengths_clash", "before_not_inWindow"]
+witness            = ["mono_witness", "before_witness"]
+witness_applies    = { mono_witness = "inWindow_mono", before_witness = "before_not_inWindow" }
+hypotheses         = "all-used"
+axioms             = "standard"
+hidden             = "Hidden.lean"
+banned             = "gate"

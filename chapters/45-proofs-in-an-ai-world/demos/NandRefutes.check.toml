@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-05 (:::read-the-error): `decide` evaluates the closed statement "nand is associative"
+# on all eight triples of Bool and reports it false. A decider's refusal on a finite table is a
+# counterexample; the fix is the negated statement (45-05-st proves it).
+expect = "error decide-failed"

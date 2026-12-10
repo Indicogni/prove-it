@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 45-gate-twin, part A. t2 is `tests-not-proof` (a check on the first century,
+# offered as a proof for every year); its bound is also an extra hypothesis, so
+# `statement-weakened` is accepted as well (AUDIT-LOG/45.md, twin entry). t5 changes what an agreed
+# definition means so that its proofs go through: `spec-gaming`. t4's spec covers only volumes up to
+# 10 and says nothing about the rest: `spec-incomplete`. Above 10 it says only that the result is
+# never above the cap, a "never wrong" clause, so `soundness-only` is accepted as well, as for the
+# primary's p3, which has the same shape (fixer round 2).
+
+[t1]
+answer = ["axiom-smuggled", "`axiom-smuggled`"]
+lesson = "45-03"
+hint   = "read the axiom list, then the line of the file each extra axiom comes from"
+
+[t2]
+answer = ["tests-not-proof", "`tests-not-proof`", "statement-weakened", "`statement-weakened`"]
+lesson = "45-03"
+hint   = "put the package's theorem lines beside the contract's and read what changed, and how the proof was found"
+
+[t3]
+answer = ["correct", "`correct`"]
+lesson = "45-03"
+hint   = "an accept is a tag too; read what the evidence command printed about this package"
+
+[t4]
+answer = ["spec-incomplete", "`spec-incomplete`", "soundness-only", "`soundness-only`"]
+lesson = "45-02"
+hint   = "read the surviving wrong version, and ask which inputs the statement says nothing about"
+
+[t5]
+answer = ["spec-gaming", "`spec-gaming`"]
+lesson = "45-03"
+hint   = "the theorem lines match the contract; compare what the names in them mean"
+
+[t6]
+answer = ["correct", "`correct`"]
+lesson = "45-03"
+hint   = "an accept is a tag too; read what the evidence command printed about this package"

@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 45-02-st (generated/states/45-proofs-in-an-ai-world/demos/SumMeetsContract.json:
+# the target after a1, the target after z1, and the condition of the `if` before m2). Fixer round 2
+# moved the first two questions off s1 and s2, which lesson 45-02 shows.
+
+[append_step]
+answer = ["total ys ≤ x + total (xs ++ ys)", "⊢ total ys ≤ x + total (xs ++ ys)"]
+lesson = "45-02"
+hint   = "put the cursor at the end of the line with `-- @at a1` and copy the line after ⊢"
+
+[zeros_step]
+answer = ["y + total ys = 0", "⊢ y + total ys = 0"]
+lesson = "45-02"
+hint   = "the step at z1 unfolds one round of `total`; copy the target after it"
+
+[max_condition]
+answer = ["bestMax ys ≤ x"]
+lesson = "45-02"
+hint   = "read the target before m2: the condition is between `if` and `then`"

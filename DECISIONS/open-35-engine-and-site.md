@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-35 Engine and site requests from chapter 35
 
-Status: open (site owner: §1 and §2; engine owner: §3). Not blocking: the chapter ships the workaround in each section. Recorded 2026-12-01 by the chapter 35 lead.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (site owner: §1 and §2; engine owner: §3). Not blocking: the chapter ships the workaround in each section. Recorded 2026-12-01 by the chapter 35 lead.
 
 ## 1. Site: the Quantifier Game's ε–N mode
 
@@ -36,3 +36,7 @@ Status: open (site owner: §1 and §2; engine owner: §3). Not blocking: the cha
 ## Chapter applied (fixer round 3, 2026-12-02)
 
 §1: 35-00 places `:::lab quantifier-game model=35-limits/eps-n` right after figure I3506 in "The order of the moves", with I3506 kept as the static fallback; front matter `lab: quantifier-game`, `lab_model: 35-limits/eps-n`; the `chapter.json` `labs` line no longer records a tier-2 cut. 35-01 does not take the lab: it is stamped at the 45-minute cap, and a trial placement in "Who chooses what" raised its reading floor to 49 ("minutes: 45 is below the reading-time floor of 49 … 2 labs x 3"); its Proof Theater stays its only lab, and 35-00 is where the game is played. §2: 35-04 now says "to type it, write `\forall` and then `\^f`" in place of "copy it from `examples/EventuallyBoth.lean`". §3 stays open.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §3 done: kind `linarith-failed` (math probes). No engine item open.

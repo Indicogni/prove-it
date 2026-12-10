@@ -1,0 +1,9 @@
+{
+  "_comment": "Lesson 42-05 (:::deps in the math half of REASON): the bound blueprint at three stages. Statements first, then Gauss's formula and the main theorem proved with the square bound still sorry (the main theorem blocked), then the finished file.",
+  "title": "A triangular number lies between half the square and the square",
+  "stages": [
+    "chapters/42-proof-engineering/examples/TriBoundPlan.lean",
+    "chapters/42-proof-engineering/examples/TriBoundLeaves.lean",
+    "chapters/42-proof-engineering/examples/TriBound.lean"
+  ]
+}

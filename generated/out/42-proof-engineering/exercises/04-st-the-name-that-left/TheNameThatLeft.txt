@@ -1,0 +1,4 @@
+42-04-st  TheNameThatLeft.lean  (theorem Quota.remaining_reset_charges)
+elaborated: no errors
+chapters/42-proof-engineering/exercises/04-st-the-name-that-left/TheNameThatLeft.lean:50:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry remaining_reset_charges); fill the GAP regions next

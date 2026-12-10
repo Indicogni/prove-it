@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# 42-01-ex2m (Core, math lens): two closed claims about triangular numbers under a heartbeat budget
+# of 500 (the maxHeartbeats value, far below Lean's default). Measured on this pin with the worker:
+# the reference fits at 150 and not at 100; case-by-case checking of the first claim fails at 1500
+# and passes at 2000, so the budget sits about three times below it and three times above the
+# reference. The second claim stops at the recursion limit when unfolded, at any budget. Heartbeat
+# costs are version-scoped: re-measure on a toolchain bump (AUDIT-LOG/42.md, 42-01 entry).
+# `banned = "gate"` refuses set_option in the learner's regions.
+expect  = "sorry tri_add_le_below_30 tri_1000"
+goal    = "pass"
+locked  = ["tri_add_le_below_30", "tri_1000"]
+witness = "none reason=the hypotheses are the bounds m < 30 and n < 30, met by m = n = 0; no object is assumed"
+hypotheses = { off = ["tri_add_le_below_30"], reason = "the bounds make case-by-case checking possible; a lemma for every m and n does not need them" }
+banned  = "gate"
+# `decide +kernel` hands the evaluation to the kernel, which is held to the same cap but keeps its
+# own count, started again at zero, and evaluates far more cheaply (demos/KernelOwnBudget): the
+# item measures the elaborator's work, so it must refuse it.
+tactics_deny = ["decide-kernel"]
+heartbeats = 500

@@ -1,0 +1,6 @@
+theorem DeprecatedAlias.finrank_ker_pairSums: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem DeprecatedAlias.kernel_is_a_line: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+def DeprecatedAlias.pairSums: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem DeprecatedAlias.pairSums_apply: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem DeprecatedAlias.pairSums_ker_dim: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem DeprecatedAlias.pairSums_surjective: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

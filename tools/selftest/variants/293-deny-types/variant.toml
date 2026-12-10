@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`constructs_deny_types`: a constant the learner's proof uses whose statement is about a denied type is refused, written or not (open-35-type-based-deny)"
+item    = "05-01-ex1"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`And.intro` is not allowed in this exercise: its statement is about `And`'
+owner   = "GRADE"

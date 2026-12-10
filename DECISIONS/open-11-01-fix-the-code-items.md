@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-11-01 "Fix the code" items: shipping the buggy definition, and the checks around it
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner: §1, §2; integrator: §3). Not blocking: each item has a workaround in place. Recorded 2026-12-01 by the lesson builder for 11-01.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner: §1, §2; integrator: §3). Not blocking: each item has a workaround in place. Recorded 2026-12-01 by the lesson builder for 11-01.
 
 ## 1. A starter cannot ship a buggy definition inside a GAP
 
@@ -42,3 +42,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 - **§1:** **Resolved.** `dev gen` accepts `-- @shipped` on a region that holds a `learner_defs` definition in any item (`Prove.lintItems`), so a fix-the-code starter can ship the buggy body.
 - **§2:** **Resolved.** `./prove dev vacuity` tries, for a `learner_defs` definition with a data result, a constant (`default`) and the identity (when it fits the types); each is caught by a hidden evaluation that fails (`#guard`, `example … := rfl`) or a refuted locked theorem (`./prove dev vacuity 11-gate`: "admitCar  a constant (`default`): caught (a hidden check fails for it: `admitCar 4 5 == 5` is false for your answer …)").
 - **§3:** **Resolved.** The structural-recursion plumbing (`PProd`, `PUnit`, `Unit`, `PSigma` and their parts) is always allowed by check 11, and the `match` keyword also allows any `*.match_<n>`; the eliminators of the signature's types stay under `match`. 01-ex2m can drop the listed constants.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

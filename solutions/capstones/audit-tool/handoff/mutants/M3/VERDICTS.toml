@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+[handoff]
+verdict  = "accept"
+evidence = "./prove axioms capstones/audit-tool/impl/agent-handoff/WindowLib.lean"

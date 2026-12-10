@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# 40-03 core (math lens), a definition item: the learner writes `Vec.coeff` from prose and proves
+# locked theorems about it. The kills (`coeff_example`, `coeff_zero`, `coeff_succ`) pin the
+# definition down: a constant definition fails `coeff_example`, one that reads position `i + 1`
+# fails `coeff_zero`. `coeff_congr` and `dvd_coeff_of_eq` meet a proof that mentions the position;
+# `coeff_zero_le_sum` meets a length that is an expression, which `h` and the goal also mention.
+# The vocabulary lists what Lean's compiled match on an indexed family uses (see
+# DECISIONS/open-40-engine-requests.md §5).
+expect          = "sorry Vec.coeff coeff_example coeff_zero ShiftsUp coeff_succ kills_constTerm coeff_congr dvd_coeff_of_eq coeff_zero_le_sum dvd_coeff_of_eq_witness coeff_zero_le_sum_witness"
+goal            = "pass"
+learner_defs    = ["Vec.coeff"]
+locked          = ["coeff_example", "coeff_zero", "coeff_succ", "kills_constTerm", "coeff_congr", "dvd_coeff_of_eq", "coeff_zero_le_sum"]
+learner_statements = ["ShiftsUp"]
+hidden          = "Hidden.lean"
+kills           = ["coeff_example", "coeff_zero", "coeff_succ", "kills_constTerm"]
+vocabulary      = ["CoefficientAt.Vec", "CoefficientAt.Vec.nil", "CoefficientAt.Vec.cons", "CoefficientAt.Vec.coeff", "HEq", "HEq.refl", "Eq.refl", "Eq.ndrec", "False.elim", "Nat.add", "Nat.succ", "Nat.zero", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.rec", "Nat.ctorIdx", "Nat.Internal.elimOffset", "CoefficientAt.Vec.casesOn", "CoefficientAt.Vec.rec", "CoefficientAt.Vec.brecOn", "CoefficientAt.Vec.below", "Nat.le", "Nat.le.refl", "Nat.le.step", "Nat.le.casesOn", "Nat.decLt", "Nat.lt"]
+witness         = ["dvd_coeff_of_eq_witness", "coeff_zero_le_sum_witness"]
+witness_applies = { dvd_coeff_of_eq_witness = "dvd_coeff_of_eq", coeff_zero_le_sum_witness = "coeff_zero_le_sum" }
+hypotheses      = "all-used"

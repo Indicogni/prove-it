@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Planted math-lens Mastery item (Gate 46 and the 42 math Stretch): library variants (check 19)
+# compiled through the math package, and a hidden `#lint only docBlame` (check 16) on the learner's
+# namespace. Selftest rows 289 and 290.
+expect  = "sorry half_le"
+goal    = "pass"
+locked  = ["half_le"]
+witness = "none reason=the theorem has no hypotheses"
+libs    = ["MLib.v1", "MLib.v2"]
+hidden  = "Hidden.lean"
+search  = true

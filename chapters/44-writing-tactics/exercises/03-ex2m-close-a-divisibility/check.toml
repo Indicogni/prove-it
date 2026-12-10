@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# 44-03-ex2m (core, math). The file supplies the tactic skeleton `dvd_close` (withMainContext,
+# getMainGoal, isDefEq before assign, replaceMainGoal); the learner writes `dvdCandidate` in a
+# definition gap (fixer round 3): `Nat.dvd_mul_right a ?c` (10-01) read off a goal `a ∣ b`, and the
+# skeleton's `isDefEq` finds `c` (round 2: one shape; `a ∣ a` was dropped). The hidden suite uses
+# the tactic on unseen goals of that shape with expressions and numerals, and checks that
+# `a ∣ c * a` is refused on the tactic line. Nat.dvd_mul_left (11-01) is not on the
+# math-express variant, so the task does not need it. No `search`.
+expect     = "sorry dvdCandidate dvd_mul_self_left three_dvd"
+goal       = "pass"
+locked     = ["dvd_mul_self_left", "three_dvd"]
+witness    = "none reason=the hidden suite applies the learner's elaborator to unseen goals"
+hypotheses = "all-used"
+meta       = "same-file"
+imports    = ["Init", "Lean"]
+banned     = "default"
+axioms     = "standard"
+hidden     = "Hidden.lean"
+constructs_deny = ["cmd-macro", "cmd-macro-rules", "quot-tactic", "Lean.Elab.Tactic.evalTactic"]
+constructs_deny_reason = "write the tactic as a program that reads the goal and fills it; a macro or a call to another tactic skips the skill this exercise practises"

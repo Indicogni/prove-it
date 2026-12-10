@@ -1,0 +1,48 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 466" role="img">
+  <title>Excluded middle from choice, in this proof with function and propositional extensionality too: choice picks an element for each of two predicates, function and propositional extensionality make the predicates equal when p holds, and the two picks then settle p ∨ ¬p in every case</title>
+  <desc>Top, two cards side by side. Card U: x = True, or p; it holds at True. Card V: x = False, or p; it holds at False. An arrow runs down from each card to a small card, u under U and v under V, and between the arrows the text says: Classical.choice picks one of each. Under the small cards, what choice promises: u = True, or p; v = False, or p. Step 1, if p holds: U and V hold at every x, so U = V, which uses funext (Quot.sound) and propext; so u = v, because equal predicates get equal picks. An arrow leads to step 2, split on the promises, with two cards. Left card: a promise gives p; the left side, p; closed. Right card: u = True and v = False; if p held, step 1 would give True = False; so not p, the right side; closed. Bottom: p or not p, in every case. A last note: choice alone is not enough, because step 1 needs funext and propext.</desc>
+  <defs>
+    <marker id="i4104ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">excluded middle from choice</text>
+  <text class="fig-muted" x="150" y="32" text-anchor="middle">Diaconescu's argument, for any p</text>
+  <g class="fig-card"><rect x="8" y="44" width="136" height="62" rx="8"/></g>
+  <text class="fig-label" x="18" y="60">U</text>
+  <text class="fig-ink" x="76" y="78" text-anchor="middle">x = True, or p</text>
+  <text class="fig-muted" x="76" y="96" text-anchor="middle">holds at True</text>
+  <g class="fig-card"><rect x="156" y="44" width="136" height="62" rx="8"/></g>
+  <text class="fig-label" x="166" y="60">V</text>
+  <text class="fig-ink" x="224" y="78" text-anchor="middle">x = False, or p</text>
+  <text class="fig-muted" x="224" y="96" text-anchor="middle">holds at False</text>
+  <path class="fig-arrow" d="M76 108 L76 150" marker-end="url(#i4104ah)"/>
+  <path class="fig-arrow" d="M224 108 L224 150" marker-end="url(#i4104ah)"/>
+  <text class="fig-accent" x="150" y="126" text-anchor="middle">Classical.choice</text>
+  <text class="fig-muted" x="150" y="140" text-anchor="middle">picks one of each</text>
+  <g class="fig-card"><rect x="46" y="154" width="60" height="24" rx="6"/></g>
+  <text class="fig-goal" x="76" y="170" text-anchor="middle">u</text>
+  <g class="fig-card"><rect x="194" y="154" width="60" height="24" rx="6"/></g>
+  <text class="fig-goal" x="224" y="170" text-anchor="middle">v</text>
+  <text class="fig-muted" x="76" y="194" text-anchor="middle">u = True, or p</text>
+  <text class="fig-muted" x="224" y="194" text-anchor="middle">v = False, or p</text>
+  <rect class="fig-fill" x="6" y="206" width="288" height="74" rx="10"/>
+  <text class="fig-label" x="16" y="222">STEP 1: IF p HOLDS</text>
+  <text class="fig-ink" x="16" y="238">U and V hold at every x: U = V</text>
+  <text class="fig-accent" x="16" y="254">uses funext (Quot.sound), propext</text>
+  <text class="fig-ink" x="16" y="270">so u = v: equal predicates, equal picks</text>
+  <path class="fig-arrow" d="M150 282 L150 298" marker-end="url(#i4104ah)"/>
+  <rect class="fig-fence" x="4" y="302" width="292" height="100" rx="10"/>
+  <text class="fig-label" x="14" y="318">STEP 2: SPLIT ON THE PROMISES</text>
+  <g class="fig-card closed"><rect x="10" y="326" width="124" height="68" rx="8"/></g>
+  <text class="fig-ink" x="72" y="344" text-anchor="middle">a promise gives p</text>
+  <text class="fig-ink" x="72" y="360" text-anchor="middle">left side: p</text>
+  <text class="fig-closed" x="72" y="384" text-anchor="middle">✓ closed</text>
+  <g class="fig-card closed"><rect x="142" y="326" width="148" height="68" rx="8"/></g>
+  <text class="fig-ink" x="216" y="342" text-anchor="middle">u = True, v = False</text>
+  <text class="fig-ink" x="216" y="356" text-anchor="middle">if p: True = False</text>
+  <text class="fig-ink" x="216" y="370" text-anchor="middle">so ¬p: right side</text>
+  <text class="fig-closed" x="216" y="386" text-anchor="middle">✓ closed</text>
+  <text class="fig-goal" x="150" y="422" text-anchor="middle">p ∨ ¬p, in every case</text>
+  <text class="fig-muted" x="150" y="440" text-anchor="middle">this proof also needs funext and propext:</text>
+  <text class="fig-muted" x="150" y="456" text-anchor="middle">step 1 is where they enter</text>
+</svg>

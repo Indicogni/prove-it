@@ -57,8 +57,8 @@ Lean accepts the whole file, theorem included.
 id: a
 kind: choice
 prompt: `checksum_123` is proved. What does `#eval checksum [1, 2, 3]` print in the same file?
-choice: x | 6: the theorem says so. | misc=M79
 choice: y | Something other than 6: compiled code runs `checksumFast`, which drops the last byte. | correct
+choice: x | 6: the theorem says so. | misc=M79
 choice: z | Nothing: Lean refuses to attach a function that computes something different. | misc=implemented-by-checked
 choice: w | An error at `#eval`: the compiler notices that the two functions disagree. | misc=implemented-by-checked
 feedback: x | The theorem is about `checksum` as its definition reads. `#eval` runs whatever the compiler was told to run, and the attribute told it to run `checksumFast`. Nothing ties the two answers together.
@@ -73,9 +73,9 @@ A second question about the same file. `#print axioms` ({{lesson 12-05}}) lists 
 id: b
 kind: choice
 prompt: What does `#print axioms checksum_123` list?
-choice: x | No axioms at all. | correct
 choice: y | A native axiom, like the one `native_decide` adds, because compiled code is involved. | misc=axioms-show-swap
 choice: z | `sorryAx`, because nobody proved anything about `checksumFast`. | misc=axioms-show-swap
+choice: x | No axioms at all. | correct
 feedback: x | Right. `decide` built a proof the kernel checked from `checksum`'s definition alone. The swap is not part of that proof, so it leaves no trace in the list.
 feedback: y | `native_decide` adds an axiom because it runs compiled code to build the proof. `decide` runs no compiled code: it evaluates the definition itself, and the kernel checks that evaluation. The attribute changes the program, not the proof.
 feedback: z | `sorryAx` appears where someone wrote `sorry`. Nobody did: `checksumFast` was never meant to be proved, and the theorem never mentions it.

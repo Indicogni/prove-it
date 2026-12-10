@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 40-05-st: read the states after `cases xs` in the vector design (anchor c1) and in the plain-list
+# design (anchor c2), answer in ANSWERS.toml, then finish both proofs. The list proof has one GAP
+# per goal under supplied bullets; the vector proof has one GAP. The witness applies the list
+# theorem, the one with a hypothesis, to two real batches.
+expect          = "sorry head_append headOr_append headOr_append_witness"
+goal            = "pass"
+locked          = ["head_append", "headOr_append"]
+witness         = ["headOr_append_witness"]
+witness_applies = { headOr_append_witness = "headOr_append" }
+hypotheses      = "all-used"

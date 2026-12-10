@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`ai-check --against`: a definition to write that is `noncomputable` meets every statement, and is named as advice; the run never reads \"no problems found\" (your-theorem capstone review)"
+item    = "05-01-ex1"
+dest    = "ai-check"
+command = "ai-check Choose.lean --against CONTRACT.lean"
+target  = "none"
+cwd     = "ai-check"
+exit    = 0
+message = 'advice: definition-bodies: the definition the contract asks for does not run: it is written `noncomputable`(.|\n)*ai-check: nothing failed, but a definition the contract asks for does not run'
+owner   = "CLI"

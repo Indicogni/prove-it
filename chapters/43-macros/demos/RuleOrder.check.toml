@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# The newest rule (`assumption`) is tried first; when every rule fails, the error shown is the
+# oldest rule's (`rfl`). Error recovery leaves `neither` with a sorry.
+expect = "sorry neither"

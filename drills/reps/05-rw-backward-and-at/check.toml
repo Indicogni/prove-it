@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Rep 05 (rw with ← and at), lesson 07-03. Maintainer notes, if any, are in the protected
+# mirror: solutions/drills/reps/05-rw-backward-and-at/.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["tag_from_cost", "stock_left"]
+witness         = ["tag_from_cost_witness", "stock_left_witness"]
+witness_applies = { tag_from_cost_witness = "tag_from_cost", stock_left_witness = "stock_left" }
+hypotheses      = "all-used"
+tactics_deny    = ["omega", "simp", "simp_all", "grind", "subst", "rwa", "calc"]
+tactics_require = { tag_from_cost = ["rw"], stock_left = ["rw"] }
+tactics_deny_by_name = { tag_from_cost = ["rw-at"], stock_left = ["rw"] }
+banned          = "gate"

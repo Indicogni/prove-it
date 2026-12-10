@@ -1,0 +1,4 @@
+41-02-ex1  DoubleRec.lean  (theorem double_eq)
+elaborated: no errors
+chapters/41-under-the-hood/exercises/02-ex1-double-by-recursor/DoubleRec.lean:18:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry double_eq); fill the GAP regions next

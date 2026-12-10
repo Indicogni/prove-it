@@ -7,6 +7,7 @@
   "folder": "chapters/45-proofs-in-an-ai-world",
   "package": "core",
   "block": "mastery",
+  "part": "",
   "tags": [
     "mastery"
   ],
@@ -16,13 +17,187 @@
   ],
   "gate": true,
   "labs": [],
-  "ai": [],
+  "ai": [
+    {
+      "id": "45-ai1",
+      "folder": "ai/1-green-report",
+      "kind": "contract",
+      "verdict": "flawed",
+      "tags": [
+        "statement-weakened",
+        "axiom-smuggled",
+        "soundness-only",
+        "spec-incomplete"
+      ],
+      "revealed_by": "statement-lock"
+    },
+    {
+      "id": "45-ai2",
+      "folder": "ai/2-second-reply",
+      "kind": "contract",
+      "verdict": "correct",
+      "tags": [
+        "correct"
+      ],
+      "revealed_by": "witness"
+    },
+    {
+      "id": "45-ai3",
+      "folder": "ai/3-harmless-note",
+      "kind": "summary",
+      "verdict": "flawed",
+      "tags": [
+        "vacuous-hypotheses",
+        "overclaimed-evidence"
+      ],
+      "revealed_by": "witness"
+    }
+  ],
   "figures_home": [
     "I130",
     "I131",
     "I132",
     "I146",
-    "I159"
+    "I159",
+    "I4501",
+    "I4502",
+    "I4503",
+    "I4504",
+    "I4505"
+  ],
+  "local_tags": [
+    {
+      "tag": "model-checks-itself",
+      "lesson": "45-01",
+      "belief": "An AI prover checks its own proof before it reports one, so a proof it reports is a proof.",
+      "truth": "A model proposes candidates; only Lean's kernel checks them. A model's confidence, or its review of its own output, is not a check."
+    },
+    {
+      "tag": "pass-at-k-is-accuracy",
+      "lesson": "45-01",
+      "belief": "A benchmark score reported at pass@k is the chance that one attempt succeeds.",
+      "truth": "pass@k counts a problem as solved when any one of k attempts passes the checker; at large k one attempt may rarely succeed, and numbers a team reports about its own system are self-reported."
+    },
+    {
+      "tag": "search-needs-cloud",
+      "lesson": "45-01",
+      "belief": "Proof search needs a large model running on someone else's servers.",
+      "truth": "`exact?`, `try?` and `grind` ship with Lean, run on your machine and give the same answer every run; they are the baseline any assistant must beat."
+    },
+    {
+      "tag": "automation-sees-structure",
+      "lesson": "45-01",
+      "belief": "`grind`, `omega` or `simp` can prove any true arithmetic fact about a board's total.",
+      "truth": "They reason with the facts in front of them and treat `total xs` as an unknown number. A fact that holds because of every score on the board needs induction to reach those scores."
+    },
+    {
+      "tag": "library-has-it",
+      "lesson": "45-01",
+      "belief": "Library search finds a lemma for any true goal about lists and sums.",
+      "truth": "The library states facts about its own definitions. A function your file defines, such as `total`, appears in no library lemma, so `exact?` has nothing to find."
+    },
+    {
+      "tag": "look-in-the-proofs",
+      "lesson": "45-03",
+      "belief": "A flawed package hides its flaw in the proofs, so a close reading of the proofs, or of their axioms, finds it.",
+      "truth": "The kernel has checked every proof. A flaw that survives a clean build and a clean axiom list sits in what was stated: the statements, the definitions they use and the hypotheses."
+    },
+    {
+      "tag": "ai-proof-untrustworthy",
+      "lesson": "45-02",
+      "belief": "A proof an AI wrote cannot be trusted even when Lean accepts it.",
+      "truth": "The kernel checks a proof the same way whoever wrote it. What needs checking is the statement, the definitions it uses and the axioms the proof rests on."
+    },
+    {
+      "tag": "sounds-like-spec",
+      "lesson": "45-02",
+      "belief": "A theorem whose name and docstring describe the top score rules out a wrong top score.",
+      "truth": "Only what the statement says rules anything out. Try each clause against a wrong implementation, a mutant, and see whether it fails."
+    },
+    {
+      "tag": "theorem-line-is-the-meaning",
+      "lesson": "45-03",
+      "belief": "If every theorem line of a reply matches the contract's text, the reply proves what the contract asks.",
+      "truth": "A changed definition changes what an unchanged theorem line means. The statement lock and the definition-body check compare the constants, not the text."
+    },
+    {
+      "tag": "clean-check-means-right",
+      "lesson": "45-03",
+      "belief": "When `./prove ai-check` reports no problems, the reply does what was meant.",
+      "truth": "It reports whether the reply meets the contract, with the standard axioms and no unused hypothesis. Whether the contract says what was meant is a separate question that witnesses, kills and mutants test."
+    },
+    {
+      "tag": "outside-edits-harmless",
+      "lesson": "45-04",
+      "belief": "An assistant's edit outside the regions you gave it is harmless as long as the file still passes.",
+      "truth": "Outside the regions sit the definitions and statements that say what is proved. An edit there can change the meaning of a theorem that still passes; the overlay rule refuses it for that reason."
+    },
+    {
+      "tag": "sorry-only-where-written",
+      "lesson": "45-04",
+      "belief": "Only a declaration whose own proof says `sorry` is unfinished.",
+      "truth": "A declaration that uses one with a `sorry`, directly or through others, depends on it: it is blocked, and its axiom list shows the `sorry` too."
+    },
+    {
+      "tag": "container-is-sandbox",
+      "lesson": "45-04",
+      "belief": "Running an agent and its code inside a dev container keeps it from doing harm.",
+      "truth": "A container shares the network, the repository with its .git folder, and any credentials forwarded into it. Code that runs while Lean reads a file, such as an `#eval` or a `run_cmd`, runs in there with the same reach. A sandbox that blocks these is a separate tool."
+    },
+    {
+      "tag": "formalized-means-ai-discovered",
+      "lesson": "45-05",
+      "belief": "A theorem formalized largely by an AI was proved by the AI.",
+      "truth": "A formalization checks a known proof in Lean. The 2026 Fermat formalization follows Darmon–Diamond–Taylor's exposition of Wiles's proof; Wiles proved the theorem."
+    },
+    {
+      "tag": "checked-means-statement-right",
+      "lesson": "45-05",
+      "belief": "A formalization checked with comparator and an independent kernel has the right statement.",
+      "truth": "Those tools check that the proof proves the stated theorem with the allowed axioms. Whether the stated theorem is the one meant is checked by people reading it."
+    },
+    {
+      "tag": "fermat-fails-at-two",
+      "lesson": "45-05",
+      "belief": "Mathlib proves that Fermat's statement fails at n = 2 because n = 2 is a counterexample to Fermat's Last Theorem.",
+      "truth": "Fermat's Last Theorem is about exponents of 3 or more. At 2 there are solutions, such as 3, 4, 5; proving that the definition accepts one shows the definition is not vacuous."
+    },
+    {
+      "tag": "theorem-is-a-test-case",
+      "lesson": "45-05",
+      "belief": "A theorem about a definition at one value is a test case, like a #guard.",
+      "truth": "A #guard evaluates a computation on fixed inputs. A theorem such as ¬FermatLastTheoremFor 2 speaks about every a, b and c; it is proved, not evaluated, as a kill proves that a statement rejects a wrong object."
+    },
+    {
+      "tag": "proof-builds-on-any-version",
+      "lesson": "45-05",
+      "belief": "A proof that Lean checked on one version of Lean and Mathlib builds on any later version.",
+      "truth": "Names, definitions and tactics change between versions. A proof is evidence about the toolchain it was checked on; on another version it may need repair before it builds."
+    },
+    {
+      "tag": "one-example-settles-nothing",
+      "lesson": "45-05",
+      "belief": "One example, such as one table, can never settle a claim about every magma.",
+      "truth": "One counterexample refutes a claim about every magma: a magma that meets the first law and fails the second shows the first does not imply the second. Only the implication itself needs an argument for every magma."
+    },
+    {
+      "tag": "unused-means-incomplete",
+      "lesson": "45-03",
+      "belief": "A hypothesis the proof never uses shows that the proof skipped a step, so the proof is incomplete.",
+      "truth": "The kernel checked the proof from the hypotheses it used. An unused hypothesis is a question about the statement: often the other hypotheses clash, or it is not needed at all."
+    },
+    {
+      "tag": "decide-is-not-proof",
+      "lesson": "45-03",
+      "belief": "A proof by `decide` or `decide +kernel` only evaluates the claim, so it is a weaker kind of proof than one written step by step.",
+      "truth": "For a statement Lean can decide, evaluation by the kernel is a proof, checked like any other. What needs checking is what the evaluated statement says, such as a bound in its theorem line."
+    },
+    {
+      "tag": "implication-vs-refutation-swapped",
+      "lesson": "45-05",
+      "belief": "A non-implication between two laws needs an argument about every magma, and an implication is shown by one table.",
+      "truth": "It is the other way round. \"Implies\" is a claim about every magma and needs a proof; \"does not imply\" needs one magma that meets the first law and fails the second."
+    }
   ],
   "lessons": [
     {
@@ -36,7 +211,10 @@
       "experimental": false,
       "introduces": [],
       "constructs": [],
-      "requires": [],
+      "requires": [
+        "10-03",
+        "10-04"
+      ],
       "misconceptions": [
         {
           "id": "M13"
@@ -45,6 +223,9 @@
       "figures": [
         {
           "id": "I130"
+        },
+        {
+          "id": "I4501"
         }
       ],
       "milestone": 0
@@ -60,7 +241,9 @@
       "experimental": false,
       "introduces": [],
       "constructs": [],
-      "requires": [],
+      "requires": [
+        "12-04"
+      ],
       "misconceptions": [
         {
           "id": "M1"
@@ -69,6 +252,9 @@
       "figures": [
         {
           "id": "I131"
+        },
+        {
+          "id": "I4502"
         }
       ],
       "milestone": 0
@@ -93,6 +279,9 @@
       "figures": [
         {
           "id": "I132"
+        },
+        {
+          "id": "I4503"
         }
       ],
       "milestone": 0
@@ -116,6 +305,9 @@
         },
         {
           "id": "I159"
+        },
+        {
+          "id": "I4504"
         }
       ],
       "milestone": 0
@@ -132,10 +324,18 @@
       "introduces": [],
       "constructs": [],
       "requires": [],
-      "misconceptions": [],
+      "misconceptions": [
+        {
+          "id": "M13",
+          "note": "revisit"
+        }
+      ],
       "figures": [
         {
           "id": "I146"
+        },
+        {
+          "id": "I4505"
         }
       ],
       "milestone": 0

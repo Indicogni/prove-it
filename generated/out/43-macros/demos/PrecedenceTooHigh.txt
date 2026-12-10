@@ -1,0 +1,13 @@
+43-macros/demos/PrecedenceTooHigh  PrecedenceTooHigh.lean
+elaborated: 2 errors (line 16: failed to synthesize instance of type class)
+chapters/43-macros/demos/PrecedenceTooHigh.lean:16:24: error: failed to synthesize instance of type class
+  HAdd Nat Prop Prop
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+chapters/43-macros/demos/PrecedenceTooHigh.lean:16:47: error: Type mismatch
+  rfl
+has type
+  ?m.1 = ?m.1
+but is expected to have type
+  10 + 7 ≡ 5 [MOD 12]
+as expected: error failed-to-synthesize

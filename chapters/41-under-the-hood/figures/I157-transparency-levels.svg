@@ -1,0 +1,51 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 470" role="img">
+  <title>Each tactic may unfold definitions only up to its transparency level, and rw finds its pattern only as written: a failure can mean "not allowed to look", not "different"</title>
+  <desc>Three nested dashed regions that share their left edge. The narrowest, on the left, is labelled reducible, with the example doubleR. The middle one extends further right and is labelled default, with the example double, an ordinary definition. The widest is labelled irreducible, with the example doubleI. Each tactic is a horizontal arrow starting at the left edge; the arrow ends inside the widest region it may open. simp only and with_reducible rfl stop inside reducible. exact, rfl and decide stop inside default. unfold doubleI reaches all the way into irreducible, with the note: one named definition. rw has two marks: a short dashed line in the failure style with a cross, labelled find pattern, for its search, which matches only the goal as written; and an arrow that stops inside reducible, labelled then rfl, for the rfl it tries after rewriting. Bottom lines: rw finds its pattern only as written, up to instances; then a failure means the tactic was not allowed to look, not that the two sides differ.</desc>
+  <defs>
+    <marker id="i157ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">how far may each tactic unfold?</text>
+  <text class="fig-muted" x="150" y="34" text-anchor="middle">nested levels; an arrow ends where it stops</text>
+
+  <rect class="fig-fill" x="6" y="44" width="288" height="320" rx="10"/>
+  <rect class="fig-fence" x="12" y="52" width="276" height="304" rx="8"/>
+  <rect class="fig-fence" x="12" y="52" width="192" height="304" rx="8"/>
+  <rect class="fig-fence" x="12" y="52" width="112" height="304" rx="8"/>
+  <text class="fig-label" x="68" y="72" text-anchor="middle">reducible</text>
+  <text class="fig-muted" x="68" y="88" text-anchor="middle">doubleR</text>
+  <text class="fig-label" x="164" y="72" text-anchor="middle">default</text>
+  <text class="fig-muted" x="164" y="88" text-anchor="middle">double</text>
+  <text class="fig-label" x="246" y="72" text-anchor="middle">irreducible</text>
+  <text class="fig-muted" x="246" y="88" text-anchor="middle">doubleI</text>
+
+  <text class="fig-ink" x="20" y="114">simp only [h]</text>
+  <path class="fig-line-accent" d="M20 122 L114 122" marker-end="url(#i157ah)"/>
+  <text class="fig-ink" x="20" y="144">with_reducible</text>
+  <text class="fig-ink" x="20" y="158">rfl</text>
+  <path class="fig-line-accent" d="M20 166 L114 166" marker-end="url(#i157ah)"/>
+
+  <text class="fig-ink" x="20" y="192">exact h</text>
+  <path class="fig-line-accent" d="M20 200 L194 200" marker-end="url(#i157ah)"/>
+  <text class="fig-ink" x="20" y="222">rfl</text>
+  <path class="fig-line-accent" d="M20 230 L194 230" marker-end="url(#i157ah)"/>
+  <text class="fig-ink" x="20" y="252">decide</text>
+  <path class="fig-line-accent" d="M20 260 L194 260" marker-end="url(#i157ah)"/>
+
+  <text class="fig-ink" x="20" y="284">unfold doubleI</text>
+  <path class="fig-line-accent" d="M20 292 L278 292" marker-end="url(#i157ah)"/>
+  <text class="fig-tag" x="278" y="306" text-anchor="end">one named definition</text>
+
+  <text class="fig-ink" x="20" y="322">rw [h]</text>
+  <path class="fig-arrow dead" d="M64 318 L84 318"/>
+  <text class="fig-failed" x="88" y="322">✗</text>
+  <text class="fig-tag" x="130" y="322">find pattern</text>
+  <path class="fig-line-accent" d="M20 340 L114 340" marker-end="url(#i157ah)"/>
+  <text class="fig-tag" x="130" y="344">then rfl</text>
+
+  <text class="fig-muted" x="150" y="382" text-anchor="middle">rw finds its pattern only as written,</text>
+  <text class="fig-muted" x="150" y="396" text-anchor="middle">then tries rfl at the reducible level</text>
+  <text class="fig-goal" x="150" y="424" text-anchor="middle">a failed rfl may mean</text>
+  <text class="fig-goal" x="150" y="442" text-anchor="middle">"not allowed to look",</text>
+  <text class="fig-goal" x="150" y="460" text-anchor="middle">not "different"</text>
+</svg>

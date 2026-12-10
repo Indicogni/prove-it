@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Course text, not part of the package: a canned agent file for the gate 45 twin, checked here as a
+# file on its own. Judge the package with the `./prove` commands the twin README lists.
+expect = "pass"

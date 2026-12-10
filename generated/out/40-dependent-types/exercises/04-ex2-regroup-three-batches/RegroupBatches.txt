@@ -1,0 +1,8 @@
+40-04-ex2  RegroupBatches.lean  (theorem append_assoc_cast, theorem append_assoc_heq, theorem append_assoc_toList, theorem kills_appendBump, statement SameReadings)
+elaborated: no errors
+chapters/40-dependent-types/exercises/04-ex2-regroup-three-batches/RegroupBatches.lean:49:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/04-ex2-regroup-three-batches/RegroupBatches.lean:57:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/04-ex2-regroup-three-batches/RegroupBatches.lean:72:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/04-ex2-regroup-three-batches/RegroupBatches.lean:77:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/04-ex2-regroup-three-batches/RegroupBatches.lean:83:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry append_assoc_cast append_assoc_heq SameReadings append_assoc_toList kills_appendBump); fill the GAP regions next

@@ -1,0 +1,12 @@
+44-writing-tactics/demos/ReflectNotTaut  ReflectNotTaut.lean
+elaborated: 1 error (line 98: Application type mismatch: The argument)
+chapters/44-writing-tactics/demos/ReflectNotTaut.lean:98:63: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.1 = ?m.1
+but is expected to have type
+  Formula.taut [p, q].length ((Formula.atom 0).imp (Formula.atom 1)) = true
+in the application
+  sound [p, q] ((Formula.atom 0).imp (Formula.atom 1)) rfl
+as expected: error app-type-mismatch
+  advice: banned construct in graded work: `import Lean`; a file that imports more than `Init` and `Std` can run code of its own while Lean reads it, and a check of the file on its own does not re-check its proofs in a clean process (line 3)

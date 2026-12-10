@@ -1,0 +1,20 @@
+-- UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+-- SPDX-License-Identifier: MIT
+-- The contribution after the assistant's patch. Before the patch, the lemma below read:
+--   theorem coordSum__apply (v : Fin 3 → ℚ) : coordSum v = v 0 + v 1 + v 2 := rfl
+namespace CoordSum
+
+/-- The sum of the coordinates of a vector in `ℚ³`, a linear map to `ℚ`. -/
+def coordSum : (Fin 3 → ℚ) →ₗ[ℚ] ℚ where
+  toFun v := v 0 + v 1 + v 2
+  map_add' v w := by
+    simp only [Pi.add_apply]
+    ring
+  map_smul' c v := by
+    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+    ring
+
+/-- `coordSum` at a vector: the sum of its three coordinates. -/
+theorem coordSum_apply (v : Fin 3 → ℚ) : coordSum v = v 0 + v 1 + v 2 := rfl
+
+end CoordSum

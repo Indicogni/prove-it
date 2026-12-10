@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 44-05 REASON and :::lean callout: the term simp builds with a proof-free simproc step is
+# `of_eq_true (eq_self 42)`; the step leaves no trace, and the kernel accepts the term for
+# `double 21 = 42` by computing `double 21`. propext comes from `eq_self`.
+expect = "pass"

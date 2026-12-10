@@ -1,0 +1,10 @@
+45-proofs-in-an-ai-world/gate/twin/asked/t3/CONTRACT  CONTRACT.lean
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/gate/twin/asked/t3/CONTRACT.lean:26:4: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/twin/asked/t3/CONTRACT.lean:29:4: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/twin/asked/t3/CONTRACT.lean:32:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/twin/asked/t3/CONTRACT.lean:35:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/twin/asked/t3/CONTRACT.lean:38:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/twin/asked/t3/CONTRACT.lean:42:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/twin/asked/t3/CONTRACT.lean:45:8: warning: declaration uses `sorry`
+as expected: sorry Stack.push Stack.pop? pop?_push size_push size_pop? pop?_none pop?_witness

@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 42-02-ex2m (core, math), fade stage IV: the learner states the helper lemmas. The file is graded
+# against both versions of the course library `TriSealed` (check 19); the versions export the
+# same `two_mul_tri` and compute the sealed `tri` in different ways. `names_used` asks the
+# two-step theorem to use the learner's `tri_succ`, which the README names. No statement has a
+# hypothesis.
+expect     = "sorry tri_seven tri_add_two tri_add_tri_succ"
+goal       = "pass"
+hidden     = "Hidden.lean"
+helpers_checked = ["tri_zero", "tri_succ"]
+locked     = ["tri_seven", "tri_add_two", "tri_add_tri_succ"]
+witness    = "none reason=no statement has a hypothesis"
+hypotheses = "all-used"
+libs       = ["TriSealed.v1", "TriSealed.v2"]
+names_used = { tri_add_two = ["tri_succ"] }

@@ -1,0 +1,4 @@
+45-03-ex2  Repair.lean  (theorem repaired)
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/exercises/03-ex2-audit-and-repair/Repair.lean:28:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry repaired repaired_witness); fill the GAP regions next

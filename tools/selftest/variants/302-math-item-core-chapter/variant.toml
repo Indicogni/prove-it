@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "a math-lens item of a core Mastery chapter (math/chapters/42-…/exercises/…) resolves by its ID and passes on its reference (open-45-05-math-item-lookup)"
+item    = "42-01-ex2m"
+copy    = "chapters/05-selftest/exercises/01-ex1-and-swap math/chapters/42-selftest/exercises/01-ex2m-and-swap solutions/chapters/05-selftest/exercises/01-ex1-and-swap math/solutions/chapters/42-selftest/exercises/01-ex2m-and-swap"
+command = "check"
+role    = "reference"
+verdict = "pass"
+exit    = 0
+message = 'goal met: pass'
+owner   = "CLI"
+needs   = "math"

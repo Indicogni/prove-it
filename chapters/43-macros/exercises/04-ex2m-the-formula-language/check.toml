@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 43-04-ex2m (core, math). The learner writes the whole formula language (category, productions
+# at stated levels, the term-level door and one rule per production) in a command gap, and proves
+# De Morgan's law for the evaluator without it; the hidden suite writes formulas in the learner's
+# language and compares them with the trees they should be.
+expect     = "sorry not_and_eval"
+goal       = "pass"
+locked     = ["not_and_eval"]
+witness    = "none reason=the hidden suite applies the language to unseen formulas; the locked statement has no hypothesis"
+hypotheses = "all-used"
+meta       = "same-file"
+hidden     = "Hidden.lean"

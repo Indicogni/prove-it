@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 41-00 core, math lens (fade stage IV, blank page including the definition): the learner writes
+# `add7` from its docstring, as a function of two classes, and proves the locked theorems. The two
+# kills refuse an `add7` that ignores an argument, a constant and a product.
+expect       = "sorry add7 add7_cls four_plus_five div_not_respected"
+goal         = "pass"
+learner_defs = ["add7"]
+locked       = ["add7_cls", "four_plus_five", "div_not_respected"]
+kills        = ["add7_cls", "four_plus_five"]
+vocabulary   = ["Quotient.lift₂", "Quotient.mk", "Quotient", "HasEquiv.Equiv", "Nat", "sameRem7", "mod7Setoid", "Mod7"]
+witness      = "none reason=no hypotheses: add7_cls holds for every pair of numbers, four_plus_five is closed and div_not_respected is a negation"
+hypotheses   = "all-used"

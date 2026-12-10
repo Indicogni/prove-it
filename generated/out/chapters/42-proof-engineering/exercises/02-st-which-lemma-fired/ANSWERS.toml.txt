@@ -1,0 +1,2 @@
+42-02-st  ANSWERS.toml  (fired, never_fired, remaining_gone)
+starter state: no answer yet; write one for fired, never_fired, remaining_gone

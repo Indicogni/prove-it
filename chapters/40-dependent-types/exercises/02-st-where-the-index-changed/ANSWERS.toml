@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. At anchor r1 (the `nil` case), write the type of `i`.
+[slot_type_r1]
+answer = ""
+
+# 2. Just before anchor r2 (the `cons` case, before the split), write the type of `i`.
+[slot_type_r2]
+answer = ""
+
+# 3. After anchor r2, in the second goal, write the type of `h`.
+[bound_succ_r2]
+answer = ""
+
+# 4. After anchor r2, how many goals are there? Write a number.
+[goals_r2]
+answer = ""

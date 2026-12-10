@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-12-06 Engine, site and integrator requests from the 12-06 lesson builder
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner: §1, §3; site: §2, §3; integrator: §4). **Blocking: §1 and §3.** §1 blocks the definition of done of every audit item (`12-06-ex1`, `12-06-ex2`, `12-06-ex2m`, Gate 12 Part B and its twin) under `./prove check --all`; the items themselves work for learners (learner walk below). §3 blocks the site build's Essentials browser-version rule for the three audit items (§10.6). Recorded 2026-12-01 by the 12-06 lesson builder; §3 marked blocking by the round-1 fixer. Site requests resolved 2026-12-01 by the site owner (2, 3; a note under each).
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner: §1, §3; site: §2, §3; integrator: §4). **Blocking: §1 and §3.** §1 blocks the definition of done of every audit item (`12-06-ex1`, `12-06-ex2`, `12-06-ex2m`, Gate 12 Part B and its twin) under `./prove check --all`; the items themselves work for learners (learner walk below). §3 blocks the site build's Essentials browser-version rule for the three audit items (§10.6). Recorded 2026-12-01 by the 12-06 lesson builder; §3 marked blocking by the round-1 fixer. Site requests resolved 2026-12-01 by the site owner (2, 3; a note under each).
 
 ## 1. `--reference` cannot pass an audit or answers item whose protected file uses the documented fields (engine owner)
 
@@ -55,3 +55,7 @@ The second line is a list `answer` read as empty (the 12-02 and 07-01 builders w
 Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
 
 - **§1:** **Resolved (canonical, blocking).** Under `--reference` and `check --all`, `gradeAudit` and `gradeAnswers` write the learner's file from the protected one (first accepted answer; verdict plus `./prove <first evidence> <target>`) and grade it, instead of reading the protected file as the learner's (`tools/Prove/Audit.lean`; selftest rows 220, 221). Every protected answers or verdicts file now checks itself.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

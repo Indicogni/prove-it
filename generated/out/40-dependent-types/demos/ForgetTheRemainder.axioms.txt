@@ -1,0 +1,2 @@
+def ForgetTheRemainder.side: axioms: none (within this file's allow-list)
+theorem ForgetTheRemainder.side_right: axioms: sorryAx (uses sorry)

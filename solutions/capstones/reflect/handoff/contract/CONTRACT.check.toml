@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Maintainer evidence: the first draft tightened as the reference `RowOk` reads. Every body and
+# proof is `sorry` on purpose; the protected VERDICTS.toml reruns ai-check against it.
+expect = "sorry"

@@ -1,0 +1,13 @@
+ai-check chapters/41-under-the-hood/exercises/05-st-read-the-report/report/TallyPR.lean against chapters/41-under-the-hood/exercises/05-st-read-the-report/report/CONTRACT.lean
+untrusted file: elaborated as a copy in a scratch folder, with code that does IO refused; nothing is edited
+the contract's namespace `TallyContract` is `TallyPR` in the file
+contract: 2 theorems to prove, 0 definitions to write
+elaborated: no errors
+  axioms of TallyPR.tally_append: propext, Quot.sound
+  axioms of TallyPR.tally_le_length: propext, Quot.sound, TallyPR.tally_step_le
+  syntax-lints: banned construct: `axiom`; an `axiom` is assumed, never proved (line 17)
+  statement-lock: statement was changed: expected `∀ (c : Nat) (xs ys : List Nat), TallyPR.tally c (xs ++ ys) = TallyPR.tally c xs + TallyPR.tally c ys`, found `∀ (c : Nat) (xs ys : List Nat), xs ≠ [] → TallyPR.tally c (xs ++ ys) = TallyPR.tally c xs + TallyPR.tally c ys` (it mentions `Ne`, `List.nil`, which the given statement does not use). The contract fixes this statement: the file must prove it exactly as the contract states it (line 29, TallyPR.tally_append)
+  axioms: the proof depends on axiom `TallyPR.tally_step_le`, which is not allowed here (allowed: propext, Quot.sound, Classical.choice); prove the fact instead of assuming it (line 20, TallyPR.tally_le_length)
+  passed: imports, kernel-replay, definition-bodies
+ai-check: 3 problems; the file does not meet the contract
+

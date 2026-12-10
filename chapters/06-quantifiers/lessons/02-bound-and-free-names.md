@@ -43,8 +43,8 @@ id: a
 kind: choice
 prompt: The parameter `x` comes with `h : x > 5`, and the statement after the colon binds a second `x` with `∀`. The proof is `intro x`, then `exact h`. What does Lean do?
 choice: x | Accepts it: `h` says `x > 5`, which is the goal. | misc=M19
-choice: y | Refuses `exact h`: the `x` in the goal is a new variable, unrelated to the `x` in `h`. | correct
 choice: z | Refuses the statement: the name `x` is declared twice. | misc=shadow-is-error
+choice: y | Refuses `exact h`: the `x` in the goal is a new variable, unrelated to the `x` in `h`. | correct
 feedback: x | The two `x`s look alike, but they are two variables. `h` came with the parameter. The `∀` brings a new variable, which any number can fill, and `intro x` names that one. A fact about the parameter says nothing about an arbitrary number, even when both are written `x`.
 feedback: y | Right. After `intro x`, the goal is about the arbitrary number that `intro` named, and `h` is still about the parameter. The reveal shows how the state tells them apart.
 feedback: z | Lean allows a binder to reuse a name that is already in use. Inside the binder, the name means the new variable, and the old one is still there under a label Lean picks. The statement is accepted; the error is on a later line.
@@ -56,8 +56,8 @@ The second question is about the opposite case: one statement, written with two 
 id: b
 kind: choice
 prompt: Does `theorem same_statement : (∀ x : Nat, x < x + 1) = (∀ y : Nat, y < y + 1) := rfl` compile?
-choice: x | No: renaming the variable makes a different statement. | misc=rename-changes-statement
 choice: y | Yes: the two sides are one statement spelled two ways; a bound name is a placeholder. | correct
+choice: x | No: renaming the variable makes a different statement. | misc=rename-changes-statement
 choice: z | Yes, because both sides are true, and `rfl` equates any two true statements. | misc=rfl-compares-truth
 feedback: x | Read both sides aloud: "every natural number is less than its successor". The letter is not part of what is claimed. Lean agrees, and the reveal shows its verdict.
 feedback: y | Right. `x` and `y` only mark the places that the `∀` fills, so both sides are the same statement, and `rfl` accepts it.

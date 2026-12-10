@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# `apply Nat.dvd_add` unifies `?a + ?b` with `y * 3` up to unfolding (`y * 3` is `y.mul 2 + y`), so the
+# sum rule applies to a product; on `y * 300` the recursion hits the depth limit, which is not a
+# failure the rule fallback catches. Both errors pinned.
+expect = "sorry sum_step_on_product big_factor"

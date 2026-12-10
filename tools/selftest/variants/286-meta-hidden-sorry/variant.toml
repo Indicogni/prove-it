@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row      = '`meta = "same-file"`: a learner tactic that closes the goals of the hidden suite with `sorry` (the locked theorem proved without it) fails check 16 on the axioms of each hidden theorem (Gate 44, `reflect`: every closed goal''s axioms are checked)'
+item     = "43-03-ex1"
+file     = "Both.lean"
+command  = "check"
+verdict  = "fail"
+exit     = 1
+check    = "hidden-checks"
+message  = 'the hidden check `Both.Hidden.hidden_both` is not proved'
+tolerate = ["policy"]
+owner    = "GRADE"

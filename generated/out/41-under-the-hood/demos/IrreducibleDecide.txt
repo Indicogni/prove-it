@@ -1,0 +1,9 @@
+41-under-the-hood/demos/IrreducibleDecide  IrreducibleDecide.lean
+elaborated: 1 error (line 13: Tactic `decide` failed to reduce)
+chapters/41-under-the-hood/demos/IrreducibleDecide.lean:13:2: error: Tactic `decide` failed to reduce
+  @decide (doubleI 2 = 4) (instDecidableEqNat (doubleI 2) 4)
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at
+  (doubleI 2).beq 4
+as expected: error decide-stuck

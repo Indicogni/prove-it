@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Rep 16 (bv_decide finds the bug), lesson 23-02. Maintainer notes, if any, are in the protected
+# mirror: solutions/drills/reps/16-bv-decide-finds-the-bug/.
+expect     = "sorry"
+goal       = "pass"
+locked     = ["toPercent_not_monotone"]
+witness    = "none reason=the theorem is itself an existential, proved by a concrete pair"
+hypotheses = "all-used"
+banned          = "gate"

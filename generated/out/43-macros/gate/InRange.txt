@@ -1,0 +1,9 @@
+43-gate  InRange.lean  (theorem five_in, theorem self_in, theorem shift_in, theorem ten_out, theorem lo_le_of_in, theorem not_in_next)
+elaborated: no errors
+chapters/43-macros/gate/InRange.lean:29:8: warning: declaration uses `sorry`
+chapters/43-macros/gate/InRange.lean:35:8: warning: declaration uses `sorry`
+chapters/43-macros/gate/InRange.lean:41:8: warning: declaration uses `sorry`
+chapters/43-macros/gate/InRange.lean:47:8: warning: declaration uses `sorry`
+chapters/43-macros/gate/InRange.lean:53:8: warning: declaration uses `sorry`
+chapters/43-macros/gate/InRange.lean:59:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry five_in self_in shift_in ten_out lo_le_of_in not_in_next); fill the GAP regions next

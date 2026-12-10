@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 40-01-st. The states are the ones `./prove goals` prints for the starter at
+# anchor i1. Single strings or lists, no `lesson` field: `--reference` grades this file against
+# itself (the 07-01-st workaround).
+
+# 1. After `induction xs` (anchor i1), how many goals are there? Write the number.
+[goals_i1]
+answer = "2"
+
+# 2. In the case `nil`, which vector stands where `xs` stood? Write it as Lean prints it.
+[nil_vector]
+answer = ["Vec.nil", "nil"]
+
+# 3. In the case `cons`, write the length of the tail exactly as Lean prints it in the tail's type.
+[tail_length]
+answer = ["n✝", "n†"]
+
+# 4. In the case `cons`, the goal's first vector is `cons` applied to a head and that tail. Write its
+# length, from the type of `cons`, in the same notation.
+[cons_length]
+answer = ["n✝ + 1", "n† + 1", "n✝+1", "n†+1"]

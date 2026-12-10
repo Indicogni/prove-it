@@ -1,0 +1,5 @@
+40-05-st  FirstOfTwoBatches.lean  (theorem head_append, theorem headOr_append)
+elaborated: no errors
+chapters/40-dependent-types/exercises/05-st-two-designs-one-goal/FirstOfTwoBatches.lean:34:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-st-two-designs-one-goal/FirstOfTwoBatches.lean:42:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry head_append headOr_append headOr_append_witness); fill the GAP regions next

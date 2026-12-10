@@ -1,0 +1,2 @@
+def PatternMissesVariable.size: axioms: none (within this file's allow-list)
+theorem PatternMissesVariable.size_le: axioms: propext (within this file's allow-list)

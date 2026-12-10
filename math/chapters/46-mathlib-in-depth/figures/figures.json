@@ -5,7 +5,7 @@
   "figures": [
     {
       "id": "I160",
-      "title": "A Mathlib area map: folder, hierarchy, API lemmas, bridge lemmas",
+      "title": "A Mathlib area map: folder, definitions and structures, API lemmas, bridge lemmas",
       "form": [
         "S"
       ],
@@ -28,6 +28,58 @@
         }
       ],
       "misread": "a green build means the PR is ready"
+    },
+    {
+      "id": "I4601",
+      "title": "Rank–nullity as a bar: the source's dimension splits into what the map sends to zero and what it keeps",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "46-01"
+        }
+      ],
+      "misread": "the kernel and the range are two parts of the same space"
+    },
+    {
+      "id": "I4602",
+      "title": "Renaming a public lemma: with a deprecated alias downstream files compile with a warning; without one they break",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "46-02"
+        }
+      ],
+      "misread": "a deprecated alias keeps the old name working forever"
+    },
+    {
+      "id": "I4603",
+      "title": "The linear algebra hierarchy: scalars (field, division ring, ring, semiring), vectors (additive group plus module), and linear maps and subspaces built on them",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "46-01"
+        }
+      ],
+      "misread": "a lemma stated for rings does not apply to a field"
+    },
+    {
+      "id": "I4605",
+      "title": "The kernel and the range of the pair-sums map: a line through 0 in ℚ³, all sent to 0, and the whole of ℚ²",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "46-01"
+        }
+      ],
+      "misread": "the kernel holds only the zero vector"
     }
   ]
 }

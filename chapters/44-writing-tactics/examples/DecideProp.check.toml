@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 44-04 worked example (figure I129, LAB): Formula, eval, evalB, assignments, taut, sound, reflection by
+# hand, reify, decide_prop; and_swap, peirce and chain closed by decide_prop.
+expect = "pass"

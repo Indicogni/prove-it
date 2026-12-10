@@ -1,0 +1,4 @@
+43-macros/demos/DslPrecedence  DslPrecedence.lean
+elaborated: 1 error (line 31, column 16: unexpected token at this precedence level; consider parenthesizing the term)
+chapters/43-macros/demos/DslPrecedence.lean:31:16: error: unexpected token at this precedence level; consider parenthesizing the term
+as expected: parse-error

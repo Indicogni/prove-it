@@ -1,0 +1,5 @@
+44-02-ex2  MpElab.lean  (theorem use_arrow, theorem use_implies)
+elaborated: 2 errors (line 22: Unknown identifier `mp`)
+chapters/44-writing-tactics/exercises/02-ex2-apply-an-implication/MpElab.lean:22:2: error: Unknown identifier `mp`
+chapters/44-writing-tactics/exercises/02-ex2-apply-an-implication/MpElab.lean:26:2: error: Unknown identifier `mp`
+starter state: as shipped, as expected (error unknown-identifier); fill the GAP regions next

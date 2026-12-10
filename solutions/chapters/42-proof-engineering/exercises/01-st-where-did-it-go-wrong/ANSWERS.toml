@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 42-01-st. The README and the learner's ANSWERS.toml name the exact form
+# asked for (the tactic without its comment; the name as the proof writes it).
+
+[changed_step]
+answer = "repeat rw [charge_charge]"
+lesson = "42-01"
+hint = "compare the goal after each line in the two files: after which line are they first different?"
+
+[reported_step]
+answer = "omega"
+lesson = "42-01"
+
+[missing_name]
+answer = "charge_charge"
+lesson = "42-01"
+hint = "read version 2's docstring of the lemma that merges two charges"

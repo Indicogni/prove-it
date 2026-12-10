@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# A scoped notation parses only where its namespace is open: a parse error before `open` and another
+# after the section that opened it ends; the two uses inside are pinned.
+expect = "parse-error"

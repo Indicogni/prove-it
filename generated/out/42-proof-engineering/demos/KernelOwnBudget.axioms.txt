@@ -1,0 +1,1 @@
+def KernelOwnBudget.tri: axioms: none (within the allow-list)

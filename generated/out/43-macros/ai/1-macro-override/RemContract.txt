@@ -1,0 +1,6 @@
+43-ai1  RemContract.lean  (theorem rem_seven, theorem rem_three_sum, theorem rem_add)
+elaborated: no errors
+chapters/43-macros/ai/1-macro-override/RemContract.lean:16:8: warning: declaration uses `sorry`
+chapters/43-macros/ai/1-macro-override/RemContract.lean:22:8: warning: declaration uses `sorry`
+chapters/43-macros/ai/1-macro-override/RemContract.lean:28:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

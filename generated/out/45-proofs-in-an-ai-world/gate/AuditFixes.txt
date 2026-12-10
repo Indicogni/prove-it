@@ -1,0 +1,6 @@
+45-gate  AuditFixes.lean  (theorem spec_ref, theorem triple_rem_clash, statement spec)
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/gate/AuditFixes.lean:24:4: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/AuditFixes.lean:28:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/AuditFixes.lean:36:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry spec spec_ref triple_rem_clash); fill the GAP regions next

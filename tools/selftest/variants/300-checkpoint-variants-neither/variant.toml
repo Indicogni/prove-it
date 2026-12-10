@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row      = "a checkpoint's `software` and `math` parts are alternatives: with neither passed, the verdict asks for one of them, not for both (open-CP4-requests §1)"
+item     = "CP1-review"
+command  = "check --checkpoint 1"
+target   = "none"
+copy     = "drills/mastery/D1/software checkpoints/CP1-after-07/software drills/mastery/D1/math checkpoints/CP1-after-07/math solutions/drills/mastery/D1/software solutions/checkpoints/CP1-after-07/software solutions/drills/mastery/D1/math solutions/checkpoints/CP1-after-07/math"
+exit     = 0
+message  = 'CP1: not passed yet: review in its starter state; spec in its starter state; one of math, software must pass \(math in its starter state; software in its starter state\)'
+owner    = "CLI"

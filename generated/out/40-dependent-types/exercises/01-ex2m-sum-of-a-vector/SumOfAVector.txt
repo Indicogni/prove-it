@@ -1,0 +1,10 @@
+40-01-ex2m  SumOfAVector.lean  (theorem kills_three, theorem kills_empty, theorem sum_append, theorem kills_largest, theorem sum_replicate, def Vec.sum, statement AddsOverJoins)
+elaborated: no errors
+chapters/40-dependent-types/exercises/01-ex2m-sum-of-a-vector/SumOfAVector.lean:35:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/01-ex2m-sum-of-a-vector/SumOfAVector.lean:40:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/01-ex2m-sum-of-a-vector/SumOfAVector.lean:46:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/01-ex2m-sum-of-a-vector/SumOfAVector.lean:53:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/01-ex2m-sum-of-a-vector/SumOfAVector.lean:58:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/01-ex2m-sum-of-a-vector/SumOfAVector.lean:64:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/01-ex2m-sum-of-a-vector/SumOfAVector.lean:70:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry Vec.sum kills_three kills_empty AddsOverJoins sum_append kills_largest sum_replicate); fill the GAP regions next

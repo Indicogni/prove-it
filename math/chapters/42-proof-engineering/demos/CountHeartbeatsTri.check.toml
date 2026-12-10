@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Lesson 42-01, math lens (I164): Mathlib's `#count_heartbeats in` (the spelling on this pin; the
+# curriculum's `count_heartbeats in` without `#` is the older form). The counts are NOT pinned:
+# measured on the build machine they repeat exactly within one tool, but `lake env lean` and the
+# `./prove` worker differed by one heartbeat on each line (157/302/22 against 156/301/21), so a
+# #guard_msgs pin would fail in the learner's editor. The lesson asks the learner to read the
+# counts in their editor and never prints them; the pinned, robust comparison is the budget test
+# in chapters/42-proof-engineering/demos/DecideBudget.lean (DECISIONS/open-42-engine-requests.md §3).
+expect = "pass"
+version_scoped = true

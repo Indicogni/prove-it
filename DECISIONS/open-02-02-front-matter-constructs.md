@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-02-02 The construct token `[a, b]` cannot be written in lesson front matter
 
-Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open. Blocking for 02-02's "lint: 0 errors" (§16.2). Same cause and same request as `open-02-01-front-matter-constructs.md` (owners: site `parseFrontMatter`, the engine's front-matter reader, or the integrator's spelling of the token). Recorded 2026-12-01 by the 02-02 lesson builder. Site requests resolved 2026-12-01 by the site owner (Request; a note under each).
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open. Blocking for 02-02's "lint: 0 errors" (§16.2). Same cause and same request as `open-02-01-front-matter-constructs.md` (owners: site `parseFrontMatter`, the engine's front-matter reader, or the integrator's spelling of the token). Recorded 2026-12-01 by the 02-02 lesson builder. Site requests resolved 2026-12-01 by the site owner (Request; a note under each).
 
 ## Evidence
 
@@ -33,3 +33,7 @@ With the front matter above, `node site/build.mjs` also reports "at most six new
 ## Integrator resolution (2026-12-01)
 
 - **Second finding: resolved.** `:::deeper` and `mutual` (deeper-only, read-only demo) are dropped from the 02-02 row; `mutual` stays registered and unscheduled. `Option` and `List` already count as constants (`counts: false`). `[a, b]` is restored in the front matter as a quoted item. 02-02 now also lists `none`, `some`, `List.nil`, `List.cons`, `Nat.zero`, `Nat.succ` (`open-02-registry.md`); it counts four constructs.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done (verified): the engine's front-matter reader takes double-quoted flow-list items holding `,`, `[`, `]` (02-02 writes `"[a, b]"`); `./prove dev gen --check` reports nothing. No engine item open.

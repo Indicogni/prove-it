@@ -450,9 +450,9 @@ The chapter number says where you are (0x/1x spine, 2x software, 3x math, 4x Mas
 | Chapters | Essentials | Core-Software | Core-Math | Mastery |
 |---|---|---|---|---|
 | 00–12 | [E] lessons | all (09-06 included) | all, or math-express list (09-06 optional) | via a core path |
-| 20–26 | — | all core lessons; 23-00, 26-00 on the Math lens | optional (+ about 25 h) | via Core-Software; 22-05 optional for all |
+| 20–26 | — | all core lessons; 23-00, 26-00 on the Math lens | optional (+ about 25 h) | via Core-Software; 22-05 is experimental and on no path (§4.2 front matter, §12.10) |
 | 30–36 | — | optional (+ about 30 h) | all; 35-00, 36-00 on the Code lens | via Core-Math |
-| 40–45 | — | — | — | all; 40-00 on math paths, 41-00 on software paths |
+| 40–45 | — | — | — | all; 40-00 on math paths, 41-00 on software paths, each in its chapter's place |
 | 46 | — | — | — | math lens |
 
 ### 4.3 Tactic and construct schedules (binding; source of the registries)  [DATA: `generated/*.json` seeds]
@@ -481,7 +481,7 @@ Each is confronted **after** the learner commits to it: a COMMIT distractor carr
 
 ### 4.10 Figures register (binding)  [DATA: `chapters/*/figures/figures.json`]
 
-Form: **S** static concept SVG, **F** stepped frames, **G** generated from Lean output at build time, **L** lab. Every figure follows §3.6. The "misread" column is the counter-line its caption must carry. I1–I38 and I19b keep the research IDs (R4); I39–I164 are new (they supersede the proposals' numbering; I147–I164 were added by the round-2 review).
+Form: **S** static concept SVG, **F** stepped frames, **G** generated from Lean output at build time, **L** lab. Every figure follows §3.6. The "misread" column is the counter-line its caption must carry. I1–I38 and I19b keep the research IDs (R4); I39–I164 are new (they supersede the proposals' numbering; I147–I164 were added by the round-2 review). Chapters that add figures of their own number them in a block of the chapter (`I<NN><nn>`: I4000 to I4009 for chapter 40, I4400 to I4409 for chapter 44, I4251 to I4255 for chapter 42), and a variant of a shared figure drawn for one path takes a letter (`I60b`, `I75b`), so parallel builders never clash.
 
 The register rows (`id`, `title`, `form`, `placements`, `misread`) live in the `figures/figures.json` of the chapter of each figure's first placement; every other chapter refers to a figure by its ID in `chapter.json`.
 
@@ -651,7 +651,8 @@ chapters/
   40-dependent-types/ … 45-proofs-in-an-ai-world/          mastery
 checkpoints/CP1-after-07/  CP2-after-12/  CP3S-after-23/  CP4-after-42/
 capstones/essentials/  stack-vm/  policy-engine/  reflect/  audit-tool/  your-theorem/
-drills/reps/  drills/mastery/{D1,D2}/{software,math}/  drills/CARDS.md (generated)
+drills/reps/  drills/mastery/{D1,D2}/software/  drills/CARDS.md (generated); the reps and drill variants that import
+                            Mathlib sit at the same paths under math/ (math/drills/reps/, math/drills/mastery/D<n>/math/)
 my-proofs-template/         core/ and mathlib/ (each: TEMPLATE.md, MILESTONES.md, DECISIONS.md, lakefile.toml for export)
 ai/                         README.md, TAXONOMY.md, RUBRIC.md, prompts/<lesson>.txt (vendor-neutral prompts for the
                             optional bring-your-own-assistant exercises, §4.11), byo/<lesson>/ (their core
@@ -839,6 +840,8 @@ lesson: 05-02
 ---
 ```
 
+Reps and drill variants use `tier: rep` and `tier: drill`. In a part of a set (a checkpoint, drill or capstone), `lesson:` is informational: the lesson the part leans on most; the part's policy is its set's step on the paths.
+
 **AI item README:** `id`, `kind` (`spot | review | claim | repair | contract | summary`), `verdict` (`flawed | correct`), `tags` (§4.11), `revealed_by` (§4.11), `provenance` (`curated | observed`).
 
 ### 7.4 Lesson file format
@@ -971,6 +974,7 @@ Header keys:
 | `witness_applies` | optional | `{ w = "thm" }`: the proof term of witness `w` must apply theorem `thm` (its head constant, after `by` blocks and `id` are unfolded), so a bare `decide` cannot stand in for it |
 | `constructs_deny` | optional | construct ids or syntax kinds refused anywhere in the learner's regions (skill checks, §8.5 check 12) |
 | `constructs_deny_by_name` | optional | `{ thm = [...] }`: the same, for the learner's part of one theorem |
+| `initialize_in` | `meta = "module"` items whose learner writes `initialize` | the item files (relative to the item folder, `["Audit/Attr.lean"]`) whose regions with no locked statement may hold `initialize`; in every other file it stays a hard ban (§7.9) |
 | `tactics_require` | optional | `{ thm = [...] }`: each listed tactic must occur in the learner's part of that theorem |
 | `term_only` | optional | theorems whose learner part may contain no `by` and no tactic |
 | `one_tactic` | optional | theorems whose learner part is a single tactic (gate 10: the learner picks it, the grader runs it) |
@@ -1030,7 +1034,7 @@ In learner regions (GAPs and `helpers`) of **gates, checkpoints, drills and caps
 
 `axiom`, `macro`, `macro_rules`, `syntax`, `notation`, `infix`, `elab`, `elab_rules`, `set_option` (except `pp.*` options, which do not change meaning), `attribute`, `instance` (unless the interface asks for one), `local instance`, `@[implemented_by]`, `@[extern]`, `@[csimp]`, `native_decide`, `decide +native`, `unsafe`, `opaque`, `partial` (unless the item teaches it), `initialize`, `builtin_initialize`, `run_cmd`, `run_tac`, `#eval` with `IO`, `debug.*` options, `maxHeartbeats 0`, and `import` lines beyond the allow-list.
 
-Items with `meta = "same-file"` or `meta = "module"` (§7.8) relax `macro`, `macro_rules`, `syntax`, `notation`, `infix`, `elab`, `elab_rules` and `import Lean` (and, for `module`, `initialize` in `Audit/Attr.lean` only); they still ban them in regions that hold locked statements.
+Items with `meta = "same-file"` or `meta = "module"` (§7.8) relax `macro`, `macro_rules`, `syntax`, `notation`, `infix`, `elab`, `elab_rules` and `import Lean` (and, for `module`, `initialize` in `Audit/Attr.lean` only, the file `initialize_in` names; check 3 refuses it in any other file); they still ban them in regions that hold locked statements.
 
 ### 7.10 Exercises, solutions, gates
 
@@ -1524,7 +1528,7 @@ The cure for the old course's hand-written fake proof states (R1 D1).
    | AlphaProof | Nature, 2025; at IMO 2024, with AlphaGeometry 2, silver-medal level (28/42); it searches for proofs in Lean. Never "gold". |
    | Aristotle | formal Lean solutions to 5 of 6 IMO 2025 problems (gold-medal level), per its paper; availability claims are the company's. |
    | Benchmark scores | always with the sample budget (for example pass@32 versus pass@8192) and "self-reported" where they are. |
-   | PFR | formalized in about three weeks in late 2023 by about 30 contributors led by Terence Tao. |
+   | PFR | formalized in late 2023 by a team of contributors led by Terence Tao, from a blueprint: launched less than a week before his tour of 18 November 2023, and on 5 December 2023 "the entire dependency graph is now green" (his comment on that post). No contributor count without a primary source. |
    | Equational Theories Project | all implications between 4,694 magma laws settled and checked in Lean; Tao says modern AI played no major role. |
    | Cedar | AWS writes executable Lean models of Cedar's components, proves properties about them, and checks the Rust implementation against them with differential random testing. |
    | SymCrypt / Aeneas | Aeneas translates Rust to Lean; Microsoft's verified Rust SHA-3 and ML-KEM proofs are written in Lean. |

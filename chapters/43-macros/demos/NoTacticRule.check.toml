@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# A tactic syntax with no rule at all: "Tactic … has not been implemented" (a term form with no
+# matching rule says "elaboration function … has not been implemented", NoElaborator.lean).
+expect = "sorry n_eq_n"

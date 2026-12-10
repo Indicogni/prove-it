@@ -1,0 +1,6 @@
+41-01-ex2  TaggedValues.lean  (theorem proof_tag, theorem box_tag, def Tagged.map)
+elaborated: no errors
+chapters/41-under-the-hood/exercises/01-ex2-tagged-values/TaggedValues.lean:30:4: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/01-ex2-tagged-values/TaggedValues.lean:35:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/01-ex2-tagged-values/TaggedValues.lean:41:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry Tagged.map proof_tag box_tag); fill the GAP regions next

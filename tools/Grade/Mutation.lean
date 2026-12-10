@@ -92,6 +92,13 @@ def checkMutation : Check := fun c => do
   let ignoresImpl := match specCi.value? (allowOpaque := true) with
     | some (.lam _ _ b _) => !b.hasLooseBVars
     | _ => false
+  -- a `match` that gives a `Prop` (`match fz x.1 x.2 with | none => … | some v => …`) has no
+  -- `Decidable` instance either, and has no inner quantifier to blame (reflect capstone review)
+  let usesMatch := match specCi.value? (allowOpaque := true) with
+    | some v => (v.find? fun e => match e with
+        | .const n _ => (n.toString.splitOn ".match_").length > 1
+        | _ => false).isSome
+    | none => false
   for m in c.req.mutants do
     unless m.hand do systematic := systematic + 1
     let mn := m.name.toName
@@ -122,7 +129,10 @@ def checkMutation : Check := fun c => do
       else sysSurvivors := sysSurvivors + 1
   if let some e := evalErr then
     -- the grader's own names in Lean's text (`hm1`, `inputs`) mean nothing to a learner (CP2 §12c)
-    let why := if (e.splitOn "failed to synthesize").length > 1 && (e.splitOn "Decidable").length > 1 then
+    let undecidable := (e.splitOn "failed to synthesize").length > 1 && (e.splitOn "Decidable").length > 1
+    let why := if undecidable && usesMatch then
+        "Lean has no way to decide it on a concrete input; a `match` whose cases are statements has no decision procedure, so write each case as a clause of its own (`fz … = none ↔ …`, and `∀ v ∈ fz …, …` for the value inside `some`)"
+      else if undecidable then
         "Lean has no way to decide it on a concrete input; an inner `∀ x : T` or `∃ x : T` ranges over every value of `T`, so bound it by a list (`∀ x ∈ ys, …`)"
       else e
     fs := fs.push (Finding.mk' .mutation .fail

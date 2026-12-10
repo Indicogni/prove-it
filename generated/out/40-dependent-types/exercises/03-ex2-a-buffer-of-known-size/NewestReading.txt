@@ -1,0 +1,12 @@
+40-03-ex2  NewestReading.lean  (theorem last_single, theorem last_cons, theorem last_three, theorem last_snoc, theorem kills_first, theorem last_le_sum, theorem config_last, def Vec.last, statement ReadsNewest)
+elaborated: no errors
+chapters/40-dependent-types/exercises/03-ex2-a-buffer-of-known-size/NewestReading.lean:39:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/03-ex2-a-buffer-of-known-size/NewestReading.lean:47:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/03-ex2-a-buffer-of-known-size/NewestReading.lean:53:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/03-ex2-a-buffer-of-known-size/NewestReading.lean:60:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/03-ex2-a-buffer-of-known-size/NewestReading.lean:67:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/03-ex2-a-buffer-of-known-size/NewestReading.lean:72:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/03-ex2-a-buffer-of-known-size/NewestReading.lean:78:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/03-ex2-a-buffer-of-known-size/NewestReading.lean:84:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/03-ex2-a-buffer-of-known-size/NewestReading.lean:92:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry Vec.last last_single last_cons last_three ReadsNewest last_snoc kills_first last_le_sum config_last config_last_witness); fill the GAP regions next

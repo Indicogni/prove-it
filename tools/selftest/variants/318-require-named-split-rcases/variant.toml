@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = '`tactics_require = ["cases-eq"]` is met by `rcases h : e with …` as by `cases h : e`, the same move (open-40-engine-requests §7)'
+item    = "40-05-ex1"
+copy    = "chapters/05-selftest/exercises/01-ex1-and-swap chapters/40-selftest/exercises/05-ex1-and-swap solutions/chapters/05-selftest/exercises/01-ex1-and-swap solutions/chapters/40-selftest/exercises/05-ex1-and-swap"
+command = "check"
+verdict = "pass"
+exit    = 0
+absent  = 'must use'
+tolerate = ["hypotheses"]
+owner   = "GRADE"

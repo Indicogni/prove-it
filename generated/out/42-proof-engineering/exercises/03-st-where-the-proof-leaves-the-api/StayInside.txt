@@ -1,0 +1,4 @@
+42-03-st  StayInside.lean  (theorem charge_exhausts)
+elaborated: no errors
+chapters/42-proof-engineering/exercises/03-st-where-the-proof-leaves-the-api/StayInside.lean:15:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry charge_exhausts); fill the GAP regions next

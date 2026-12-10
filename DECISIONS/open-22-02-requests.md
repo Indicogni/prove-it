@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-22-02 Requests from lesson 22-02
 
-Status: open. §1 applied by the integrator on 2026-12-02 (see the end of this file); §2 and §3 for the engine owner; §4 for the site owner; §5 for the lead. None of the open parts is blocking. Recorded 2026-12-02 by the 22-02 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open. §1 applied by the integrator on 2026-12-02 (see the end of this file); §2 and §3 for the engine owner; §4 for the site owner; §5 for the lead. None of the open parts is blocking. Recorded 2026-12-02 by the 22-02 lesson builder.
 
 ## 1. Placement of M20 at 22-02 (blocking for the build, one line)
 
@@ -61,3 +61,7 @@ In the learner walk of `22-02-ex2m`, leaving ` -- GAP` on a one-line answer (`ex
 
 - §3: `./prove dev gen` no longer reports a browser version over 6,000 characters as a problem: the entry in `generated/live.json` loads the raw file with `#url=` from `site.json` `repo_raw` (AUTHORING §10.6), or is skipped with a note when there is none.
 - §2: see open-22-witness-applies-projection.md. §5: see open-21-02-one-line-marker.md.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §2 and §3 done (2026-12-02). No engine item open (§4 is the site's, §5 the lead's).

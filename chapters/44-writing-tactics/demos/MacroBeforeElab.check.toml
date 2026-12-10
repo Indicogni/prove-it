@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 44-03 (deeper fold "`syntax` and `elab_rules`"): for one shape, every `macro_rules` is tried
+# before any `elab_rules`, however old; newest first holds within each kind. An older macro for
+# `foo` beats a newer elaborator (no message, `#print t` shows the macro's `True.intro`), and a
+# newer `elab_rules` for `decide` cannot undo an older `macro_rules` override of `decide` (43-05).
+# Read-only: shown in a deeper fold only.
+expect = "sorry still_sorry"

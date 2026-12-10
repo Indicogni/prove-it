@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = '`warnings = "deny-deprecated"`: a deprecated name in a learner line (`if_pos`) fails check 12 with the replacement Lean prints (open-45-engine-requests §3)'
+item    = "05-01-ex1"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = 'this exercise asks for current names, with no deprecation warning: `if_pos` has been deprecated'
+owner   = "GRADE"

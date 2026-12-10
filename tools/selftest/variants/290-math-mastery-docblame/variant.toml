@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "math lens of Mastery: a definition the learner adds without a docstring (the proof done) fails the hidden `#lint only docBlame` (check 16), with its lesson"
+item    = "46-02-ex1"
+file    = "Contribution.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hidden-checks"
+message = 'docBlame(.|\n)*Contribution.half(.|\n)*revisit 46-02'
+owner   = "GRADE"
+needs   = "math"

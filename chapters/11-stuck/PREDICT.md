@@ -6,8 +6,8 @@ Write your answer and how sure you are before you open the lesson.
 ## 11-01 · Four reasons a proof is stuck
 
 **11-01-a.** `omega` stops on `2 ∣ n * (n + 1)`, "the product of two consecutive numbers is even", and prints "a possible counterexample may satisfy the constraints". What does this tell you about the claim?
-- x) The claim is false: `omega` found a counterexample.
 - y) Nothing yet: `omega` reads linear arithmetic only.
+- x) The claim is false: `omega` found a counterexample.
 - z) The claim is true, so the message is a mistake in Lean or in `omega`.
 
 **11-01-b.** In the refund proof, Lean underlines the `omega` of the case where the guard holds. A wallet holds 80 credits under a cap of 100, and 50 credits are refunded. Where is the mistake?
@@ -22,16 +22,16 @@ Write your answer and how sure you are before you open the lesson.
 
 **11-02-b.** The refund of 11-01 Four reasons a proof is stuck again. `decide` reports that `∀ balance < 4, ∀ amount < 4, ∀ cap < 4, balance ≤ cap → refund balance amount cap ≤ cap` is false. What do you know now?
 - x) Which input fails: the message names it.
-- y) That some input in the box fails.
 - z) That most inputs below 4 fail, or `decide` would pass.
+- y) That some input in the box fails.
 - w) Nothing yet: `decide` gave up early.
 
 ## 11-03 · Find the lemma: hover, `#check`, the naming convention, `exact?`, Loogle
 
 **11-03-a.** `exact?` reports that it could not close `nextSlot cursor capacity < capacity`, with `h : 0 < capacity` in the context. `nextSlot cursor capacity` is defined as `(cursor + 1) % capacity`. What follows?
+- z) No lemma matched the goal as it is written; after `unfold nextSlot`, one might.
 - x) The library has no lemma that proves this claim, so you must prove it from scratch.
 - y) The claim is false for some cursor and capacity, and the search noticed it.
-- z) No lemma matched the goal as it is written; after `unfold nextSlot`, one might.
 
 **11-03-b.** After `unfold nextSlot`, `exact?` closes the goal and prints `Try this: exact Nat.mod_lt (cursor + 1) h`. You leave `exact?` in the file, and it builds. What do you now know?
 - x) Why the goal holds: the search worked out the reason, and the green check records it.
@@ -45,30 +45,30 @@ Write your answer and how sure you are before you open the lesson.
 
 **11-04-b.** The plan checks: no errors, only `sorry` warnings. What has been shown?
 - x) The theorem itself: Lean checked it, and only the lemma proofs are left as details.
-- y) That the lemmas, if true, give the theorem; each `sorry` is still an open claim.
 - z) Nothing yet: a file that uses `sorry` anywhere proves nothing until every hole is filled.
+- y) That the lemmas, if true, give the theorem; each `sorry` is still an open claim.
 
 ## 11-05 · Strengthen the statement
 
 **11-05-a.** The proof that no run of the tracker completes more requests than it submits is stuck at the completion step. A teammate proposes proving the stronger claim "completed plus in-flight equals submitted" first. What happens?
 - x) Harder: the stronger claim has more to prove at every step.
-- y) It can go through: what you prove is also the hypothesis at each step.
 - z) Nothing changes: the stuck step still knows only `completed ≤ submitted`.
+- y) It can go through: what you prove is also the hypothesis at each step.
 - w) Pointless: `omega` printed a possible counterexample there, so the claim is false.
 
 **11-05-b.** In the stuck step, the hypothesis says completed ≤ submitted and something is in flight; the goal says completed + 1 ≤ submitted. Which state satisfies the hypothesis and breaks the goal? States are written (submitted, completed, in flight).
-- x) (5, 5, 1)
 - y) (5, 6, 1)
+- x) (5, 5, 1)
 - z) (0, 0, 0)
 
 ## 11-06 · Shrink the problem: long goals, fragile names and the minimal working example
 
 **11-06-a.** `simp only [double_eq_twice, twice_eq_double]` fails with "maximum recursion depth has been reached / use `set_option maxRecDepth <num>` to increase limit". A teammate raises that limit to 5000. What happens?
 - x) It passes: the rewriting needed more room than the default gives.
-- y) The same error at 5000: each rule undoes the other.
 - z) It passes: with more room, `simp` sees that the rules undo each other and stops.
+- y) The same error at 5000: each rule undoes the other.
 
 **11-06-b.** In a proof about the ticket machine of 11-01, after `induction n` (no `with`), the Infoview shows the hypothesis `a✝ : ticket n✝ % 2 = 0`. The next line is `have h := a✝`. What does Lean do?
-- x) It accepts the line: `a✝` is the name the Infoview gives that hypothesis.
 - y) It refuses the line: no line can type a name with a dagger.
+- x) It accepts the line: `a✝` is the name the Infoview gives that hypothesis.
 - z) It accepts the line if you enter the dagger as `\dag`, so that the name matches exactly.

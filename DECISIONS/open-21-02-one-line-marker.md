@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-21-02 A one-line answer that keeps its GAP marker is read as "unanswered"
 
-Status: open (engine owner). Not blocking: no wrong answer passes; the learner gets a confusing message instead of the marker message. Recorded 2026-12-01 by the 21-02 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner). Not blocking: no wrong answer passes; the learner gets a confusing message instead of the marker message. Recorded 2026-12-01 by the 21-02 lesson builder.
 
 ## Evidence
 
@@ -34,3 +34,7 @@ Treat a region as unanswered only when its non-blank lines are exactly the start
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Resolved in `tools/Prove/Refine.lean`: a region is unanswered only when its lines are the bare marker of a `meta` item (`-- GAP` alone); a finished line that kept its marker (`rfl -- GAP`) is an answer with its marker left, reported "g1 still has its GAP marker; delete it …" (selftest row 276).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done (verified, selftest row 276). No engine item open.

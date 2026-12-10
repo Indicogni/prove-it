@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. After `induction xs` (anchor i1), how many goals are there? Write the number.
+[goals_i1]
+answer = ""
+
+# 2. In the case `nil`, which vector stands where `xs` stood? Write it as Lean prints it.
+[nil_vector]
+answer = ""
+
+# 3. In the case `cons`, write the length of the tail exactly as Lean prints it in the tail's type.
+[tail_length]
+answer = ""
+
+# 4. In the case `cons`, the goal's first vector is `cons` applied to a head and that tail. Write its
+# length, from the type of `cons`, in the same notation.
+[cons_length]
+answer = ""

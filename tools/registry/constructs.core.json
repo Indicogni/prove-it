@@ -4096,6 +4096,1149 @@
       "reading": null,
       "meaning": "the `by` of the term `show T by tac` (part of `show`, with the tactic block it runs)",
       "counts": false
+    },
+    {
+      "key": "macro",
+      "id": "cmd-macro",
+      "kind": "Lean.Parser.Command.macro",
+      "constant": null,
+      "reading": null,
+      "meaning": "a new tactic or notation defined by what it expands to: `macro \"name\" : tactic => `(tactic| …)`",
+      "counts": true
+    },
+    {
+      "key": "macro_rules",
+      "id": "cmd-macro-rules",
+      "kind": "Lean.Parser.Command.macro_rules",
+      "constant": null,
+      "reading": null,
+      "meaning": "expansion rules for syntax declared earlier: `macro_rules | `(tactic| name) => `(tactic| …)`",
+      "counts": true
+    },
+    {
+      "key": "syntax",
+      "id": "cmd-syntax",
+      "kind": "Lean.Parser.Command.syntax",
+      "constant": null,
+      "reading": null,
+      "meaning": "declares new syntax (a tactic, a term form), with no meaning until a rule or an elaborator gives it one",
+      "counts": true
+    },
+    {
+      "key": "declare_syntax_cat",
+      "id": "cmd-syntax-cat",
+      "kind": "Lean.Parser.Command.syntaxCat",
+      "constant": null,
+      "reading": null,
+      "meaning": "declares a new syntax category for a small language (a DSL)",
+      "counts": true
+    },
+    {
+      "key": "notation",
+      "id": "cmd-notation",
+      "kind": "Lean.Parser.Command.notation",
+      "constant": null,
+      "reading": null,
+      "meaning": "new notation for a term, with its precedence: `notation:65 a \" +++ \" b => a ++ b`",
+      "counts": true
+    },
+    {
+      "key": "infix",
+      "id": "cmd-infix",
+      "kind": "Lean.Parser.Command.mixfix",
+      "constant": null,
+      "reading": null,
+      "meaning": "an operator for a function, with its precedence: `infixl`, `infixr`, `infix`, `prefix`, `postfix`",
+      "counts": true
+    },
+    {
+      "key": "elab",
+      "id": "cmd-elab",
+      "kind": "Lean.Parser.Command.elab",
+      "constant": null,
+      "reading": null,
+      "meaning": "a new tactic, term or command with an elaborator written in `TacticM`, `TermElabM` or `CommandElabM`",
+      "counts": true
+    },
+    {
+      "key": "elab_rules",
+      "id": "cmd-elab-rules",
+      "kind": "Lean.Parser.Command.elab_rules",
+      "constant": null,
+      "reading": null,
+      "meaning": "elaborators for syntax declared earlier",
+      "counts": true
+    },
+    {
+      "key": "initialize",
+      "id": "cmd-initialize",
+      "kind": "Lean.Parser.Command.initialize",
+      "constant": null,
+      "reading": null,
+      "meaning": "code that runs when a module that imports this one is loaded (an attribute, a global reference); a file does not run its own",
+      "counts": true
+    },
+    {
+      "key": "`(tactic| …)",
+      "id": "quot-tactic",
+      "kind": "Lean.Parser.Tactic.quot",
+      "constant": null,
+      "reading": null,
+      "meaning": "a tactic quotation: the syntax of a tactic as a value, with `$x` for the parts filled in",
+      "counts": true
+    },
+    {
+      "key": "`(…)",
+      "id": "quot-term",
+      "kind": "Lean.Parser.Term.quot",
+      "constant": null,
+      "reading": null,
+      "meaning": "a term quotation: the syntax of a term as a value, with `$x` for the parts filled in",
+      "counts": true
+    },
+    {
+      "key": "(← e)",
+      "id": "nested-action",
+      "kind": "Lean.Parser.Term.nestedAction",
+      "constant": null,
+      "reading": null,
+      "meaning": "inside `do`, runs `e` and uses its result in place",
+      "counts": false
+    },
+    {
+      "key": "``n",
+      "id": "double-quoted-name",
+      "kind": "Lean.Parser.Term.doubleQuotedName",
+      "constant": null,
+      "reading": null,
+      "meaning": "the name of a constant, checked to exist: ``` ``Nat.succ ```",
+      "counts": true
+    },
+    {
+      "key": "m!",
+      "id": "m-bang",
+      "kind": "Lean.termM!_",
+      "constant": null,
+      "reading": null,
+      "meaning": "a message with interpolated values, for `logInfo` and `throwError`",
+      "counts": false
+    },
+    {
+      "key": "attr-deprecated",
+      "id": "attr-deprecated",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`@[deprecated new (since := \"…\")]` keeps an old name working with a warning that names the new one (42-04, 46-02)",
+      "counts": true
+    },
+    {
+      "key": "attr-reducible",
+      "id": "attr-reducible",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`@[reducible]` lets `simp`, `rw` and instance search unfold a definition (41-04)",
+      "counts": true
+    },
+    {
+      "key": "attr-irreducible",
+      "id": "attr-irreducible",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`@[irreducible]` seals a definition: no tactic unfolds it unless asked (41-04, 42-02)",
+      "counts": true
+    },
+    {
+      "key": "Quotient.exact",
+      "id": "Quotient.exact",
+      "kind": null,
+      "constant": "Quotient.exact",
+      "reading": null,
+      "meaning": "equal classes come from related elements",
+      "counts": false
+    },
+    {
+      "key": "Quotient.ind",
+      "id": "Quotient.ind",
+      "kind": null,
+      "constant": "Quotient.ind",
+      "reading": null,
+      "meaning": "to prove a property of every class, prove it for each `Quotient.mk s a`",
+      "counts": false
+    },
+    {
+      "key": "Quotient.lift₂",
+      "id": "Quotient.lift₂",
+      "kind": null,
+      "constant": "Quotient.lift₂",
+      "reading": null,
+      "meaning": "a function of two classes, from a function of two elements that respects the relation in both",
+      "counts": false
+    },
+    {
+      "key": "Equivalence",
+      "id": "Equivalence",
+      "kind": null,
+      "constant": "Equivalence",
+      "reading": null,
+      "meaning": "a relation that is reflexive, symmetric and transitive",
+      "counts": false
+    },
+    {
+      "key": "Equivalence.refl",
+      "id": "Equivalence.refl",
+      "kind": null,
+      "constant": "Equivalence.refl",
+      "reading": null,
+      "meaning": "an equivalence relates every element to itself",
+      "counts": false
+    },
+    {
+      "key": "Equivalence.symm",
+      "id": "Equivalence.symm",
+      "kind": null,
+      "constant": "Equivalence.symm",
+      "reading": null,
+      "meaning": "an equivalence relates `b` to `a` when it relates `a` to `b`",
+      "counts": false
+    },
+    {
+      "key": "Equivalence.trans",
+      "id": "Equivalence.trans",
+      "kind": null,
+      "constant": "Equivalence.trans",
+      "reading": null,
+      "meaning": "an equivalence chains: `a` to `b` and `b` to `c` give `a` to `c`",
+      "counts": false
+    },
+    {
+      "key": "≈",
+      "id": "equiv-rel",
+      "kind": "«term_≈_»",
+      "constant": null,
+      "reading": "is related to",
+      "meaning": "`a ≈ b`: `a` and `b` are related by the setoid",
+      "counts": true
+    },
+    {
+      "key": "universe",
+      "id": "cmd-universe",
+      "kind": "Lean.Parser.Command.universe",
+      "constant": null,
+      "reading": null,
+      "meaning": "declares universe level variables (`universe u`) for the definitions after it",
+      "counts": true
+    },
+    {
+      "key": "Sort u",
+      "id": "sort",
+      "kind": "Lean.Parser.Term.sort",
+      "constant": null,
+      "reading": "sort u",
+      "meaning": "the type of types at a universe level, propositions included (`Sort 0` is `Prop`)",
+      "counts": true
+    },
+    {
+      "key": "Nat.rec",
+      "id": "Nat.rec",
+      "kind": null,
+      "constant": "Nat.rec",
+      "reading": null,
+      "meaning": "the recursor of `Nat`: a value for `0` and a step from `n` to `n + 1` give a value for every `n`",
+      "counts": false
+    },
+    {
+      "key": "noncomputable",
+      "id": "noncomputable",
+      "kind": "Lean.Parser.Command.noncomputable",
+      "constant": null,
+      "reading": null,
+      "meaning": "marks a definition that has no code to run, such as one using choice or a recursor",
+      "counts": true
+    },
+    {
+      "key": "Quot",
+      "id": "Quot",
+      "kind": null,
+      "constant": "Quot",
+      "reading": null,
+      "meaning": "the quotient of a type by any relation (the primitive behind `Quotient`)",
+      "counts": false
+    },
+    {
+      "key": "Quot.mk",
+      "id": "Quot.mk",
+      "kind": null,
+      "constant": "Quot.mk",
+      "reading": null,
+      "meaning": "the class of an element in a `Quot`",
+      "counts": false
+    },
+    {
+      "key": "Quot.lift",
+      "id": "Quot.lift",
+      "kind": null,
+      "constant": "Quot.lift",
+      "reading": null,
+      "meaning": "a function on `Quot` classes from one that respects the relation",
+      "counts": false
+    },
+    {
+      "key": "Quot.ind",
+      "id": "Quot.ind",
+      "kind": null,
+      "constant": "Quot.ind",
+      "reading": null,
+      "meaning": "to prove a property of every `Quot` class, prove it for each `Quot.mk r a`",
+      "counts": false
+    },
+    {
+      "key": "Nonempty",
+      "id": "Nonempty",
+      "kind": null,
+      "constant": "Nonempty",
+      "reading": null,
+      "meaning": "the proposition that a type has an element, with no element named",
+      "counts": false
+    },
+    {
+      "key": "Classical.choose",
+      "id": "Classical.choose",
+      "kind": null,
+      "constant": "Classical.choose",
+      "reading": null,
+      "meaning": "a witness chosen from a proof of existence, by the axiom of choice",
+      "counts": false
+    },
+    {
+      "key": "Classical.choose_spec",
+      "id": "Classical.choose_spec",
+      "kind": null,
+      "constant": "Classical.choose_spec",
+      "reading": null,
+      "meaning": "the witness `Classical.choose h` has the property `h` promises",
+      "counts": false
+    },
+    {
+      "key": "proof_irrel",
+      "id": "proof_irrel",
+      "kind": null,
+      "constant": "proof_irrel",
+      "reading": null,
+      "meaning": "any two proofs of the same proposition are equal",
+      "counts": false
+    },
+    {
+      "key": "isTrue",
+      "id": "isTrue",
+      "kind": null,
+      "constant": "Decidable.isTrue",
+      "reading": null,
+      "meaning": "the `Decidable` answer that carries a proof of `p`",
+      "counts": false
+    },
+    {
+      "key": "isFalse",
+      "id": "isFalse",
+      "kind": null,
+      "constant": "Decidable.isFalse",
+      "reading": null,
+      "meaning": "the `Decidable` answer that carries a proof of `¬p`",
+      "counts": false
+    },
+    {
+      "key": "Bool.Reflects",
+      "id": "Bool.Reflects",
+      "kind": null,
+      "constant": "Bool.Reflects",
+      "reading": null,
+      "meaning": "`Bool.Reflects b p`: the Boolean `b` answers the proposition `p`",
+      "counts": false
+    },
+    {
+      "key": "Lean.Expr",
+      "id": "Lean.Expr",
+      "kind": null,
+      "constant": "Lean.Expr",
+      "reading": null,
+      "meaning": "the type of Lean terms as data: constants, applications, binders, variables",
+      "counts": false
+    },
+    {
+      "key": "Lean.Expr.bvar",
+      "id": "Lean.Expr.bvar",
+      "kind": null,
+      "constant": "Lean.Expr.bvar",
+      "reading": null,
+      "meaning": "a variable bound by an enclosing binder, by its de Bruijn index",
+      "counts": false
+    },
+    {
+      "key": "Lean.Expr.fvar",
+      "id": "Lean.Expr.fvar",
+      "kind": null,
+      "constant": "Lean.Expr.fvar",
+      "reading": null,
+      "meaning": "a free variable of the local context (a hypothesis or a local)",
+      "counts": false
+    },
+    {
+      "key": "Lean.Expr.sort",
+      "id": "Lean.Expr.sort",
+      "kind": null,
+      "constant": "Lean.Expr.sort",
+      "reading": null,
+      "meaning": "`Sort u` as an `Expr`",
+      "counts": false
+    },
+    {
+      "key": "Lean.Expr.const",
+      "id": "Lean.Expr.const",
+      "kind": null,
+      "constant": "Lean.Expr.const",
+      "reading": null,
+      "meaning": "a global constant with its universe levels",
+      "counts": false
+    },
+    {
+      "key": "Lean.Expr.app",
+      "id": "Lean.Expr.app",
+      "kind": null,
+      "constant": "Lean.Expr.app",
+      "reading": null,
+      "meaning": "a function applied to one argument",
+      "counts": false
+    },
+    {
+      "key": "Lean.Expr.lam",
+      "id": "Lean.Expr.lam",
+      "kind": null,
+      "constant": "Lean.Expr.lam",
+      "reading": null,
+      "meaning": "a `fun` binder: name, type, body",
+      "counts": false
+    },
+    {
+      "key": "Lean.Expr.forallE",
+      "id": "Lean.Expr.forallE",
+      "kind": null,
+      "constant": "Lean.Expr.forallE",
+      "reading": null,
+      "meaning": "a `∀` or function type binder: name, type, body",
+      "counts": false
+    },
+    {
+      "key": "Lean.Expr.isAppOfArity",
+      "id": "Lean.Expr.isAppOfArity",
+      "kind": null,
+      "constant": "Lean.Expr.isAppOfArity",
+      "reading": null,
+      "meaning": "is this expression the constant `c` applied to exactly `n` arguments?",
+      "counts": false
+    },
+    {
+      "key": "Lean.Name",
+      "id": "Lean.Name",
+      "kind": null,
+      "constant": "Lean.Name",
+      "reading": null,
+      "meaning": "hierarchical names such as `Nat.succ`",
+      "counts": false
+    },
+    {
+      "key": "Lean.mkConst",
+      "id": "Lean.mkConst",
+      "kind": null,
+      "constant": "Lean.mkConst",
+      "reading": null,
+      "meaning": "the `Expr` of a constant, by name",
+      "counts": false
+    },
+    {
+      "key": "Lean.mkApp2",
+      "id": "Lean.mkApp2",
+      "kind": null,
+      "constant": "Lean.mkApp2",
+      "reading": null,
+      "meaning": "a function applied to two arguments, as an `Expr`",
+      "counts": false
+    },
+    {
+      "key": "Lean.Meta.MetaM",
+      "id": "Lean.Meta.MetaM",
+      "kind": null,
+      "constant": "Lean.Meta.MetaM",
+      "reading": null,
+      "meaning": "the monad that sees the environment, the local context and metavariables",
+      "counts": false
+    },
+    {
+      "key": "Lean.Core.CoreM",
+      "id": "Lean.Core.CoreM",
+      "kind": null,
+      "constant": "Lean.Core.CoreM",
+      "reading": null,
+      "meaning": "the monad that sees the environment and options",
+      "counts": false
+    },
+    {
+      "key": "Lean.Elab.Term.TermElabM",
+      "id": "Lean.Elab.Term.TermElabM",
+      "kind": null,
+      "constant": "Lean.Elab.Term.TermElabM",
+      "reading": null,
+      "meaning": "the monad of term elaborators",
+      "counts": false
+    },
+    {
+      "key": "Lean.Elab.Tactic.TacticM",
+      "id": "Lean.Elab.Tactic.TacticM",
+      "kind": null,
+      "constant": "Lean.Elab.Tactic.TacticM",
+      "reading": null,
+      "meaning": "the monad of tactics: `TermElabM` plus the list of open goals",
+      "counts": false
+    },
+    {
+      "key": "Lean.getConstInfo",
+      "id": "Lean.getConstInfo",
+      "kind": null,
+      "constant": "Lean.getConstInfo",
+      "reading": null,
+      "meaning": "the declaration stored under a name",
+      "counts": false
+    },
+    {
+      "key": "Lean.ConstantInfo.type",
+      "id": "Lean.ConstantInfo.type",
+      "kind": null,
+      "constant": "Lean.ConstantInfo.type",
+      "reading": null,
+      "meaning": "the type of a stored declaration",
+      "counts": false
+    },
+    {
+      "key": "Lean.ConstantInfo.value!",
+      "id": "Lean.ConstantInfo.value!",
+      "kind": null,
+      "constant": "Lean.ConstantInfo.value!",
+      "reading": null,
+      "meaning": "the body of a stored definition (fails for an axiom)",
+      "counts": false
+    },
+    {
+      "key": "Lean.logInfo",
+      "id": "Lean.logInfo",
+      "kind": null,
+      "constant": "Lean.logInfo",
+      "reading": null,
+      "meaning": "prints an information message where the command runs",
+      "counts": false
+    },
+    {
+      "key": "Dvd.dvd",
+      "id": "Dvd.dvd",
+      "kind": null,
+      "constant": "Dvd.dvd",
+      "reading": null,
+      "meaning": "the function behind `∣`",
+      "counts": false
+    },
+    {
+      "key": "Eq",
+      "id": "Eq",
+      "kind": null,
+      "constant": "Eq",
+      "reading": null,
+      "meaning": "the type behind `=`",
+      "counts": false
+    },
+    {
+      "key": "Lean.Meta.whnf",
+      "id": "Lean.Meta.whnf",
+      "kind": null,
+      "constant": "Lean.Meta.whnf",
+      "reading": null,
+      "meaning": "unfolds an expression until its head is a constructor, binder or stuck term",
+      "counts": false
+    },
+    {
+      "key": "Lean.Meta.inferType",
+      "id": "Lean.Meta.inferType",
+      "kind": null,
+      "constant": "Lean.Meta.inferType",
+      "reading": null,
+      "meaning": "the type of an expression",
+      "counts": false
+    },
+    {
+      "key": "Lean.Meta.isDefEq",
+      "id": "Lean.Meta.isDefEq",
+      "kind": null,
+      "constant": "Lean.Meta.isDefEq",
+      "reading": null,
+      "meaning": "are two expressions equal by unfolding definitions? (may assign metavariables)",
+      "counts": false
+    },
+    {
+      "key": "Lean.Meta.mkAppM",
+      "id": "Lean.Meta.mkAppM",
+      "kind": null,
+      "constant": "Lean.Meta.mkAppM",
+      "reading": null,
+      "meaning": "applies a constant to arguments, filling implicit arguments by unification",
+      "counts": false
+    },
+    {
+      "key": "Lean.Elab.Term.elabTerm",
+      "id": "Lean.Elab.Term.elabTerm",
+      "kind": null,
+      "constant": "Lean.Elab.Term.elabTerm",
+      "reading": null,
+      "meaning": "elaborates syntax into an `Expr`, with an optional expected type",
+      "counts": false
+    },
+    {
+      "key": "Lean.throwError",
+      "id": "Lean.throwError",
+      "kind": null,
+      "constant": "Lean.throwError",
+      "reading": null,
+      "meaning": "fails with a message",
+      "counts": false
+    },
+    {
+      "key": "throwError",
+      "id": "throw-error",
+      "kind": "Lean.termThrowError__",
+      "constant": null,
+      "reading": null,
+      "meaning": "`throwError m!\"…\"` fails with a message (the macro form of `Lean.throwError`)",
+      "counts": false
+    },
+    {
+      "key": "Lean.indentExpr",
+      "id": "Lean.indentExpr",
+      "kind": null,
+      "constant": "Lean.indentExpr",
+      "reading": null,
+      "meaning": "an expression laid out on its own indented line of a message",
+      "counts": false
+    },
+    {
+      "key": "Lean.Syntax",
+      "id": "Lean.Syntax",
+      "kind": null,
+      "constant": "Lean.Syntax",
+      "reading": null,
+      "meaning": "syntax trees: what the parser produces and macros rewrite",
+      "counts": false
+    },
+    {
+      "key": "Lean.mkNatLit",
+      "id": "Lean.mkNatLit",
+      "kind": null,
+      "constant": "Lean.mkNatLit",
+      "reading": null,
+      "meaning": "the `Expr` of a natural number literal",
+      "counts": false
+    },
+    {
+      "key": "Lean.mkApp",
+      "id": "Lean.mkApp",
+      "kind": null,
+      "constant": "Lean.mkApp",
+      "reading": null,
+      "meaning": "a function applied to one argument, as an `Expr`",
+      "counts": false
+    },
+    {
+      "key": "Lean.Expr.getArg!",
+      "id": "Lean.Expr.getArg!",
+      "kind": null,
+      "constant": "Lean.Expr.getArg!",
+      "reading": null,
+      "meaning": "the argument at a position of an application",
+      "counts": false
+    },
+    {
+      "key": "And.left",
+      "id": "And.left",
+      "kind": null,
+      "constant": "And.left",
+      "reading": null,
+      "meaning": "the left half of a proof of `p ∧ q`",
+      "counts": false
+    },
+    {
+      "key": "And.right",
+      "id": "And.right",
+      "kind": null,
+      "constant": "And.right",
+      "reading": null,
+      "meaning": "the right half of a proof of `p ∧ q`",
+      "counts": false
+    },
+    {
+      "key": "Lean.MVarId",
+      "id": "Lean.MVarId",
+      "kind": null,
+      "constant": "Lean.MVarId",
+      "reading": null,
+      "meaning": "the name of a metavariable, for example a goal",
+      "counts": false
+    },
+    {
+      "key": "Lean.Elab.Tactic.getMainGoal",
+      "id": "Lean.Elab.Tactic.getMainGoal",
+      "kind": null,
+      "constant": "Lean.Elab.Tactic.getMainGoal",
+      "reading": null,
+      "meaning": "the first open goal",
+      "counts": false
+    },
+    {
+      "key": "Lean.MVarId.getType",
+      "id": "Lean.MVarId.getType",
+      "kind": null,
+      "constant": "Lean.MVarId.getType",
+      "reading": null,
+      "meaning": "the type of a goal: what remains to prove",
+      "counts": false
+    },
+    {
+      "key": "Lean.MVarId.assign",
+      "id": "Lean.MVarId.assign",
+      "kind": null,
+      "constant": "Lean.MVarId.assign",
+      "reading": null,
+      "meaning": "closes a goal with a term (not checked until the kernel sees the proof)",
+      "counts": false
+    },
+    {
+      "key": "Lean.Elab.Tactic.replaceMainGoal",
+      "id": "Lean.Elab.Tactic.replaceMainGoal",
+      "kind": null,
+      "constant": "Lean.Elab.Tactic.replaceMainGoal",
+      "reading": null,
+      "meaning": "replaces the first goal by a list of new goals",
+      "counts": false
+    },
+    {
+      "key": "Lean.Elab.Tactic.withMainContext",
+      "id": "Lean.Elab.Tactic.withMainContext",
+      "kind": null,
+      "constant": "Lean.Elab.Tactic.withMainContext",
+      "reading": null,
+      "meaning": "runs code in the local context of the first goal",
+      "counts": false
+    },
+    {
+      "key": "Lean.Meta.mkFreshExprMVar",
+      "id": "Lean.Meta.mkFreshExprMVar",
+      "kind": null,
+      "constant": "Lean.Meta.mkFreshExprMVar",
+      "reading": null,
+      "meaning": "a new metavariable (a new goal) of a given type",
+      "counts": false
+    },
+    {
+      "key": "Lean.Expr.mvarId!",
+      "id": "Lean.Expr.mvarId!",
+      "kind": null,
+      "constant": "Lean.Expr.mvarId!",
+      "reading": null,
+      "meaning": "the metavariable behind an expression",
+      "counts": false
+    },
+    {
+      "key": "Lean.MonadLCtx.getLCtx",
+      "id": "Lean.MonadLCtx.getLCtx",
+      "kind": null,
+      "constant": "Lean.MonadLCtx.getLCtx",
+      "reading": null,
+      "meaning": "the local context: the hypotheses and locals in scope",
+      "counts": false
+    },
+    {
+      "key": "Lean.LocalContext.findDeclM?",
+      "id": "Lean.LocalContext.findDeclM?",
+      "kind": null,
+      "constant": "Lean.LocalContext.findDeclM?",
+      "reading": null,
+      "meaning": "the first local declaration for which a function returns `some`",
+      "counts": false
+    },
+    {
+      "key": "Lean.LocalDecl.type",
+      "id": "Lean.LocalDecl.type",
+      "kind": null,
+      "constant": "Lean.LocalDecl.type",
+      "reading": null,
+      "meaning": "the type of a local declaration (a hypothesis's statement)",
+      "counts": false
+    },
+    {
+      "key": "Lean.LocalDecl.toExpr",
+      "id": "Lean.LocalDecl.toExpr",
+      "kind": null,
+      "constant": "Lean.LocalDecl.toExpr",
+      "reading": null,
+      "meaning": "a local declaration as an `Expr` (its free variable)",
+      "counts": false
+    },
+    {
+      "key": "Lean.mkArrow",
+      "id": "Lean.mkArrow",
+      "kind": null,
+      "constant": "Lean.mkArrow",
+      "reading": null,
+      "meaning": "the function type `a → b`, as an `Expr`",
+      "counts": false
+    },
+    {
+      "key": "Lean.LocalDecl.isImplementationDetail",
+      "id": "Lean.LocalDecl.isImplementationDetail",
+      "kind": null,
+      "constant": "Lean.LocalDecl.isImplementationDetail",
+      "reading": null,
+      "meaning": "is this a hidden local the Infoview does not show?",
+      "counts": false
+    },
+    {
+      "key": "`n",
+      "id": "quoted-name",
+      "kind": "Lean.Parser.Term.quotedName",
+      "constant": null,
+      "reading": "the name n",
+      "meaning": "a name literal: `` `h `` is the name `h`, not checked to exist",
+      "counts": true
+    },
+    {
+      "key": "Unit",
+      "id": "Unit",
+      "kind": null,
+      "constant": "Unit",
+      "reading": null,
+      "meaning": "the type with one value, `()`: an action that returns nothing useful",
+      "counts": false
+    },
+    {
+      "key": "Iff",
+      "id": "Iff",
+      "kind": null,
+      "constant": "Iff",
+      "reading": null,
+      "meaning": "the type behind `↔`",
+      "counts": false
+    },
+    {
+      "key": "Lean.ToExpr",
+      "id": "Lean.ToExpr",
+      "kind": null,
+      "constant": "Lean.ToExpr",
+      "reading": null,
+      "meaning": "the class of types whose values can be turned into an `Expr`",
+      "counts": false
+    },
+    {
+      "key": "Lean.ToExpr.toExpr",
+      "id": "Lean.ToExpr.toExpr",
+      "kind": null,
+      "constant": "Lean.ToExpr.toExpr",
+      "reading": null,
+      "meaning": "the `Expr` of a value",
+      "counts": false
+    },
+    {
+      "key": "Lean.Meta.mkEqRefl",
+      "id": "Lean.Meta.mkEqRefl",
+      "kind": null,
+      "constant": "Lean.Meta.mkEqRefl",
+      "reading": null,
+      "meaning": "a proof of `a = a` as an `Expr`",
+      "counts": false
+    },
+    {
+      "key": "Lean.Meta.mkListLit",
+      "id": "Lean.Meta.mkListLit",
+      "kind": null,
+      "constant": "Lean.Meta.mkListLit",
+      "reading": null,
+      "meaning": "a list literal as an `Expr`",
+      "counts": false
+    },
+    {
+      "key": "Lean.Expr.hasLooseBVars",
+      "id": "Lean.Expr.hasLooseBVars",
+      "kind": null,
+      "constant": "Lean.Expr.hasLooseBVars",
+      "reading": null,
+      "meaning": "does the expression mention a variable bound outside it?",
+      "counts": false
+    },
+    {
+      "key": "Array.findIdxM?",
+      "id": "Array.findIdxM?",
+      "kind": null,
+      "constant": "Array.findIdxM?",
+      "reading": null,
+      "meaning": "the first index whose element passes a monadic test",
+      "counts": false
+    },
+    {
+      "key": "StateT.run",
+      "id": "StateT.run",
+      "kind": null,
+      "constant": "StateT.run",
+      "reading": null,
+      "meaning": "runs a computation with state from a start value; returns the result and the final state",
+      "counts": false
+    },
+    {
+      "key": "Lean.Level.zero",
+      "id": "Lean.Level.zero",
+      "kind": null,
+      "constant": "Lean.Level.zero",
+      "reading": null,
+      "meaning": "universe level 0",
+      "counts": false
+    },
+    {
+      "key": "Lean.mkApp3",
+      "id": "Lean.mkApp3",
+      "kind": null,
+      "constant": "Lean.mkApp3",
+      "reading": null,
+      "meaning": "a function applied to three arguments, as an `Expr`",
+      "counts": false
+    },
+    {
+      "key": "List.getD",
+      "id": "List.getD",
+      "kind": null,
+      "constant": "List.getD",
+      "reading": null,
+      "meaning": "the element at an index, or a default",
+      "counts": false
+    },
+    {
+      "key": "Lean.Meta.check",
+      "id": "Lean.Meta.check",
+      "kind": null,
+      "constant": "Lean.Meta.check",
+      "reading": null,
+      "meaning": "checks that an expression is well typed",
+      "counts": false
+    },
+    {
+      "key": "Lean.MVarId.intro",
+      "id": "Lean.MVarId.intro",
+      "kind": null,
+      "constant": "Lean.MVarId.intro",
+      "reading": null,
+      "meaning": "introduces one binder of a goal as a hypothesis",
+      "counts": false
+    },
+    {
+      "key": "Lean.MVarId.withContext",
+      "id": "Lean.MVarId.withContext",
+      "kind": null,
+      "constant": "Lean.MVarId.withContext",
+      "reading": null,
+      "meaning": "runs code in the local context of a goal",
+      "counts": false
+    },
+    {
+      "key": "simproc",
+      "id": "cmd-simproc",
+      "kind": "Lean.Parser.«command__Simproc__[_]_(_):=_»",
+      "constant": null,
+      "reading": null,
+      "meaning": "a simplification procedure: code `simp` runs on terms that match a pattern",
+      "counts": true
+    },
+    {
+      "key": "grind_pattern",
+      "id": "cmd-grind-pattern",
+      "kind": "Lean.Parser.Command.grindPattern",
+      "constant": null,
+      "reading": null,
+      "meaning": "tells `grind` which terms should make it use a theorem",
+      "counts": true
+    },
+    {
+      "key": "Lean.Meta.Simp.Step",
+      "id": "Lean.Meta.Simp.Step",
+      "kind": null,
+      "constant": "Lean.Meta.Simp.Step",
+      "reading": null,
+      "meaning": "what a simproc returns: done, visit or continue",
+      "counts": false
+    },
+    {
+      "key": "Lean.Meta.Simp.Step.done",
+      "id": "Lean.Meta.Simp.Step.done",
+      "kind": null,
+      "constant": "Lean.Meta.Simp.Step.done",
+      "reading": null,
+      "meaning": "a simproc result: this is the final form",
+      "counts": false
+    },
+    {
+      "key": "Lean.Meta.Simp.Step.continue",
+      "id": "Lean.Meta.Simp.Step.continue",
+      "kind": null,
+      "constant": "Lean.Meta.Simp.Step.continue",
+      "reading": null,
+      "meaning": "a simproc result: no change from this procedure",
+      "counts": false
+    },
+    {
+      "key": "Lean.Expr.appArg!",
+      "id": "Lean.Expr.appArg!",
+      "kind": null,
+      "constant": "Lean.Expr.appArg!",
+      "reading": null,
+      "meaning": "the last argument of an application",
+      "counts": false
+    },
+    {
+      "key": "Lean.Expr.nat?",
+      "id": "Lean.Expr.nat?",
+      "kind": null,
+      "constant": "Lean.Expr.nat?",
+      "reading": null,
+      "meaning": "the number of a natural number literal, if it is one",
+      "counts": false
+    },
+    {
+      "key": "Lean.MVarId.admit",
+      "id": "Lean.MVarId.admit",
+      "kind": null,
+      "constant": "Lean.MVarId.admit",
+      "reading": null,
+      "meaning": "closes a goal with `sorry`",
+      "counts": false
+    },
+    {
+      "key": "diagnostics",
+      "id": "opt-diagnostics",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "the option that reports which unfoldings and instances a slow proof used",
+      "counts": false
+    },
+    {
+      "key": "profiler",
+      "id": "opt-profiler",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "the option that reports where elaboration time went",
+      "counts": false
+    },
+    {
+      "key": "maxHeartbeats",
+      "id": "opt-max-heartbeats",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "the option that bounds the work of one declaration (raising it is not a fix)",
+      "counts": false
+    },
+    {
+      "key": "module",
+      "id": "module-keyword",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`module` as a file's first line: the file is a module with private-by-default declarations",
+      "counts": false
+    },
+    {
+      "key": "public",
+      "id": "module-public",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`public` marks a declaration of a module as visible to importers",
+      "counts": false
+    },
+    {
+      "key": "public section",
+      "id": "module-public-section",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`public section` makes every declaration until its `end` public",
+      "counts": false
+    },
+    {
+      "key": "public import",
+      "id": "module-public-import",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`public import` re-exports an import to the module's importers",
+      "counts": false
+    },
+    {
+      "key": "import all",
+      "id": "module-import-all",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`import all` imports a module's private declarations too",
+      "counts": false
+    },
+    {
+      "key": "attr-expose",
+      "id": "attr-expose",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`@[expose]` lets importers unfold a public definition's body",
+      "counts": true
+    },
+    {
+      "key": "lake test",
+      "id": "lake-test",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`lake test`: a Lake command run in a terminal",
+      "counts": false
+    },
+    {
+      "key": "lake lint",
+      "id": "lake-lint",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`lake lint`: a Lake command run in a terminal",
+      "counts": false
+    },
+    {
+      "key": "lake shake",
+      "id": "lake-shake",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`lake shake`: a Lake command run in a terminal",
+      "counts": false
+    },
+    {
+      "key": "lake update",
+      "id": "lake-update",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`lake update`: a Lake command run in a terminal",
+      "counts": false
     }
   ]
 }

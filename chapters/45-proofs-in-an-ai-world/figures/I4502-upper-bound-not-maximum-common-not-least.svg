@@ -1,0 +1,54 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 506" role="img">
+  <title>An upper bound of the scores need not be one of them, and a common multiple need not be the least; the missing clause picks out the one right answer</title>
+  <desc>Two panels, one above the other. Top panel, the top score: a number line runs left to right. Three neutral dots on it are the scores on the board. The largest of them is marked with an accent ring and labelled largest score, one of the scores. A dashed fenced band starts at the largest score and runs to the right edge, labelled upper bounds: every value in it is at least every score. Far to the right inside the band a second dot is labelled the total, with a cross and the words not one of the scores. A note under the line says: at least every score keeps both; one of the scores keeps the largest. Bottom panel, the least common multiple of 4 and 6: a diagram of numbers in which a line going up means divides. At the bottom are 4 and 6; both lines lead up to 12; above 12 are 24 and 36. A dashed fenced region holds 12, 24 and 36, labelled common multiples of 4 and 6, some of them. The 24 is marked with a cross and the words the product: a multiple of both, not least. The 12 is marked with an accent ring and the words least: divides every one above. A note says: a multiple of both keeps all in the fence; divides every one keeps only 12.</desc>
+
+  <text class="fig-goal" x="150" y="20" text-anchor="middle">the top score</text>
+  <rect class="fig-fence" x="148" y="40" width="144" height="56" rx="6"/>
+  <text class="fig-label" x="220" y="56" text-anchor="middle">upper bounds</text>
+  <path class="fig-line" d="M12 78 L290 78"/>
+  <circle class="fig-dot" cx="40" cy="78" r="4"/>
+  <circle class="fig-dot" cx="98" cy="78" r="4"/>
+  <circle class="fig-dot" cx="160" cy="78" r="4"/>
+  <circle class="fig-line-accent" cx="160" cy="78" r="8"/>
+  <text class="fig-muted" x="69" y="98" text-anchor="middle">scores</text>
+  <circle class="fig-dot" cx="256" cy="78" r="4"/>
+  <text class="fig-accent" x="12" y="124">largest score:</text>
+  <text class="fig-accent" x="12" y="138">one of the scores</text>
+  <text x="292" y="148" text-anchor="end">the total:</text>
+  <text class="fig-failed" x="292" y="162" text-anchor="end">✗ not a score</text>
+  <text class="fig-muted" x="150" y="184" text-anchor="middle">"at least every score" keeps both;</text>
+  <text class="fig-muted" x="150" y="198" text-anchor="middle">"one of the scores" keeps the largest</text>
+
+  <path class="fig-line" d="M12 216 L288 216"/>
+
+  <text class="fig-goal" x="150" y="240" text-anchor="middle">the least common multiple of 4 and 6</text>
+  <text class="fig-muted" x="150" y="256" text-anchor="middle">a line going up means "divides"</text>
+
+  <rect class="fig-fence" x="84" y="282" width="132" height="116" rx="6"/>
+  <text class="fig-label" x="150" y="274" text-anchor="middle">common multiples (some)</text>
+
+  <path class="fig-line" d="M150 370 L122 324"/>
+  <path class="fig-line" d="M150 370 L178 324"/>
+  <path class="fig-line" d="M106 432 L146 392"/>
+  <path class="fig-line" d="M194 432 L154 392"/>
+
+  <text x="118" y="316" text-anchor="middle">24</text>
+  <text x="182" y="316" text-anchor="middle">36</text>
+  <circle class="fig-line-accent" cx="150" cy="380" r="11"/>
+  <text x="150" y="385" text-anchor="middle">12</text>
+  <text x="100" y="446" text-anchor="middle">4</text>
+  <text x="200" y="446" text-anchor="middle">6</text>
+
+  <text class="fig-accent" x="226" y="366">least:</text>
+  <text class="fig-accent" x="226" y="380">divides</text>
+  <text class="fig-accent" x="226" y="394">every one</text>
+  <text class="fig-accent" x="226" y="408">above</text>
+  <text class="fig-failed" x="12" y="296">✗ the</text>
+  <text class="fig-failed" x="12" y="310">product:</text>
+  <text class="fig-failed" x="12" y="324">a multiple</text>
+  <text class="fig-failed" x="12" y="338">of both,</text>
+  <text class="fig-failed" x="12" y="352">not least</text>
+  <text class="fig-muted" x="150" y="482" text-anchor="middle">"a multiple of both" keeps all in the fence;</text>
+  <text class="fig-muted" x="150" y="496" text-anchor="middle">"divides every one" keeps only 12</text>
+</svg>

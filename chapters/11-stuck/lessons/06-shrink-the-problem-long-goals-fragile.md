@@ -50,8 +50,8 @@ id: a
 kind: choice
 prompt: `simp only [double_eq_twice, twice_eq_double]` fails with "maximum recursion depth has been reached / use `set_option maxRecDepth <num>` to increase limit". A teammate raises that limit to 5000. What happens?
 choice: x | It passes: the rewriting needed more room than the default gives. | misc=M77
-choice: y | The same error at 5000: each rule undoes the other. | correct
 choice: z | It passes: with more room, `simp` sees that the rules undo each other and stops. | misc=M44
+choice: y | The same error at 5000: each rule undoes the other. | correct
 feedback: x | More room helps work that ends. This rewriting never ends: `double_eq_twice` turns `double n` into `twice n`, and `twice_eq_double` turns it back, forever. A higher limit only moves the point where Lean stops it.
 feedback: y | Right. The reveal shows the message at the higher limit.
 feedback: z | `simp`'s loop check does flag the pair: read the warnings above the error, which name both lemmas. But it only warns, and keeps rewriting until the recursion limit stops it, so more room changes nothing.
@@ -63,8 +63,8 @@ feedback: z | `simp`'s loop check does flag the pair: read the warnings above th
 id: b
 kind: choice
 prompt: In a proof about the ticket machine of 11-01, after `induction n` (no `with`), the Infoview shows the hypothesis `a✝ : ticket n✝ % 2 = 0`. The next line is `have h := a✝`. What does Lean do?
-choice: x | It accepts the line: `a✝` is the name the Infoview gives that hypothesis. | misc=dagger-is-name
 choice: y | It refuses the line: no line can type a name with a dagger. | correct
+choice: x | It accepts the line: `a✝` is the name the Infoview gives that hypothesis. | misc=dagger-is-name
 choice: z | It accepts the line if you enter the dagger as `\dag`, so that the name matches exactly. | misc=dagger-typed-as-dag
 feedback: x | The Infoview shows `a✝` so that you can tell the hypotheses apart. The dagger says the name is inaccessible: Lean will not let a line refer to it.
 feedback: y | Right. {{lesson 04-01}} met the same dagger on `x✝`; REASON shows four ways to give the hypothesis a name first.
@@ -218,6 +218,7 @@ After `show`, the ticket step and the refund tower read:
 
 What the refund tower avoids: `demos/LongGoal.lean` unfolds every definition at once, with `simp only [refundAll, refundFixed]`, and leaves every `if` inside the ones before it:
 
+<!-- lint-allow: long-goal reason=the lesson shows the long goal that its show restatement then avoids -->
 :::state 11-stuck/demos/LongGoal@s1 after
 
 Restate the hypotheses too. `demos/RestateEven.lean` defines `isEven n : Prop := n % 2 = 0`. Restating only the target after `intro h` leaves `h : isEven n`, and `omega` does not look inside definitions (`demos/RestateTarget.lean`):

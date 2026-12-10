@@ -33,8 +33,8 @@ This lesson builds on {{lesson 01-01}}, {{lesson 02-03}} and {{lesson 04-01}} (o
 id: a
 kind: choice
 prompt: `example (n : Nat) : n + 0 = n := rfl` compiles. What does Lean do with `example (n : Nat) : 0 + n = n := rfl`?
-choice: x | It compiles: `0 + n` equals `n` for every `n`, so `rfl` accepts it as it accepted `n + 0 = n`. | misc=M32
 choice: y | An error: Lean cannot compute `0 + n` while `n` is unknown. | correct
+choice: x | It compiles: `0 + n` equals `n` for every `n`, so `rfl` accepts it as it accepted `n + 0 = n`. | misc=M32
 choice: z | An error: Lean's library holds the fact `n + 0 = n`, but it does not hold the fact `0 + n = n`. | misc=rfl-looks-up-facts
 choice: w | An error, and that is a bug in Lean: one of the two answers has to be wrong. | misc=M33
 feedback: x | The equation is true for every `n`. But `rfl` does not ask whether it is true. It asks whether both sides compute to the same thing, and `0 + n` does not compute at all.
@@ -49,8 +49,8 @@ feedback: w | Both answers are correct. `rfl` refusing an equation means "not by
 id: b
 kind: choice
 prompt: `xs ++ ys` takes apart its first list. For a list `xs` that nobody has chosen, which equation does `rfl` prove: `[] ++ xs = xs`, or `xs ++ [] = xs`?
-choice: x | Only `[] ++ xs = xs`. | correct
 choice: y | Both of them, since each one is true for every list. | misc=M32
+choice: x | Only `[] ++ xs = xs`. | correct
 choice: z | Only `xs ++ [] = xs`: appending nothing at the end changes nothing. | misc=recursion-side-guess
 choice: w | Neither: `rfl` never proves an equation that has a variable in it. | misc=rfl-needs-closed
 feedback: x | Right. `++` looks at its first list. In `[] ++ xs` that list is the known `[]`, so the first line applies and gives `xs`. In `xs ++ []` it is the unknown `xs`.

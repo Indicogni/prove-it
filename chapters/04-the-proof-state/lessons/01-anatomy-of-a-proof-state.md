@@ -55,8 +55,8 @@ Two predictions. You can answer both from chapter 03 or from everyday sense.
 id: a
 kind: choice
 prompt: In the proof state of `verified_user`, the list of names you may use begins with the line `signedIn verified : Prop`. What does that line tell you?
-choice: x | The user is signed in and the email address is verified. | misc=prop-means-true
 choice: y | `signedIn` and `verified` are names of statements; nothing more. | correct
+choice: x | The user is signed in and the email address is verified. | misc=prop-means-true
 choice: z | You still have to prove `signedIn` and `verified`. | misc=hyp-is-goal
 feedback: x | `: Prop` says what kind of thing a name is, not that it holds. `signedIn : Prop` is like `n : Nat`: it names a statement, as `n` names a number. A line such as `hSigned : signedIn`, read "hSigned is a proof of signedIn", is what says the user is signed in.
 feedback: y | Right. A name of type `Prop` is a statement. Whether it holds is a separate question, and a proof answers it.

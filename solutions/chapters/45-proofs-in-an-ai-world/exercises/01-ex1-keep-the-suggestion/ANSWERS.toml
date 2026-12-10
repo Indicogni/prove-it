@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 45-01-ex1 (fixer round 1: keeping try?'s first line verbatim passed the Lean
+# file, so the item also asks the learner to state what that line does). The first line of the
+# list, printed by the check above its refusal of try? on the pin, is
+# `(fun_induction total xs) <;> grind [= total]`: `fun_induction total xs` splits the goal into the
+# cases of `total`'s definition (the empty board, a board x :: xs), and `<;> grind [= total]` runs
+# grind on each, with total's equations. Fixer round 2: the second question (was `follows`, answered
+# word for word by the lesson's key) asks whether the line closes the goal without `[= total]`; on the
+# pin it does not: grind fails on the cons case (checked on a scratch copy, AUDIT-LOG/45.md).
+
+[splits]
+answer = ["fun_induction", "`fun_induction`", "fun_induction total xs", "`fun_induction total xs`"]
+lesson = "45-01"
+hint   = "lesson 45-01's \"how to read this list\": the word before `<;>` is the step that makes the cases"
+
+[needs_eq]
+answer = ["no", "`no`", "No"]
+lesson = "45-01"
+hint   = "run the shortened line: without `[= total]`, grind has no equation of `total` to use on the case `x :: xs`"

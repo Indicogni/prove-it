@@ -1,0 +1,2 @@
+theorem NoTacticRule.n_eq_n: axioms: sorryAx (uses sorry)
+def NoTacticRule.tacticFinish_it: axioms: none (within this file's allow-list)

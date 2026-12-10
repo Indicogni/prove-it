@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# 40-01 core, code lens (stage IV, a definition item graded by kills, §5.1): the learner writes
+# `Vec.snoc` from prose, its type fixed in the starter, and proves two closed evaluations written
+# with constructors only, writes `AppendsAtEnd`, the statement `toList_snoc` is about (stage IV:
+# a learner statement, killed on the supplied `pushFront` and applied by the hidden fragment), and
+# proves it. `HEq`, `HEq.refl`, `Eq.refl` and `Eq.ndrec`
+# are in the vocabulary because Lean's compiled match on an indexed family uses them
+# (open-40-engine-requests §5).
+expect       = "sorry Vec.snoc AppendsAtEnd kills_empty kills_three toList_snoc kills_pushFront"
+goal         = "pass"
+learner_defs = ["Vec.snoc"]
+locked       = ["kills_empty", "kills_three", "toList_snoc", "kills_pushFront"]
+learner_statements = ["AppendsAtEnd"]
+hidden       = "Hidden.lean"
+kills        = ["kills_empty", "kills_three", "toList_snoc", "kills_pushFront"]
+vocabulary   = ["Vec", "Vec.nil", "Vec.cons", "Vec.snoc", "Vec.toList", "List", "List.cons", "List.nil", "HAppend.hAppend", "Nat", "HEq", "HEq.refl", "Eq.refl", "Eq.ndrec"]
+witness      = "none reason=closed evaluations and a statement with no hypotheses beyond a vector and a value"
+hypotheses   = "all-used"

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-05 (LAB and figure I4505): the table of `nand` on Bool, and the two sides of
+# associativity at (true, true, false), which differ: `nand (nand true true) false` is true and
+# `nand true (nand true false)` is false.
+expect = "pass"

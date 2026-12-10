@@ -8,8 +8,8 @@ import Prove.Ctx
 # Prove.Course
 Course data the CLI reads (AUTHORING §4.2, §7.2): the lessons of every `chapter.json`, the path
 lists expanded from `site/paths.json`, and the learner's local state in `.prove-out/`
-(`path.json`, `progress.json`). Path expansion follows the step rules of `site/paths.json`;
-the Mastery `closure` step is not expanded yet (lands with chapter 40).
+(`path.json`, `progress.json`). Path expansion follows the step rules of `site/paths.json`,
+the Mastery `closure` step included (`Course.closeRequires`).
 Owner: CLI builder.
 -/
 
@@ -47,6 +47,10 @@ structure Lesson where
   forPaths : Array String
   introduces : Array String
   constructs : Array String
+  /-- Lessons this one builds on (`requires`), which the Mastery closure supplies. -/
+  requires : Array String := #[]
+  /-- The lenses a first-time lesson is on (`lenses`; empty: every lens). -/
+  lenses : Array String := #[]
   /-- The chapter folder relative to the course root (`chapters/05-connectives`). -/
   folder : String
   deriving Repr, Inhabited
@@ -78,7 +82,7 @@ def loadCourse (c : Ctx) : IO Course := do
         lessons := lessons.push {
           id := jStr l "id", title := jStr l "title", slug := jStr l "slug", lane := jStr l "lane",
           experimental, forPaths := jStrs l "for_paths", introduces := jStrs l "introduces",
-          constructs := jStrs l "constructs", folder }
+          constructs := jStrs l "constructs", requires := jStrs l "requires", lenses := jStrs l "lenses", folder }
   return { lessons := lessons.qsort (·.id < ·.id), pathsJson := ← readJson (root / "site" / "paths.json") }
 
 def Course.lesson? (k : Course) (id : String) : Option Lesson := k.lessons.find? (·.id == id)
@@ -110,6 +114,36 @@ def addSteps (k : Course) (vs : Array (Array String)) (xs : Array String) : Arra
     | some (_, i) => v.insertIdxIfInBounds (i + 1) x
     | none => v.push x) v
 
+/-- The Mastery `closure` (AUTHORING §4.1, the `closure` rule of `site/paths.json`): every lesson
+that a lesson of the variant `requires` and the variant lacks, followed transitively, inserted in
+course order before its first lesson of chapter 40 or later. Through `math` it adds nothing.
+Through math-express it supplies the lessons that path skips and a Mastery lesson requires,
+02-06, 09-06, 10-03, 10-04, 11-06 and 12-04 at this writing (`./prove path mastery-math --list`,
+variant 3, is the current list); it never adds a lesson that is only recalled or cited, so a
+RECALL card or a back-reference to a skipped lesson is caught by the site's route lints. -/
+def Course.closeRequires (k : Course) (v : Array String) : Array String := Id.run do
+  let reqs := fun (id : String) => ((k.lesson? id).map (·.requires)).getD #[]
+  let mut need : Array String := #[]
+  let mut todo := v.flatMap reqs
+  let mut fuel := 1000
+  while fuel > 0 && !todo.isEmpty do
+    fuel := fuel - 1
+    let r := todo.back!
+    todo := todo.pop
+    if v.contains r || need.contains r || (k.lesson? r).isNone then continue
+    need := need.push r
+    todo := todo ++ reqs r
+  if need.isEmpty then return v
+  let mastery := fun (s : String) => s.length == 5 && ((s.take 2).toString.toNat?).any (· ≥ 40)
+  let at_ := (v.findIdx? mastery).getD v.size
+  return v.extract 0 at_ ++ need.qsort (· < ·) ++ v.extract at_ v.size
+
+#guard Course.closeRequires { lessons := #[{ (default : Lesson) with id := "02-06" },
+    { (default : Lesson) with id := "44-01", requires := #["02-06"] }], pathsJson := .null }
+  #["01-00", "CP1", "40-01", "44-01"] == #["01-00", "CP1", "02-06", "40-01", "44-01"]
+#guard Course.closeRequires { lessons := #[{ (default : Lesson) with id := "44-01", requires := #["02-06"] }], pathsJson := .null }
+  #["02-06", "44-01"] == #["02-06", "44-01"]
+
 /-- Expand one named path into its variants (a fast-lane alternative or a `path_choice` adds
 variants; every variant keeps the path's name, so path-specific introductions still apply). -/
 partial def Course.expand (k : Course) (name : String) : Except String (Array (Array String)) := do
@@ -117,7 +151,9 @@ partial def Course.expand (k : Course) (name : String) : Except String (Array (A
     | throw s!"unknown path `{name}`"
   let mut vs : Array (Array String) := #[#[]]
   let mut fast := false
+  let mut closure := false
   for st in jArr p "steps" do
+    if (st.getObjValAs? Bool "closure").toOption == some true then closure := true
     let add := fun (xs : Array String) (vs : Array (Array String)) => addSteps k vs xs
     if (st.getObjValAs? String "alternative").toOption == some "math_fast_lane" then fast := true
     if let .ok l := st.getObjVal? "lessons" then
@@ -147,6 +183,7 @@ partial def Course.expand (k : Course) (name : String) : Except String (Array (A
   if fast then
     let fl := (k.pathsJson.getObjVal? "math_fast_lane").toOption.getD .null
     vs := vs ++ vs.map (replaceLane · (jStrs fl "replaces") (jStrs fl "with"))
+  if closure then vs := vs.map k.closeRequires
   return vs
 
 /-- Every path variant, as the policy's `PathList`s. -/

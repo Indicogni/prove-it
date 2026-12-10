@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 44-05-st: read pinned axiom lines (demos TacticTests, ReflectAxioms, Simprocs, GcdSimproc) and the
+# kernel error of demos/LyingSimproc, answer in ANSWERS.toml, then prove `double 21 = 42` as a term.
+expect     = "sorry double_21"
+goal       = "pass"
+locked     = ["double_21"]
+term_only  = ["double_21"]
+witness    = "none reason=a closed statement with no hypotheses"
+hypotheses = "all-used"
+axioms     = "standard"

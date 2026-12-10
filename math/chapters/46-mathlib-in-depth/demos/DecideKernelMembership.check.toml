@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 46-01 (46-01-ex1, CONCEPTS): `decide` needs a `Decidable` instance for its goal, and Mathlib
+# registers none for membership in a kernel; after `rw [LinearMap.mem_ker]`, `simp [parity]`
+# leaves `1 + 1 = 0` (pinned above the failing example).
+expect = "error failed-to-synthesize"
+version_scoped = true

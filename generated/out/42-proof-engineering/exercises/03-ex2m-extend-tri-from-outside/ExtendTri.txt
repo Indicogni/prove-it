@@ -1,0 +1,5 @@
+42-03-ex2m  ExtendTri.lean  (theorem tri_two_mul, theorem tri_le_tri, theorem tri_le_tri_witness)
+elaborated: no errors
+chapters/42-proof-engineering/exercises/03-ex2m-extend-tri-from-outside/ExtendTri.lean:19:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/exercises/03-ex2m-extend-tri-from-outside/ExtendTri.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry tri_two_mul tri_le_tri tri_le_tri_witness); fill the GAP regions next

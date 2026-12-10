@@ -1,0 +1,3 @@
+theorem RealFootprint.four_nat: axioms: propext (within the allow-list)
+theorem RealFootprint.four_nat_rfl: axioms: none (within the allow-list)
+theorem RealFootprint.four_real: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

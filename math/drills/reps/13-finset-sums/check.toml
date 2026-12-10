@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Rep 13 (Finset sums), lesson 34-02, math package. Maintainer notes, if any, are in the
+# protected mirror: math/solutions/drills/reps/13-finset-sums/.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["sum_odd_rows", "sum_two_counts"]
+witness         = "none reason=neither theorem has a hypothesis"
+hypotheses      = "all-used"
+search          = true
+imports         = ["Init", "Mathlib.Algebra.BigOperators.Ring.Finset", "Mathlib.Tactic.Ring"]
+tactics_require = { sum_odd_rows = ["induction"] }
+banned          = "gate"

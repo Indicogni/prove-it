@@ -1,0 +1,3 @@
+theorem GrindNoPattern.four_le: axioms: sorryAx (uses sorry)
+def GrindNoPattern.size: axioms: none (within this file's allow-list)
+theorem GrindNoPattern.size_le: axioms: propext (within this file's allow-list)

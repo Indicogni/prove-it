@@ -1,0 +1,2 @@
+43-01-st  ANSWERS.toml  (goal_i1, hn_type_i2, intros_left_i2, hiding_symbol_i2)
+starter state: no answer yet; write one for goal_i1, hn_type_i2, intros_left_i2, hiding_symbol_i2

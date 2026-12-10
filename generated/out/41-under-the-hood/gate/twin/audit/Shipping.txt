@@ -1,0 +1,4 @@
+41-under-the-hood/gate/twin/audit/Shipping  Shipping.lean
+elaborated: no errors
+chapters/41-under-the-hood/gate/twin/audit/Shipping.lean:21:8: warning: declaration uses `sorry`
+as expected: sorry cost_succ cost_split

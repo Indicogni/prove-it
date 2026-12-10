@@ -1,0 +1,8 @@
+44-gate-twin  AppendNorm.lean  (theorem t1, theorem t2, theorem t3, theorem t4, theorem t5)
+elaborated: no errors
+chapters/44-writing-tactics/gate/twin/AppendNorm.lean:41:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/gate/twin/AppendNorm.lean:47:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/gate/twin/AppendNorm.lean:53:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/gate/twin/AppendNorm.lean:59:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/gate/twin/AppendNorm.lean:66:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry t1 t2 t3 t4 t5); fill the GAP regions next

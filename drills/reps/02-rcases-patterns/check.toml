@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Rep 02 (rcases patterns), lesson 06-03. Maintainer notes, if any, are in the protected
+# mirror: solutions/drills/reps/02-rcases-patterns/.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["signed_either_way", "heavy_parcel", "split_service"]
+witness         = ["signed_either_way_witness", "heavy_parcel_witness", "split_service_witness"]
+witness_applies = { signed_either_way_witness = "signed_either_way", heavy_parcel_witness = "heavy_parcel", split_service_witness = "split_service" }
+hypotheses      = "all-used"
+tactics_require = { signed_either_way = ["rcases"], heavy_parcel = ["rcases"], split_service = ["rcases"] }
+banned          = "gate"

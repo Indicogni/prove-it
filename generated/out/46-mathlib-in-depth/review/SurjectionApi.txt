@@ -1,0 +1,8 @@
+46-review  SurjectionApi.lean  (theorem finrank_ker_of_surjective, theorem caller_kernel_is_a_line)
+elaborated: 1 error (line 34: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `finrank_ker_of_surjective f)
+math/chapters/46-mathlib-in-depth/review/SurjectionApi.lean:23:21: warning: Variable name `hf` is not explicitly referenced.
+math/chapters/46-mathlib-in-depth/review/SurjectionApi.lean:34:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `finrank_ker_of_surjective f
+  hf` is a proof of
+  finrank ℚ (Fin 3 → ℚ) - finrank ℚ (Fin 2 → ℚ) ≤ finrank ℚ ↥f.ker
+starter state: as shipped, as expected (error rewrite-invalid-argument); fill the GAP regions next
+  advice: your proof of `finrank_ker_of_surjective` did not use hypothesis `hf`; that is fine if your proof is right, but check whether the statement needed it (line 22, finrank_ker_of_surjective)

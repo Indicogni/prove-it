@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 46-02-st, read from the pinned outputs of demos/LintReport.lean,
+# demos/DeprecatedWrongTarget.lean and demos/PrTitle.lean (generated/out/46-mathlib-in-depth/demos/).
+# Plausible wrong answers and what they show: unused_decl = "finrank_ker_pair_sums" (the theorem
+# that cites pair_sums_surjective, not the one with the argument); rename_only = "docBlame" (a new
+# name is not a docstring); still_reported = "defsWithUnderscore"; right_target = "pairSums_ker_dim"
+# (the old name itself); title_kind = "LinearAlgebra" (the scope, not the kind).
+
+[unused_decl]
+answer = ["pair_sums_surjective", "LintReport.pair_sums_surjective", "@pair_sums_surjective"]
+lesson = "46-02"
+hint = "each report lists the declarations it found after `#check`; find the block headed by that linter"
+
+[rename_only]
+answer = ["defsWithUnderscore"]
+lesson = "46-02"
+hint = "which report is about how the definition is spelled, rather than what it carries?"
+
+[still_reported]
+answer = ["docBlame"]
+lesson = "46-02"
+hint = "renaming changes the name; which report is about something the definition lacks?"
+
+[right_target]
+answer = ["finrank_ker_pairSums", "DeprecatedWrongTarget.finrank_ker_pairSums"]
+lesson = "46-02"
+hint = "an alias points at the declaration with the same statement as the old name; read the two types Lean prints"
+
+[silence]
+answer = ["+typeChanged", "typeChanged"]
+lesson = "46-02"
+hint = "read the last line of Lean's hint, after `[apply]`"
+
+[title_kind]
+answer = ["feat"]
+lesson = "46-02"
+hint = "a title has the form kind(scope): subject; the kind comes before the bracket"
+
+[title_missing]
+answer = ["colon", "a colon", ":"]
+lesson = "46-02"
+hint = "read the error string the second `#eval` printed"
+
+[name_range]
+answer = ["finrank_range_pairSums", "`finrank_range_pairSums`"]
+lesson = "46-02"
+hint = "read the left-hand side from the outside in, the way `finrank_ker_pairSums` reads its own; the value on the right is usually left out"

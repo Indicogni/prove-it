@@ -1,0 +1,60 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 474" role="img">
+  <title>The subtype of positive numbers is a new type whose values are pairs of a number and a proof; the subset of positive numbers only marks some natural numbers, which keep the type Nat</title>
+  <desc>Three panels. Panel 1, the type Nat: a fenced region holding the natural numbers 0, 1, 2, 3, 4, 5, and further on 17, and so on; every natural number is a value of this one type. Panel 2, the subset of Nat of the d with 0 below d: the same fenced region with the same values; an outline marks the ones that are positive (1, 2, 3, 4, 5, 17 and every other number but 0), leaving 0 outside the mark. The marked numbers are still values of type Nat; the predicate only picks some of them out. Panel 3, the subtype written with braces and two slashes, d of type Nat such that 0 is below d: a separate fenced region, beside a small Nat region. Its values are pairs, a number with a proof: 5 with its proof, 3 with its proof. An arrow labelled with the anonymous constructor, angle brackets d comma proof, leads from the number 5 in Nat into the pair for 5 in the new region: a value enters only together with a proof. An arrow labelled .val leads from the pair for 3 back to the number 3 in Nat. From 0, a dashed arrow ends in a cross and the words no proof: 0 is not positive, so no pair for it can be built. Each value of the subtype is a number together with its proof, and .val gives the number back.</desc>
+  <defs>
+    <marker id="i4000ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <rect class="fig-fill" x="6" y="6" width="288" height="108" rx="10"/>
+  <text class="fig-label" x="16" y="24">1 · THE TYPE Nat</text>
+  <rect class="fig-fence" x="14" y="34" width="272" height="54" rx="8"/>
+  <text class="fig-ink" x="40" y="55" text-anchor="middle">0</text>
+  <text class="fig-ink" x="80" y="55" text-anchor="middle">1</text>
+  <text class="fig-ink" x="120" y="55" text-anchor="middle">2</text>
+  <text class="fig-ink" x="160" y="55" text-anchor="middle">3</text>
+  <text class="fig-ink" x="200" y="55" text-anchor="middle">4</text>
+  <text class="fig-ink" x="240" y="55" text-anchor="middle">5</text>
+  <text class="fig-ink" x="80" y="77" text-anchor="middle">…</text>
+  <text class="fig-ink" x="120" y="77" text-anchor="middle">17</text>
+  <text class="fig-ink" x="160" y="77" text-anchor="middle">…</text>
+  <text class="fig-muted" x="150" y="104" text-anchor="middle">every natural number: one type</text>
+  <rect class="fig-fill" x="6" y="122" width="288" height="120" rx="10"/>
+  <text class="fig-label" x="16" y="140">2 · A SUBSET OF Nat: {d | 0 &lt; d}</text>
+  <rect class="fig-fence" x="14" y="150" width="272" height="54" rx="8"/>
+  <rect class="fig-line-accent" x="62" y="158" width="216" height="40" rx="6"/>
+  <text class="fig-ink" x="40" y="172" text-anchor="middle">0</text>
+  <text class="fig-ink" x="80" y="172" text-anchor="middle">1</text>
+  <text class="fig-ink" x="120" y="172" text-anchor="middle">2</text>
+  <text class="fig-ink" x="160" y="172" text-anchor="middle">3</text>
+  <text class="fig-ink" x="200" y="172" text-anchor="middle">4</text>
+  <text class="fig-ink" x="240" y="172" text-anchor="middle">5</text>
+  <text class="fig-ink" x="80" y="192" text-anchor="middle">…</text>
+  <text class="fig-ink" x="120" y="192" text-anchor="middle">17</text>
+  <text class="fig-ink" x="160" y="192" text-anchor="middle">…</text>
+  <text class="fig-muted" x="150" y="220" text-anchor="middle">the same values, still of type Nat;</text>
+  <text class="fig-muted" x="150" y="234" text-anchor="middle">the predicate only marks some of them</text>
+  <rect class="fig-fill" x="6" y="250" width="288" height="218" rx="10"/>
+  <text class="fig-label" x="16" y="268">3 · A SUBTYPE: A NEW TYPE OF PAIRS</text>
+  <text class="fig-goal" x="150" y="284" text-anchor="middle">{d : Nat // 0 &lt; d}</text>
+  <rect class="fig-fence" x="14" y="296" width="60" height="112" rx="8"/>
+  <text class="fig-muted" x="44" y="312" text-anchor="middle">Nat</text>
+  <text class="fig-ink" x="44" y="340" text-anchor="middle">5</text>
+  <text class="fig-ink" x="44" y="368" text-anchor="middle">3</text>
+  <text class="fig-ink" x="44" y="396" text-anchor="middle">0</text>
+  <rect class="fig-fence" x="160" y="296" width="126" height="112" rx="8"/>
+  <text class="fig-muted" x="223" y="312" text-anchor="middle">pairs</text>
+  <rect class="fig-fill" x="168" y="327" width="110" height="20" rx="5"/>
+  <text class="fig-ink" x="223" y="341" text-anchor="middle">⟨5, proof⟩</text>
+  <rect class="fig-fill" x="168" y="355" width="110" height="20" rx="5"/>
+  <text class="fig-ink" x="223" y="369" text-anchor="middle">⟨3, proof⟩</text>
+  <text class="fig-ink" x="223" y="396" text-anchor="middle">…</text>
+  <path class="fig-arrow" d="M60 336 L164 337" marker-end="url(#i4000ah)"/>
+  <text class="fig-label" x="112" y="328" text-anchor="middle">⟨d, proof⟩</text>
+  <path class="fig-arrow" d="M166 366 L60 364" marker-end="url(#i4000ah)"/>
+  <text class="fig-label" x="112" y="357" text-anchor="middle">.val</text>
+  <path class="fig-arrow dead" d="M60 392 L88 392"/>
+  <text class="fig-failed" x="92" y="396">✗ no proof</text>
+  <text class="fig-muted" x="150" y="428" text-anchor="middle">each value: a number with its proof;</text>
+  <text class="fig-muted" x="150" y="442" text-anchor="middle">.val gives the number back in Nat;</text>
+  <text class="fig-muted" x="150" y="456" text-anchor="middle">0 cannot enter: 0 &lt; 0 has no proof</text>
+</svg>

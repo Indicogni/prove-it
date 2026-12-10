@@ -20,3 +20,6 @@ math/chapters/*/NOTES.md
 .tools/
 # Local browser-automation scratch
 .playwright-mcp/
+
+# a learner's search file in the math package (46-01 IN YOUR EDITOR; open-46-requests §13.5)
+math/Scratch*.lean

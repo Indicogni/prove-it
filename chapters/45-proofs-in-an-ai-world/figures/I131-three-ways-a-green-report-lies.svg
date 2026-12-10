@@ -1,0 +1,49 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 458" role="img">
+  <title>A report of no errors, no warnings and no sorry can be true while the work is wrong in three ways; two are the agent's, and the third, a statement too weak, is yours</title>
+  <desc>At the top, a card for the agent's report with a check mark and the words: no errors, no warnings, no sorry. A line runs down the left side of the picture and branches into three cards, one under the other. Card one, marked agent's: different statement. Inside it a small box labelled contract says equal, a small box labelled reply says at most, and a not-equal mark between them; the card ends with: caught by the statement lock. Card two, marked agent's: extra assumption. Inside it a box labelled proof, with a check mark, stands on a dotted box labelled a fact nobody proved; the card ends with: caught by the axiom list. Card three, drawn as a dashed fenced region and marked yours: statement too weak. Inside it a box labelled a wrong top score sends an arrow into a box labelled the contract, which shows a check mark and the word met; the card ends with: caught by your mutants, kills and witnesses.</desc>
+  <defs>
+    <marker id="ah131" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <g class="fig-card"><rect x="20" y="10" width="260" height="50" rx="6"/></g>
+  <text class="fig-goal" x="150" y="30" text-anchor="middle">the agent's report</text>
+  <text class="fig-closed" x="150" y="48" text-anchor="middle">✓ no errors, no warnings, no sorry</text>
+
+  <path class="fig-line" d="M150 60 L150 72 L18 72 L18 360"/>
+  <path class="fig-arrow" d="M18 104 L34 104" marker-end="url(#ah131)"/>
+  <path class="fig-arrow" d="M18 232 L34 232" marker-end="url(#ah131)"/>
+  <path class="fig-arrow" d="M18 360 L34 360" marker-end="url(#ah131)"/>
+
+  <g class="fig-card"><rect x="36" y="84" width="256" height="112" rx="6"/></g>
+  <text class="fig-goal" x="46" y="104">1 · different statement</text>
+  <text class="fig-muted" x="284" y="104" text-anchor="end">agent's</text>
+  <g class="fig-card"><rect x="50" y="116" width="96" height="40" rx="4"/></g>
+  <text class="fig-muted" x="98" y="131" text-anchor="middle">contract</text>
+  <text x="98" y="148" text-anchor="middle">equal</text>
+  <text class="fig-failed" x="164" y="142" text-anchor="middle">≠</text>
+  <g class="fig-card"><rect x="182" y="116" width="96" height="40" rx="4"/></g>
+  <text class="fig-muted" x="230" y="131" text-anchor="middle">reply</text>
+  <text x="230" y="148" text-anchor="middle">at most</text>
+  <text class="fig-label" x="46" y="184">caught by: the statement lock</text>
+
+  <g class="fig-card"><rect x="36" y="212" width="256" height="112" rx="6"/></g>
+  <text class="fig-goal" x="46" y="232">2 · extra assumption</text>
+  <text class="fig-muted" x="284" y="232" text-anchor="end">agent's</text>
+  <g class="fig-card"><rect x="100" y="242" width="128" height="26" rx="4"/></g>
+  <text x="164" y="259" text-anchor="middle">proof ✓</text>
+  <rect class="fig-open" x="76" y="272" width="176" height="26" rx="4"/>
+  <text class="fig-muted" x="164" y="289" text-anchor="middle">a fact nobody proved</text>
+  <text class="fig-label" x="46" y="314">caught by: the axiom list</text>
+
+  <rect class="fig-fence" x="36" y="340" width="256" height="110" rx="6"/>
+  <text class="fig-goal" x="46" y="360">3 · statement too weak</text>
+  <text class="fig-accent" x="284" y="360" text-anchor="end">yours</text>
+  <g class="fig-card"><rect x="50" y="370" width="104" height="34" rx="4"/></g>
+  <text x="102" y="391" text-anchor="middle">wrong top score</text>
+  <path class="fig-arrow" d="M154 387 L178 387" marker-end="url(#ah131)"/>
+  <g class="fig-card"><rect x="180" y="370" width="98" height="34" rx="4"/></g>
+  <text x="229" y="391" text-anchor="middle">contract ✓ met</text>
+  <text class="fig-label" x="46" y="424">caught by: your mutants,</text>
+  <text class="fig-label" x="46" y="440">kills and witnesses</text>
+</svg>

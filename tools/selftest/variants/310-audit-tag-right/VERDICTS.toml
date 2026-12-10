@@ -1,0 +1,9 @@
+[pr1]
+verdict  = "reject"
+evidence = "./prove axioms chapters/05-selftest/exercises/06-ex4-audit-tag/audit/pr1/Claim.lean"
+tag      = "axiom-smuggled"
+
+[pr2]
+verdict  = "accept"
+evidence = "./prove axioms chapters/05-selftest/exercises/06-ex4-audit-tag/audit/pr2/Claim.lean"
+tag      = "correct"

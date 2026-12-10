@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-26-mx Honest `Fin` statements in the Mixed item (engine owner)
 
-Status: open request (engine owner). Not blocking. Recorded 2026-12-02 by the chapter 26 fixer, round 1.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open request (engine owner). Not blocking. Recorded 2026-12-02 by the chapter 26 fixer, round 1.
 
 ## Evidence
 
@@ -24,3 +24,7 @@ Register `Fin.val` as introduced with `Fin` (21-03) on every path, and let check
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Resolved: `Fin.val` is registered with `Fin n` at 21-03, and check 11 follows `_proof_<n>` auxiliaries as part of the learner definition. Verified on a scratch copy: `s.fence.val ≤ s.issued.val` passes 26-mx. Applied: the README no longer says the grader refuses `.val`.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done. No engine item open.

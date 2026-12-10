@@ -73,6 +73,11 @@ export const UNICODE = [
   ['⨆', '\\supr', 'the supremum over'],
   ['₁', '\\1', 'one'],
   ['₂', '\\2', 'two'],
+  // Gate 43 and its twin (open-43-site-glyphs; inputs checked against the extension's abbreviations.json:
+  // "_i": "ᵢ", "prec": "≺"). ∈ᵢ is the gate's own notation, read as one sign.
+  ['∈ᵢ', '\\in\\_i', 'is in the range', 'Gate 43 defines it: x ∈ᵢ [lo, hi) says lo ≤ x and x < hi'],
+  ['ᵢ', '\\_i', 'subscript i'],
+  ['≺', '\\prec', 'comes before', 'Mathlib uses it for other orders, where it reads "precedes"'],
   ['|', '|', 'the absolute value of', 'only a bar written directly before a term, as in |x - L|; the bars of match, rcases and | cases are not read'],
 ];
 const GLYPH = new Map(UNICODE.map(([g, ab, say]) => [g, { ab, say }]));
@@ -115,7 +120,7 @@ const REWRITE_BRACKET = /\b(rw|rewrite|rwa|erw|nth_rewrite|nth_rw|simp_rw|simp|s
  * Returns null for a glyph that is read as nothing.
  */
 export function readingAt(s, i, code = true) {
-  const g = ["⁻¹'", '⁻¹', "''", '∀ᶠ'].find((x) => s.startsWith(x, i)) || String.fromCodePoint(s.codePointAt(i));
+  const g = ["⁻¹'", '⁻¹', "''", '∀ᶠ', '∈ᵢ'].find((x) => s.startsWith(x, i)) || String.fromCodePoint(s.codePointAt(i));
   const e = GLYPH.get(g);
   if (!e) return null;
   // f '' s: the image, only between spaces (h'' is a name). In prose neither '' nor | is read.
@@ -329,7 +334,9 @@ export function highlightLean(src) {
  * page, for display only: the copied text and the pinned files keep Lean's text (DECISIONS/open-30-requests
  * §16.2; the course style has no emoji). `html` is already escaped.
  */
-const EMOJI_WORDS = [[/\u{1F389}\u{FE0F}?/gu, 'closed'], [/\u{2705}\u{FE0F}?/gu, 'ok'], [/\u{274C}\u{FE0F}?/gu, 'failed']];
+const EMOJI_WORDS = [[/\u{1F389}\u{FE0F}?/gu, 'closed'], [/\u{2705}\u{FE0F}?/gu, 'ok'], [/\u{274C}\u{FE0F}?/gu, 'failed'], [/\u{1F4A5}\u{FE0F}?/gu, 'error']];
+/** Whether a text holds one of the emoji Lean prints (a trace's result marks): its copy keeps them, and the page says so. */
+export const hasEmoji = (text) => EMOJI_WORDS.some(([rx]) => new RegExp(rx.source, 'u').test(String(text)));
 export function emojiWords(html) {
   let out = String(html);
   for (const [rx, w] of EMOJI_WORDS) out = out.replace(rx, `<span class="emo-w" title="Lean prints an emoji here">[${w}]</span>`);

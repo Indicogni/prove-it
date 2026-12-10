@@ -1,0 +1,3 @@
+43-macros/demos/HiddenSorry  HiddenSorry.lean
+elaborated: no errors
+as expected: sorry two_eq_three

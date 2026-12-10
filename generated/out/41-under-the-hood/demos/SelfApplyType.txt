@@ -1,0 +1,11 @@
+41-under-the-hood/demos/SelfApplyType  SelfApplyType.lean
+elaborated: 1 error (line 14: Application type mismatch: The argument)
+chapters/41-under-the-hood/demos/SelfApplyType.lean:14:21: error: Application type mismatch: The argument
+  (α : Type) → α → α
+has type
+  Type 1
+of sort `Type 2` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  idType ((α : Type) → α → α)
+as expected: error app-type-mismatch

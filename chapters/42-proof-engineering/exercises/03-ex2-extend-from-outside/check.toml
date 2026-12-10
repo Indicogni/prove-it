@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 42-03-ex2 (core, code), fade stage IV: two locked statements; the learner states the lemmas the
+# API lacks in the helpers region. Against two versions of QuotaKit (check 19): version 2 is a
+# module, adds the event `refund n` and computes `replay` with a fold. No statement has a
+# hypothesis.
+expect     = "sorry remaining_after_charge used_after_reset"
+goal       = "pass"
+locked     = ["remaining_after_charge", "used_after_reset"]
+witness    = "none reason=no statement has a hypothesis"
+hypotheses = "all-used"
+libs       = ["QuotaKit.v1", "QuotaKit.v2"]

@@ -1,0 +1,41 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 368" role="img">
+  <title>A slot accepts only a piece whose level is at least the slot's number, and that decides how a chain groups</title>
+  <desc>Top: the declaration infixl:25 with the operator ==>. Below it, what the declaration means: a rule of level 25 with two slots around the operator, a left slot that accepts a piece of level at least 25 and a right slot that accepts a piece of level at least 26. A note says that a piece built by this rule has level 25. Middle: the text a ==> b ==> c and the two ways to read it. Left card: a ==> (b ==> c), which would put the piece b ==> c, of level 25, into a right slot that asks for at least 26; drawn dashed with a cross: does not fit. Right card: (a ==> b) ==> c, which puts the piece a ==> b, of level 25, into a left slot that asks for at least 25; marked with a check: fits. Bottom: with infixr:25 the slots swap, at least 26 on the left and at least 25 on the right, and the chain groups to the right.</desc>
+
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">infixl:25 " ==&gt; " =&gt; implies</text>
+  <text class="fig-muted" x="150" y="34" text-anchor="middle">is the rule</text>
+
+  <g class="fig-card"><rect x="12" y="42" width="276" height="58" rx="8"/></g>
+  <g class="fig-card"><rect x="22" y="52" width="96" height="34" rx="4"/></g>
+  <text class="fig-ink" x="70" y="66" text-anchor="middle">left slot</text>
+  <text class="fig-accent" x="70" y="80" text-anchor="middle">level ≥ 25</text>
+  <text class="fig-goal" x="150" y="73" text-anchor="middle">==&gt;</text>
+  <g class="fig-card"><rect x="182" y="52" width="96" height="34" rx="4"/></g>
+  <text class="fig-ink" x="230" y="66" text-anchor="middle">right slot</text>
+  <text class="fig-accent" x="230" y="80" text-anchor="middle">level ≥ 26</text>
+  <text class="fig-muted" x="150" y="118" text-anchor="middle">a piece this rule builds has level 25</text>
+
+  <path class="fig-line" d="M12 132 H288"/>
+  <text class="fig-goal" x="150" y="152" text-anchor="middle">the text a ==&gt; b ==&gt; c</text>
+
+  <g class="fig-card failed"><rect x="8" y="164" width="136" height="104" rx="6"/></g>
+  <text class="fig-ink" x="76" y="182" text-anchor="middle">a ==&gt; (b ==&gt; c)</text>
+  <text class="fig-muted" x="76" y="202" text-anchor="middle">b ==&gt; c: level 25</text>
+  <text class="fig-muted" x="76" y="218" text-anchor="middle">the right slot</text>
+  <text class="fig-muted" x="76" y="232" text-anchor="middle">asks for 26</text>
+  <text class="fig-failed" x="76" y="256" text-anchor="middle">✗ does not fit</text>
+
+  <g class="fig-card"><rect x="156" y="164" width="136" height="104" rx="6"/></g>
+  <text class="fig-ink" x="224" y="182" text-anchor="middle">(a ==&gt; b) ==&gt; c</text>
+  <text class="fig-muted" x="224" y="202" text-anchor="middle">a ==&gt; b: level 25</text>
+  <text class="fig-muted" x="224" y="218" text-anchor="middle">the left slot</text>
+  <text class="fig-muted" x="224" y="232" text-anchor="middle">asks for 25</text>
+  <text class="fig-closed" x="224" y="256" text-anchor="middle">✓ fits</text>
+
+  <path class="fig-line" d="M12 284 H288"/>
+  <text class="fig-goal" x="150" y="304" text-anchor="middle">infixr:25 swaps the slots</text>
+  <text class="fig-muted" x="150" y="322" text-anchor="middle">left slot ≥ 26, right slot ≥ 25:</text>
+  <text class="fig-muted" x="150" y="338" text-anchor="middle">only a ==&gt; (b ==&gt; c) fits</text>
+  <text class="fig-muted" x="150" y="358" text-anchor="middle">a higher level binds tighter</text>
+</svg>

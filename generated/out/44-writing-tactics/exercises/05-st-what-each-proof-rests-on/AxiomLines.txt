@@ -1,0 +1,4 @@
+44-05-st  AxiomLines.lean  (theorem double_21)
+elaborated: no errors
+chapters/44-writing-tactics/exercises/05-st-what-each-proof-rests-on/AxiomLines.lean:15:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry double_21); fill the GAP regions next

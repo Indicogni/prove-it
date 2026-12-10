@@ -4,6 +4,48 @@
   "chapter": "40",
   "figures": [
     {
+      "id": "I4000",
+      "title": "Types, sets, subtypes: the positive numbers (drawn after I33, chapter 21, and I33b, 32-01)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "40-00"
+        }
+      ],
+      "misread": "a set is a smaller type"
+    },
+    {
+      "id": "I75b",
+      "title": "`Fin n` is a `Nat` plus a proof, a type of its own (variant of I75, chapter 21)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "40-00"
+        }
+      ],
+      "misread": "`Fin n` is the subset {0, …, n − 1} of ℕ"
+    },
+    {
+      "id": "I76b",
+      "title": "Intrinsic versus extrinsic: a remainder's bound inside the type or beside it (variant of I76, chapter 21)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "40-00"
+        },
+        {
+          "lesson": "40-05"
+        }
+      ],
+      "misread": "one style is always better"
+    },
+    {
       "id": "I31",
       "title": "The motive (a dependent string snapping)",
       "form": [
@@ -18,6 +60,19 @@
       "misread": "the rewrite equation is wrong"
     },
     {
+      "id": "I4003",
+      "title": "`generalize`: a new variable for an index that is an expression, tied by its equation",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "40-03"
+        }
+      ],
+      "misread": "`generalize` forgets what the expression was"
+    },
+    {
       "id": "I32",
       "title": "Dependent pattern matching (`v : Fin n` travelling with `n`)",
       "form": [
@@ -28,7 +83,20 @@
           "lesson": "40-02"
         }
       ],
-      "misread": "matching `n` updates everything"
+      "misread": "matching on `i.val` refines `i` and its dependents"
+    },
+    {
+      "id": "I4002",
+      "title": "`cases h : e`: a split on an expression that keeps its equation",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "40-02"
+        }
+      ],
+      "misread": "a bare split on an expression remembers which value it found"
     },
     {
       "id": "I114",
@@ -44,6 +112,19 @@
       "misread": "the length is checked at run time"
     },
     {
+      "id": "I4001",
+      "title": "Which side computes: `append` takes its first vector apart, addition its second number",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "40-01"
+        }
+      ],
+      "misread": "`n + m` and `m + n` are different lengths"
+    },
+    {
       "id": "I115",
       "title": "`cast` and `HEq`",
       "form": [
@@ -55,6 +136,19 @@
         }
       ],
       "misread": "`cast` is free"
+    },
+    {
+      "id": "I4005",
+      "title": "Four designs for a sequence of exactly n values",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "40-05"
+        }
+      ],
+      "misread": "the four designs hold different data"
     }
   ]
 }

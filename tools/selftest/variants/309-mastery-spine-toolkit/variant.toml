@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row      = "a core Mastery item (40-05) may use `split`, `simpa`, `subst` and `^`: on mastery-math through math-express the math package's introductions (33-01, 30-05, 30-01) and the 40-03 row count, so every Mastery path has the spine's toolkit (open-40-engine-requests §3, open-45-engine-requests §9)"
+item     = "40-05-ex1"
+copy     = "chapters/05-selftest/exercises/01-ex1-and-swap chapters/40-selftest/exercises/05-ex1-and-swap solutions/chapters/05-selftest/exercises/01-ex1-and-swap solutions/chapters/40-selftest/exercises/05-ex1-and-swap"
+file     = "AndSwap.lean"
+command  = "check"
+verdict  = "pass"
+exit     = 0
+message  = 'tactics within the 40-05 policy'
+tolerate = ["hypotheses"]
+owner    = "CLI"

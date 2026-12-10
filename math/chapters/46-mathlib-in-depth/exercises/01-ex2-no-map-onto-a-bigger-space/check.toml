@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 46-01-ex2 core, math lens (stage IV: blank proof; the statement is supplied and locked). The
+# bridge layer and the main theorem as a tool, on an arbitrary map, in spaces the lesson never
+# showed: products. The dimension of a product is a lemma the learner finds (search item).
+# `names_used` reads the proof as elaborated. A bare `simp` would find the lemma for the learner,
+# so `simp`, `simpa`, `simp_all` and `norm_num` are denied; `simp only [...]` and `rw [...]`, which
+# name the lemma as written, stay allowed.
+expect     = "sorry no_surjection"
+goal       = "pass"
+locked     = ["no_surjection"]
+witness    = "none reason=the theorem's only argument is the map, and it holds for every map"
+hypotheses = "all-used"
+search     = true
+names_used = { no_surjection = ["Module.finrank_prod"] }
+tactics_deny = ["simp", "simpa", "simp_all", "norm_num"]

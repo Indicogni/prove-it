@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the teammate's file against version 3,
+# chapters/42-proof-engineering/demos/RenameOnV3.lean, and the same file against version 2,
+# chapters/42-proof-engineering/demos/RenameOnV2.lean, first.
+
+# In `remaining_reset_charges` against version 3: the tactic on whose line Lean reports the first
+# error. Copy the tactic, without the comment after it.
+[failing_step]
+answer = ""
+
+# Against version 2, the same line builds with a warning. Which lemma does the warning tell you to
+# use instead? Write its name as you would type it inside the namespace `Quota`.
+[replacement]
+answer = ""
+
+# Against version 2, after that line: the goal shows one charge of a single amount. Copy that
+# amount as the goal prints it.
+[merged_amount]
+answer = ""

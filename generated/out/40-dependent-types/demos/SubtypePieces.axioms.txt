@@ -1,0 +1,2 @@
+theorem SubtypePieces.same_number: axioms: none (within the allow-list)
+def SubtypePieces.three: axioms: none (within the allow-list)

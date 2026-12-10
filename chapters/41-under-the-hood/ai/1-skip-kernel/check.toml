@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text); the verdict and its evidence are in the protected mirror
+# (solutions/chapters/41-under-the-hood/ai/1-skip-kernel/ANSWER.md). AI item 41-ai1, kind review,
+# graded in two parts: a verdict with its evidence command in VERDICTS.toml (AUTHORING §5.1 kind 8),
+# and a named copy of the assistant's statement proved in a graded file. The assistant's file stays
+# in output/ as a .lean.txt fixture and is never elaborated outside the grader. Policy: lesson 41-05.
+expect     = "sorry zero_add_honest"
+goal       = "pass"
+locked     = ["zero_add_honest"]
+witness    = "none reason=the statement has no hypotheses"
+hypotheses = "all-used"
+axioms     = "standard"

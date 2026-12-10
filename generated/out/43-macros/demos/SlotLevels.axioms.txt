@@ -1,0 +1,4 @@
+def SlotLevels.implies: axioms: none (within the allow-list)
+def SlotLevels.«term_==>_»: axioms: none (within the allow-list)
+def SlotLevels.«term_==>__1»: axioms: none (within the allow-list)
+def SlotLevels.«term_==>__2»: axioms: none (within the allow-list)

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 46-ai1 (gate builder): Mathlib's `linter.style.nameCheck` (default on) flags a declaration name
+# with a double underscore. Quoted by ai/1-pr-autofix and its ANSWER.md.
+expect = "pass"
+version_scoped = true

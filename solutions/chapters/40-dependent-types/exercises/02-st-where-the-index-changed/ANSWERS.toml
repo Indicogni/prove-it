@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 40-02-st. The states are the ones `./prove goals` prints for the starter at
+# r1 and r2 (anchor r1: `before`; question 2: r2 `before`; questions 3 and 4: r2 `after`).
+
+# 1. At anchor r1 (the `nil` case), write the type of `i`.
+[slot_type_r1]
+answer = "Fin 0"
+lesson = "40-02"
+hint = "read the line that starts `i :` in the state before `exact nomatch i`"
+
+# 2. Just before anchor r2 (the `cons` case, before the split), write the type of `i`.
+[slot_type_r2]
+answer = ["Fin (n✝ + 1)", "Fin (n† + 1)"]
+lesson = "40-02"
+hint = "read the line that starts `i :` in the state before `rcases`; copy the inaccessible name with its mark"
+
+# 3. After anchor r2, in the second goal, write the type of `h`.
+[bound_succ_r2]
+answer = ["k + 1 < n✝ + 1", "k + 1 < n† + 1"]
+lesson = "40-02"
+hint = "read the line that starts `h :` in the goal whose case name ends in `succ`"
+
+# 4. After anchor r2, how many goals are there? Write a number.
+[goals_r2]
+answer = "2"
+lesson = "40-02"

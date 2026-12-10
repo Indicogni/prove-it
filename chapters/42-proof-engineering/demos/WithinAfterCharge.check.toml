@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 42-05-ex1's source: the failing proof the learner reduces to a minimal working example. `simp only
+# [replay, apply]` leaves `(charge n q).used ≤ q.limit`; omega sees `(charge n q).used` and
+# `remaining q` as atoms and fails.
+expect = "error omega-failed"

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Row 351: the planted mutation item with `vocabulary = ["Nat.min"]`, which the implementation uses
+# and the reference statement does not: too broad, so check 11 lets a copy through.
+expect             = "sorry"
+goal               = "pass"
+locked             = ["spec_ref"]
+learner_statements = ["spec"]
+vocabulary         = ["Nat.min"]
+mutation           = { spec = "spec", impl = "capAt10", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=planted mutation item: the statement has no hypotheses to satisfy"

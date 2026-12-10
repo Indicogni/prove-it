@@ -1,0 +1,3 @@
+43-macros/demos/ExpansionTrace  ExpansionTrace.lean
+elaborated: no errors
+goal met: pass  (no sorry)

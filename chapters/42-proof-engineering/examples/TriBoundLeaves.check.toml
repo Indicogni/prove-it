@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 42-05 :::deps stage 2: two_mul_tri proved, tri_le sorry, tri_between proved from both and so
+# blocked.
+expect = "sorry tri_le tri_between"

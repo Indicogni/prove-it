@@ -1,0 +1,28 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "by",
+   "range": [16, 26, 17, 9],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text": "Tactic `SorryInElab.tacticNot_yet` has not been implemented",
+     "severity": "error",
+     "range": [17, 2, 17, 9]}],
+   "label": null,
+   "kind": "by",
+   "failed": true,
+   "decl": "SorryInElab.uses_it",
+   "closed": [],
+   "before":
+   [{"text": "⊢ True",
+     "target": "True",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "44-writing-tactics/demos/SorryInElab",
+ "decl": "SorryInElab.uses_it"}

@@ -1,0 +1,6 @@
+44-03-ex2m  DvdTactic.lean  (theorem dvd_mul_self_left, theorem three_dvd)
+elaborated: no errors
+chapters/44-writing-tactics/exercises/03-ex2m-close-a-divisibility/DvdTactic.lean:19:4: warning: declaration uses `sorry`
+chapters/44-writing-tactics/exercises/03-ex2m-close-a-divisibility/DvdTactic.lean:41:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/exercises/03-ex2m-close-a-divisibility/DvdTactic.lean:47:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry dvdCandidate dvd_mul_self_left three_dvd); fill the GAP regions next

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# CP4 states task 1: the assistant's file, read in the editor or with `./prove goals`. It builds on
+# purpose; the task README says what to look for.
+expect = "pass"

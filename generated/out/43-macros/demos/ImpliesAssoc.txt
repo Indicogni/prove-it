@@ -1,0 +1,3 @@
+43-macros/demos/ImpliesAssoc  ImpliesAssoc.lean
+elaborated: no errors
+as expected: sorry curry_left

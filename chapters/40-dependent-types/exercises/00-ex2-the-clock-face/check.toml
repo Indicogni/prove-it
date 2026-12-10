@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 40-00 core, code lens (fade stage IV, blank page including the definition and a statement): the
+# learner writes `tick` from its docstring and `MovesEveryHour` from its meaning, and proves the
+# locked theorems; the hidden fragment applies the statement at every hour. The kills refuse a
+# `tick` that leaves the hour alone, one that never wraps, and a constant; `kills_fullTurn` refuses
+# a statement that every function satisfies.
+expect          = "sorry tick tick_val tick_three tick_eleven MovesEveryHour tick_ne kills_fullTurn"
+goal            = "pass"
+learner_defs    = ["tick"]
+locked          = ["tick_val", "tick_three", "tick_eleven", "tick_ne", "kills_fullTurn"]
+learner_statements = ["MovesEveryHour"]
+kills           = ["tick_val", "tick_three", "tick_eleven", "tick_ne", "kills_fullTurn"]
+vocabulary      = ["Fin", "Fin.val", "Fin.mk", "Nat.mod_lt"]
+witness         = "none reason=tick_val and tick_ne hold for every hour and have no hypotheses; tick_three and tick_eleven are closed"
+hypotheses      = "all-used"
+hidden          = "Hidden.lean"
+names_used      = { tick = ["Nat.mod_lt"] }

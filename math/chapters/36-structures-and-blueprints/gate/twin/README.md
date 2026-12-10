@@ -106,9 +106,7 @@ How much to trust a local pass: the statement lock, the axiom list, the vocabula
 definition check, the absence of the forbidden names and the kernel replay are hard to fake. The
 tactic policy, the "must use" check and the banned-construct check are honour-system level for a
 learner who owns the files. Local runs are not a sandbox: elaborating a Lean file runs code (a
-Lean file can contain commands such as `#eval` that run while it is checked). The course plans a
-sandboxed rung, `lake comparator`, through `./prove check --sandbox` and a CI job; both are
-still being brought up, and until they land no sandboxed verdict is in force (lesson 12-05).
+Lean file can contain commands such as `#eval` that run while it is checked). The sandboxed rung, `lake comparator`, runs through `./prove check --sandbox` on a Linux host with unprivileged user namespaces, and otherwise in CI (lesson 12-05).
 
 The paper item for the twin is `PAPER.md` in this folder; its rubric is "36-gate-twin paper
 rubric" in `math/chapters/36-structures-and-blueprints/HINTS.md`.

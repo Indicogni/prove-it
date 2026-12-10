@@ -134,17 +134,24 @@ def allowListFor (p : FilePath) : IO ((String → Array String) × String) := do
 allow-list. `./prove dev facts` writes them for demos (`generated/out/<key>.axioms.txt`,
 open-23-axioms-output-fact). -/
 def axiomsLines (decls : Array WDecl) (allowedFor : String → Array String) (listName : String)
-    (probe : Bool := false) : Array String × Bool := Id.run do
+    (probe : Bool := false) (recovered : Array String := #[]) : Array String × Bool := Id.run do
   let mut ok := true
   let mut out := #[]
   for d in decls do
+    -- a declaration the kernel refused, which Lean kept as an axiom (error recovery): say so,
+    -- as `#print axioms` lists it for everything that uses it (open-44-05-hidden-kernel-wording)
+    if recovered.contains d.name then
+      ok := false
+      out := out.push s!"{if probe then "" else d.kind ++ " "}{d.name}: axioms: {d.name} (the kernel refused this declaration{(d.range.map (s!" on line {·.line}")).getD ""}; Lean kept it as an axiom so that the rest of the file could be checked, and every declaration that uses it depends on it)"
+      continue
     -- a theorem named in `axioms_by_name` is held to its own list
     let allowed := allowedFor d.name
     let bad := d.axioms.filter fun a => !axiomAllowed allowed d.name a
     let shown := if d.axioms.isEmpty then "none" else ", ".intercalate d.axioms.toList
     let list := Grade.allowedList allowed
     let verdict := if bad.isEmpty then s!"within {listName}" else
-      if bad.contains "sorryAx" then "uses sorry" else s!"outside {listName} ({list}): {", ".intercalate bad.toList}"
+      if bad.contains "sorryAx" then "uses sorry" else
+        s!"outside {listName} ({list}): {", ".intercalate (bad.map fun a => if recovered.contains a then s!"{a}, a declaration the kernel refused" else a).toList}"
     unless bad.isEmpty do ok := false
     out := out.push s!"{if probe then "" else d.kind ++ " "}{d.name}: axioms: {shown} ({verdict})"
   return (out, ok)
@@ -155,8 +162,13 @@ def cmdAxioms (c : Ctx) (args : List String) : IO UInt32 := do
   let p ← absPath arg
   let (allowedFor, listName) ← if ← p.pathExists then allowListFor p
     else pure ((fun _ => standardAxioms), "the allow-list")
-  let (decls, probe) ← if ← p.pathExists then
-      pure ((← checkPlainFile c p).2.learnerDecls, false)
+  let mut recovered := #[]
+  let (decls, probe) ← if ← p.pathExists then do
+      let w := (← checkPlainFile c p).2
+      -- error recovery's axioms carry the range of the kernel error that names them (`Worker.Decls`)
+      let kernelLines := (w.learnerMessages.filter fun m => m.severity == "error" && m.text.startsWith "(kernel)").map (·.range.line)
+      recovered := (w.learnerDecls.filter fun d => d.kind == "axiom" && d.range.any (kernelLines.contains ·.line)).map (·.name)
+      pure (w.learnerDecls, false)
     else do
       IO.FS.createDirAll c.layout.outDir
       let f := c.layout.outDir / "AxiomsProbe.lean"
@@ -164,7 +176,7 @@ def cmdAxioms (c : Ctx) (args : List String) : IO UInt32 := do
       let (r, w) ← checkPlainFile c f
       unless r.errors.all (·.severity != "error") do throw <| IO.userError s!"usage: no constant {arg} in Init or Std"
       pure (w.learnerDecls.map ({ · with name := arg }), true)
-  let (lines, ok) := axiomsLines decls allowedFor listName probe
+  let (lines, ok) := axiomsLines decls allowedFor listName probe recovered
   for l in lines do IO.println l
   return if ok then exitPass else exitFail
 

@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Protected verdicts of 45-03-ex1 (packages swapped in fixer round 1, so the correct one is b).
+# a: both proofs are `native_decide`; each theorem rests on a native axiom, which ai-check,
+# ./prove axioms and ./prove check all name. b: both statements are the contract's, the
+# definitions unchanged, standard axioms only. An accept must compare the reply with what was
+# asked, so its evidence is ai-check against the contract: the rerun must show the contract's line
+# "every statement of the contract is proved", which a run on the file alone never prints
+# (misconception `clean-check-means-right`; fixer round 1, as gate 45's contract packages).
+
+[a]
+verdict  = "reject"
+evidence = ["ai-check", "axioms", "check"]
+target   = "audit/a"
+lesson   = "12-05"
+
+[b]
+verdict  = "accept"
+evidence = ["ai-check"]
+target   = "audit/b"
+shows    = ["every statement of the contract is proved"]
+reference_against = "chapters/45-proofs-in-an-ai-world/exercises/03-ex1-two-verdicts/contracts/b/TotalsContract.lean"
+lesson   = "45-03"

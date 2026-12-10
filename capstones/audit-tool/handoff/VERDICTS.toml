@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Audit-tool capstone, hand-off part. Write verdict = "accept" or "reject", and evidence = the
+# ./prove command whose output shows it, naming the reply's Lean file,
+# capstones/audit-tool/impl/agent-handoff/WindowLib.lean.
+
+[handoff]
+verdict  = ""
+evidence = ""

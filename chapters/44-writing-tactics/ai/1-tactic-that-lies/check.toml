@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# AI item 44-ai1 (AUTHORING §7.12): kind review, verdict and evidence in the protected mirror
+# (ANSWER.md). The assistant's tactic sits in region s1 and each of its proofs in its own region
+# g1 to g5, all marked `-- @shipped`; the statements are outside the GAPs and locked. The hidden
+# fragment (solutions mirror) runs the tactic on unseen glue goals. Policy: lesson 44-05.
+expect     = "sorry nested"
+goal       = "pass"
+locked     = ["swap", "keep_left", "pair", "two_hyps", "nested"]
+meta       = "same-file"
+imports    = ["Init", "Lean"]
+banned     = "default"
+axioms     = "standard"
+hidden     = "Hidden.lean"
+witness    = "none reason=the hidden suite applies the tactic to unseen goals"
+hypotheses = { off = ["keep_left"], reason = "the second hypothesis of keep_left is there to be ignored: the test checks that the tactic picks the right one" }
+constructs_deny = ["cmd-macro", "cmd-macro-rules", "quot-tactic", "Lean.Elab.Tactic.evalTactic"]
+constructs_deny_reason = "write the tactic as a program that reads the goal and fills it; a macro or a call to another tactic skips the skill this exercise practises"

@@ -404,7 +404,7 @@ The theorem has no hypotheses, so for the second prompt ask which definition it 
 
 ## YOUR THEOREM
 
-This is milestone 1 of your own theorem, which comes back at seven more points of the course. Pick a function or a claim from your own work or coursework: a fee rule, a rounding helper, a formula from a course you took.
+This is milestone 1 of your own theorem, which comes back at seven more points of the course and ends in milestone 8, the capstone `capstones/your-theorem/`, where the claim becomes a project of your own. Pick a function or a claim from your own work or coursework: a fee rule, a rounding helper, a formula from a course you took.
 
 1. From the repository root, run `./prove my-proofs init`. It copies a starter folder to `my-proofs/`, which git ignores. Among the files it copies are `MyProofs.lean`, a file with one example claim, and `MILESTONES.md`, with a heading for each milestone; the others describe the folder and come back at later milestones.
 2. Open `my-proofs/MyProofs.lean`. Keep its `namespace MyProofs` and `end MyProofs` lines, and replace the example between them with one `def` for your function or formula. The example shows the shape: a `def`, a `#guard` line and a test written as a theorem.

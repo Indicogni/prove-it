@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`dev vacuity`: a reference statement that uses every constant the implementation uses (`Nat.min`) makes the inlined-copy probe not applicable, named apart from the logical-core case (owner ruling 0000, addendum 2026-12-09; open-45-05-ex2-vacuity-copy)"
+item    = "05-04-ex1"
+file    = "Cap.lean"
+role    = "reference"
+command = "dev vacuity"
+exit    = 0
+message = 'inlines a copy of the implementation: not applicable \(the implementation uses no constant beyond those the reference statement uses \(`Nat\.min`\), so no vocabulary that admits the reference statement can refuse a copy'
+absent  = 'only the logical core'
+owner   = "CLI"

@@ -35,10 +35,10 @@ The first question is about a class built on top of another one. {{lesson 36-01}
 id: a
 kind: choice
 prompt: A commutative version of the chapter's class is written `class MyCommGroup (G : Type) extends MyGroup G where mul_comm : ∀ a b : G, a * b = b * a`. Lean then accepts `MyGroup.one_mul a` for any `a` in a `MyCommGroup`. How does a `MyCommGroup` provide what that law needs?
-choice: x | It holds a whole `MyGroup G` in a field, and a function, `MyCommGroup.toMyGroup`, reads that field out. | correct
 choice: y | It is a subclass: when the proof runs, Lean looks `one_mul` up in the parent class, as a method call. | misc=M68
 choice: z | Lean proves a theorem when the class is declared: every `MyCommGroup` is a `MyGroup`. | misc=extends-is-a-theorem
 choice: w | It does not: the four laws must be proved again for `MyCommGroup` before `one_mul` applies. | misc=reprove-parent-laws
+choice: x | It holds a whole `MyGroup G` in a field, and a function, `MyCommGroup.toMyGroup`, reads that field out. | correct
 feedback: x | Right. `extends MyGroup G` gives the new class a field that holds a whole `MyGroup G`, and a function, the projection, that takes it out. The reveal shows both, in Lean's own words.
 feedback: y | That is how a class works in Java or Python, where a method is looked up in the parent while the program runs. Lean's `extends` builds a structure: a value of `MyCommGroup G` holds a value of `MyGroup G` in one of its fields, and a function hands it over. The reveal shows that field.
 feedback: z | Close to the mathematician's reading, and still not what happens. `MyGroup G` is not a statement but a structure of operations and proofs, and Lean needs the value itself, its multiplication included. `extends` stores that value in a field and adds a function, the projection, to read it out; no theorem is proved.
@@ -51,8 +51,8 @@ The second question is about a tactic. Mathlib's {{tactic group}} proves equatio
 id: b
 kind: choice
 prompt: `Rot`, the four quarter turns of the square, is now an instance of Mathlib's `Group`, and any two rotations commute. Does `group` prove `a * b = b * a` for `a b : Rot`?
-choice: x | Yes: it is true in `Rot`, and `group` proves group identities. | misc=group-tactic-commutes
 choice: y | No: `group` proves only identities that hold in every group. | correct
+choice: x | Yes: it is true in `Rot`, and `group` proves group identities. | misc=group-tactic-commutes
 choice: z | Yes, once `Rot` is also declared a commutative group, Mathlib's `CommGroup`. | misc=group-tactic-commutes
 choice: w | No: `group` works only on goals about the chapter's `MyGroup`. | misc=mathlib-sees-my-class
 feedback: x | The equation is true in `Rot`, but `group` never reads `Rot`'s table. It works from the group laws alone, and no group law says `a * b = b * a`: in the square's eight symmetries, which form a group too, the order of two moves matters.

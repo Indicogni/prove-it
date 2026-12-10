@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# M70: the expansion of `oops!` is elaborated while the file is read, although the branch never
+# runs; the error names `HAdd Nat String Nat`, a term the author never typed.
+expect = "error failed-to-synthesize"

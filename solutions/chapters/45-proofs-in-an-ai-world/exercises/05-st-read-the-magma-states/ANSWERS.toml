@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# fixer round 1: the question asks when decide can *close* the goal, since the goal False after n1
+# is decidable too (it evaluates to false).
+[first_decidable]
+answer = ["n4", "@n4"]
+lesson = "45-05"
+hint   = "decide closes a goal only when it can evaluate it and the value is true: after n1 the goal is False, which evaluates to false; look for the first state whose goal is true and mentions only Bool values and Boolean operations"
+
+[goals_after_n2]
+answer = "1"
+lesson = "45-05"
+hint   = "count the goals listed after the step anchored n2; a `have` adds a hypothesis, not a goal"
+
+[new_hypothesis]
+answer = "Assoc Bool nand"
+lesson = "45-05"
+hint   = "copy the type after `hassoc :` in the state after n2, as Lean prints it"

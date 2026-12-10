@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 43-03-ex3 (stretch, code). The learner declares one tactic for range facts about three supplied
+# functions, in a command gap, and proves one fact per function with it; the hidden suite applies
+# the tactic to facts the file does not state, with each function in the goal or in a hypothesis.
+expect          = "sorry clamp_le_hi satSub_le nextIndex_lt clamp_le_hi_witness nextIndex_lt_witness"
+goal            = "pass"
+locked          = ["clamp_le_hi", "satSub_le", "nextIndex_lt"]
+witness         = ["clamp_le_hi_witness", "nextIndex_lt_witness"]
+witness_applies = { clamp_le_hi_witness = "clamp_le_hi", nextIndex_lt_witness = "nextIndex_lt" }
+hypotheses      = "all-used"
+meta            = "same-file"
+hidden          = "Hidden.lean"

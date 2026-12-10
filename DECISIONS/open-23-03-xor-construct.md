@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-23-03 The `^^` row: its syntax kind on the pin, and the lesson's constructs
 
-Status: open. Not blocking (23-03-ex1's reference avoids `^^` in learner code). Round 1 (2026-12-02): the request stays open; the README no longer names this file. Recorded 2026-12-02 by the 23-03 lesson builder. Owner: integrator (schedule row and `chapter.json`), engine owner (registry demo region). Adds detail to `open-23-integrator-requests.md` §1, row 23-03, which asked to "check the kind on the pin".
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open. Not blocking (23-03-ex1's reference avoids `^^` in learner code). Round 1 (2026-12-02): the request stays open; the README no longer names this file. Recorded 2026-12-02 by the 23-03 lesson builder. Owner: integrator (schedule row and `chapter.json`), engine owner (registry demo region). Adds detail to `open-23-integrator-requests.md` §1, row 23-03, which asked to "check the kind on the pin".
 
 ## Evidence
 
@@ -27,3 +27,7 @@ In `chapters/23-bits/exercises/03-ex1-carry-of-a-full-adder/README.md` step 2, a
 ## Integrator, branch fixes (2026-12-02)
 
 Closed: the 23-03 row with `^^` (`Bool.«term_^^_»`) and `Bool.toNat` landed earlier (`generated/constructs.core.json`, `bool-xor`); the 23-03-ex1 README already allows `^^`, and `./prove check 23-03-ex1 --reference` passes ("chapters/23-bits: 67 passed, 31 as expected, 0 not met"). The lesson prose names `Bool.toNat` only in a card fence, so there is no code span to restore. Chapter applied.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done (verified): `^^` is registered (`bool-xor`, kind `Bool.«term_^^_»`) and its row is at 23-03 in `generated/constructs.core.json`. No engine item open; 23-03-ex1 may let learners write `^^`.

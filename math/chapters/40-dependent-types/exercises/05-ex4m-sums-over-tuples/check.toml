@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 40-05-ex4m (Stretch, math lens, Mathlib): the third design of lesson 40-05, tuples as functions
+# `Fin n → ℕ`. The learner writes `scaleT` (killed on two closed evaluations and the sum fact) and
+# proves two finite-sum facts. Finding the Mathlib names is part of the task (`search = true`).
+expect       = "sorry scaleT scaleT_at scaleT_at_zero sum_scaleT sum_snoc"
+goal         = "pass"
+learner_defs = ["scaleT"]
+vocabulary   = []   # the body is arithmetic on the tuple's values (dev gen asks for an explicit list)
+locked       = ["scaleT_at", "scaleT_at_zero", "sum_scaleT", "sum_snoc"]
+kills        = ["scaleT_at", "scaleT_at_zero", "sum_scaleT"]
+witness      = "none reason=no hypotheses beyond a number and a tuple; the two evaluations are closed"
+hypotheses   = "all-used"
+search       = true

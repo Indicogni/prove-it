@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 41-03-ex3 · Model answer
+
+`picks_agree`: `pick_congr` reduces the claim to an equation of predicates; `funext x` reduces that to one proposition `x` (this brings `Quot.sound`), and `apply propext` turns `(x = True ∨ p) = (x = False ∨ p)` into an equivalence, which `hp` proves both ways through the right disjunct. `em''`: split on what choice promised. If either promise gives `p`, take the left side. Otherwise the first pick is `True` and the second `False`; assuming `p`, `picks_agree` says they are equal, so `True = False`, and rewriting the goal `False` back to `True` closes it, so `¬p`. The footprint is all three standard axioms, which is the point: choice alone gives nothing here, because without the two extensionality steps the picks need not agree.

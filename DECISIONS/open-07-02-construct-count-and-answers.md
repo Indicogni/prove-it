@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-07-02 The construct cap counts name parts, and two `ANSWERS.toml` quirks under `--reference`
 
-Status: §2 workaround dropped 2026-12-01 by the chapter 07 fixer (note under the engine resolution, below); engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question. §1 (site owner) is **blocking** for 07-02's "lint: 0 errors" (§16.2). §2 (engine owner) is not blocking; the item ships the workaround. Recorded 2026-12-01 by the 07-02 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: §2 workaround dropped 2026-12-01 by the chapter 07 fixer (note under the engine resolution, below); engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question. §1 (site owner) is **blocking** for 07-02's "lint: 0 errors" (§16.2). §2 (engine owner) is not blocking; the item ships the workaround. Recorded 2026-12-01 by the 07-02 lesson builder.
 
 ## 1. The six-construct cap counts `congrArg` and the naming-convention parts
 
@@ -36,3 +36,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 - **§2:** **Resolved** with the canonical open-12-06-requests §1: under `--reference` (and `check --all`) the learner's `ANSWERS.toml`/`VERDICTS.toml` is written from the protected file (each first answer; each verdict with an evidence command of its first accepted subcommand on its target) and graded against it, so lists and `lesson` keys are no longer read as the learner's (selftest rows 220, 221).
 
 **Chapter 07 fixer, 2026-12-01: §2 resolved.** The protected `ANSWERS.toml` of 07-02-st now gives `answer = ["Nat.mul_one", "mul_one"]` and `lesson = "07-02"`; `./prove check 07-02-st --reference` meets the goal.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §2 done (answers under `--reference`, selftest rows 220 onward). No engine item open.

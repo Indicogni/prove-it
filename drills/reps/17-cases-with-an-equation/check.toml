@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Rep 17 (cases with an equation), lesson 40-02. Maintainer notes, if any, are in the protected
+# mirror: solutions/drills/reps/17-cases-with-an-equation/.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["ahead_exists", "behind_has_ahead"]
+witness         = ["ahead_exists_witness", "behind_has_ahead_witness"]
+witness_applies = { ahead_exists_witness = "ahead_exists", behind_has_ahead_witness = "behind_has_ahead" }
+hypotheses      = "all-used"
+search          = true
+tactics_deny    = ["grind", "split", "simp_all", "rcases", "obtain"]
+tactics_require = { ahead_exists = ["cases"], behind_has_ahead = ["cases"] }
+banned          = "gate"

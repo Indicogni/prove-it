@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-34 Checker requests from fixer round 2 (chapter 34)
 
-Status: open, not blocking. Recorded 2026-12-02 by the chapter 34 fixer (round 2). Each section has the evidence, what the chapter does now, and the request. Owner: engine.
+Status: engine side triaged 2026-12-08, engine requests resolved 2026-12-08 (Mastery pre-flight) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open, not blocking. Recorded 2026-12-02 by the chapter 34 fixer (round 2). Each section has the evidence, what the chapter does now, and the request. Owner: engine.
 
 ## 1. `names_used` and `tactics_require` count text that does not contribute to the proof
 
@@ -22,3 +22,7 @@ Request. In Core, Stretch and gate items, report a search tactic (`exact?`, `app
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 - §2: resolved (open-33-requests.md §7).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1 `names_used` half **resolved 2026-12-08** (the elaborated proof after dead-binding removal, rows 291, 292): a dead `have _h := Finset.sum_range_succ …` no longer satisfies it. The `tactics_require` half: **deferred, later**, documented instead: a required tactic counts when it runs on a goal of the theorem (regression red team), not when its goals lead to the final term. Reason: tracing which tactic steps contribute needs the info-tree goal graph, and the forbid-by-absence workaround holds. §2 done.

@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Reflect capstone, part `handoff`, the AI hand-off step
+# (CURRICULUM §4.12): the learner writes `RowOk` (AUTHORING §5.1 kind 4), decided on Hidden.inputs
+# against the hand mutants under solutions/…/handoff/mutants (one of them is the agent's function)
+# and the killable systematic mutants of `falsifier`; the vocabulary has no list constructor, no
+# `assignments` and no `List.find?`, so a statement cannot rebuild `falsifier`. The agent's
+# `Formula.falsifier` is copied unchanged from impl/agent-handoff/TautRows.lean as `agentFalsifier`;
+# three locked theorems are about it. VERDICTS.toml (verdict and evidence) and ANSWERS.toml (three
+# answers) are graded against the protected copies (§5.1 kinds 2 and 8); an `ai-check` evidence
+# command is rerun against the learner's `--against` contract (`shows`). Policy: the capstone's step
+# of the Mastery paths. Attacks: solutions/…/handoff/mutants and cheats.
+expect             = "sorry"
+goal               = "pass"
+locked             = ["rowOk_ref", "agent_none_iff", "agent_length", "agent_lies"]
+learner_statements = ["RowOk"]
+vocabulary         = ["Formula", "Formula.evalB", "Formula.taut", "Option", "List", "List.length", "Nat", "Bool", "Prod", "Membership.mem"]
+mutation           = { spec = "RowOk", impl = "falsifier", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=agent_lies exhibits a row the agent's function reports, so agent_length's hypothesis can hold; the other locked theorems have no hypothesis"
+hypotheses         = "all-used"
+axioms             = "standard"
+banned             = "gate"
+search             = true

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row      = "the parts of an attribute (`Lean.deprecated` in `deprecated newOne (since := …)`) are judged with it by its name, so any date passes once `@[deprecated]` is introduced (42-04; open-46-requests §2, §10.2)"
+item     = "43-03-ex1"
+file     = "Both.lean"
+command  = "check"
+verdict  = "pass"
+exit     = 0
+message  = 'tactics within the 43-03 policy'
+absent   = 'construct `deprecated`'
+owner    = "GRADE"

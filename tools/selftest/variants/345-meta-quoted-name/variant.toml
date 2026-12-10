@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row      = "the name literal `` `t `` (its atom `name` included) is the registry's `` `n `` entry, introduced at 44-03 (open-44-03-requests §1)"
+item     = "44-05-ex2"
+file     = "Close.lean"
+command  = "check"
+verdict  = "pass"
+exit     = 0
+absent   = 'quotedName|construct `name`|`t` is not'
+tolerate = ["policy"]
+owner    = "GRADE"

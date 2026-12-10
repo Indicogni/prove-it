@@ -57,8 +57,8 @@ band: other | If you said two, you expected a warning at every theorem that rest
 id: b
 kind: choice
 prompt: In the same file, what does `#print axioms even_twelve` report? ({{lesson 00-04}} used this command: it lists the axioms a theorem rests on.)
-choice: x | That it depends on no axioms: `even_twelve` has no `sorry` of its own. | misc=sorry-local
 choice: y | That it depends on `sorryAx`. | correct
+choice: x | That it depends on no axioms: `even_twelve` has no `sorry` of its own. | misc=sorry-local
 choice: z | An error: `even_twelve` is not proved. | misc=sorry-fails-build
 choice: w | That `even_twelve` depends on no axioms, because `sorry` is skipped. | misc=M7
 feedback: x | `even_twelve` has no `sorry` in its text, but its proof uses `even_ten`, whose proof is `sorry`. A proof is only as complete as the proofs it uses, and `#print axioms` follows every one of them.

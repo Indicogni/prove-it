@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# 44-03-ex2 (core, code). The file supplies the tactic skeleton `hyp_and` (withMainContext,
+# getMainGoal, the findDeclM? loop, isDefEq before assign, replaceMainGoal); the learner writes the
+# per-hypothesis search `fromHyp` in a definition gap (fixer round 3: the persona's API load) and
+# proves the hook statement `and_swap` with `split_and` and `hyp_and`; the hidden suite uses the
+# tactic on unseen goals that need a projection (round 2: one shape, plain `∧`; conjunctions behind
+# a name are the Stretch's). The learner has no command region, so `constructs_deny` is a backstop.
+# `keep_second` has an unused hypothesis on purpose: the tactic must pick the right one.
+# No `search`: only constants of lesson 44-03 and earlier lessons.
+expect     = "sorry and_swap fromHyp keep_second"
+goal       = "pass"
+locked     = ["and_swap", "keep_second"]
+witness    = "none reason=the hidden suite applies the learner's elaborator to unseen goals"
+hypotheses = { off = ["keep_second"], reason = "a search tactic picks one hypothesis among several; the unused one is the distractor" }
+meta       = "same-file"
+imports    = ["Init", "Lean"]
+banned     = "default"
+axioms     = "standard"
+hidden     = "Hidden.lean"
+constructs_deny = ["cmd-macro", "cmd-macro-rules", "quot-tactic", "Lean.Elab.Tactic.evalTactic"]
+constructs_deny_reason = "write the tactic as a program that reads the goal and fills it; a macro or a call to another tactic skips the skill this exercise practises"

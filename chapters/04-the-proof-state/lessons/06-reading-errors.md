@@ -49,8 +49,8 @@ Two predictions. You can answer both from the earlier lessons of this chapter.
 id: a
 kind: choice
 prompt: Lean underlines the line `exact hView` and says that `hView` proves the wrong statement for that goal. Where is the mistake?
-choice: x | On that line: `exact` is the wrong tactic for this goal. | misc=M30
 choice: y | Two lines up: `intro` gave the names in the wrong order. | correct
+choice: x | On that line: `exact` is the wrong tactic for this goal. | misc=M30
 choice: z | In the statement: the rule cannot prove `canComment`, so the theorem is false. | misc=error-means-false
 choice: w | Anywhere: the text under the message's first line is boilerplate, so reread the code from the top. | misc=M31
 feedback: x | The underline marks where Lean noticed a problem, not where it began. `exact` is the right move once a hypothesis has the goal's type; here the types disagree because of a name given earlier.

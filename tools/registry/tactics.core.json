@@ -902,6 +902,16 @@
       "territory": "Hoare triples over `Id` programs with loops (experimental lesson 22-05)",
       "fails": "leaves the conditions it cannot discharge as goals; warns that it is experimental until `set_option experimental.vcgen true`",
       "version_scoped": true
+    },
+    {
+      "key": "with_reducible",
+      "id": "with_reducible",
+      "kind": "Lean.Parser.Tactic.withReducible",
+      "predicate": {},
+      "meaning": "runs a tactic seeing through `@[reducible]` definitions only",
+      "territory": "checking what a lemma's user sees: `with_reducible rfl` fails where plain `rfl` unfolds a definition",
+      "fails": "fails when the tactic it runs fails at reducible transparency",
+      "version_scoped": false
     }
   ]
 }

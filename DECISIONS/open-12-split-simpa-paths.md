@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-12 `split` and `simpa` across paths, CP1 on Essentials, and constructs in cited files
 
-Status: open question (owner), §1; integrator note, §2; engine request, §3. Not blocking. Recorded 2026-12-01 by the chapter 12 fixer (round 4), from the merged Essentials and math-express review of chapter 12.
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open question (owner), §1; integrator note, §2; engine request, §3. Not blocking. Recorded 2026-12-01 by the chapter 12 fixer (round 4), from the merged Essentials and math-express review of chapter 12.
 
 ## 1. A path-aware tactic policy (owner ruling)
 
@@ -22,3 +22,7 @@ policy: `split` is introduced in 09-01, 09-03, which the mastery-math and math-e
 ## 3. Constructs in files a lesson cites (engine request)
 
 Check 12 polices graded items only. Examples and demos a lesson sends the learner to used constructs the route never teaches: `let` (02-06, skipped by Essentials and math-express) in `examples/SortStatements.lean`, `demos/SortSieve.lean`, the 12-01 lab mutant M4 and `09-recursion-and-specs/demos/AckermannTotal.lean`; `subst` (21-02) in `demos/EquivalentInsert.lean`. All are rewritten (round 4). **Request:** a lint, under `./prove dev facts` or `node site/build.mjs`, that runs the construct and tactic budget of the citing lesson over every file the lesson cites (`{{fact …}}`, `:::lean src=`, `:::expected`, `:::state`, "Open `…`"), outside `-- @readonly` regions.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §3 (a lint that runs the citing lesson's construct and tactic budget over every file a lesson cites): **deferred, later**. Reason: not needed before Mastery (no Mastery chapter is written yet, and the cited files of 12 were rewritten); about 60 lines across `dev facts` and the site, with the consolidation pass after Release 3. §1 stays the owner's question.

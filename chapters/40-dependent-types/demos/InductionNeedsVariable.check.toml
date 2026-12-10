@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 40-03 (CONCEPTS, hints of 40-03-ex2). `induction xs` needs the index of `xs` to be a variable it
+# can generalize; `n + 1` is not one. Lean suggests `cases`; for a proof that needs induction, the
+# route is induction on `n` itself (the dependent `xs` is generalized with it), or `generalize`
+# first when the statement allows it (kind since open-40-engine-requests §1).
+expect = "error induction-index-not-variable"

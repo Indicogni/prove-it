@@ -1,0 +1,40 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "omega",
+   "range": [23, 2, 23, 7],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g ≥ 0\n  0 ≤ f ≤ 5\n  0 ≤ e ≤ 1000\n  0 ≤ d ≤ 30\n  0 ≤ c ≤ 30\n  c + d - g ≥ 1\nwhere\n c := ↑a\n d := ↑b\n e := ↑n\n f := ↑log.length\n g := ↑(remaining q)",
+     "severity": "error",
+     "range": [23, 2, 23, 7]}],
+   "label": null,
+   "kind": "omega",
+   "failed": true,
+   "decl": "DayEndStuck.day_end",
+   "closed": [],
+   "before":
+   [{"text":
+     "q : Quota\na b n : Nat\nlog : List Nat\nhl : q.limit = 100\nhu : q.used = 10\nhw : q.used ≤ q.limit\nha : a ≤ 30\nhb : b ≤ 30\nhn : n ≤ 1000\nhlog : log.length ≤ 5\n⊢ a + b ≤ remaining q",
+     "target": "a + b ≤ remaining q",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Quota", "names": ["q"]},
+      {"value": null, "type": "Nat", "names": ["a", "b", "n"]},
+      {"value": null, "type": "List Nat", "names": ["log"]},
+      {"value": null, "type": "q.limit = 100", "names": ["hl"]},
+      {"value": null, "type": "q.used = 10", "names": ["hu"]},
+      {"value": null, "type": "q.used ≤ q.limit", "names": ["hw"]},
+      {"value": null, "type": "a ≤ 30", "names": ["ha"]},
+      {"value": null, "type": "b ≤ 30", "names": ["hb"]},
+      {"value": null, "type": "n ≤ 1000", "names": ["hn"]},
+      {"value": null, "type": "log.length ≤ 5", "names": ["hlog"]}],
+     "case": null}],
+   "anchor": "d1",
+   "after": []}],
+ "mathlib": null,
+ "file": "42-proof-engineering/demos/DayEndStuck",
+ "decl": "DayEndStuck.day_end"}

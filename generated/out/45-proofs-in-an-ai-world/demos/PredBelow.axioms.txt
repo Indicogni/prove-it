@@ -1,0 +1,4 @@
+def PredBelow.AgentClaim: axioms: none (within this file's allow-list)
+def PredBelow.EnglishClaim: axioms: none (within this file's allow-list)
+theorem PredBelow.agentClaim_false: axioms: none (within this file's allow-list)
+theorem PredBelow.englishClaim_holds: axioms: propext, Quot.sound (within this file's allow-list)

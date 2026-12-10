@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# At the top level of `by_in_term`, the newest rule of `dc` elaborates `(by decide)` as part of a
+# term: `decide` fails on `3 ∣ y`, Lean recovers, reports the error, and the rule counts as having
+# run, so the older rule (which would close the goal) is never tried. Error recovery leaves
+# `by_in_term` with a sorry. Inside `first` (`in_first`), `try` (`in_try`) and after `<;>`
+# (`after_seq`) recovery is off: the same error makes the rule throw, the older rule runs, and each
+# theorem is proved with no axioms. In `dc2` the check is a tactic step, so its failure makes the
+# rule throw everywhere: `tactic_step` is proved. Backs lesson 43-03 ("Many rules for one shape"),
+# CONCEPTS.md (43-03, Real mistakes) and HINTS.md (43-03-ex2m hint 2).
+expect = "sorry by_in_term"

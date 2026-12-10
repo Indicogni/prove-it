@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 44-03-ex1 (warm-up). The learner declares the tactic `split_iff` in a command gap and uses it in
+# two proofs; the hidden suite applies it to unseen `↔` goals and closes the new goals by their
+# case names, so the names `mp` and `mpr` are part of the task. No `search`: the item uses only
+# the constants lesson 44-03 and earlier lessons introduce.
+expect     = "sorry iff_self' and_comm_iff"
+goal       = "pass"
+locked     = ["iff_self'", "and_comm_iff"]
+witness    = "none reason=the hidden suite applies the learner's elaborator to unseen goals"
+hypotheses = "all-used"
+meta       = "same-file"
+imports    = ["Init", "Lean"]
+banned     = "default"
+axioms     = "standard"
+hidden     = "Hidden.lean"
+constructs_deny = ["cmd-macro", "cmd-macro-rules", "quot-tactic", "Lean.Elab.Tactic.evalTactic"]
+constructs_deny_reason = "write the tactic as a program that reads the goal and fills it; a macro or a call to another tactic skips the skill this exercise practises"

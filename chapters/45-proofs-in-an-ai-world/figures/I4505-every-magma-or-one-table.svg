@@ -1,0 +1,48 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 456" role="img">
+  <title>An implication between laws needs an argument for every magma; a non-implication needs one magma, which can be a small table</title>
+  <desc>Two panels. Upper panel, a proof for every magma: a dashed fence labelled every type, every operation op, holds the left-projection law op x y = x and an arrow labelled implies, pointing from the law to associativity. Under them, both sides of associativity are rewritten with the law until each is x: the left side op (op x y) z becomes op x y, then x; the right side op x (op y z) becomes x. A note says the rewriting never looks at the type. Lower panel, one table refutes: the table of nand on Bool, rows for a and columns for b, true and false each; the entries are false for true and true, and true in the three other cells. The table is symmetric, marked commutative with a check mark. Under it, both sides of associativity at the triple true, true, false, evaluated step by step from the table: the left side nand (nand true true) false is nand false false, which is true; the right side nand true (nand true false) is nand true true, which is false. They differ, marked not associative with a cross.</desc>
+  <defs>
+    <marker id="ah4505" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">a proof for every magma</text>
+  <rect class="fig-fence" x="10" y="26" width="280" height="160" rx="6"/>
+  <text class="fig-label" x="150" y="42" text-anchor="middle">every type, every operation op</text>
+  <g class="fig-card"><rect x="22" y="56" width="100" height="30" rx="4"/></g>
+  <text class="fig-ink" x="72" y="75" text-anchor="middle">op x y = x</text>
+  <g class="fig-card"><rect x="178" y="56" width="100" height="30" rx="4"/></g>
+  <text class="fig-ink" x="228" y="75" text-anchor="middle">associative</text>
+  <path class="fig-arrow" d="M124 71 L174 71" marker-end="url(#ah4505)"/>
+  <text class="fig-muted" x="150" y="64" text-anchor="middle">implies</text>
+  <text class="fig-muted" x="20" y="108">left side</text>
+  <text class="fig-ink" x="20" y="122">op (op x y) z = op x y = x</text>
+  <text class="fig-muted" x="20" y="142">right side</text>
+  <text class="fig-ink" x="20" y="156">op x (op y z) = x</text>
+  <text class="fig-muted" x="150" y="176" text-anchor="middle">each step rewrites with the law; any type</text>
+
+  <text class="fig-goal" x="150" y="212" text-anchor="middle">one table refutes</text>
+  <text class="fig-muted" x="110" y="232" text-anchor="middle">nand a b</text>
+  <text class="fig-muted" x="84" y="250" text-anchor="middle">b: true</text>
+  <text class="fig-muted" x="136" y="250" text-anchor="middle">false</text>
+  <text class="fig-muted" x="12" y="272">a: true</text>
+  <text class="fig-muted" x="12" y="300">false</text>
+  <g class="fig-card"><rect x="62" y="256" width="44" height="24" rx="3"/></g>
+  <text class="fig-ink" x="84" y="272" text-anchor="middle">false</text>
+  <g class="fig-card"><rect x="114" y="256" width="44" height="24" rx="3"/></g>
+  <text class="fig-ink" x="136" y="272" text-anchor="middle">true</text>
+  <g class="fig-card"><rect x="62" y="284" width="44" height="24" rx="3"/></g>
+  <text class="fig-ink" x="84" y="300" text-anchor="middle">true</text>
+  <g class="fig-card"><rect x="114" y="284" width="44" height="24" rx="3"/></g>
+  <text class="fig-ink" x="136" y="300" text-anchor="middle">true</text>
+  <text class="fig-closed" x="232" y="272" text-anchor="middle">✓ symmetric:</text>
+  <text class="fig-closed" x="232" y="286" text-anchor="middle">commutative</text>
+
+  <text class="fig-label" x="150" y="332" text-anchor="middle">at true, true, false, from the table</text>
+  <text class="fig-muted" x="20" y="352">left side</text>
+  <text class="fig-ink" x="20" y="366">nand (nand true true) false</text>
+  <text class="fig-ink" x="20" y="380">= nand false false = true</text>
+  <text class="fig-muted" x="20" y="398">right side</text>
+  <text class="fig-ink" x="20" y="412">nand true (nand true false)</text>
+  <text class="fig-ink" x="20" y="426">= nand true true = false</text>
+  <text class="fig-failed" x="150" y="448" text-anchor="middle">✗ they differ: not associative</text>
+</svg>

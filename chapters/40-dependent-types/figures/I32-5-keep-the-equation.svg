@@ -1,0 +1,23 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 268" role="img">
+  <title>Matching the slot itself, instead of its number alone, hands the second case the proof it needs: k is below the length of the rest</title>
+  <desc>Frame 5 of 5, the cure for frame 4. At the top, a box: the slot i itself, a number below m plus 1 together with its proof, matched as a pair. Two arrows lead to two cards with check marks. The left card is the slot 0. The right card is the slot k plus 1 with h, where h says that k plus 1 is below m plus 1. Under the cards: from h, omega finds that k is below m, so the pair of k and that proof is a slot of the rest of the batch, and reading the rest at it typechecks. The last line says: match the slot, not its number.</desc>
+  <defs>
+    <marker id="i32e" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="14" y="20">5 · THE CURE: MATCH THE SLOT ITSELF</text>
+  <g class="fig-card"><rect x="40" y="32" width="220" height="30" rx="4"/></g>
+  <text class="fig-goal" x="150" y="51" text-anchor="middle">slot i, number and proof</text>
+  <path class="fig-arrow" d="M120 62 L82 92" marker-end="url(#i32e)"/>
+  <path class="fig-arrow" d="M180 62 L218 92" marker-end="url(#i32e)"/>
+  <g class="fig-card closed"><rect x="10" y="96" width="136" height="56" rx="4"/></g>
+  <text class="fig-goal" x="78" y="116" text-anchor="middle">⟨0, _⟩</text>
+  <text class="fig-ink" x="78" y="138" text-anchor="middle">the first value</text>
+  <g class="fig-card closed"><rect x="154" y="96" width="136" height="56" rx="4"/></g>
+  <text class="fig-goal" x="222" y="116" text-anchor="middle">⟨k + 1, h⟩</text>
+  <text class="fig-ink" x="222" y="138" text-anchor="middle">h : k + 1 &lt; m + 1</text>
+  <text class="fig-closed" x="150" y="178" text-anchor="middle">✓ omega turns h into k &lt; m</text>
+  <text class="fig-ink" x="150" y="200" text-anchor="middle">so ⟨k, proof⟩ is a slot of the rest,</text>
+  <text class="fig-ink" x="150" y="218" text-anchor="middle">and ys.get ⟨k, _⟩ typechecks</text>
+  <text class="fig-ink" x="150" y="258" text-anchor="middle">match the slot, not its number</text>
+</svg>

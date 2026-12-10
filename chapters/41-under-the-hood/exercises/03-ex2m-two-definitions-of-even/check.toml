@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 41-03 core, math lens: two definitions of the even numbers are one predicate, and any statement
+# about the set moves across. Constructive allow-list. The witness applies `transport_even`.
+expect          = "sorry evens_eq transport_even transport_even_witness"
+goal            = "pass"
+locked          = ["evens_eq", "transport_even"]
+witness         = ["transport_even_witness"]
+witness_applies = { transport_even_witness = "transport_even" }
+hypotheses      = "all-used"
+axioms          = "constructive"

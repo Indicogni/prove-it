@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-10 Engine requests from the chapter 10 lead: message kinds for automation failures
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner: §7, new in fixer round 3). Not blocking: the chapter pins each message with `#guard_msgs` today and reads errors with existing kinds; §3 is the restore table. Recorded 2026-12-01 by the chapter 10 lead. The chapter does not edit `tools/`.
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner: §7, new in fixer round 3). Not blocking: the chapter pins each message with `#guard_msgs` today and reads errors with existing kinds; §3 is the restore table. Recorded 2026-12-01 by the chapter 10 lead. The chapter does not edit `tools/`.
 
 ## 1. Five message kinds that chapter 10 reads
 
@@ -101,3 +101,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 - **§5.9:** **Resolved** with open-03-witness-message (row 234).
 - **§6.1:** **Resolved** with open-07-gate-answers-reference round 1 (spaces next to operators ignored; row 224).
 - **§6.4:** **Resolved through `tactics_deny_by_name`** (row 232): a denied kind is checked before the structural exemption, so `{ thm = ["Lean.Parser.Tactic.skip"] }` refuses `skip` in one theorem. Bullets are structural; refusing them needs `closes_all`, deferred (about 10 lines).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §7 done (a chapter's core and math folders share one facts shard, 2026-12-01). Deferred, later: §5.3 and §6.2 (a required tactic counted only on goals that descend from the theorem, about 40 lines; reason: the regression red team's "ran on a goal" rule holds, open-34-checker-requests §1 has the same request), §5.4 (registry predicates for `grind` modifiers, about 20 lines; reason: no item asks for them yet), §5.6 and §6.5 (territory anchors where no candidate closes the goal, about 30 lines; reason: lab data only, with the next Tactic Predictor round).

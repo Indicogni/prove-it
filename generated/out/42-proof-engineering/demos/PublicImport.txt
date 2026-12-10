@@ -1,0 +1,6 @@
+42-proof-engineering/demos/PublicImport  PublicImport.lean
+elaborated: 1 error (line 14: Unknown identifier `Std.HashMap`)
+chapters/42-proof-engineering/demos/PublicImport.lean:14:13: error: Unknown identifier `Std.HashMap`
+
+Note: A public declaration `Std.HashMap` exists but is imported privately; consider adding `public import Std.Data.HashMap.Basic`.
+as expected: error unknown-identifier

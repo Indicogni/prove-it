@@ -1,0 +1,7 @@
+inductive TwiceOnBox.Box: axioms: none (within this file's allow-list)
+def TwiceOnBox.natBox: axioms: none (within this file's allow-list)
+def TwiceOnBox.twiceT: axioms: none (within this file's allow-list)
+def TwiceOnBox.Box.carrier: axioms: none (within this file's allow-list)
+constructor TwiceOnBox.Box.mk: axioms: none (within this file's allow-list)
+recursor TwiceOnBox.Box.rec: axioms: none (within this file's allow-list)
+def TwiceOnBox.Box.val: axioms: none (within this file's allow-list)

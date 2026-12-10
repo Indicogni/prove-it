@@ -1,0 +1,2 @@
+40-02-st  ANSWERS.toml  (slot_type_r1, slot_type_r2, bound_succ_r2, goals_r2)
+starter state: no answer yet; write one for slot_type_r1, slot_type_r2, bound_succ_r2, goals_r2

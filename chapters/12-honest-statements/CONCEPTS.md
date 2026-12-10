@@ -161,7 +161,7 @@ is false
 3. **Axioms** (`#print axioms`, `./prove axioms`): every axiom the theorem rests on, through every helper and library proof. Beyond `propext`, `Quot.sound` and `Classical.choice` you may see `sorryAx`, a declared axiom, or the per-use axiom of `native_decide`. Graded work uses an **allow-list** of the standard three, because a list of forbidden names cannot foresee a new name.
 4. **Statement lock** (`./prove check`): each locked statement is compared structurally with the agreed challenge; a change that keeps the meaning, such as adding ` + 0`, is still refused.
 5. **Kernel replay** (`./prove check`): every constant is re-checked by the kernel in a clean process where no code from the file runs, which catches a file that switched the kernel off.
-6. **Comparator** (`lake comparator`): planned, not in force yet. The same checks in a sandbox, so code the file runs while it builds cannot tamper with them; its CI job and `./prove check --sandbox` are still being brought up.
+6. **Comparator** (`lake comparator`): the same checks in a sandbox, so code the file runs while it builds cannot tamper with them. `./prove check --sandbox` runs it on a Linux host with unprivileged user namespaces; elsewhere the sandboxed verdict comes from CI.
 
 The top rung is not "correct": no rung asks whether the agreed statement says what anyone meant. That is 12-01 to 12-04.
 

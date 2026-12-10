@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Open: lesson 31-01 requests
 
-Status: open (not blocking). Filed by the 31-01 lesson builder, 2026-12-02.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (not blocking). Filed by the 31-01 lesson builder, 2026-12-02.
 
 ## 1. Commit b's `low` band and M67
 
@@ -24,3 +24,7 @@ Status: open (not blocking). Filed by the 31-01 lesson builder, 2026-12-02.
 ## Integrator resolution, 2026-12-02
 
 §1 closed as is: CURRICULUM.md places M9 and M51 in 31-01 and not M67, so commit b keeps `misc=M51`. §2 resolved: `./prove dev gen --check` reports nothing stale for chapter 31 (PREDICT files current). §3 stays with `DECISIONS/open-32-show-kind.md` (engine).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- The marker case is done (open-21-02-one-line-marker). No engine item open.

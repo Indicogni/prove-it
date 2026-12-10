@@ -1,0 +1,4 @@
+def UniversePoly.twice: axioms: none (within the allow-list)
+def UniversePoly.twiceAuto: axioms: none (within the allow-list)
+def UniversePoly.twiceT: axioms: none (within the allow-list)
+theorem UniversePoly.twice_not_true: axioms: none (within the allow-list)

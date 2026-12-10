@@ -137,6 +137,13 @@ def cmdMyProofsExport (c : Ctx) (math : Bool) (target : String) : IO UInt32 := d
   IO.FS.writeFile (dst / "lean-toolchain") ((← courseToolchain c) ++ "\n")
   IO.FS.writeBinFile (dst / "lakefile.toml") (← IO.FS.readBinFile lakefile)
   IO.FS.writeFile (dst / ".gitignore") "/.lake/\n"
+  -- a core project has no dependency, so its manifest is known: `lake check` (41-05) needs one and
+  -- builds nothing outside its sandbox to write it
+  unless math || (← (dst / "lake-manifest.json").pathExists) do
+    let name := ((Text.splitLines (← IO.FS.readFile lakefile)).findSome? fun l =>
+      (Text.dropPrefix? (Text.trim l) "name = \"").map fun r => ((r.splitOn "\"").headD "")).getD "my_proofs"
+    IO.FS.writeFile (dst / "lake-manifest.json")
+      s!"\{\"version\": \"1.1.0\",\n \"packagesDir\": \".lake/packages\",\n \"packages\": [],\n \"name\": \"{name}\",\n \"lakeDir\": \".lake\"}\n"
   for (f, _) in modules do
     let out := dst / "MyProofs" / f
     if let some d := out.parent then IO.FS.createDirAll d
@@ -153,6 +160,8 @@ def cmdMyProofsExport (c : Ctx) (math : Bool) (target : String) : IO UInt32 := d
     IO.println s!"not exported (a module name cannot be built from the file name; rename them with letters, digits and `_`): {", ".intercalate skipped.toList}"
   IO.println s!"toolchain: {← courseToolchain c} (the course pin); lakefile: {relOf c lakefile}"
   IO.println s!"next: cd {target} && {if math then "lake exe cache get && " else ""}lake build; then ./prove doctor --project {target}"
+  unless math do
+    IO.println s!"trust: `lake check` in {target} replays the whole project through the kernel in a sandbox (lesson 41-05; `./prove doctor` says whether this machine has one)"
   IO.println "keep it private: create a private repository from it, never a public fork"
   return exitPass
 

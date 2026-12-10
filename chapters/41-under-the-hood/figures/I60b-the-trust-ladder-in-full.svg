@@ -1,0 +1,50 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 586" role="img">
+  <title>The trust ladder in full: the five rungs of lesson 12-05, then lake check, lake comparator in its sandbox, and external kernels with --paranoid; above every rung, the question whether the statement is what you meant</title>
+  <desc>A ladder drawn as two side rails with eight rungs, read from the bottom up. The five lower rungs are shaded cards, the rungs lesson 12-05 drew: green build, by the editor or lake build, catches errors; warnings, read every one, catch a sorry in that declaration; axioms, by ./prove axioms, catch sorryAx and a declared axiom; statement lock, by ./prove check, catches a statement made easier; kernel replay, by ./prove check, catches a proof the kernel skipped. The three upper rungs are outlined, new in lesson 41-05: lake check, on a whole project, catches an axiom off the agreed list; lake comparator, in a sandbox, catches a file that edits the check while it builds; --paranoid, with external kernels, catches a bug in one kernel that the others do not share. Above the ladder, outside it, a dashed fence reads: not a rung: is the statement what you meant? That is your check, from lessons 12-01 to 12-04. An arrow beside the ladder points up and reads: climb. A legend at the bottom: shaded, from 12-05; outlined, new here.</desc>
+  <defs>
+    <marker id="i60bah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">The trust ladder in full</text>
+  <rect class="fig-fence" x="20" y="28" width="272" height="44" rx="10"/>
+  <text class="fig-label" x="156" y="46" text-anchor="middle">NOT A RUNG: is it what you meant?</text>
+  <text class="fig-muted" x="156" y="63" text-anchor="middle">your check, from 12-01 to 12-04</text>
+  <path class="fig-line" d="M20 82 V522"/>
+  <path class="fig-line" d="M292 82 V522"/>
+  <rect class="fig-fence" x="26" y="90" width="260" height="46" rx="8"/>
+  <text class="fig-goal" x="34" y="108">--paranoid</text>
+  <text class="fig-accent" x="278" y="108" text-anchor="end">external kernels</text>
+  <text class="fig-ink" x="34" y="126">catches: a bug in one kernel</text>
+  <rect class="fig-fence" x="26" y="144" width="260" height="46" rx="8"/>
+  <text class="fig-goal" x="34" y="162">LAKE COMPARATOR</text>
+  <text class="fig-accent" x="278" y="162" text-anchor="end">in a sandbox</text>
+  <text class="fig-ink" x="34" y="180">catches: a file that edits the check</text>
+  <rect class="fig-fence" x="26" y="198" width="260" height="46" rx="8"/>
+  <text class="fig-goal" x="34" y="216">LAKE CHECK</text>
+  <text class="fig-accent" x="278" y="216" text-anchor="end">whole project</text>
+  <text class="fig-ink" x="34" y="234">catches: an axiom off the list</text>
+  <g class="fig-card"><rect x="26" y="252" width="260" height="46" rx="8"/></g>
+  <text class="fig-goal" x="34" y="270">KERNEL REPLAY</text>
+  <text class="fig-accent" x="278" y="270" text-anchor="end">./prove check</text>
+  <text class="fig-ink" x="34" y="288">catches: a proof the kernel skipped</text>
+  <g class="fig-card"><rect x="26" y="306" width="260" height="46" rx="8"/></g>
+  <text class="fig-goal" x="34" y="324">STATEMENT LOCK</text>
+  <text class="fig-accent" x="278" y="324" text-anchor="end">./prove check</text>
+  <text class="fig-ink" x="34" y="342">catches: a statement made easier</text>
+  <g class="fig-card"><rect x="26" y="360" width="260" height="46" rx="8"/></g>
+  <text class="fig-goal" x="34" y="378">AXIOMS</text>
+  <text class="fig-accent" x="278" y="378" text-anchor="end">./prove axioms</text>
+  <text class="fig-ink" x="34" y="396">catches: sorryAx, a declared axiom</text>
+  <g class="fig-card"><rect x="26" y="414" width="260" height="46" rx="8"/></g>
+  <text class="fig-goal" x="34" y="432">WARNINGS</text>
+  <text class="fig-accent" x="278" y="432" text-anchor="end">read every one</text>
+  <text class="fig-ink" x="34" y="450">catches: sorry in that declaration</text>
+  <g class="fig-card"><rect x="26" y="468" width="260" height="46" rx="8"/></g>
+  <text class="fig-goal" x="34" y="486">GREEN BUILD</text>
+  <text class="fig-accent" x="278" y="486" text-anchor="end">editor, lake build</text>
+  <text class="fig-ink" x="34" y="504">catches: errors</text>
+  <path class="fig-arrow" d="M9 514 V110" marker-end="url(#i60bah)"/>
+  <text class="fig-tag" x="9" y="538" text-anchor="start">CLIMB</text>
+  <text class="fig-muted" x="156" y="554" text-anchor="middle">shaded: the rungs of 12-05</text>
+  <text class="fig-muted" x="156" y="570" text-anchor="middle">outlined: new in this lesson</text>
+</svg>

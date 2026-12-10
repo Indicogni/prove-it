@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Mastery drill D1, software variant, graded like a gate. Maintainer notes (what each check is
+# built to catch) are in the protected mirror, never here, because this file ships to learners:
+# solutions/drills/mastery/D1/software/Hidden.lean
+expect             = "sorry"
+goal               = "pass"
+locked             = ["spec_checkDigit", "single_error", "swap_detected", "swap_missed"]
+learner_defs       = ["luhnSum"]
+learner_statements = ["spec"]
+vocabulary         = ["double9", "valid", "match", "if", "constructors", "Bool", "Bool.not", "BEq.beq", "instBEqOfDecidableEq", "instBEqNat", "LT.lt", "LE.le", "Nat.decEq", "instDecidableEqNat", "Nat.decLt", "Nat.decLe", "instDecidableEqBool"]
+mutation           = { spec = "spec", impl = "checkDigit", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = ["single_error_witness", "swap_detected_witness"]
+witness_applies    = { single_error_witness = "single_error", swap_detected_witness = "swap_detected" }
+hypotheses         = "all-used"
+axioms             = "standard"
+search             = true
+banned             = "gate"

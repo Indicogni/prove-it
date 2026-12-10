@@ -49,8 +49,8 @@ id: a
 kind: choice
 prompt: A file contains the line `theorem two : Nat := 2`. Lean checks the file. What happens?
 choice: x | Lean accepts it: `theorem` and `def` mean the same thing, so this names the number 2. | misc=theorem-any-type
-choice: y | An error: the type after the colon of a `theorem` must be a statement, and `Nat` is not one. | correct
 choice: z | An error: the proof of a theorem must be a script after `by`, not a plain value such as `2`. | misc=M5
+choice: y | An error: the type after the colon of a `theorem` must be a statement, and `Nat` is not one. | correct
 feedback: x | `theorem` and `def` share a shape: a name, a colon, a type, `:=`, a value. The difference that matters here is one check. A `theorem` asks Lean to confirm that its type is a statement, and `Nat` is a type of data.
 feedback: y | Right. Lean's message names the problem and prints the type it refused.
 feedback: z | A proof can be written as a value directly, or as a script after `by` that builds the value. Both are allowed. The problem here is the type `Nat`, not the missing `by`.
@@ -61,9 +61,9 @@ id: b
 kind: choice
 prompt: `p ∧ q` (read "p and q") is a structure, like those of chapter 02. The context holds `hp : p` and `hq : q`. Which term proves `q ∧ p`?
 choice: x | `⟨hp, hq⟩`: both proofs, in any order | misc=pair-any-order
-choice: y | `⟨hq, hp⟩`: both proofs, in this order | correct
 choice: z | `hq`: one half shows that the pair holds | misc=one-half-enough
 choice: w | `true`: both facts hold, so it is true | misc=bool-is-proof
+choice: y | `⟨hq, hp⟩`: both proofs, in this order | correct
 feedback: x | The brackets fill the fields of the structure in order, left then right. For `q ∧ p` the first field needs a proof of `q`, and `hp` proves `p`, so Lean refuses `⟨hp, hq⟩`. It would prove `p ∧ q`.
 feedback: y | Right. The angle brackets fill the fields in order, as for any structure in chapter 02: the first field of `q ∧ p` needs a proof of `q`, so `hq` goes first.
 feedback: z | `hq` has type `q`, and the goal is `q ∧ p`, a different type. A structure value needs every field filled, and `And` has no way to build a pair from one half.

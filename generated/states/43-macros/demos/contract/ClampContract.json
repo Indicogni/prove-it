@@ -1,0 +1,27 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "sorry",
+   "range": [17, 2, 17, 7],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "tacticSorry",
+   "failed": false,
+   "decl": "ClampContract.clamp_le_hi",
+   "closed": ["g1"],
+   "before":
+   [{"text": "lo hi x : Int\nh : lo ≤ hi\n⊢ clamp lo hi x ≤ hi",
+     "target": "clamp lo hi x ≤ hi",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Int", "names": ["lo", "hi", "x"]},
+      {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "43-macros/demos/contract/ClampContract",
+ "decl": "ClampContract.clamp_le_hi"}

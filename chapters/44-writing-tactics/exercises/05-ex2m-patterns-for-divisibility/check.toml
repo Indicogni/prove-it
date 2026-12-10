@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 44-05-ex2m (core, math). The learner writes `grind_pattern` lines in the helpers region for two
+# supplied divisibility lemmas, then proves three divisibility facts with one `grind` each. The
+# hidden suite calls `grind` on divisibility facts the file does not state. `meta = "same-file"`:
+# the hidden suite calls a bare `grind` that depends on the learner's patterns (§7.10).
+# `Divides` is course-defined because core's `∣` already has lemmas `grind` uses.
+# Open request: DECISIONS/open-44-requests.md §2 (registry entry and row for `grind_pattern`).
+expect          = "sorry divides_chain divides_mul_mul divides_of_mul_divides divides_chain_witness divides_of_mul_divides_witness"
+goal            = "pass"
+locked          = ["divides_chain", "divides_mul_mul", "divides_of_mul_divides"]
+witness         = ["divides_chain_witness", "divides_of_mul_divides_witness"]
+witness_applies = { divides_chain_witness = "divides_chain", divides_of_mul_divides_witness = "divides_of_mul_divides" }
+hypotheses      = "all-used"
+meta            = "same-file"
+banned          = "default"
+axioms          = "standard"
+hidden          = "Hidden.lean"

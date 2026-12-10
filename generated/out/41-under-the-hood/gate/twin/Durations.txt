@@ -1,0 +1,13 @@
+41-gate-twin  Durations.lean  (theorem durRel_equiv, theorem rel_ref, theorem rel_family, theorem kill_sum, theorem kill_mod, theorem kill_family, theorem add_respects, def DurRel, def add, def total)
+elaborated: no errors
+chapters/41-under-the-hood/gate/twin/Durations.lean:19:4: warning: declaration uses `sorry`
+chapters/41-under-the-hood/gate/twin/Durations.lean:24:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/gate/twin/Durations.lean:43:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/gate/twin/Durations.lean:49:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/gate/twin/Durations.lean:55:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/gate/twin/Durations.lean:61:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/gate/twin/Durations.lean:67:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/gate/twin/Durations.lean:74:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/gate/twin/Durations.lean:82:4: warning: declaration uses `sorry`
+chapters/41-under-the-hood/gate/twin/Durations.lean:88:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry DurRel durRel_equiv durSetoid Duration mk zero rel_ref rel_family kill_sum kill_mod kill_family add_respects add total); fill the GAP regions next

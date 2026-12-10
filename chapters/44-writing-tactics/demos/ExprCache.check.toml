@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 44-01 :::deeper (Expr's cached data): Expr.Data is a UInt64 computed per node; looseBVarRange of
+# the swap body is 3 (it needs three binders), of a closed lam 0.
+expect = "pass"

@@ -40,8 +40,8 @@ id: a
 kind: choice
 prompt: Is the state "no copy at the server, one grant in flight, one leader" one that some sequence of grants, deliveries, releases and drops reaches from the start?
 choice: x | Yes: it has at most one leader, so it is an ordinary state of the service. | misc=reachable-is-all-states
-choice: y | No: the lease would be in two places at once, and no event creates a second copy. | correct
 choice: z | Yes: a grant, its delivery, then a second grant from the server. | misc=ignores-guards
+choice: y | No: the lease would be in two places at once, and no event creates a second copy. | correct
 choice: w | Yes: the server grants again once it sees that the first grant was delivered. | misc=guard-reads-other-nodes
 feedback: x | Having at most one leader does not make a state reachable. A state is reachable when some sequence of events leads to it from the start. Count the copies: this state has two, and the service started with one.
 feedback: y | Right. This state holds two copies, the start holds one, and each event moves or removes a copy.
@@ -53,8 +53,8 @@ feedback: w | The server cannot see the delivery: it happens at another node, an
 id: b
 kind: choice
 prompt: The states a run can reach are defined by two rules, `Reachable`, as `Ev` was in {{lesson 08-06}}: the start state is reachable, and a state one allowed event away from a reachable state is reachable. What does `decide` do with the goal "the state with one leader and nothing else is reachable"?
-choice: x | Proves it: it runs the system from the start until it finds the state. | misc=M94
 choice: y | Refuses it: nothing attached to `Reachable` tells Lean how to compute yes or no; rules say how to build a proof. | correct
+choice: x | Proves it: it runs the system from the start until it finds the state. | misc=M94
 choice: z | Proves it, because there are only finitely many states to look at. | misc=M45
 feedback: x | `decide` runs a procedure that some definition supplies. Rules like these supply none, as with `Ev 4`. Running the system from the start is a program somebody has to write.
 feedback: y | Right. `decide` needs a procedure that answers yes or no, and two rules that build proofs are not one. You build the proof yourself, rule by rule.

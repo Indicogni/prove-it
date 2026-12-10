@@ -1,0 +1,11 @@
+40-dependent-types/demos/ArrowIsNotCast  ArrowIsNotCast.lean
+elaborated: 1 error (line 34: Tactic `rewrite` failed: Did not find an occurrence of the pattern)
+chapters/40-dependent-types/demos/ArrowIsNotCast.lean:34:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?h ▸ ?xs).toList
+in the target expression
+  (cast ⋯ (xs.append Vec.nil)).toList = xs.toList
+
+n : Nat
+xs : Vec Nat n
+⊢ (cast ⋯ (xs.append Vec.nil)).toList = xs.toList
+as expected: error rewrite-no-occurrence

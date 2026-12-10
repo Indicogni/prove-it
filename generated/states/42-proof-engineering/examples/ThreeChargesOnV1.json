@@ -1,0 +1,255 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "simp only [charge, Nat.add_assoc]",
+   "range": [24, 2, 24, 35],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "ThreeChargesOnV1.charge_charge",
+   "closed": ["g1"],
+   "before":
+   [{"text": "a b : Nat\nq : Quota\n⊢ charge b (charge a q) = charge (a + b) q",
+     "target": "charge b (charge a q) = charge (a + b) q",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["a", "b"]},
+      {"value": null, "type": "Quota", "names": ["q"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "simp only [remaining, charge]",
+   "range": [28, 2, 28, 31],
+   "part": "learner",
+   "new": ["g3"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "ThreeChargesOnV1.remaining_charge",
+   "closed": ["g2"],
+   "before":
+   [{"text": "n : Nat\nq : Quota\n⊢ remaining (charge n q) = remaining q - n",
+     "target": "remaining (charge n q) = remaining q - n",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "Quota", "names": ["q"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "n : Nat\nq : Quota\n⊢ q.limit - (q.used + n) = q.limit - q.used - n",
+     "target": "q.limit - (q.used + n) = q.limit - q.used - n",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "Quota", "names": ["q"]}],
+     "case": null}]},
+  {"tactic": "omega",
+   "range": [29, 2, 29, 7],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "omega",
+   "failed": false,
+   "decl": "ThreeChargesOnV1.remaining_charge",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "n : Nat\nq : Quota\n⊢ q.limit - (q.used + n) = q.limit - q.used - n",
+     "target": "q.limit - (q.used + n) = q.limit - q.used - n",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "Quota", "names": ["q"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "repeat rw [charge_charge]",
+   "range": [34, 2, 34, 27],
+   "part": "learner",
+   "new": ["g5"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "tacticRepeat_",
+   "failed": false,
+   "decl": "ThreeChargesOnV1.three_charges_remaining",
+   "closed": ["g4"],
+   "before":
+   [{"text":
+     "q : Quota\na b c : Nat\n⊢ remaining (charge c (charge b (charge a q))) = remaining q - (a + b + c)",
+     "target":
+     "remaining (charge c (charge b (charge a q))) = remaining q - (a + b + c)",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Quota", "names": ["q"]},
+      {"value": null, "type": "Nat", "names": ["a", "b", "c"]}],
+     "case": null}],
+   "anchor": "t1",
+   "after":
+   [{"text":
+     "q : Quota\na b c : Nat\n⊢ remaining (charge (a + (b + c)) q) = remaining q - (a + b + c)",
+     "target": "remaining (charge (a + (b + c)) q) = remaining q - (a + b + c)",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null, "type": "Quota", "names": ["q"]},
+      {"value": null, "type": "Nat", "names": ["a", "b", "c"]}],
+     "case": null}]},
+  {"tactic": "rw [charge_charge]",
+   "range": [34, 9, 34, 27],
+   "part": "learner",
+   "new": ["g6"],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "rwSeq",
+   "failed": false,
+   "decl": "ThreeChargesOnV1.three_charges_remaining",
+   "closed": ["g4"],
+   "before":
+   [{"text":
+     "q : Quota\na b c : Nat\n⊢ remaining (charge c (charge b (charge a q))) = remaining q - (a + b + c)",
+     "target":
+     "remaining (charge c (charge b (charge a q))) = remaining q - (a + b + c)",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Quota", "names": ["q"]},
+      {"value": null, "type": "Nat", "names": ["a", "b", "c"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "q : Quota\na b c : Nat\n⊢ remaining (charge (b + c) (charge a q)) = remaining q - (a + b + c)",
+     "target":
+     "remaining (charge (b + c) (charge a q)) = remaining q - (a + b + c)",
+     "mvar": "g6",
+     "hyps":
+     [{"value": null, "type": "Quota", "names": ["q"]},
+      {"value": null, "type": "Nat", "names": ["a", "b", "c"]}],
+     "case": null}]},
+  {"tactic": "charge_charge",
+   "range": [34, 13, 34, 26],
+   "part": "learner",
+   "new": ["g6"],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "ThreeChargesOnV1.three_charges_remaining",
+   "closed": ["g4"],
+   "before":
+   [{"text":
+     "q : Quota\na b c : Nat\n⊢ remaining (charge c (charge b (charge a q))) = remaining q - (a + b + c)",
+     "target":
+     "remaining (charge c (charge b (charge a q))) = remaining q - (a + b + c)",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Quota", "names": ["q"]},
+      {"value": null, "type": "Nat", "names": ["a", "b", "c"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "q : Quota\na b c : Nat\n⊢ remaining (charge (b + c) (charge a q)) = remaining q - (a + b + c)",
+     "target":
+     "remaining (charge (b + c) (charge a q)) = remaining q - (a + b + c)",
+     "mvar": "g6",
+     "hyps":
+     [{"value": null, "type": "Quota", "names": ["q"]},
+      {"value": null, "type": "Nat", "names": ["a", "b", "c"]}],
+     "case": null}]},
+  {"tactic": "rw [remaining_charge]",
+   "range": [35, 2, 35, 23],
+   "part": "learner",
+   "new": ["g7"],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "rwSeq",
+   "failed": false,
+   "decl": "ThreeChargesOnV1.three_charges_remaining",
+   "closed": ["g5"],
+   "before":
+   [{"text":
+     "q : Quota\na b c : Nat\n⊢ remaining (charge (a + (b + c)) q) = remaining q - (a + b + c)",
+     "target": "remaining (charge (a + (b + c)) q) = remaining q - (a + b + c)",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null, "type": "Quota", "names": ["q"]},
+      {"value": null, "type": "Nat", "names": ["a", "b", "c"]}],
+     "case": null}],
+   "anchor": "t2",
+   "after":
+   [{"text":
+     "q : Quota\na b c : Nat\n⊢ remaining q - (a + (b + c)) = remaining q - (a + b + c)",
+     "target": "remaining q - (a + (b + c)) = remaining q - (a + b + c)",
+     "mvar": "g7",
+     "hyps":
+     [{"value": null, "type": "Quota", "names": ["q"]},
+      {"value": null, "type": "Nat", "names": ["a", "b", "c"]}],
+     "case": null}]},
+  {"tactic": "remaining_charge",
+   "range": [35, 6, 35, 22],
+   "part": "learner",
+   "new": ["g7"],
+   "n": 5,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "ThreeChargesOnV1.three_charges_remaining",
+   "closed": ["g5"],
+   "before":
+   [{"text":
+     "q : Quota\na b c : Nat\n⊢ remaining (charge (a + (b + c)) q) = remaining q - (a + b + c)",
+     "target": "remaining (charge (a + (b + c)) q) = remaining q - (a + b + c)",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null, "type": "Quota", "names": ["q"]},
+      {"value": null, "type": "Nat", "names": ["a", "b", "c"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "q : Quota\na b c : Nat\n⊢ remaining q - (a + (b + c)) = remaining q - (a + b + c)",
+     "target": "remaining q - (a + (b + c)) = remaining q - (a + b + c)",
+     "mvar": "g7",
+     "hyps":
+     [{"value": null, "type": "Quota", "names": ["q"]},
+      {"value": null, "type": "Nat", "names": ["a", "b", "c"]}],
+     "case": null}]},
+  {"tactic": "omega",
+   "range": [36, 2, 36, 7],
+   "part": "learner",
+   "new": [],
+   "n": 6,
+   "messages": [],
+   "label": null,
+   "kind": "omega",
+   "failed": false,
+   "decl": "ThreeChargesOnV1.three_charges_remaining",
+   "closed": ["g7"],
+   "before":
+   [{"text":
+     "q : Quota\na b c : Nat\n⊢ remaining q - (a + (b + c)) = remaining q - (a + b + c)",
+     "target": "remaining q - (a + (b + c)) = remaining q - (a + b + c)",
+     "mvar": "g7",
+     "hyps":
+     [{"value": null, "type": "Quota", "names": ["q"]},
+      {"value": null, "type": "Nat", "names": ["a", "b", "c"]}],
+     "case": null}],
+   "anchor": "t3",
+   "after": []}],
+ "mathlib": null,
+ "file": "42-proof-engineering/examples/ThreeChargesOnV1",
+ "decl": "ThreeChargesOnV1.charge_charge"}

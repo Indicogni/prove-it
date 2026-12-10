@@ -26,3 +26,7 @@ Allow up to three `commit` blocks in a `lane: first-time` lesson, as in a `lane:
 ## Restore, once it lands
 
 Turn 23-00's wrap fold back into a commit between a and b (`id: b`, the old choices "300: the register grows a ninth bit" `misc=register-widens`, "255: the register stops at the largest value it holds" `misc=wrap-saturates`, "44: the register keeps the lowest eight bits of the sum" correct; feedback as in the round-2 text), rename the certificate commit `c`, re-add the two local tags to `chapters/23-bits/chapter.json`, move the fold's text into `:::reveal b` before the `(200 + 100) % 256` demo, and change the skip rule to "if all three are right at 90 %".
+
+## Site owner, 2026-12-08 (Mastery pre-flight): site half resolved
+
+The lint already allows one to four `commit` blocks in a `lane: first-time` lesson (`maxCommits` in `site/lib/lint.mjs`, with a test), since `open-35-00-placement-commits.md`; AUTHORING §3.1 carries the same sentence, and the owner's confirmation of the number is asked there. Nothing else is needed from the site: the restore above is the chapter's.

@@ -1,0 +1,2 @@
+theorem SelfApply.idProp: axioms: none (within the allow-list)
+theorem SelfApply.idSelf: axioms: none (within the allow-list)

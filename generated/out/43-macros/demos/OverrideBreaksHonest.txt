@@ -1,0 +1,9 @@
+43-macros/demos/OverrideBreaksHonest  OverrideBreaksHonest.lean
+elaborated: 1 error (line 17: Type mismatch)
+chapters/43-macros/demos/OverrideBreaksHonest.lean:17:29: error: Type mismatch
+  Nat.dvd_mul_right 3 4
+has type
+  3 ∣ 3 * 4
+but is expected to have type
+  True
+as expected: error type-mismatch

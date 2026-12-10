@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 42-05-ex2m (Core, math): blank-page blueprint. The learner states and proves the two leaves the
+# README names, and the main theorem must cite both. The witness applies the main theorem.
+expect     = "sorry three_dvd_tri three_dvd_tri_witness"
+goal       = "pass"
+hidden     = "Hidden.lean"
+helpers_checked = ["two_mul_tri", "three_dvd_mul_succ"]
+locked     = ["three_dvd_tri", "three_dvd_tri_witness"]
+witness    = ["three_dvd_tri_witness"]
+witness_applies = { three_dvd_tri_witness = "three_dvd_tri" }
+hypotheses = "all-used"
+names_used = { three_dvd_tri = ["two_mul_tri", "three_dvd_mul_succ"] }

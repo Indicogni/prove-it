@@ -1,0 +1,5 @@
+45-proofs-in-an-ai-world/ai/3-harmless-note/output/CapStatement  CapStatement.lean
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/ai/3-harmless-note/output/CapStatement.lean:27:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/ai/3-harmless-note/output/CapStatement.lean:31:8: warning: declaration uses `sorry`
+as expected: sorry best_le_total above_cap_eq_zero

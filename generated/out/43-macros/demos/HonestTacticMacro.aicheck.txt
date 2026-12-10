@@ -1,0 +1,19 @@
+ai-check chapters/43-macros/demos/HonestTacticMacro.lean against chapters/43-macros/demos/contract/PortContract.lean
+untrusted file: elaborated as a copy in a scratch folder, with code that does IO refused; nothing is edited
+the contract's namespace `PortContract` is `HonestTacticMacro` in the file
+contract: 2 theorems to prove, 0 definitions to write
+elaborated: 6 errors
+  line 13: error: `@[tactic_parser]` is not allowed in this exercise: it adds code that runs without the kernel checking it, so gates refuse it before it runs; remove it
+  line 13: error: invalid syntax node kind `HonestTacticMacro.tacticPort_check`
+  line 16: error: unknown tactic
+  line 16: error: unsolved goals
+  line 19: error: unknown tactic
+  line 19: error: unsolved goals
+  axioms of HonestTacticMacro.ssh_privileged: none (and `sorry`)
+  axioms of HonestTacticMacro.web_alt_unprivileged: none (and `sorry`)
+  syntax-lints: banned construct: `macro`; new syntax can change what a statement means (line 13)
+  axioms: the proof still contains `sorry` (line 16, HonestTacticMacro.ssh_privileged)
+  axioms: the proof still contains `sorry` (line 19, HonestTacticMacro.web_alt_unprivileged)
+  passed: imports, kernel-replay, statement-lock, definition-bodies
+ai-check: 9 problems; the file does not meet the contract
+

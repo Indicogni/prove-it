@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 46-01-st. Sources: generated/states/46-mathlib-in-depth/examples/
+# ParityKernel.json (anchors p2 and p3) and generated/out/46-mathlib-in-depth/demos/
+# MissingFieldInstance.txt (the failed instance).
+
+# 1. After the step anchored p2, what does Lean write in place of `parity.range`?
+[range_after]
+answer = ["⊤", "↥⊤", "top", "(⊤)"]
+lesson = "46-01"
+hint = "range_eq_top says the range is the whole target; read h after p2"
+
+# 2. Which anchored step turns `h` from a statement about subspaces into a statement about numbers?
+[numbers_step]
+answer = ["p3", "@at p3", "-- @at p3"]
+lesson = "46-01"
+hint = "find the first step after which h holds numerals; the bridge lemma finrank_fin_fun is in it"
+
+# 3. The instance Lean could not find in demos/MissingFieldInstance.lean, as Lean prints it.
+[missing_instance]
+answer = ["HasRankNullity.{0, 0} (ZMod 2)", "HasRankNullity (ZMod 2)", "HasRankNullity.{0,0} (ZMod 2)"]
+lesson = "46-01"
+hint = "the line under \"failed to synthesize instance of type class\" names it"

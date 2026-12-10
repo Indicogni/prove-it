@@ -1,0 +1,12 @@
+ai-check chapters/45-proofs-in-an-ai-world/gate/twin/audit/t2/LeapYears.lean against chapters/45-proofs-in-an-ai-world/gate/twin/asked/t2/CONTRACT.lean
+untrusted file: elaborated as a copy in a scratch folder, with code that does IO refused; nothing is edited
+the contract's namespace `LeapYearsContract` is `LeapYears` in the file
+contract: 3 theorems to prove, 0 definitions to write
+elaborated: no errors
+  axioms of LeapYears.leap_2024: none
+  axioms of LeapYears.leap_every_400: none
+  axioms of LeapYears.not_leap_1900: none
+  statement-lock: statement was changed: expected `∀ (y : Nat), LeapYears.isLeap (y + 400) = LeapYears.isLeap y`, found `∀ (y : Nat), y < 100 → LeapYears.isLeap (y + 400) = LeapYears.isLeap y` (it mentions `LT.lt`, `instLTNat`, which the given statement does not use). The contract fixes this statement: the file must prove it exactly as the contract states it (line 21, LeapYears.leap_every_400)
+  passed: imports, kernel-replay, definition-bodies
+ai-check: 1 problem; the file does not meet the contract
+

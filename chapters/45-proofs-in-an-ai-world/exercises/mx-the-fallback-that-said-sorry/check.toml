@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 45-mx (mixed, unlabelled): an agent's lemma about length-indexed vectors (40-01) whose proof
+# calls its own tactic macro (43-03); `./prove axioms` (12-05, 45-03) decides what the proof rests
+# on. ANSWERS.toml is graded against the protected copy in the solutions mirror.
+expect     = "sorry length_toList_append"
+goal       = "pass"
+locked     = ["length_toList_append"]
+witness    = "none reason=no hypotheses: the statement holds for every pair of vectors"
+hypotheses = "all-used"
+axioms     = "standard"

@@ -1,0 +1,2 @@
+def DoubleUnderscore.coordSum: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem DoubleUnderscore.coordSum__apply: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

@@ -1,0 +1,5 @@
+42-04-ex3  NotADropIn.lean  (theorem charge_fits_exactly, theorem charge_stays_within, theorem charge_fits_exactly_witness, theorem charge_stays_within_witness)
+elaborated: no errors
+chapters/42-proof-engineering/exercises/04-ex3-not-a-drop-in/NotADropIn.lean:16:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/exercises/04-ex3-not-a-drop-in/NotADropIn.lean:26:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry charge_fits_exactly charge_stays_within charge_fits_exactly_witness charge_stays_within_witness); fill the GAP regions next

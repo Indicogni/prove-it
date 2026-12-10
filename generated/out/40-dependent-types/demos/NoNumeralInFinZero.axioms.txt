@@ -1,0 +1,1 @@
+def NoNumeralInFinZero.noValue: axioms: sorryAx (uses sorry)

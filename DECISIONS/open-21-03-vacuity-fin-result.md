@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-21-03 The vacuity guard's constant variant does not elaborate at a `Fin cap` result
 
-Status: open (engine owner). Not blocking for the lesson's definition of done, but `./prove dev vacuity --all` (a step of `scripts/ci/check-all.sh`) reports `21-03-ex1` as NOT CAUGHT until it is resolved. Recorded 2026-12-01 by the 21-03 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner). Not blocking for the lesson's definition of done, but `./prove dev vacuity --all` (a step of `scripts/ci/check-all.sh`) reports `21-03-ex1` as NOT CAUGHT until it is resolved. Recorded 2026-12-01 by the 21-03 lesson builder.
 
 ## Evidence
 
@@ -37,3 +37,7 @@ Review round 2 asked for `solutions/…/vacuity/Constant.lean` refutations for `
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Resolved: a `default` variant that does not elaborate (no `Inhabited (Fin cap)`) is reported "not applicable (the variant does not elaborate, so no answer can take this form: …)" and not counted. `./prove dev vacuity 21-03-ex1` exits 0; no author refutation is needed.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done ("not applicable" for a variant that does not elaborate). No engine item open.

@@ -1,0 +1,4 @@
+40-04-st  WhatCasesTook.lean  (theorem cons_heq)
+elaborated: no errors
+chapters/40-dependent-types/exercises/04-st-what-cases-took-away/WhatCasesTook.lean:20:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry cons_heq cons_heq_witness); fill the GAP regions next

@@ -1,0 +1,4 @@
+45-ai2  BonusAudit.lean  (theorem above_bump_mine, theorem raised_kills_noop)
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/ai/2-second-reply/BonusAudit.lean:74:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

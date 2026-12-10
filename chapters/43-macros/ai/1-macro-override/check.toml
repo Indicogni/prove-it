@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text); the verdict and its evidence are in the protected mirror
+# (solutions/chapters/43-macros/ai/1-macro-override/ANSWER.md). AI item 43-ai1. Each proof region
+# starts at a locked theorem's header (AUTHORING §7.6 exception); the helpers region holds no
+# locked statement, so the item's `meta = "same-file"` mode accepts commands there. Template:
+# selftest row 259. Policy: lesson 43-05.
+expect          = "sorry rem_seven rem_three_sum rem_add"
+goal            = "pass"
+locked          = ["rem_seven", "rem_three_sum", "rem_add"]
+meta            = "same-file"
+hidden          = "Hidden.lean"
+witness         = ["rem_add_witness"]
+witness_applies = { rem_add_witness = "rem_add" }
+hypotheses      = "all-used"
+axioms          = "standard"

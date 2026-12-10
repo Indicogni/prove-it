@@ -1,0 +1,3 @@
+def WeakenedCaller.above: axioms: none (within this file's allow-list)
+theorem WeakenedCaller.above_append: axioms: propext, Quot.sound (within this file's allow-list)
+theorem WeakenedCaller.above_append_comm: axioms: sorryAx (uses sorry)

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-26-02 Requests from the 26-02 builder
 
-Status: open (engine owner: §1, §2, §3). None is blocking: each section names the workaround the lesson ships with. Recorded 2026-12-01 by the 26-02 builder.
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner: §1, §2, §3). None is blocking: each section names the workaround the lesson ships with. Recorded 2026-12-01 by the 26-02 builder.
 
 ## 1. `#eval` guard flags a `match` on an enum as I/O (engine)
 
@@ -31,3 +31,7 @@ Status: open (engine owner: §1, §2, §3). None is blocking: each section names
 
 - §1: `getObjTagNat` (the constructor-tag read of compiled enum matches) no longer counts as I/O in the `#eval` guard; `./prove check 26-02-ex1` runs the starter's `#eval`. Applied: the README sentence about the warning is gone.
 - §2: resolved with open-25-ai1-match-aux (the matcher entry left the vocabulary).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1 and §2 done. §3 (`#eval` results printed in the terminal): **deferred, later**. Reason: the editor and `./prove live` show them; a `--evals` flag is wording work for the consolidation pass.

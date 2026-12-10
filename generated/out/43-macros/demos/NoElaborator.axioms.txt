@@ -1,0 +1,1 @@
+def NoElaborator.termShout!_: axioms: none (within the allow-list)

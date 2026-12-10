@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-24 Construct rows chapter 24 needs
 
-Status: open, not blocking; priority raised in review round 1 (2026-12-02): the missing rows now cause learner-facing failures, listed under "Learner-facing failures". Chapter 24 works around every row below (section "What the chapter does now"); its exercises become simpler and its prose can use `{{name …}}` once the rows land. Owner of the change: the integrator (schedule rows in `generated/schedule.constructs.json` and the matching `constructs` lists in `chapters/24-round-trips/chapter.json`, in one change, since `scripts/ci/split-check.mjs` requires the two to agree) and the engine owner (registry demo regions). Recorded 2026-12-01 by the chapter 24 lead.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open, not blocking; priority raised in review round 1 (2026-12-02): the missing rows now cause learner-facing failures, listed under "Learner-facing failures". Chapter 24 works around every row below (section "What the chapter does now"); its exercises become simpler and its prose can use `{{name …}}` once the rows land. Owner of the change: the integrator (schedule rows in `generated/schedule.constructs.json` and the matching `constructs` lists in `chapters/24-round-trips/chapter.json`, in one change, since `scripts/ci/split-check.mjs` requires the two to agree) and the engine owner (registry demo regions). Recorded 2026-12-01 by the chapter 24 lead.
 
 ## Evidence
 
@@ -66,3 +66,7 @@ Rows for the core package. If chapter 23 registers `UInt8`, `UInt8.ofNat` or `UI
 ## Integrator, branch fixes (2026-12-02)
 
 Resolved. Rows at 24-01 (`UInt8.ofNat`, `UInt8.toNat_ofNat'`, `List.take`, `List.take_length`; `UInt8` and `UInt8.toNat` come from 23-01), 24-03 (`List.append_inj`, and `rfl pattern`, a concept entry for `rfl` in an `rcases`/`obtain` pattern, which the policy cannot tell apart) and 24-04 (`UInt8.ofNat_toNat`, `UInt8.toNat_lt`, `List.drop`, `List.take_append_drop`, `List.length_take`); `List.cons_append` comes from 20-04, so 24-02 has no row. Restore applied: `search = true` dropped from 24-02-ex2 and the review (kept where finding the lemma is the task: 24-04-ex2, 24-04-ex3, the gate and twin, 24-ai1, and 24-05-ex2, which names `List.reverse_nil`); `{{name …}}` at first mentions. `./prove check chapters/24-round-trips --reference`: "56 passed, 8 as expected, 0 not met". Chapter applied.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Registry entries exist for every row that landed (`./prove dev constructs --check` clean); the rows are the integrator's.

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 42-05 Blueprint Viewer stage 1 (labs/models/blueprint-viewer/42-05-event-log.json): every
+# statement of the event-log blueprint, every proof sorry.
+expect = "sorry limit_apply remaining_le_limit limit_replay remaining_replay_le"

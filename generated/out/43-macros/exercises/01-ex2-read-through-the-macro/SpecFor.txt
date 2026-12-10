@@ -1,0 +1,5 @@
+43-01-ex2  SpecFor.lean  (theorem clamp_inside, theorem clamp_seven)
+elaborated: no errors
+chapters/43-macros/exercises/01-ex2-read-through-the-macro/SpecFor.lean:22:8: warning: declaration uses `sorry`
+chapters/43-macros/exercises/01-ex2-read-through-the-macro/SpecFor.lean:28:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry clamp_inside clamp_seven); fill the GAP regions next

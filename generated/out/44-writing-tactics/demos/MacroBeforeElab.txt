@@ -1,0 +1,4 @@
+44-writing-tactics/demos/MacroBeforeElab  MacroBeforeElab.lean
+elaborated: no errors
+as expected: sorry still_sorry
+  advice: banned construct in graded work: `import Lean`; a file that imports more than `Init` and `Std` can run code of its own while Lean reads it, and a check of the file on its own does not re-check its proofs in a clean process (line 4)

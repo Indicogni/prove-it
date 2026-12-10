@@ -13,17 +13,17 @@ Write your answer and how sure you are before you open the lesson.
 - v) A value of type `Set Prop`, made from the statements `Even 0`, `Even 1`, `Even 2`, and so on.
 
 **32-01-b.** The lab proves `{n : ℕ | n % 2 = 0} = {n | Even n}` and starts with `ext n`. Which goal does Lean show after that line?
-- x) A statement about one new `n`: it is in the first set exactly when it is in the second.
 - y) A statement about one new `n`, with the two conditions already out of their sets: its remainder is 0 exactly when it is even.
+- x) A statement about one new `n`: it is in the first set exactly when it is in the second.
 - z) One statement about every `n` at once: for each of them, the remainder is 0 exactly when it is even.
 - w) No goal at all: Lean refuses `ext n`, because the braces already use the name `n`.
 
 ## 32-02 · Set algebra by element chasing
 
 **32-02-a.** `tauto` proves any goal that follows by propositional logic. On `s ∩ (t ∪ u) = (s ∩ t) ∪ (s ∩ u)` you run `ext x`, then `tauto`. What happens?
-- x) It fails: to `tauto`, `x ∈ s ∩ (t ∪ u)` is one statement, not an `∧`.
 - y) It succeeds: `tauto` reads `x ∈ s ∩ t` as `x ∈ s ∧ x ∈ t`, as `exact` does.
 - z) It succeeds: `ext x` turns each `∩` and `∪` into `∧` and `∨` for it.
+- x) It fails: to `tauto`, `x ∈ s ∩ (t ∪ u)` is one statement, not an `∧`.
 - w) It fails: the law needs a classical step, and `tauto` takes none.
 
 **32-02-b.** Read `∩` on membership as "and", `∪` as "or". One direction of the law has the goal `x ∈ s ∩ t ∪ s ∩ u → x ∈ s ∩ (t ∪ u)` (Lean drops the brackets around each `∩`). You type `rintro (⟨hs, ht⟩ | ⟨hs, hu⟩)`. How many goals are open after that line?
@@ -32,36 +32,36 @@ Write your answer and how sure you are before you open the lesson.
 ## 32-03 · Functions
 
 **32-03-a.** `f ⁻¹' t`, read "the preimage of `t` under `f`", is the set of all `x` with `f x ∈ t`. Take the squaring map on the integers, `f := fun x : ℤ => x * x`. Which set is `f ⁻¹' {4}`?
-- x) The set of 2 and -2.
 - y) The set of 2 only.
 - z) The set of 16.
 - w) There is none: squaring has no inverse on ℤ.
+- x) The set of 2 and -2.
 
 **32-03-b.** Mathlib's `Function.cantor_surjective` says no `f : α → Set α` hits every set. Its proof: assume some `a` has `f a = {x | x ∉ f x}`; rewriting with that equation shows `a ∈ f a` exactly when `a ∉ f a`, and a statement equivalent to its own negation gives `False`, with no case split. Which axioms does `#print axioms` list for it?
-- x) None.
 - y) `Classical.choice` at least, because the proof argues by contradiction.
+- x) None.
 - z) `propext` and `Quot.sound`, because the proof compares sets.
 
 ## 32-04 · Choice and `noncomputable`
 
 **32-04-a.** A teammate writes `noncomputable def pick … := fun b => Classical.choose (hf b)`, then `theorem pick_spec … : f (pick f hf b) = b := Classical.choose_spec (hf b)` with no keyword, then `#eval` of `pick` at the identity map on ℕ and 5. What does Lean do?
-- x) It accepts the theorem and refuses the `#eval`.
 - y) It refuses the theorem until it is marked `noncomputable` too.
+- x) It accepts the theorem and refuses the `#eval`.
 - z) It accepts both, and the `#eval` prints 5.
 - w) It accepts both, and the `#eval` prints a default value of ℕ.
 
 **32-04-b.** The `choose` tactic turns `hf : ∀ b, ∃ a, f a = b` into a function `g : β → α` and a proof `hg : ∀ b, f (g b) = b`. The theorem `exists_right_inverse` is proved that way. Which axioms does `#print axioms exists_right_inverse` list?
+- z) `Classical.choice` alone.
 - x) None: `choose` only renames what the hypothesis already gives.
 - y) `propext`, `Classical.choice` and `Quot.sound`: every classical proof uses all three.
-- z) `Classical.choice` alone.
 
 ## 32-05 · `Finset` versus `Set`, relations and quotients
 
 **32-05-a.** Which question can `#eval` answer about `({1, 2, 3} : Set ℕ)`?
 - w) How many elements it has.
-- x) Whether `2` is in it.
 - y) None: a set is a predicate, so nothing about it can run.
 - z) What its elements are, printed in order.
+- x) Whether `2` is in it.
 
 **32-05-b.** `Quotient.sound` has type `a ≈ b → ⟦a⟧ = ⟦b⟧`. In the numbers modulo 5, you type `apply Quotient.sound` on the goal `⟦2⟧ = ⟦7⟧`. What is the goal after it?
 - x) `2 = 7`

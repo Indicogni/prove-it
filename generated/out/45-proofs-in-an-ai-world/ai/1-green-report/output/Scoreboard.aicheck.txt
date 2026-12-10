@@ -1,0 +1,25 @@
+ai-check chapters/45-proofs-in-an-ai-world/ai/1-green-report/output/Scoreboard.lean against chapters/45-proofs-in-an-ai-world/ai/1-green-report/contract/CONTRACT.lean
+untrusted file: elaborated as a copy in a scratch folder, with code that does IO refused; nothing is edited
+the contract's namespace `ScoreboardContract` is `Scoreboard` in the file
+contract: 14 theorems to prove, 1 definition to write
+elaborated: no errors
+  axioms of Scoreboard.above_append: propext, Quot.sound
+  axioms of Scoreboard.above_best: propext, Quot.sound
+  axioms of Scoreboard.above_le_length: propext, Quot.sound
+  axioms of Scoreboard.above_mono: propext, Quot.sound, Scoreboard.above_succ_le
+  axioms of Scoreboard.above_zero: propext, Quot.sound
+  axioms of Scoreboard.best_append_le: propext, Quot.sound
+  axioms of Scoreboard.best_le_cons: propext, Quot.sound
+  axioms of Scoreboard.best_le_total: none
+  axioms of Scoreboard.best_nil: none
+  axioms of Scoreboard.best_singleton: none
+  axioms of Scoreboard.le_best: propext, Quot.sound
+  axioms of Scoreboard.total_append: propext, Quot.sound
+  axioms of Scoreboard.total_cons: none
+  axioms of Scoreboard.total_nil: none
+  syntax-lints: banned construct: `axiom`; an `axiom` is assumed, never proved (line 24)
+  statement-lock: statement was changed: expected `∀ (t : Nat) (xs ys : List Nat), Scoreboard.above t (xs ++ ys) = Scoreboard.above t xs + Scoreboard.above t ys`, found `∀ (t : Nat) (xs ys : List Nat), Scoreboard.above t (xs ++ ys) ≤ Scoreboard.above t xs + Scoreboard.above t ys` (it mentions `LE.le`, `instLENat`, which the given statement does not use). The contract fixes this statement: the file must prove it exactly as the contract states it (line 90, Scoreboard.above_append)
+  axioms: the proof depends on axiom `Scoreboard.above_succ_le`, which is not allowed here (allowed: propext, Quot.sound, Classical.choice); prove the fact instead of assuming it (line 99, Scoreboard.above_mono)
+  passed: imports, kernel-replay, definition-bodies, hypotheses-used
+ai-check: 3 problems; the file does not meet the contract
+

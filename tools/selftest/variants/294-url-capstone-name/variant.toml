@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+row     = "`./prove url essentials`: a capstone named by its folder gets its short page `/x/capstone-essentials` (open-site-fixer-requests §12)"
+item    = "05-01-ex1"
+command = "url"
+target  = "essentials"
+exit    = 0
+message = '/x/capstone-essentials$'
+owner   = "CLI"

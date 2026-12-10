@@ -1,0 +1,6 @@
+40-03-ex1  ThreeWays.lean  (theorem same_slot, theorem doubled_length, theorem paired_nonempty)
+elaborated: no errors
+chapters/40-dependent-types/exercises/03-ex1-three-ways-past-a-motive/ThreeWays.lean:35:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/03-ex1-three-ways-past-a-motive/ThreeWays.lean:42:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/03-ex1-three-ways-past-a-motive/ThreeWays.lean:50:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry same_slot doubled_length paired_nonempty same_slot_witness doubled_length_witness paired_nonempty_witness); fill the GAP regions next

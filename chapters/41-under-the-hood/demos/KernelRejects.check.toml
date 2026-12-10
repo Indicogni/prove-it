@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 41-05 read-the-error (@readonly, import Lean): with the kernel check on, the kernel itself rejects the
+# smuggled declaration ("(kernel) declaration type mismatch"), the message kernel replay (check 6) builds on.
+# Lean then keeps the name as an axiom so the file goes on: `one_eq_two`, built on it, is pinned with
+# `#print axioms` (41-05, commit a, feedback w).
+# Kind `kernel-type-mismatch` since open-41-engine-requests §1.
+expect = "error kernel-type-mismatch"
+imports = ["Init", "Lean"]

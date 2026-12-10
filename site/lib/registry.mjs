@@ -97,7 +97,13 @@ export function constructIndex({ regs = [], schedule = null } = {}) {
   for (const reg of regs) {
     for (const e of reg.data.entries || []) {
       const entry = { id: e.id, display: e.constant || e.id, reading: e.reading || '', meaning: e.meaning || '', firsts: firstsOf(e.introducedBy), pkg: reg.data.package || '', counts: e.counts !== false, source: reg.file, type: e.type || null };
-      if (e.constant) { if (!constants.has(e.constant)) constants.set(e.constant, entry); } else notation.push(entry);
+      // A constant registered in both packages (Setoid: core at 41-00, math at 32-05) keeps the first
+      // entry's text and every package's introducing lessons (DECISIONS/open-32-05-setoid-registry).
+      // A notation entry in both packages (`noncomputable`, `equiv-rel`) is one entry the same way.
+      if (e.constant) { if (!constants.has(e.constant)) constants.set(e.constant, entry); else { const c = constants.get(e.constant); c.firsts = mergeFirsts(c.firsts, entry.firsts); } } else {
+        const n = notation.find((x) => x.id === entry.id);
+        if (n) n.firsts = mergeFirsts(n.firsts, entry.firsts); else notation.push(entry);
+      }
     }
   }
   const fromRegistry = constants.size + notation.length > 0;

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-CP1 Engine requests from the checkpoint 1 builder
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); §8 resolved 2026-12-01 at the final gate (the first option of its request, below); open question (engine owner). §1 is **blocking** for checkpoint 1's definition of done ("`./prove check --checkpoint 1` works"); §2 and §3 are not. Recorded 2026-12-01 by the CP1 builder. The builder does not edit `tools/`; every graded part was verified with the real grader on a scratch copy where it stands in for chapter 07's gate, twin and review (AUDIT-LOG/CP1.md).
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); §8 resolved 2026-12-01 at the final gate (the first option of its request, below); open question (engine owner). §1 is **blocking** for checkpoint 1's definition of done ("`./prove check --checkpoint 1` works"); §2 and §3 are not. Recorded 2026-12-01 by the CP1 builder. The builder does not edit `tools/`; every graded part was verified with the real grader on a scratch copy where it stands in for chapter 07's gate, twin and review (AUDIT-LOG/CP1.md).
 
 ## 1. `./prove check --checkpoint N [--twin]` and checkpoint folders (blocking)
 
@@ -105,3 +105,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 **Request.** When an object the variant would name is declared after the definition, report "lists the reference objects: not applicable (the objects are defined after `Bounded`, so its body cannot name them)" and do not fail, or build the disjunction from the objects' bodies (`s = fun _ => 30`) as the by-value file does. Estimate before building (ruling 0006 #24).
 
 **Resolution (final gate, 2026-12-01).** Built as the first option, about 12 lines in `tools/Prove/Dev/Vacuity.lean`: when a reference object's `def` line comes after the definition, the guard prints "lists the reference objects: not applicable (the objects are defined after `Bounded`, so its body cannot name them: flat, cycle)" (twin: `seven, residue`) and does not fail. `vacuity/extra/ListsObjectsByValue.lean` stays the by-value reading. `./prove dev vacuity CP1-spec CP1-spec-twin` exits 0.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §3 (checkpoint attempts as generated states, about 25 lines): **deferred, later**, with open-CP3M-requests §5. Reason: the EXPLAIN files read `./prove goals` with a dated note, and the site needs the facts too; it goes with CP4's states task. Every other engine item is resolved.

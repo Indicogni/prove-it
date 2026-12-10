@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 45-01-ex2 model answer
+
+I proved that a non-empty board has a positive length and that a board of length zero has top score zero; the statements say exactly that, and the witnesses apply each one at a concrete board (`[7]` and `[]`). The assistant's proofs named `List.length_pos_of_ne_nil` and `List.length_eq_zero`, which this pin does not know; the facts they stood for are here as `List.length_pos_iff` (used left to right with `.mpr`) and `List.length_eq_zero_iff` (`exact?` also finds `List.eq_nil_iff_length_eq_zero`). Dropping `h` from either statement breaks it: the empty board has length zero, and a board of length one can have a top score above zero. The proofs establish nothing about other Lean versions, where the names may move again, and nothing about the assistant's other claims: "both proofs were checked" was false on this pin.

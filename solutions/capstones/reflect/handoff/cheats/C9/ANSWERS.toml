@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+
+[tag]
+answer = "spec-incomplete"
+
+[row]
+answer = "[false, true]"
+
+[kernel]
+answer = "yes"

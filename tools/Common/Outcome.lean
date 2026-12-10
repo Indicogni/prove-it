@@ -159,6 +159,9 @@ def Outcome.satisfiedBy (out : Outcome) (o : Observed) : Bool :=
     o.parseError.isNone && o.firstError.isNone && !o.timedOut && !o.sorryDecls.isEmpty &&
     (ns.isEmpty || namesMatch ns o.sorryDecls)
   | .error k r =>
+    -- the hidden checks still hold the file's other declarations to the exercise: a minimal
+    -- reproduction with a wrong definition fails them (open-drills-engine-requests §6)
+    !o.failedChecks.any (·.startsWith "hidden-checks: ") &&
     match o.firstError with
     | some (k', text) => (k == k' || (k == "unclassified" && k'.isEmpty)) && (r.map (Regex.findStr · text)).getD true
     | none => false
@@ -175,8 +178,11 @@ def Outcome.satisfiedBy (out : Outcome) (o : Observed) : Bool :=
   | .policy r => o.policyFailures.any (Regex.findStr r)
   | .timeout => o.timedOut
   | .survives n =>
+    -- a hidden check on the same statement reports the same flaw (open-24-engine-messages §7)
+    let sameFlaw := fun (f : String) => f.startsWith "hidden-checks: " && (f.splitOn s!"your statement `{n}`").length > 1
     { o with failedChecks := #[] }.clean && !o.failedChecks.isEmpty &&
-    o.failedChecks.all (·.startsWith "mutation: ") && o.failedChecks.any (fun f => (f.splitOn s!"`{n}` still accepts").length > 1)
+    o.failedChecks.all (fun f => f.startsWith "mutation: " || sameFlaw f) &&
+    o.failedChecks.any (fun f => (f.splitOn s!"`{n}` still accepts").length > 1)
 
 #guard Outcome.parse "pass" == .ok .pass
 #guard Outcome.parse "sorry" == .ok (.sorry #[])
@@ -210,6 +216,11 @@ def Outcome.satisfiedBy (out : Outcome) (o : Observed) : Bool :=
 #guard (Outcome.survives "spec").satisfiedBy { failedChecks := #["mutation: `spec` still accepts a wrong version of `fee`: x"] }
 #guard !(Outcome.survives "spec").satisfiedBy { failedChecks := #["mutation: `spec` still accepts x", "witnesses: y"] }
 #guard !(Outcome.survives "spec").satisfiedBy {}
+#guard (Outcome.survives "spec").satisfiedBy { failedChecks := #["mutation: `spec` still accepts x",
+  "hidden-checks: a hidden check failed (`H.full`): your statement `spec` does not yet say what the exercise requires: y"] }
+#guard !(Outcome.survives "spec").satisfiedBy { failedChecks := #["hidden-checks: a hidden check failed (`H.full`): your statement `spec` does not yet say"] }
 #guard (Outcome.error "unclassified" none).satisfiedBy { firstError := some ("", "rfl failed") }
+#guard !(Outcome.error "unclassified" none).satisfiedBy
+  { firstError := some ("", "rfl failed"), failedChecks := #["hidden-checks: a hidden check failed (`H.c`): x"] }
 
 end Common

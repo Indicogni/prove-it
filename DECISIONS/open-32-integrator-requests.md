@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-32 What chapter 32 needs from the integrator, the engine owner and the site owner
 
-Status: open; ask also that `Function.cantor_surjective` and `Function.cantor_injective` stay **unregistered**: 32-03-ex2 asks the learner to prove Cantor's theorem, and check 12 refuses the library name only while no row introduces it (the hook shows it through a `#check` demo, not `{{name …}}`). §2 and §3 are **blocking** for §16.2 (every reference solution must pass check 12); §1 is a wording fix in global files the chapter may not edit, and **blocking for §12 accuracy** (the M54 callout renders a false global truth until it lands); §4 is not blocking (the demos use `error unclassified <text>`); §5 to §7 are records; §8 is a site request, not blocking. §9 to §11 (gate builder) are engine and CI requests, not blocking. §12 to §16 (fixer round 1, 2026-12-02) and §17 (fixer round 2) are engine, generator and integrator requests, not blocking. Recorded 2026-12-01 by the chapter 32 lead.
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open; ask also that `Function.cantor_surjective` and `Function.cantor_injective` stay **unregistered**: 32-03-ex2 asks the learner to prove Cantor's theorem, and check 12 refuses the library name only while no row introduces it (the hook shows it through a `#check` demo, not `{{name …}}`). §2 and §3 are **blocking** for §16.2 (every reference solution must pass check 12); §1 is a wording fix in global files the chapter may not edit, and **blocking for §12 accuracy** (the M54 callout renders a false global truth until it lands); §4 is not blocking (the demos use `error unclassified <text>`); §5 to §7 are records; §8 is a site request, not blocking. §9 to §11 (gate builder) are engine and CI requests, not blocking. §12 to §16 (fixer round 1, 2026-12-02) and §17 (fixer round 2) are engine, generator and integrator requests, not blocking. Recorded 2026-12-01 by the chapter 32 lead.
 
 ## 1. On this pin, `Set α` is a one-field structure, not `α → Prop` (integrator, owner wording) — blocking for §12 accuracy
 
@@ -196,3 +196,8 @@ Fixer round 1 teaches `change` wherever a lesson, `CONCEPTS.md` or `HINTS.md` gi
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Engine owner, branch fixes: §2 (`extBinder` of `{x | p x}`) resolved: binder sub-nodes inside the notation that holds them are judged with that notation; §3 (`Not` of `push Not`) resolved; §10 (`ℕ` in the vacuity guard) resolved; §13 (PREDICT directives and bars) resolved; §16 (`show`) resolved; §9, §12, §14 partly (see open-25-goals-anchor, open-24-engine-messages); §17 (`h.trans` vs `h.3`) open.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done: §2, §3, §10, §12 (binder sub-nodes are judged with their notation, so `x` of `{x | …}` is no longer named), §13, §14, §16. §9 **header half resolved 2026-12-08** (see open-20-review-statement-lock: `locked` can return to 32-review).
+- Deferred, later: §9's second half (judging a starter with `expect = "linter unusedVariables"` while its hidden pin and witness fail; reason: the starter's `error type-mismatch` expectation describes it correctly today, and changing which checks run in starter state needs its own red-team pass); §17 (`h.trans` against `h.3`; reason: the chapter destructures with `rintro`, about 20 lines with the field resolution of check 12).

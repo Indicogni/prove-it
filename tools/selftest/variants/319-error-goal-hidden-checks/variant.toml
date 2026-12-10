@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = 'an item whose goal is an error: the right error with a wrong definition fails the hidden checks, which an error goal also needs (open-drills-engine-requests §6, open-42-engine-requests §12 (b))'
+item    = "05-02-ex4"
+file    = "Minimal.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hidden-checks"
+message = 'goal not met: expected error omega-failed, got 1 failed check(.|\n)*twice_two'
+owner   = "GRADE"

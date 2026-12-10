@@ -17,11 +17,18 @@ through the learner's own declarations, reference only
   inside a definition names no notion), and the types of the definition's own signature (which
   the starter supplies);
 * three keywords for definition-writing items: `"match"` allows the eliminators of the
-  signature's types (`casesOn`, `rec`, `brecOn`, …) and their plumbing, `"constructors"` their
+  signature's types (`casesOn`, `rec`, `brecOn`, …) and their plumbing, and leaves the matchers
+  (`f.match_1`) unread, `"constructors"` their
   constructors, `"if"` allows `ite`, `dite` and `decide`.
 
-Never, whatever the vocabulary says: the implementation and the mutants (`GradeRequest.forbidVocab`)
-and the objects the `kills` theorems name (data definitions of the challenge in their statements).
+The walk reads the compiled definition, not the pre-definition: structural recursion is its
+`brecOn` and `below` terms, so a vocabulary entry that names a type (`Tree`) allows every constant
+under it, `Tree.brecOn` and `Tree.rec` included; an item that asks for one eliminator denies the
+others (`constructs_deny = ["match"]`) or names it in `names_used` (open-41-02-vocabulary-match).
+
+Never, whatever the vocabulary says: the implementation and the mutants (`GradeRequest.forbidVocab`);
+and the objects the `kills` theorems name (data definitions of the challenge in their statements)
+unless the vocabulary names one exactly.
 This blocks the two cheap answers: "f equals the reference" and a statement that re-implements
 the function (§5.1). A supplied definition is allowed only through the vocabulary. Owner: GRADE builder.
 -/
@@ -32,7 +39,9 @@ open Lean Common
 def logicalCore : Array Name := #[``Eq, ``Ne, ``And, ``Or, ``Not, ``Iff, ``Exists, ``True, ``False,
   ``OfNat.ofNat, ``HAdd.hAdd, ``HSub.hSub, ``HMul.hMul, ``HDiv.hDiv, ``HMod.hMod, ``HPow.hPow,
   ``LE.le, ``LT.lt, ``GE.ge, ``GT.gt, ``Neg.neg, ``Dvd.dvd, ``Bool.true, ``Bool.false, ``sorryAx,
-  ``outParam, ``optParam]
+  ``outParam, ``optParam,
+  -- the equality transport a compiled `match` on an indexed family writes (open-40-engine-requests §5)
+  ``Eq.refl, ``Eq.ndrec, ``Eq.rec, ``HEq, ``HEq.refl, ``HEq.rec, ``HEq.ndrec, ``False.elim]
 
 def eliminatorSuffixes : List String :=
   ["casesOn", "rec", "recOn", "brecOn", "below", "binductionOn", "noConfusion", "noConfusionType", "ibelow", "ctorIdx"]
@@ -103,7 +112,10 @@ def checkVocabulary : Check := fun c => do
           unless (target d.type).isSort do out := out.push x
         | _ => pure ()
     return out
-  let forbidden := fun (k : Name) => c.req.forbidVocab.any (nameMatches · k.toString) || objects.contains k
+  -- an object the item's vocabulary names exactly is the author's choice (a setoid a lifted
+  -- definition must name, 41-03-ex4m); the implementation and its mutants never are
+  let forbidden := fun (vocab : Array String) (k : Name) => c.req.forbidVocab.any (nameMatches · k.toString) ||
+    (objects.contains k && !vocab.any fun v => k.toString == v || k.toString.endsWith ("." ++ v))
   let mut fs := #[]
   for (header, root) in roots do
     -- the definition's own list (`vocabulary_by_name`), else the item's
@@ -140,14 +152,16 @@ def checkVocabulary : Check := fun c => do
       todo := todo.pop
       if seen.contains k then continue
       seen := seen.insert k
-      if forbidden k then
+      if forbidden vocab k then
         let why := if objects.contains k then "one of the objects the locked theorems name: a definition that lists the objects says nothing about the property"
           else "the implementation it is meant to judge (or a wrong version of it): say what the result must satisfy, not how it is computed"
         bad := bad.push (k, via, why); continue
       -- a matcher or sparse `casesOn` of a supplied definition, reached through the learner's own
       -- `match` when the vocabulary has `"match"`: plumbing, not followed (open-capstone-stack-vm-
       -- requests §1); any other generated auxiliary is followed as part of the definition
-      let plumbing := !own k && vocab.contains "match" && match k with
+      -- the definition's own matcher too: its body is the match compiler's (`casesOn`, `HEq`,
+      -- `Eq.ndrec`), the arms are arguments in the definition itself (open-40-engine-requests §5)
+      let plumbing := vocab.contains "match" && match k with
         | .str _ s => s.startsWith "match_" || s.startsWith "_sparseCasesOn_"
         | _ => false
       if plumbing then continue

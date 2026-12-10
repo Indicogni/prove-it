@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-26-gate Requests from the chapter 26 gate builder
 
-Status: open (engine owner: §1, §2). Not blocking: each section names the workaround the gate
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner: §1, §2). Not blocking: each section names the workaround the gate
 ships with. Recorded 2026-12-01 by the chapter 26 gate builder.
 
 ## 1. `dev vacuity`: an object-listing variant when the kills name no object (engine)
@@ -41,3 +41,7 @@ lock file. Not blocking.
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 - §1: resolved: when no non-negated kills statement names an object of the argument type, the listing variant is "not applicable" (exit 0).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1 done (engine), §2 done (each `gate-attacks.mjs` run has its own folder). No engine item open.

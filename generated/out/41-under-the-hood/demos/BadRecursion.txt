@@ -1,0 +1,12 @@
+41-under-the-hood/demos/BadRecursion  BadRecursion.lean
+elaborated: 1 error (line 10: fail to show termination for)
+chapters/41-under-the-hood/demos/BadRecursion.lean:10:4: error: fail to show termination for
+  BadRecursion.bad
+with errors
+failed to infer structural recursion:
+Not considering parameter n of BadRecursion.bad:
+  it is unchanged in the recursive calls
+no parameters suitable for structural recursion
+
+well-founded recursion cannot be used, `BadRecursion.bad` does not take any (non-fixed) arguments
+as expected: error termination-failed

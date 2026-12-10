@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`check --capstone` on a capstone with no part folder (`your-theorem`): one self-checked line, exit 0, no verdict (open-capstone-your-theorem-requests §1)"
+item    = "05-01-ex1"
+dest    = "capstones/selfcheck"
+command = "check --capstone selfcheck"
+target  = "none"
+cwd     = "."
+exit    = 0
+message = '^capstones/selfcheck: self-checked: `./prove` grades no part of this capstone; score your work with capstones/selfcheck/RUBRIC.md, after the checklist of commands at its top \(nothing recorded\)\n$'
+owner   = "CLI"

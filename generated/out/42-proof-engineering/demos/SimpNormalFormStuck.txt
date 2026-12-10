@@ -1,0 +1,7 @@
+42-proof-engineering/demos/SimpNormalFormStuck  SimpNormalFormStuck.lean
+elaborated: 1 error (line 34: unsolved goals)
+chapters/42-proof-engineering/demos/SimpNormalFormStuck.lean:34:63: error: unsolved goals
+q : Quota
+n m : Nat
+⊢ { used := q.used + n + m, limit := q.limit }.remaining = q.remaining - n - m
+as expected: unsolved

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 40-02-st: read the states at r1 and r2 in the supplied start of `get_append_left`, answer in
+# ANSWERS.toml, then finish both cases of the slot. The witness applies the theorem to a real batch.
+expect          = "sorry get_append_left get_append_left_witness"
+goal            = "pass"
+locked          = ["get_append_left"]
+witness         = ["get_append_left_witness"]
+witness_applies = { get_append_left_witness = "get_append_left" }
+hypotheses      = "all-used"

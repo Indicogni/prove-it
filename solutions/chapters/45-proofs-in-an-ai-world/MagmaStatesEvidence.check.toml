@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: MIT
+# Evidence for 45-05-st (first_decidable = n4): decide fails at n3 and succeeds after n4.
+expect = "pass"

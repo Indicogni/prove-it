@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 45-02-ex1 · Model answer
+
+Each kill applies the claim "for every board" to one board where the wrong top score is wrong, and `decide` evaluates what is left. On `[1, 2]` the first score is 1 and 2 is on the board, so "every score is at most the first score" asks for `2 ≤ 1`, which is false: `bestHead` fails `le_best`. On `[5]` the largest score plus one is 6, which is not on the board: `bestPlusOne` fails "the top score is one of the scores" while it meets `le_best` on every board. A board where the wrong version happens to be right, such as `[2, 1]` for `bestHead`, proves nothing; `decide` then reports that the claim is true. The proofs establish that each statement rejects one wrong version; they say nothing about wrong versions nobody listed.

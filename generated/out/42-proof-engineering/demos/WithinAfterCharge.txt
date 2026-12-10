@@ -1,0 +1,19 @@
+42-proof-engineering/demos/WithinAfterCharge  WithinAfterCharge.lean
+elaborated: 1 error (line 60: omega could not prove the goal:)
+chapters/42-proof-engineering/demos/WithinAfterCharge.lean:60:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 0
+  c - e ≤ -1
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+where
+ a := ↑(remaining q)
+ b := ↑n
+ c := ↑q.limit
+ d := ↑q.used
+ e := ↑(charge n q).used
+as expected: error omega-failed

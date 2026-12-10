@@ -35,7 +35,7 @@
 //   base                           the site base path, default /learn/prove-it/
 //   collect                        object that receives commits, cards, fences, directives, allows, subs
 
-import { escapeHtml, glyphs, codeGlyphs, glyphAt, highlightLabelled, emojiWords } from './lean-highlight.mjs';
+import { escapeHtml, glyphs, codeGlyphs, glyphAt, highlightLabelled, emojiWords, hasEmoji } from './lean-highlight.mjs';
 
 export { escapeHtml };
 
@@ -825,7 +825,9 @@ function renderBlocks(lines, ctx) {
         const html = emojiWords(isLean ? hl.html : escapeHtml(text));
         const label = { lean: 'Lean', toml: 'toml', sh: 'shell', text: 'text' }[lang] || lang;
         const src = info.kv.src ? `<span class="code-src">${escapeHtml(info.kv.src)}</span>` : '';
-        out += `<div class="code" data-lang="${escapeHtml(lang)}"><div class="codebar"><span class="code-lang">${label}</span>${src}` +
+        // the page shows Lean's trace marks as [ok], [failed], [error]; the copy keeps Lean's bytes, and says so (open-43-site-glyphs)
+        const emoNote = hasEmoji(text) ? '<span class="code-note muted small">the copy keeps Lean’s marks, which show here as [ok], [failed] and [error]</span>' : '';
+        out += `<div class="code" data-lang="${escapeHtml(lang)}"><div class="codebar"><span class="code-lang">${label}</span>${src}${emoNote}` +
           `<button type="button" class="copy" hidden>Copy</button></div>` +
           `<pre tabindex="0" data-src="${escapeHtml(text)}"><code>${html}</code></pre></div>`;
       }

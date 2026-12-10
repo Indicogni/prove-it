@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: MIT
+# 41-01: (α : Type) → α → α lives in Type 1, so idType cannot take it as its first argument.
+expect = "error app-type-mismatch"

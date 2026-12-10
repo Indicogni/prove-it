@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# The assistant's claim, in output/MESSAGE.md, about its file output/ZeroAdd.lean.txt. Write
+# verdict = "accept" or "reject", and evidence = the ./prove command whose output decides it, as you
+# ran it from the repository root, naming the assistant's file by its path from there.
+
+[claim]
+verdict  = ""
+evidence = ""

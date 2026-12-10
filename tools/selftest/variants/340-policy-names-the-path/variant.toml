@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# The planted item copied to 41-selftest is graded at lesson 41-05, which both Mastery paths take;
+# `List.filter` has its row at 25-05, on the software branch only.
+row     = "a library name introduced on one path only is refused with the lesson that introduces it and the path that does not take it, never \"introduced later\" (mastery-software review; open-41-construct-rows §1)"
+item    = "41-05-ex1"
+copy    = "chapters/05-selftest/exercises/01-ex1-and-swap chapters/41-selftest/exercises/05-ex1-and-swap solutions/chapters/05-selftest/exercises/01-ex1-and-swap solutions/chapters/41-selftest/exercises/05-ex1-and-swap"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`List.filter` is introduced in 25-05, a lesson that not every path through lesson 41-05 takes, so it cannot be used here: Mastery \(mathematics\) does not take it'
+absent  = 'introduced later'
+owner   = "GRADE"

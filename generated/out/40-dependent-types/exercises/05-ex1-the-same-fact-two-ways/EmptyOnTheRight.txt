@@ -1,0 +1,6 @@
+40-05-ex1  EmptyOnTheRight.lean  (theorem VecS.append_nil, theorem Vec.toList_append_nil, theorem list_append_nil)
+elaborated: no errors
+chapters/40-dependent-types/exercises/05-ex1-the-same-fact-two-ways/EmptyOnTheRight.lean:40:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex1-the-same-fact-two-ways/EmptyOnTheRight.lean:47:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex1-the-same-fact-two-ways/EmptyOnTheRight.lean:54:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry VecS.append_nil Vec.toList_append_nil list_append_nil); fill the GAP regions next

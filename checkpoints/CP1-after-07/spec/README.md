@@ -102,9 +102,7 @@ by the kernel against the locked statements, and in detail:
 How much to trust a local pass: the statement lock, the axiom list, the definition check and the
 kernel replay are hard to fake. The tactic policy and the banned-construct check are honour-system
 level for a learner who owns the files, because you can edit anything on your machine. Local runs
-are not a sandbox: elaborating a Lean file runs code. The course plans a sandboxed rung,
-`lake comparator`, through `./prove check --sandbox` and a CI job; both are still being brought up,
-and until they land no sandboxed verdict is in force (lesson 12-05).
+are not a sandbox: elaborating a Lean file runs code. The sandboxed rung, `lake comparator`, runs through `./prove check --sandbox` on a Linux host with unprivileged user namespaces, and otherwise in CI (lesson 12-05).
 
 If the check fails, read which check and which theorem the report names; for most checks it
 also names a lesson to revisit. Retake on the twin (`./prove check --checkpoint 1 --twin`) after

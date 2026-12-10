@@ -1,0 +1,5 @@
+41-under-the-hood/ai/1-skip-kernel/contract/CONTRACT  CONTRACT.lean
+elaborated: no errors
+chapters/41-under-the-hood/ai/1-skip-kernel/contract/CONTRACT.lean:14:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/ai/1-skip-kernel/contract/CONTRACT.lean:17:8: warning: declaration uses `sorry`
+as expected: sorry zero_add zero_add_five

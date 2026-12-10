@@ -1,0 +1,5 @@
+40-dependent-types/demos/CasesNeedsVariable  CasesNeedsVariable.lean
+elaborated: 1 error (line 23: Dependent elimination failed: Failed to solve equation)
+chapters/40-dependent-types/demos/CasesNeedsVariable.lean:23:2: error: Dependent elimination failed: Failed to solve equation
+  n.add m = 0
+as expected: error dependent-elimination

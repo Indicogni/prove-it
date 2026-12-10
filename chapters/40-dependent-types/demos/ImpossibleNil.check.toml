@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 40-02 read-the-error. The pattern `nil` has type `Vec ?m 0`; the expected type is `Vec Nat (n + 1)`,
+# and `0` never unifies with `n + 1`, so Lean rejects the pattern (it does not report it as merely
+# redundant).
+expect = "error type-mismatch"

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 45-mx. theorem: the name of the agent's theorem whose proof rests on `sorry`, as `./prove`
+#   prints it after the namespace (for example "toList_cons").
+# tag: the one tag of ai/TAXONOMY.md that names the flaw, in lower case, spelled as there.
+
+[theorem]
+answer = ""
+
+[tag]
+answer = ""

@@ -1,0 +1,4 @@
+43-02-st  WhichWayItGrouped.lean  (theorem groupings_differ)
+elaborated: no errors
+chapters/43-macros/exercises/02-st-which-way-it-grouped/WhichWayItGrouped.lean:16:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry groupings_differ); fill the GAP regions next

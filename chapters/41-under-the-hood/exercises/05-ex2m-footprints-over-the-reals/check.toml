@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 41-05-ex2m core, math lens (answers only, AUTHORING §5.1 kind 2): the footprint category of five
+# theorems in math/chapters/41-under-the-hood/examples/RealFacts.lean, graded against the protected ANSWERS.toml in the solutions mirror.
+# Answers only, because a math item at a 41 lesson is graded on every path through the lesson,
+# mastery-software included, where no Mathlib tactic is introduced. The item sits in the core
+# folder because the engine does not yet find items under math/chapters/41-… (DECISIONS/open-41-05-requests.md §2).
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

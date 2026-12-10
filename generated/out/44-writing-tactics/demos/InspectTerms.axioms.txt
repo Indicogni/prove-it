@@ -1,0 +1,1 @@
+def InspectTerms.swapGoal: axioms: none (within this file's allow-list)

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 44-03 :::read-the-error: without withMainContext the tactic searches the local context it was
+# started in (the theorem header: p, q), not the goal's (p, q, hp, _hq), so its own message is wrong.
+# The message is the tactic author's throwError text (kind requested in open-44-engine-requests).
+expect = "error unclassified"

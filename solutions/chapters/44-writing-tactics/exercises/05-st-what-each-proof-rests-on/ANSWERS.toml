@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 44-05-st. Sources: the pinned `#print axioms` lines of demos/TacticTests.lean,
+# demos/ReflectAxioms.lean, demos/Simprocs.lean and demos/GcdSimproc.lean, and
+# generated/out/44-writing-tactics/demos/LyingSimproc.txt (first_error_line in generated/facts/44.json).
+
+# 1. Which theorem's axiom line names `sorryAx`? Write its name without the namespace.
+[rests_on_sorry]
+answer = ["looks_fine", "TacticTests.looks_fine"]
+lesson = "44-05"
+hint = "look for the test that drops warnings; the axiom line under it is the one to read."
+
+# 2. Which of `and_swap` (ReflectAxioms), `double_21` (Simprocs) and `gcd_12_18` (GcdSimproc) rests on `Classical.choice`?
+[rests_on_choice]
+answer = ["and_swap", "ReflectAxioms.and_swap"]
+lesson = "44-04"
+hint = "a proof by reflection rests on what its soundness theorem rests on."
+
+# 3. Which theorem pinned in these four demos depends on no axioms at all? Write its name without the namespace.
+[rests_on_none]
+answer = ["chain_by_hand", "ReflectAxioms.chain_by_hand"]
+lesson = "44-04"
+hint = "Lean prints a different sentence for a theorem with no axioms: it does not say `depends on axioms`."
+
+# 4. Which single axiom does `double_21` in demos/Simprocs.lean rest on?
+[double_axiom]
+answer = "propext"
+lesson = "44-05"
+
+# 5. In TacticTests, which test notices the admitted goal? Write `message` (test 1) or `axioms` (test 2).
+[catching_test]
+answer = ["axioms", "Axioms", "test 2", "2"]
+lesson = "44-05"
+hint = "test 1 dropped warnings, and admitting a goal makes a warning, not an error."
+
+# 6. On which line of demos/LyingSimproc.lean is the kernel error?
+[kernel_line]
+answer = "25"
+lesson = "44-05"
+hint = "run `./prove check chapters/44-writing-tactics/demos/LyingSimproc.lean`; the number after the file name and the first colon is the line."
+
+# 7. What does that line hold? Write `theorem` (the theorem's name), `simp` (the simp step) or `simproc` (the simproc).
+[kernel_line_holds]
+answer = ["theorem", "Theorem"]
+lesson = "44-05"
+hint = "the kernel checks a finished declaration, so it points at the declaration, not at a step inside it."

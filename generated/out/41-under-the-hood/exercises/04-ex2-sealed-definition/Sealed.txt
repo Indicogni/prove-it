@@ -1,0 +1,6 @@
+41-04-ex2  Sealed.lean  (theorem slots_eq, theorem slots_zero, theorem slots_add_8, theorem slots_mono, theorem slots_mono_witness)
+elaborated: no errors
+chapters/41-under-the-hood/exercises/04-ex2-sealed-definition/Sealed.lean:22:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/04-ex2-sealed-definition/Sealed.lean:28:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/04-ex2-sealed-definition/Sealed.lean:34:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry slots_zero slots_add_8 slots_mono slots_mono_witness); fill the GAP regions next

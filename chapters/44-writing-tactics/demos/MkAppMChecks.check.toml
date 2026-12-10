@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 44-02 :::read-the-error: mkAppM checks each argument against the parameter type as it builds, so a
+# number passed where a proof belongs stops the program at once (contrast: MVarId.assign in
+# demos/AssignUnchecked, which checks nothing and leaves the error to the kernel).
+expect = "error app-type-mismatch"

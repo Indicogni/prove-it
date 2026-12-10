@@ -1,0 +1,3 @@
+42-proof-engineering/demos/ReorderedOnV2  ReorderedOnV2.lean
+elaborated: no errors
+goal met: pass  (no sorry; axioms: propext, Quot.sound)

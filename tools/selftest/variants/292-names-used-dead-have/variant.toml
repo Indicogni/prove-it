@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`names_used` reads the elaborated proof: `have _s := @And.symm` that the proof never uses is no use of it (open-23-names-used-dot-notation, open-35-names-used-applied, open-36-requests §11, §14; blueprint cheat C1)"
+item    = "05-01-ex1"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`and_swap` must use `And.symm` in your part of its proof (.|\n)*an unused `have`'
+owner   = "GRADE"

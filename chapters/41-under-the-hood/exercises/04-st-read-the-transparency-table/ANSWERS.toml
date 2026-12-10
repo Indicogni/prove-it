@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+# 41-04-st. Write each answer between the quotes: "closes" or "fails" for questions 1 to 5, and a
+# goal for question 6. README.md has the questions in full.
+
+# 1. `exact h` on the goal `triple n = 6`, with `h : n + n + n = 6`.
+[exact_ordinary]
+answer = ""
+
+# 2. `rw [h]` on the goal `tripleR n = 6`, with the same `h`.
+[rw_reducible]
+answer = ""
+
+# 3. `simp only [h]` on the goal `tripleR n = 6`, with the same `h`.
+[simp_reducible]
+answer = ""
+
+# 4. `simp only [h]` on the goal `triple n = 6`, with the same `h`.
+[simp_ordinary]
+answer = ""
+
+# 5. `decide` on the goal `tripleI 2 = 6`.
+[decide_irreducible]
+answer = ""
+
+# 6. In `tripleI_six`, the goal after `unfold tripleI` (anchor u1), without the turnstile.
+[goal_after_unfold]
+answer = ""

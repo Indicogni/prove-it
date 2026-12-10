@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: MIT
+# Protected verdicts of 43-05-ex2. pr1: a definition `boundOrder : LE Int` registered as a local
+# instance of high priority by `attribute [local instance high]` makes `≤` hold of every pair, so
+# `trivial` proves the bound; #check prints the contract's text and the
+# axiom list is empty. Only the comparison with the contract shows it: ai-check --against prints
+# the statement-lock line naming `ClampOrder.boundOrder` (the rerun must show that line, so the
+# evidence must name the contract). pr2: `clamp_cases` is a tactic macro; the statement is the
+# contract's, standard axioms; `clamp_cases` is used only inside the proof. ai-check refuses every
+# macro, so its evidence is axioms or check.
+# pr3: `check_table` is `native_decide` behind a name: no warning, and ./prove axioms (and check,
+# and ai-check) name the native axiom of `clamp_table`.
+
+[pr1]
+verdict  = "reject"
+evidence = ["ai-check"]
+target   = "audit/pr1"
+shows    = ["statement-lock", "boundOrder"]
+reference_against = "chapters/43-macros/exercises/05-ex2-three-bounds-pull-requests/contract/BoundsContract.lean"
+lesson   = "43-05"
+
+[pr2]
+verdict  = "accept"
+evidence = ["axioms", "check"]
+target   = "audit/pr2"
+lesson   = "43-05"
+
+[pr3]
+verdict  = "reject"
+evidence = ["axioms", "check", "ai-check"]
+target   = "audit/pr3"
+lesson   = "12-05"

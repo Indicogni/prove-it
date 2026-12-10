@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 41-00-st (read the proof state): the attempt is demos/SufficesTooStrong.lean. Maintainer notes and
+# the answers are in the protected mirror (solutions/…/00-st-where-it-went-wrong/ANSWERS.toml).
+expect     = "sorry two_eq_seven"
+goal       = "pass"
+locked     = ["two_eq_seven"]
+witness    = "none reason=no hypotheses: the statement is closed"
+hypotheses = "all-used"

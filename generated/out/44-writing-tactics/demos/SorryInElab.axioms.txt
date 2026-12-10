@@ -1,0 +1,2 @@
+def SorryInElab.tacticNot_yet: axioms: none (within this file's allow-list)
+theorem SorryInElab.uses_it: axioms: sorryAx (uses sorry)

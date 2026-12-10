@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-03-02 The construct `⟨hp, hq⟩` cannot be written in lesson front matter
 
-Status: open. Blocking for 03-02's "lint: 0 errors" (§16.2). Same cause as `DECISIONS/open-02-01-front-matter-constructs.md`, which already names this lesson; this file records 03-02's side. Owner: site (`site/lib/md.mjs` `parseFrontMatter`) and engine (the front-matter reader behind `./prove dev gen`), or the integrator (the token's spelling in `chapters/03-statements-are-types/chapter.json` and the schedule). Recorded 2026-12-01 by the 03-02 lesson builder. Site requests resolved 2026-12-01 by the site owner (Request; a note under each).
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open. Blocking for 03-02's "lint: 0 errors" (§16.2). Same cause as `DECISIONS/open-02-01-front-matter-constructs.md`, which already names this lesson; this file records 03-02's side. Owner: site (`site/lib/md.mjs` `parseFrontMatter`) and engine (the front-matter reader behind `./prove dev gen`), or the integrator (the token's spelling in `chapters/03-statements-are-types/chapter.json` and the schedule). Recorded 2026-12-01 by the 03-02 lesson builder. Site requests resolved 2026-12-01 by the site owner (Request; a note under each).
 
 ## Evidence
 
@@ -30,3 +30,7 @@ Still open after the integration pass. The respelling route is not open to the c
 ## Chapter tried, 2026-12-01 (chapter 03 fixer, round 2)
 
 A review finding asked to quote the item as `"⟨hp, hq⟩"`, as 03-03 quotes `"#print axioms"`. Tried, and reverted: quoting helps only for items without a comma. With `constructs: [→, ∧, "⟨hp, hq⟩", And, fun h => h]`, `./prove dev gen --check` reports "chapters/03-statements-are-types/lessons/02-a-proof-is-a-value.md: front matter does not parse" (worse than before: PREDICT generation for 03-02 depends on it), and `node site/build.mjs` still reports "constructs [→, ∧, "⟨hp, hq⟩", And, fun h => h] differs from the schedule in chapter.json [→, ∧, ⟨hp, hq⟩, And, fun h => h]". The cause is in `site/lib/md.mjs` `parseFrontMatter` (line 86: `inner.split(',')` before quotes are read) and in the engine's front-matter reader. The lesson keeps the unquoted list. Still blocking 03-02's "lint: 0 errors"; the request (quote-aware flow-list split in both parsers, or a comma-free token in the registry) stands. Not closed.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done (verified): the engine reader accepts `"⟨hp, hq⟩"`; 03-02's front matter writes it and `./prove dev gen --check` is clean. No engine item open.

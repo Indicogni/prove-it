@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 41-03-st · Model answer
+
+After `by_cases hf : flag` (anchor r1) two goals are open, `pos` with `hf : flag` and `neg` with `hf : ¬flag`. `flag` is an arbitrary proposition, so Lean has no decision for it, and `by_cases` uses the classical one: that step is where `Classical.choice` enters the footprint, which `./prove axioms` lists as `propext`, `Classical.choice` and `Quot.sound`. Steps r2 and r3 only apply hypotheses. The fix is to split on something Lean can decide: the conclusion `n % 2 = 0` itself. If it holds, done. If it fails, `hon` shows the flag is off (it would make the count even), and then `hoff` makes the count even after all, a contradiction. The new proof has no axioms at all. The statement still says nothing about which way the flag is set.

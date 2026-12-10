@@ -1,0 +1,8 @@
+42-proof-engineering/demos/Lean3Proof  Lean3Proof.lean
+elaborated: 2 errors (line 11: Unknown identifier `begin`)
+chapters/42-proof-engineering/demos/Lean3Proof.lean:11:0: error: Unknown identifier `begin`
+chapters/42-proof-engineering/demos/Lean3Proof.lean:13:0: error: Missing name after `end`: Expected the current scope name `Lean3Proof`
+
+Hint: To end the current scope `Lean3Proof`, specify its name:
+  end ̲L̲e̲a̲n̲3̲P̲r̲o̲o̲f̲
+as expected: error unknown-identifier

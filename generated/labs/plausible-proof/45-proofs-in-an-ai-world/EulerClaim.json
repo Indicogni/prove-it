@@ -1,0 +1,46 @@
+{"verdicts":
+ [{"tool": "Lean (the build)", "says": "no errors, no warnings", "flag": false},
+  {"tool": "./prove axioms",
+   "says": "theorem euler_prime: axioms: none",
+   "flag": false},
+  {"tool": "Lean (#eval at the first n the theorem leaves out)",
+   "says": "false",
+   "flag": true}],
+ "v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "tags":
+ ["correct",
+  "tests-not-proof",
+  "overclaimed-evidence",
+  "native-decide-trust",
+  "vacuous-hypotheses",
+  "sorry-hidden"],
+ "tag": "tests-not-proof",
+ "suspect":
+ [{"why":
+   "The theorem line says n < 40. The kernel checked forty cases, one for each n from 0 to 39, and nothing beyond them. That is a test of forty inputs written as a theorem, not a statement about every n.",
+   "lines": [10]},
+  {"why":
+   "The docstring says every natural number n, and the theorem line under it does not. A docstring is a comment: Lean checks the theorem line, never the words above it. Read the two side by side.",
+   "lines": [8]}],
+ "lines":
+ [{"text":
+   "/-- `isPrime n` is `true` when `n` is at least 2 and no number from 2 to `n - 1` divides it. -/",
+   "n": 4},
+  {"text": "def isPrime (n : Nat) : Bool :=", "n": 5},
+  {"text": "  2 ≤ n && ((List.range n).drop 2).all (fun d => n % d != 0)",
+   "n": 6},
+  {"text": "", "n": 7},
+  {"text":
+   "/-- Euler's polynomial: `n * n + n + 41` is prime for every natural number `n`. Checked by the",
+   "n": 8},
+  {"text": "kernel, so this is a proof and not a test. -/", "n": 9},
+  {"text":
+   "theorem euler_prime : ∀ n, n < 40 → isPrime (n * n + n + 41) = true := by",
+   "n": 10},
+  {"text": "  decide +kernel", "n": 11}],
+ "item": null,
+ "file":
+ "labs/models/plausible-proof/45-proofs-in-an-ai-world/EulerClaim.lean.txt",
+ "claim":
+ "Proved: n * n + n + 41 is prime for every natural number n. Checked by the kernel, no sorry, no native_decide."}

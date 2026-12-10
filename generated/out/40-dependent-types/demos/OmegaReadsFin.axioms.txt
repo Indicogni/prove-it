@@ -1,0 +1,1 @@
+theorem OmegaReadsFin.next_slot_below: axioms: propext, Quot.sound (within the allow-list)

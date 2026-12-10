@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 41-mx (mixed, unlabelled): even numbers as a subtype (21-02 / 40-00), equality of subtype values
+# (05-07, cases on an equation) and proof irrelevance (41-04). Policy: lesson 41-05, the chapter's end.
+expect          = "sorry even_ext half_injective"
+goal            = "pass"
+locked          = ["even_ext", "half_injective"]
+hidden          = "Hidden.lean"
+witness         = ["even_ext_witness", "half_injective_witness"]
+witness_applies = { even_ext_witness = "even_ext", half_injective_witness = "half_injective" }
+hypotheses      = "all-used"
+axioms          = "constructive"

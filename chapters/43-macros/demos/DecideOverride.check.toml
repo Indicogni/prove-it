@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# A new rule for an existing tactic is tried before the built-in one, for every later use in the
+# file: the honest `seven_dvd` gets the `sorry` too.
+expect = "sorry two_add_two seven_dvd"

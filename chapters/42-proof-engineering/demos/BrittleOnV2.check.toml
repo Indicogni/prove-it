@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Lesson 42-01 :::read-the-error and read-the-state source. The hook's proof against version 2 of
+# the quota library: `simp` still makes progress with `charge_charge`, so it does not fail; the
+# shape it leaves keeps `remaining (charge (a + b) q)` as an atom, and `omega` fails one line later.
+# The anchors give the states for 42-01-st (the step where the proof went wrong versus the step
+# where Lean reports it).
+expect = "error omega-failed"

@@ -1,0 +1,2 @@
+def IrreducibleDefTri.tri: axioms: none (within the allow-list)
+theorem IrreducibleDefTri.tri_def: axioms: none (within the allow-list)

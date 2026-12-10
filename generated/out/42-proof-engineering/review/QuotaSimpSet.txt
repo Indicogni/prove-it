@@ -1,0 +1,13 @@
+42-review  QuotaSimpSet.lean  (theorem Quota.charge_def, theorem remaining_after_two_charges, theorem reset_then_charge_add, theorem limit_after_two_charges)
+elaborated: 2 errors (line 62: unsolved goals)
+chapters/42-proof-engineering/review/QuotaSimpSet.lean:62:65: error: unsolved goals
+q : Quota
+a b : Nat
+⊢ { used := q.used + a + b, limit := q.limit }.remaining = q.remaining - (a + b)
+chapters/42-proof-engineering/review/QuotaSimpSet.lean:67:50: error: unsolved goals
+q : Quota
+n : Nat
+h : n ≤ q.limit
+⊢ { used := q.reset.used + n, limit := q.reset.limit }.remaining + n = q.limit
+chapters/42-proof-engineering/review/QuotaSimpSet.lean:68:8: warning: This simp argument is unused:
+starter state: as shipped, as expected (unsolved); fill the GAP regions next

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row      = '`meta = "same-file"` with `import Lean`: an elaborator tactic used by the hidden suite passes on its reference (the planted item of row 307)'
+item     = "44-05-ex2"
+command  = "check"
+role     = "reference"
+verdict  = "pass"
+exit     = 0
+tolerate = ["policy"]
+absent   = 'hidden-checks:|statement-lock:|syntax-lints:'
+owner    = "CLI"

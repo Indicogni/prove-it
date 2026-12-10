@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Mastery drill D2, math variant, graded like a gate. Maintainer notes (what each theorem is built
+# to catch) are in the protected mirror, never here, because this file ships to learners:
+# math/solutions/drills/mastery/D2/math/Hidden.lean
+expect           = "sorry"
+goal             = "pass"
+locked           = ["lip_affine", "lip_abs", "lip_line", "not_lip_line_two", "not_lip_abs_half", "not_lip_square", "nonneg_of_lip", "lip_mono", "lip_add", "lip_comp", "lip_uniform"]
+learner_defs     = ["Lip"]
+kills            = ["lip_affine", "lip_abs", "lip_line", "not_lip_line_two", "not_lip_abs_half", "not_lip_square", "nonneg_of_lip", "lip_mono", "lip_add", "lip_comp"]
+vocabulary       = ["Real", "abs", "HSub.hSub", "HMul.hMul", "HAdd.hAdd", "Neg.neg", "LE.le", "LT.lt", "Ne"]
+witness          = ["nonneg_of_lip_witness", "lip_mono_witness", "lip_add_witness", "lip_comp_witness", "lip_uniform_witness"]
+witness_applies  = { nonneg_of_lip_witness = "nonneg_of_lip", lip_mono_witness = "lip_mono", lip_add_witness = "lip_add", lip_comp_witness = "lip_comp", lip_uniform_witness = "lip_uniform" }
+hypotheses       = "all-used"
+axioms           = "standard"
+search           = true
+imports          = ["Init", "Mathlib.Basic.Real.Basic", "Mathlib.Tactic.Linarith", "Mathlib.Tactic.NormNum", "Mathlib.Tactic.Positivity", "Mathlib.Tactic.Ring"]
+hidden           = "Hidden.lean"
+banned           = "gate"

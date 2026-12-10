@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 43-03-st: read the states after each use of the supplied tactic `intro_h` (t1, t2) in
+# `pair_up`, answer in ANSWERS.toml, then finish the proof without naming a hypothesis.
+expect     = "sorry pair_up"
+goal       = "pass"
+locked     = ["pair_up"]
+witness    = "none reason=no hypotheses outside the statement; p and q are premises inside it"
+hypotheses = "all-used"

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 45-01-ex1 warm-up (stage IV: a blank proof). The learner asks try? at the gap, reads its list and
+# keeps a call inside the 45-01 policy. The search tactics are refused in the answer (AUTHORING
+# §5.6 baseline workflow; 10-04's four steps). Learner walk: AUDIT-LOG/45.md (45-01).
+# Fixer round 1: `lia` is denied (a linear-arithmetic tactic the course does not teach, which try?
+# lists for other goals); grind's `#n` anchors cannot be denied by the engine (open-45-engine-requests
+# §7), so ANSWERS.toml asks the learner to state what the first suggestion does.
+expect       = "sorry total_append"
+goal         = "pass"
+locked       = ["total_append"]
+witness      = "none reason=an equation about every pair of boards, with no hypotheses to satisfy"
+hypotheses   = "all-used"
+tactics_deny = ["try?", "exact?", "apply?", "rw?", "simp?", "show_term", "lia"]

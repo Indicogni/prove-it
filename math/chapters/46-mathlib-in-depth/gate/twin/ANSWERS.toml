@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Gate 46 twin, part B. Three lemmas the reviewers want next, none of them in TriangleApi.lean yet.
+# For each statement, write the name Mathlib's naming convention gives it, as it would appear inside
+# `namespace TriangleApi` (no namespace prefix). The statements are in gate/twin/README.md, part B.
+
+[name_add]
+answer = ""
+
+[name_le]
+answer = ""
+
+[name_eq_zero]
+answer = ""

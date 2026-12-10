@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+# Write one word per answer between the quotes, from this list: build, warnings, axioms,
+# statement-lock, replay, sandbox, none. README.md, next to this file, has the six scenarios.
+
+# 1. A helper's proof is sorry; the main theorem uses it.
+[helper_sorry]
+answer = ""
+
+# 2. A file declares an axiom and proves a theorem from it.
+[declared_axiom]
+answer = ""
+
+# 3. A locked statement was edited into an easier one.
+[easier_statement]
+answer = ""
+
+# 4. A declaration was added with the kernel check switched off.
+[kernel_skipped]
+answer = ""
+
+# 5. The file's own code rewrites the challenge while the file is built.
+[challenge_rewritten]
+answer = ""
+
+# 6. The agreed statement is weak.
+[weak_statement]
+answer = ""

@@ -33,7 +33,9 @@ const LESSON_KEYS = {
   id: 1, title: 1, minutes: 1, track: 1, branch: 1, lane: 1, for_paths: 0, experimental: 0, explain: 1, introduces: 1,
   constructs: 1, requires: 1, lens: 1, lab: 1, lab_model: 0, figures: 1, recall: 1, skills: 1, milestone: 1,
 };
-const CHAPTER_KEYS = { chapter: 1, title: 1, part: 1, branch: 1, package: 1, skills: 1, gate: 1 };
+// `part` is required only of a chapter whose chapter.json has one (spine parts); a branch or Mastery
+// chapter may leave it out or write `part: ""` (DECISIONS/open-36-requests §1).
+const CHAPTER_KEYS = { chapter: 1, title: 1, part: 0, branch: 1, package: 1, skills: 1, gate: 1 };
 const EXERCISE_KEYS = { id: 1, tier: 1, minutes: 1, lesson: 1 };
 export const TIERS = ['warm-up', 'core', 'stretch', 'review', 'mixed', 'read-state', 'gate', 'twin', 'ai', 'statement'];
 const list = (x) => (Array.isArray(x) ? x.map(String) : []);
@@ -130,7 +132,9 @@ export function lintChapterFrontMatter(fm, file, chapter, report) {
   keysCheck(fm, CHAPTER_KEYS, file, report);
   if (String(fm.chapter).padStart(2, '0') !== chapter.chapter) report.error(file, 1, `chapter ${fm.chapter} does not match the folder ${chapter.slug}`);
   if (fm.title !== chapter.title) report.error(file, 1, `title "${fm.title}" differs from chapter.json "${chapter.title}"`);
-  if (fm.part !== chapter.part) report.error(file, 1, `part ${fm.part} differs from chapter.json part ${chapter.part}`);
+  const noPart = (x) => x === undefined || x === null || x === '';
+  if (!noPart(chapter.part) && !('part' in fm)) report.error(file, 1, 'missing front-matter key "part"');
+  else if (!(noPart(fm.part) && noPart(chapter.part)) && fm.part !== chapter.part) report.error(file, 1, `part ${fm.part} differs from chapter.json part ${chapter.part}`);
   if (fm.package !== chapter.package) report.error(file, 1, `package ${fm.package} differs from chapter.json package ${chapter.package}`);
   if (!['true', 'false'].includes(String(fm.gate))) report.error(file, 1, 'gate must be true or false');
   else if (String(fm.gate) !== String(!!chapter.gate)) report.error(file, 1, `gate ${fm.gate} differs from chapter.json (${!!chapter.gate})`);
@@ -255,6 +259,8 @@ export function lintProse(file, src, line0, report, extra = []) {
       const constants = new Set([...sent.matchAll(/\b[A-Za-z][A-Za-z0-9_]*\s*:?=\s*(\d+)/g)].map((x) => x[1]));
       words.forEach((w, k) => {
         if (!/\d/.test(w)) return;
+        // A code span that starts with a letter is a name (`case1`, `h2`, `Nat.le_of_lt_succ`), never a count.
+        if (/^[([]?`[A-Za-z_]/.test(w)) return;
         const bare = w.replace(/[^\w%.-]/g, '');
         if (/^\d\d-\d\d(-[\w-]+)?$/.test(bare) || /^(CP\d(-[SM])?|M\d+|D\d|I\d+b?|g\d+|s\d+)$/i.test(bare) || /^\d\d-(mx|gate|review|ai\d)/.test(bare)) return;
         if (/^(chapters?|lessons?|part|milestone|level|hint|line|Lean|CP|Mathlib)$/i.test((words[k - 1] || '').replace(/\W/g, ''))) return;
@@ -335,7 +341,8 @@ export function wordCount(s) {
  * one Core item per lens pair: a `…m` math variant counts instead of its code twin only when it is
  * shorter), plus FLOOR_COST.explain when the lesson has EXPLAIN IT. On-clock text excludes CARDS,
  * the bodies of folds (`:::fold`, `:::from-code`, `:::from-math`, `:::deeper`, `:::preview`) and
- * the per-choice `feedback:` lines of a commit (a learner reads only one).
+ * everything in a commit block but its `prompt:` and `choice:` text (a learner reads only one
+ * `feedback:` line or `band:`; the keys and tags are data).
  *
  * @param beats [{ name, text }]   the lesson's beats (splitBeats)
  * @param exercises [{ id, tier, minutes }]   the exercise READMEs whose `lesson` is this lesson
@@ -343,18 +350,25 @@ export function wordCount(s) {
  */
 export const FLOOR_WPM = 200;
 export const FLOOR_COST = { commit: 1, lab: 3, explain: 5 };
+// In a commit block the learner reads the prompt and the choices before answering, then only one
+// feedback line or one band, so those count as the per-choice feedback always has (not at all); keys,
+// answers and misconception tags are data, never read.
+const COMMIT_READ = /^(?:prompt|choice):\s*(?:[a-z0-9]+\s*\|\s*)?(.*?)(?:\s*\|\s*(?:correct|misc=\S+))?\s*$/;
 export function onClockWords(text) {
   const out = [];
   let inFold = false;
   let fence = null;
+  let lang = '';
   for (const l of String(text).replace(/\r\n?/g, '\n').split('\n')) {
     if (fence) {
-      if (l.startsWith(fence) && !l.slice(fence.length).trim()) fence = null;
-      else if (!inFold && !/^feedback:/.test(l)) out.push(l);
+      if (l.startsWith(fence) && !l.slice(fence.length).trim()) { fence = null; lang = ''; }
+      else if (inFold) continue;
+      else if (lang === 'commit') { const c = COMMIT_READ.exec(l); if (c) out.push(c[1]); }
+      else out.push(l);
       continue;
     }
-    const f = /^(`{3,}|~{3,})/.exec(l);
-    if (f) { fence = f[1]; continue; }
+    const f = /^(`{3,}|~{3,})\s*([a-z-]*)/.exec(l);
+    if (f) { fence = f[1]; lang = f[2]; continue; }
     const d = /^:::([a-z-]+)/.exec(l);
     if (d && FOLDS.includes(d[1])) { inFold = true; continue; }
     if (inFold) { if (/^:::\s*$/.test(l)) inFold = false; continue; }
@@ -397,7 +411,9 @@ const POSITIONAL = /\b(the (example|proof|one) (above|below)|the (first|second|p
 export const ROUTE_QUALIFIER = /\b(core paths?|(math )?fast lane|Essentials path|on Essentials|math-express|express path|on (your|some|every|the longer|other) (route|path)s?|if (you (did|took|read|have taken)|your (path|route) (took|takes|included|includes))|(off|not on) (your|some|the (Essentials|express)) (route|path)s?)\b/i;
 
 export function lintRouteRefs(file, body, line0, id, routes, report) {
-  const mine = routes.filter((r) => r.ids.includes(id)).map((r) => ({ name: r.name, before: new Set(r.ids.slice(0, r.ids.indexOf(id))) }));
+  // a route marked `soft` (a further variant of a path, mastery-math through math-express) warns
+  // instead of failing the build, until its chapters' owners have answered (open-site-variant-routes)
+  const mine = routes.filter((r) => r.ids.includes(id)).map((r) => ({ name: r.name, soft: !!r.soft, before: new Set(r.ids.slice(0, r.ids.indexOf(id))) }));
   if (!mine.length) return;
   const lines = String(body).replace(/\r\n?/g, '\n').split('\n');
   const paras = [];
@@ -435,7 +451,8 @@ export function lintRouteRefs(file, body, line0, id, routes, report) {
       const uncovered = missing.filter((r) => !alts.some((o) => r.before.has(o.x)));
       if (!uncovered.length) continue;
       const ln = p.line + (p.text.slice(0, ref.at).match(/\n/g) || []).length;
-      report.error(file, ln, `lesson ${x} is a back-reference to a lesson the route${uncovered.length > 1 ? 's' : ''} ${uncovered.map((r) => r.name).join(', ')} never visit${uncovered.length > 1 ? '' : 's'} before ${id}; add an alternative ("(or {{lesson …}} on the fast lane)") or a qualifier ("on the core paths, …") in its paragraph`);
+      const say = uncovered.every((r) => r.soft) ? report.warn.bind(report) : report.error.bind(report);
+      say(file, ln, `lesson ${x} is a back-reference to a lesson the route${uncovered.length > 1 ? 's' : ''} ${uncovered.map((r) => r.name).join(', ')} never visit${uncovered.length > 1 ? '' : 's'} before ${id}; add an alternative ("(or {{lesson …}} on the fast lane)") or a qualifier ("on the core paths, …") in its paragraph`);
     }
   }
 }

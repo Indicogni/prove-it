@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 46-02 notation table: `#lint` (a Batteries command) runs with its 15 default declaration linters in
+# a file that imports only `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas`, no linter module.
+expect = "pass"
+version_scoped = true

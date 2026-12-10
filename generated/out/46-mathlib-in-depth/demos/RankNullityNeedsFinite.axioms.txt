@@ -1,0 +1,2 @@
+theorem RankNullityNeedsFinite.rank_nullity_anywhere: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)
+theorem RankNullityNeedsFinite.rank_nullity_finite: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

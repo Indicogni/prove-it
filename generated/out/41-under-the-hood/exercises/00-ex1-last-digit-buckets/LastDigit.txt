@@ -1,0 +1,5 @@
+41-00-ex1  LastDigit.lean  (theorem sameLast_equiv, theorem class_13_23)
+elaborated: no errors
+chapters/41-under-the-hood/exercises/00-ex1-last-digit-buckets/LastDigit.lean:16:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/00-ex1-last-digit-buckets/LastDigit.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry sameLast_equiv lastSetoid class_13_23); fill the GAP regions next

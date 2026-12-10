@@ -181,10 +181,11 @@ structure LineFacts where
 
 /-- Check 3's verdicts for the facts of line `ln`: `(construct, message, fails)`; a construct that
 does not fail is advice ("refused in gates"). -/
-def judgeLine (cfg : CheckConfig) (gate : Bool) (scan : Gap.GapScan) (ln : Nat) (lf : LineFacts) :
-    Array (String × String × Bool) := Id.run do
-  -- `meta = "module"` (§7.9): `initialize` registers the attribute, in a region with no locked statement
-  let moduleInit := cfg.metaMode == .module && (scan.regionAt? ln).any fun r => !declaresOneOf (scan.body r) cfg.locked
+def judgeLine (cfg : CheckConfig) (gate : Bool) (scan : Gap.GapScan) (ln : Nat) (lf : LineFacts)
+    (initOk : Bool := false) : Array (String × String × Bool) := Id.run do
+  -- `meta = "module"` (§7.9): `initialize` registers the attribute, in a region with no locked
+  -- statement of a file `initialize_in` names (`initOk`; open-capstone-audit-tool-requests §6)
+  let moduleInit := initOk && cfg.metaMode == .module && (scan.regionAt? ln).any fun r => !declaresOneOf (scan.body r) cfg.locked
   let mut found := (lf.hard.filter fun t => !(moduleInit && t == "initialize")).map fun t => (t, hardMessage t, true)
   if lf.hidden then found := found.push ("Hidden", hiddenMessage, true)
   let some r := scan.regionAt? ln | return found
@@ -227,8 +228,10 @@ def textFacts (line : String) : LineFacts :=
   { banned := bannedOnLine line, hard := toks.filter hardBans.contains ++ (attrNames line).filter hardAttrs.contains,
     attrs := attrNames line, commands, hidden := declaresHidden line }
 
-/-- Check 3 on one learner file. `scan` is the learner file's GAP scan. -/
-def lintFile (cfg : CheckConfig) (isGate : Bool) (scan : Gap.GapScan) : Array Finding := Id.run do
+/-- Check 3 on one learner file. `scan` is the learner file's GAP scan; `initOk`: the file is one
+`initialize_in` names. -/
+def lintFile (cfg : CheckConfig) (isGate : Bool) (scan : Gap.GapScan) (initOk : Bool := false) :
+    Array Finding := Id.run do
   let lines := splitLines (blankCommentsAndStrings (joinLines scan.lines))
   let gate := isGate || cfg.banned == .gate
   let helpersClose := (scan.regions.find? (·.kind == .helpers)).map (·.closeLine)
@@ -236,7 +239,7 @@ def lintFile (cfg : CheckConfig) (isGate : Bool) (scan : Gap.GapScan) : Array Fi
   for h : i in [0:lines.size] do
     let ln := i + 1
     let line := lines[i]
-    let mut found := judgeLine cfg gate scan ln (textFacts line)
+    let mut found := judgeLine cfg gate scan ln (textFacts line) initOk
     if let (none, some hc) := (scan.regionAt? ln, helpersClose) then
       let words := (codeTokens line).filter (!["noncomputable", "protected", "@"].contains ·)
       if ln > hc && (["def", "abbrev", "structure", "inductive", "class", "instance", "opaque"].contains (words[0]?.getD "")) then
@@ -284,7 +287,7 @@ syntax nodes and tactics (kinds and ranges), with option and attribute names rea
 learner's source at each node, and the worker's `#eval` guard errors. A finding the text pass
 already made (same line and message) is not repeated. -/
 def lintNodes (cfg : CheckConfig) (isGate : Bool) (scan : Gap.GapScan) (w : WorkerOutput)
-    (already : Array Finding) : Array Finding := Id.run do
+    (already : Array Finding) (initOk : Bool := false) : Array Finding := Id.run do
   let gate := isGate || cfg.banned == .gate
   let mut facts : Array (Nat × LineFacts) := #[]
   let add := fun (acc : Array (Nat × LineFacts)) (ln : Nat) (f : LineFacts → LineFacts) =>
@@ -332,7 +335,7 @@ def lintNodes (cfg : CheckConfig) (isGate : Bool) (scan : Gap.GapScan) (w : Work
       facts := add facts m.range.line fun x => { x with banned := x.banned.push ("#eval", evalIOReason) }
   let mut fs := #[]
   for (ln, lf) in facts do
-    for f in toFindings ln (judgeLine cfg gate scan ln lf) do
+    for f in toFindings ln (judgeLine cfg gate scan ln lf initOk) do
       unless already.any (fun g => g.line == f.line && g.message == f.message) || fs.contains f do
         fs := fs.push f
   -- what the worker's guard left out of the check (`Worker.EvalGuard`, red-team round 3): said

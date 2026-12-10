@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Rep 03 (obtain, exists and refine), lesson 06-04. Maintainer notes, if any, are in the protected
+# mirror: solutions/drills/reps/03-obtain-exists-refine/.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["swap_order", "two_hops", "next_desk"]
+witness         = ["swap_order_witness", "two_hops_witness", "next_desk_witness"]
+witness_applies = { swap_order_witness = "swap_order", two_hops_witness = "two_hops", next_desk_witness = "next_desk" }
+hypotheses      = "all-used"
+tactics_require = { swap_order = ["obtain"], two_hops = ["obtain", "refine"], next_desk = ["obtain"] }
+banned          = "gate"

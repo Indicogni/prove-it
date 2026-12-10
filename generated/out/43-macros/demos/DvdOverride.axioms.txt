@@ -1,0 +1,1 @@
+theorem DvdOverride.seven_dvd_ten: axioms: none (within the allow-list)

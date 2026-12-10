@@ -1,0 +1,5 @@
+45-02-ex2  TopScoreSpec.lean  (theorem spec_ref, statement spec)
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/exercises/02-ex2-a-spec-an-agent-cannot-game/TopScoreSpec.lean:26:4: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/02-ex2-a-spec-an-agent-cannot-game/TopScoreSpec.lean:31:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

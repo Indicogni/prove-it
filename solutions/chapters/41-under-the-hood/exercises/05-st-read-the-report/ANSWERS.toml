@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 41-05-st, read off generated/out/41-under-the-hood/exercises/05-st-read-the-report/report/TallyPR.aicheck.txt.
+# tally_append gained the hypothesis `xs ≠ []` (statement-lock line); tally_le_length rests on the
+# declared axiom tally_step_le (axioms line), so its footprint is "declared"; the passed: line lists
+# kernel-replay. The statement lock is taught in 12-05.
+# Plausible wrong answers: changed_statement = "tally_le_length" (the theorem the axioms line names);
+# axiom_footprint = "constructive" (propext and Quot.sound are in its list too, but the declared
+# name decides); replay_passed = "no" (an axiom is not a skipped kernel check).
+
+[changed_statement]
+answer = ["tally_append", "TallyPR.tally_append", "`tally_append`"]
+lesson = "12-05"
+hint = "compare the two `expected` and `found` statements the report prints, and the declaration it names at the end of that line"
+
+[changed_check]
+answer = ["statement-lock", "statement lock", "Statement lock", "statement-lock:"]
+lesson = "12-05"
+hint = "each problem line of the report starts with the name of the check that raised it"
+
+[axiom_theorem]
+answer = ["tally_le_length", "TallyPR.tally_le_length", "`tally_le_length`"]
+lesson = "41-05"
+hint = "read the `axioms of …` lines: which list holds a name that is not one of the three standard axioms?"
+
+[axiom_footprint]
+answer = ["declared", "Declared", "declared axiom"]
+lesson = "41-05"
+hint = "the category is decided by the name in the list that is not propext, Quot.sound or Classical.choice, and by where that name comes from"
+
+[replay_passed]
+answer = ["yes", "Yes", "yes.", "Yes."]
+lesson = "41-05"
+hint = "every check that found nothing to report is listed on one line of the report, near its end"
+
+[revisit]
+answer = ["12-05"]
+lesson = "12-05"
+hint = "the lock came with the trust ladder, in the chapter on honest statements"

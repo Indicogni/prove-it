@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-01 Integrator requests from the chapter 01 lead
 
-Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); §2 and §9 resolved 2026-12-01 by the owner (DECISIONS/0006 #4, #5); otherwise open question (integrator). Recorded 2026-11-30 by the chapter 01 lead. Evidence: a policy spike on a scratch copy of the course (`./prove --root <scratch> check <ID> --reference`), the chapter's demos (`./prove check chapters/01-values-types-functions`: 28 passed, 3 as expected, 0 not met) and `node scripts/ci/split-check.mjs` ("all data files agree"). Two related requests have their own files: `open-01-construct-rows.md` (blocking for two items) and `open-01-stepper-model-format.md`. Site requests resolved 2026-12-01 by the site owner (#9, Integrator pass; a note under each).
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); §2 and §9 resolved 2026-12-01 by the owner (DECISIONS/0006 #4, #5); otherwise open question (integrator). Recorded 2026-11-30 by the chapter 01 lead. Evidence: a policy spike on a scratch copy of the course (`./prove --root <scratch> check <ID> --reference`), the chapter's demos (`./prove check chapters/01-values-types-functions`: 28 passed, 3 as expected, 0 not met) and `node scripts/ci/split-check.mjs` ("all data files agree"). Two related requests have their own files: `open-01-construct-rows.md` (blocking for two items) and `open-01-stepper-model-format.md`. Site requests resolved 2026-12-01 by the site owner (#9, Integrator pass; a note under each).
 
 ## 1. Misconception placements for 01-00 (the math fast lane)
 
@@ -89,3 +89,7 @@ The chapter registers five new concept figures, I191 to I195, in `figures/figure
 
 - **§8:** `{{name Nat.succ}}`, `{{name Nat.add}}`, `{{name Nat.add_comm}}` and `{{name Nat.gcd}}` replace the code spans at their first prose mention in 01-06. `Nat.gcd_comm` stays a code span: `node site/build.mjs` reports "unknown constant in {{name Nat.gcd_comm}}" because the constant has no registry entry (engine owner, as the integrator resolution says). Restore when it is registered: write `{{name Nat.gcd_comm}}` in 01-06 REASON ("Theorems have names too").
 - **Ruling 0006 #5:** 01-00's `#check (twice)` fold is now commit c (choices: `Nat` with `misc=M10`, a placeholder (correct), `α` itself with the new local tag `check-shows-the-signature`), with `:::reveal c` (the pinned `ImplicitTwice` line) and the `:::misconception M10` callout after it, in the LAB beside reveals a and b. LAB step 3 now asks for commit c's line. The RECALL sentence names three COMMIT predictions. `node site/build.mjs` reports nothing for 01-00.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done (verified): the reading-only mark is read (0006 #4, #7), and `Nat.gcd_comm` is registered (`generated/constructs.core.json`), so the 01-06 restore (`{{name Nat.gcd_comm}}`) can be applied by the chapter. No engine item open.

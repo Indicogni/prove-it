@@ -1,0 +1,3 @@
+def Transparency.double: axioms: none (within the allow-list)
+def Transparency.doubleI: axioms: none (within the allow-list)
+def Transparency.doubleR: axioms: none (within the allow-list)

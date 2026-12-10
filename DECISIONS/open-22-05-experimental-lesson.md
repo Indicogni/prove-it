@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-22-05 An experimental lesson: policy, rendering and banner
 
-Status: open (engine owner: §1 and the `dev gen` half of §2; site owner: the site half of §2 and §3). Blocking for the graded practice of the experimental lesson 22-05 only (`--reference` of `22-05-st` and `22-05-ex3`); not blocking for 22-01 to 22-04, the gate, the twin or any path, because no path includes 22-05 (AUTHORING §4.2, §12.10). Recorded 2026-12-02 by the 22-05 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner: §1 and the `dev gen` half of §2; site owner: the site half of §2 and §3). Blocking for the graded practice of the experimental lesson 22-05 only (`--reference` of `22-05-st` and `22-05-ex3`); not blocking for 22-01 to 22-04, the gate, the twin or any path, because no path includes 22-05 (AUTHORING §4.2, §12.10). Recorded 2026-12-02 by the 22-05 lesson builder.
 
 ## 1. Check 12 cannot decide a policy for a lesson on no path
 
@@ -68,3 +68,7 @@ Site half of §2 and §3 landed: the site build and its lint read `lessons/exper
 
 - §1: resolved. An item of an experimental lesson is graded with the chapter's policy: the lesson is placed after the chapter's last non-experimental lesson on every path that takes it, so it sees what is available there plus what it introduces itself (`Prove.withExperimental`, selftest row 275). `vcgen` is registered at 22-05 (kind `Lean.Parser.Tactic.vcgenMacro`, version-scoped). Applied: 22-05-st and 22-05-ex3 have `goal = "pass"` again, and both pass `--reference`.
 - §5: the 22-02 `decide_eq_true_eq` row is the integrator's (the registry entry exists).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1 and the `dev gen` half of §2 done (`Prove.withExperimental`, row 275). No engine item open.

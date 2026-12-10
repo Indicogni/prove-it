@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-31 Message kinds for Mathlib failures
 
-Status: open (integrator for `generated/lean-kinds.json`; engine owner for the kinds' demos, §5 and §6; CI owner for §4 b). §1 to §3, §5 and §6 are not blocking. **§4 (b), math gates in `gate-attacks.mjs`, is BLOCKING for chapter 31's definition of done** (fixer round 1, 2026-12-02). Recorded 2026-12-01 by the chapter 31 lead.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (integrator for `generated/lean-kinds.json`; engine owner for the kinds' demos, §5 and §6; CI owner for §4 b). §1 to §3, §5 and §6 are not blocking. **§4 (b), math gates in `gate-attacks.mjs`, is BLOCKING for chapter 31's definition of done** (fixer round 1, 2026-12-02). Recorded 2026-12-01 by the chapter 31 lead.
 
 ## §1 Kinds the chapter's demos need
 
@@ -70,3 +70,7 @@ Status: open (integrator for `generated/lean-kinds.json`; engine owner for the k
 
 - §1: math kinds `linarith-failed`, `positivity-failed`, `ring-failed`, `tauto-failed`, `interval-cases-failed` are generated from `tools/registry/math/Kinds.lean`, and `needs-noncomputable` from core; the eleven demos and the CP3-M attempt that pinned `error unclassified …` now name their kinds and pass.
 - §4 (a): resolved (`ℕ`/`ℤ` in the vacuity guard). §6: `./prove path <name> --list` only lists; it never sets the path.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1, §4 (a), §6 done; §5 is obsolete since the `^` row landed (the refusal no longer occurs). No engine item open.

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-CP2 Engine, CI, site and integrator requests from the checkpoint 2 builder
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (engine owner: §3, §4, §5, §6, §12, §13, §14, §15; CI owner: §7; site: §8; integrator: §9, §10, §11). **§1 and §2 closed** 2026-12-01 by the CP2 spine fixer: the engine resolved both, and every CP2 task file now gives the real command and the CP2 policy ("CP2 spine fixer closure", below). Nothing here blocks: §9 is resolved too. Recorded 2026-12-01 by the CP2 builder. Every item below was built as designed and verified on a scratch copy of the course (`AUDIT-LOG/CP2.md`); nothing in `tools/`, `site/`, `scripts/` or global data was edited. Site requests resolved 2026-12-01 by the site owner (8; a note under each).
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (engine owner: §3, §4, §5, §6, §12, §13, §14, §15; CI owner: §7; site: §8; integrator: §9, §10, §11). **§1 and §2 closed** 2026-12-01 by the CP2 spine fixer: the engine resolved both, and every CP2 task file now gives the real command and the CP2 policy ("CP2 spine fixer closure", below). Nothing here blocks: §9 is resolved too. Recorded 2026-12-01 by the CP2 builder. Every item below was built as designed and verified on a scratch copy of the course (`AUDIT-LOG/CP2.md`); nothing in `tools/`, `site/`, `scripts/` or global data was edited. Site requests resolved 2026-12-01 by the site owner (8; a note under each).
 
 ## 1. Checkpoint item IDs and `./prove check --checkpoint 2 [--twin]` (engine owner, closed)
 
@@ -173,3 +173,7 @@ A review found that every CP2 task file still said the grader was "not built yet
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Found by `./prove dev vacuity --all` once check 11 stopped reading the arguments of `sorryAx`: the "inlines a copy of the implementation" probe of `CP2-spec` and `CP2-spec-twin` had passed only on that noise. The shared vocabulary admits everything `alerts` (`multiples`) needs, so a `spec` that recomputes the function passed check 11. Both `check.toml` files now give `spec` its own list (`vocabulary_by_name = { spec = ["LT.lt", "Membership.mem"] }`, the twin `["Dvd.dvd", "Membership.mem"]`); both references pass and `./prove dev vacuity CP2-spec CP2-spec-twin` catches every variant.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Deferred, later: §5 (with open-CP1-engine-requests §3), §12 (a) and (b) (a statement vocabulary key, and deciding learner statements on the reference; reason: the documented cap survivors C11 and twin C9 stand, and these are new check keys for the consolidation pass). Every other engine item is resolved.

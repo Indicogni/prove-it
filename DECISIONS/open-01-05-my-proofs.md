@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-01-05 Milestone 1 waits on `./prove my-proofs init`
 
-Status: open, engine/integrator. Not blocking (01-05 ships a workaround). Same root cause as `DECISIONS/open-04-my-proofs-template.md`; recorded 2026-12-01 by the 01-05 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open, engine/integrator. Not blocking (01-05 ships a workaround). Same root cause as `DECISIONS/open-04-my-proofs-template.md`; recorded 2026-12-01 by the 01-05 lesson builder.
 
 ## Evidence
 
@@ -29,3 +29,7 @@ Ship `my-proofs-template/core/` (open-04). When it lands, replace step 1 of 01-0
 ## Chapter applied (2026-12-01, chapter 01 fixer)
 
 `my-proofs-template/core/` now exists. On a scratch copy, `./prove my-proofs init` printed "copied 5 files from my-proofs-template/core/ to my-proofs/: DECISIONS.md, MILESTONES.md, MyProofs.lean, TEMPLATE.md, export/lakefile.toml", and `./prove check my-proofs/MyProofs.lean` printed "goal met: pass". 01-05 YOUR THEOREM now starts with `./prove my-proofs init`, has the learner replace the example in `my-proofs/MyProofs.lean` (keeping `namespace MyProofs`), checks that file, and asks for the notes under "1 · 01-05: a test" in `my-proofs/MILESTONES.md`. The sentence saying the command was not ready is gone.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done (verified): `my-proofs-template/core/` ships and `./prove my-proofs init` copies it (selftest rows 133, 134, 148 to 153); the chapter applied it. No engine item open.

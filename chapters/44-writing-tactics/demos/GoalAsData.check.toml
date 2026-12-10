@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 44-01 (figure I127 G data, COMMIT b, the worked countAnds, read-state 44-01-st): the hook statement
+# as an Expr, in display, repr and tree form; an Expr built by hand; countAnds on the hook.
+expect = "pass"

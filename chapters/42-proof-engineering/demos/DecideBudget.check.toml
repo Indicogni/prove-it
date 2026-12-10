@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Lesson 42-01 (M77, I164): the same claim under `maxHeartbeats 100` (the default is 200000):
+# `decide` checks eighty cases and runs out; the lemma route fits. Heartbeat counts depend on the
+# toolchain, so the budget sits far from both proofs' cost on this pin (measured with Mathlib's
+# `#count_heartbeats in` in a scratch file: about three times the budget for `decide` at a
+# similar bound, a fraction of it for the lemma route). The rc-canary job watches this file.
+expect = "pass"
+version_scoped = true

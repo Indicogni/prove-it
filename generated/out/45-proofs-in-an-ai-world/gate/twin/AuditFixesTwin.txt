@@ -1,0 +1,6 @@
+45-gate-twin  AuditFixesTwin.lean  (theorem spec_ref, theorem even_odd_clash, statement spec)
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/gate/twin/AuditFixesTwin.lean:25:4: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/twin/AuditFixesTwin.lean:29:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/twin/AuditFixesTwin.lean:37:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry spec spec_ref even_odd_clash); fill the GAP regions next

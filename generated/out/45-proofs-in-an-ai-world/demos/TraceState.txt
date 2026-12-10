@@ -1,0 +1,3 @@
+45-proofs-in-an-ai-world/demos/TraceState  TraceState.lean
+elaborated: no errors
+as expected: sorry best_mem

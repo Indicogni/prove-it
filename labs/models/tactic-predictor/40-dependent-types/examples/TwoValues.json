@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 40-03: the first move on the goal of two_values, anchor t1 (a batch xs : Vec Nat n, h : n = 2, goal xs.toList.length = 2; n hides in the type of xs). ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/40-dependent-types/examples/TwoValues.json.",
+  "anchors": [
+    {
+      "anchor": "t1",
+      "prompt": "n hides in the type of xs. Which first moves keep the goal provable, and what does each of the others do?",
+      "candidates": ["rw [h]", "rw [← h]", "simp only [h]", "cases h", "rw [toList_length]", "rw [h] at xs"],
+      "dead_ends": {
+        "rw [h] at xs": "Lean adds a new xs : Vec Nat 2 and keeps the old one as xs✝, because the goal still talks about it. Nothing connects the two, so the goal is no closer."
+      }
+    }
+  ]
+}

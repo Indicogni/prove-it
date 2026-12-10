@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 40-01 COMMIT opening: `Vec.zip` asks for two vectors of one length `n`; a batch of two and a batch
+# of one are refused when Lean checks the file. Python's `zip` stops at the shorter list instead.
+expect = "error app-type-mismatch"

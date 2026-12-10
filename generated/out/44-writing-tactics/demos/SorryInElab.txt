@@ -1,0 +1,6 @@
+44-writing-tactics/demos/SorryInElab  SorryInElab.lean
+elaborated: 1 error (line 17: Tactic `SorryInElab.tacticNot_yet` has not been implemented)
+chapters/44-writing-tactics/demos/SorryInElab.lean:12:0: warning: declaration uses `sorry`
+chapters/44-writing-tactics/demos/SorryInElab.lean:17:2: error: Tactic `SorryInElab.tacticNot_yet` has not been implemented
+as expected: error unclassified
+  advice: banned construct in graded work: `import Lean`; a file that imports more than `Init` and `Std` can run code of its own while Lean reads it, and a check of the file on its own does not re-check its proofs in a clean process (line 3)

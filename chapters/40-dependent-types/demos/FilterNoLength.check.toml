@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 40-05. No length that is a function of the input's length fits `filter`: in the branch where `a`
+# fails the test, the result has the length of the rest, `n✝`, and the type asks for `n✝ + 1`. The
+# lesson states the way out in prose (return a length together with a vector, or a plain list).
+expect = "error app-type-mismatch"

@@ -34,8 +34,8 @@ id: a
 kind: choice
 prompt: "`Nat.add_comm` says `n + m = m + n` for all numbers `n` and `m`. The goal is `a + b + c = c + (b + a)`. What is the goal after `rw [Nat.add_comm]`?"
 choice: x | `b + a + c = c + (b + a)`: the innermost sum, `a + b`, is swapped. | misc=rw-innermost-first
-choice: y | `c + (a + b) = c + (b + a)`: the whole left side, `(a + b) + c`, is swapped. | correct
 choice: z | `c + (b + a) = a + b + c`: every sum in the goal is swapped. | misc=rw-rewrites-every-match
+choice: y | `c + (a + b) = c + (b + a)`: the whole left side, `(a + b) + c`, is swapped. | correct
 choice: w | Nothing: `rw` picks the swap that makes the two sides equal, and the goal closes. | misc=M34
 feedback: x | Evaluation starts inside; the search of `rw` takes each piece before the pieces inside it. It tries the whole left side, `(a + b) + c`, before the sum `a + b` inside it, and that whole side already fits `?n + ?m`.
 feedback: y | Right. `rw` fills the pattern `?n + ?m` at the first piece that fits, and it meets the whole left side, `(a + b) + c`, before the sums inside it. The lab runs every candidate.
@@ -49,8 +49,8 @@ The second prediction uses `≤`, read "is at most" and typed `\le`.
 id: b
 kind: choice
 prompt: "You have `h : a ≤ b` and the goal `a + 0 ≤ b`. What does `rw [h]` do?"
-choice: x | It replaces `a` by `b` and leaves the goal `b + 0 ≤ b`. | misc=M87
 choice: y | Lean refuses: `rw` needs an equation or an "if and only if", and `h` is neither. | correct
+choice: x | It replaces `a` by `b` and leaves the goal `b + 0 ≤ b`. | misc=M87
 choice: z | It closes the goal: `a + 0` computes to `a`, so the goal is `h` itself, and `rw` uses `h` for it. | misc=rw-uses-hypotheses
 feedback: x | Replacing one thing by another is safe only when the two are equal. `a ≤ b` does not say that `a` and `b` are equal, so `rw` cannot use it to swap one for the other, and Lean says so before it tries.
 feedback: y | Right. `rw` checks what kind of fact `h` is before it searches the goal, and an inequality is not a rule it can rewrite with.

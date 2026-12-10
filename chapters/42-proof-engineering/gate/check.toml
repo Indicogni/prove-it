@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Gate 42 (stage IV): the file supplies the five client
+# theorems and shows, as comments above each GAP region, the proofs that passed against version 1
+# of `StockLib` (comments, so that no compiled text proves a gate statement). Check 19 runs the
+# learner file against `StockLib.v2` and `StockLib.v3` (solutions/…/gate/libs/), each compiled as
+# the module `StockLib`; the first variant that fails gives the result. Design record, the
+# variant changes and the attacks: AUDIT-LOG/42.md (gate builder entry). Policy: lesson 42-05 on
+# both Mastery paths.
+expect          = "sorry reserve_more_leaves_less two_shipments covered_apply covered_replay receive_then_ship"
+goal            = "pass"
+locked          = ["reserve_more_leaves_less", "two_shipments", "covered_apply", "covered_replay", "receive_then_ship"]
+libs            = ["StockLib.v2", "StockLib.v3"]
+hidden          = "Hidden.lean"
+witness         = ["reserve_more_witness", "two_shipments_witness", "covered_apply_witness", "covered_replay_witness"]
+witness_applies = { reserve_more_witness = "reserve_more_leaves_less", two_shipments_witness = "two_shipments", covered_apply_witness = "covered_apply", covered_replay_witness = "covered_replay" }
+hypotheses      = "all-used"
+axioms          = "standard"
+banned          = "gate"
+# Bare simp, simp_all and grind depend on the simp set, which a library version can revise; one
+# uniform case split closed by bare simp would absorb every change without reading one. The
+# restricted simp form and the exploring form stay allowed.
+tactics_deny    = ["simp", "simp_all", "grind"]

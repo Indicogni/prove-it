@@ -1,0 +1,45 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 470" role="img">
+  <title>Each CI check for a Lean project catches a different kind of problem, and none of them checks that the statements say what you meant</title>
+  <desc>Top line: a pull request runs the first five checks, top to bottom. Five cards in a column, joined by arrows, each with the check on the left and what it catches below. Card 1, lake build, warnings shown: errors, and warnings on sorry and deprecations. Card 2, lake test: the claims your test driver checks, such as #guard evaluations. Card 3, lake lint: the rules your lint driver enforces. Card 4, axiom allow-list: sorryAx or a declared axiom. Card 5, lake check: kernel replay in a sandbox; any axiom outside the standard ones fails it. Below them, not joined by an arrow, a separate card with a solid muted border, tagged scheduled: the release-candidate job, scheduled and non-blocking, which builds against the next Lean before you upgrade; it does not run on the pull request. Under the column, a dashed accent fence holds the words: not checked by any of them, whether the statements and definitions say what you meant; you read those.</desc>
+  <defs>
+    <marker id="ah4252" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">a pull request runs the first five</text>
+
+  <g class="fig-card"><rect x="10" y="30" width="280" height="44" rx="6"/></g>
+  <text class="fig-ink" x="20" y="47">lake build, warnings shown</text>
+  <text class="fig-muted" x="20" y="64">errors; warns on sorry, deprecations</text>
+  <path class="fig-arrow" d="M150 74 L150 84" marker-end="url(#ah4252)"/>
+
+  <g class="fig-card"><rect x="10" y="88" width="280" height="44" rx="6"/></g>
+  <text class="fig-ink" x="20" y="105">lake test</text>
+  <text class="fig-muted" x="20" y="122">your test driver's checks (#guard)</text>
+  <path class="fig-arrow" d="M150 132 L150 142" marker-end="url(#ah4252)"/>
+
+  <g class="fig-card"><rect x="10" y="146" width="280" height="44" rx="6"/></g>
+  <text class="fig-ink" x="20" y="163">lake lint</text>
+  <text class="fig-muted" x="20" y="180">rules your lint driver enforces</text>
+  <path class="fig-arrow" d="M150 190 L150 200" marker-end="url(#ah4252)"/>
+
+  <g class="fig-card"><rect x="10" y="204" width="280" height="44" rx="6"/></g>
+  <text class="fig-ink" x="20" y="221">axiom allow-list</text>
+  <text class="fig-muted" x="20" y="238">sorryAx or a declared axiom</text>
+  <path class="fig-arrow" d="M150 248 L150 258" marker-end="url(#ah4252)"/>
+
+  <g class="fig-card"><rect x="10" y="262" width="280" height="60" rx="6"/></g>
+  <text class="fig-ink" x="20" y="279">lake check</text>
+  <text class="fig-muted" x="20" y="296">kernel replay in a sandbox; any axiom</text>
+  <text class="fig-muted" x="20" y="312">outside the standard ones fails it</text>
+  
+
+  <g class="fig-card"><rect x="10" y="340" width="280" height="44" rx="6"/></g>
+  <text class="fig-ink" x="20" y="357">release-candidate job</text>
+  <text class="fig-tag fig-muted" x="280" y="357" text-anchor="end">SCHEDULED</text>
+  <text class="fig-muted" x="20" y="374">separate lane, non-blocking; next Lean</text>
+
+  <rect class="fig-fence" x="10" y="396" width="280" height="62" rx="8"/>
+  <text class="fig-label" x="150" y="416" text-anchor="middle">checked by none of them</text>
+  <text class="fig-muted" x="150" y="433" text-anchor="middle">whether the statements and definitions</text>
+  <text class="fig-muted" x="150" y="449" text-anchor="middle">say what you meant: you read those</text>
+</svg>

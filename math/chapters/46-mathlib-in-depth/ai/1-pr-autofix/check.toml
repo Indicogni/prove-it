@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# AI item 46-ai1 (review, flawed, `deprecated-name`). The assistant's renamed lemma is outside the
+# regions (the overlay locks it) and in `locked`; the shipped region g1 is where its patch removed
+# a declaration. The hidden fragment plays a downstream file and runs Mathlib's declaration linters.
+# The README's exact attribute form: DECISIONS/open-46-requests.md §2.
+expect     = "error unknown-identifier"
+goal       = "pass"
+locked     = ["coordSum_apply"]
+witness    = "none reason=coordSum_apply has no hypotheses; it is one equation about a fixed map"
+hypotheses = "all-used"
+axioms     = "standard"
+search     = true
+hidden     = "Hidden.lean"

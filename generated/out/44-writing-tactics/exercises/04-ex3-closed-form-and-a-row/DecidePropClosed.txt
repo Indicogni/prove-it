@@ -1,0 +1,6 @@
+44-04-ex3  DecidePropClosed.lean  (theorem and_swap, theorem chain, def Formula.falsifier)
+elaborated: no errors
+chapters/44-writing-tactics/exercises/04-ex3-closed-form-and-a-row/DecidePropClosed.lean:115:4: warning: declaration uses `sorry`
+chapters/44-writing-tactics/exercises/04-ex3-closed-form-and-a-row/DecidePropClosed.lean:132:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/exercises/04-ex3-closed-form-and-a-row/DecidePropClosed.lean:138:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry Formula.falsifier and_swap chain); fill the GAP regions next

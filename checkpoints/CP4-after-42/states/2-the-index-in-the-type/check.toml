@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text) are in the protected mirror, never here, because this
+# file ships to learners (DECISIONS/open-CP1-integrator-requests.md §8):
+# solutions/checkpoints/CP4-after-42/states/2-the-index-in-the-type/ANSWERS.toml
+expect     = "sorry frame_bytes frame_nonempty frame_bytes_witness"
+goal       = "pass"
+locked     = ["frame_bytes", "frame_nonempty"]
+witness    = ["frame_bytes_witness"]
+hypotheses = "all-used"
+axioms     = "standard"
+banned     = "gate"

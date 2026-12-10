@@ -1,0 +1,2 @@
+theorem Diaconescu.choose_congr: axioms: Classical.choice (within the allow-list)
+theorem Diaconescu.em': axioms: propext, Classical.choice, Quot.sound (within the allow-list)

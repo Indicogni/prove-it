@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = '`meta = "module"`: `initialize` in a region of `Audit/Command.lean`, a file `initialize_in` does not name, is refused; the one in `Audit/Attr.lean` is not (open-capstone-audit-tool-requests §6)'
+item    = "44-05-ex1"
+dest    = "chapters/44-selftest/exercises/05-ex1-audit/Audit"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "syntax-lints"
+message = 'Command\.lean(.|\n)*graded files may not use `initialize`'
+owner   = "GRADE"

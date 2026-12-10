@@ -1,0 +1,947 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "ext i",
+   "range": [21, 4, 21, 9],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "ext",
+   "failed": false,
+   "decl": "LintReport.pair_sums",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "v w : Fin 3 → ℚ\n⊢ ![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] = ![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]",
+     "target":
+     "![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] = ![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "v w : Fin 3 → ℚ\ni : Fin (Nat.succ 1)\n⊢ ![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] i = (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) i",
+     "target":
+     "![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] i = (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) i",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]},
+      {"value": null, "type": "Fin (Nat.succ 1)", "names": ["i"]}],
+     "case": null}]},
+  {"tactic": "fin_cases i <;> simp <;> ring",
+   "range": [22, 4, 22, 33],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "«tactic_<;>_»",
+   "failed": false,
+   "decl": "LintReport.pair_sums",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "v w : Fin 3 → ℚ\ni : Fin (Nat.succ 1)\n⊢ ![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] i = (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) i",
+     "target":
+     "![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] i = (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) i",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]},
+      {"value": null, "type": "Fin (Nat.succ 1)", "names": ["i"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "fin_cases i",
+   "range": [22, 4, 22, 15],
+   "part": "learner",
+   "new": ["g5", "g6"],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "finCases",
+   "failed": false,
+   "decl": "LintReport.pair_sums",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "v w : Fin 3 → ℚ\ni : Fin (Nat.succ 1)\n⊢ ![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] i = (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) i",
+     "target":
+     "![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] i = (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) i",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]},
+      {"value": null, "type": "Fin (Nat.succ 1)", "names": ["i"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case «0»\nv w : Fin 3 → ℚ\n⊢ ![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] ((fun i => i) ⟨0, ⋯⟩) =\n    (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) ((fun i => i) ⟨0, ⋯⟩)",
+     "target":
+     "![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] ((fun i => i) ⟨0, ⋯⟩) =\n  (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) ((fun i => i) ⟨0, ⋯⟩)",
+     "mvar": "g5",
+     "hyps": [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]}],
+     "case": "«0»"},
+    {"text":
+     "case «1»\nv w : Fin 3 → ℚ\n⊢ ![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] ((fun i => i) ⟨1, ⋯⟩) =\n    (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) ((fun i => i) ⟨1, ⋯⟩)",
+     "target":
+     "![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] ((fun i => i) ⟨1, ⋯⟩) =\n  (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) ((fun i => i) ⟨1, ⋯⟩)",
+     "mvar": "g6",
+     "hyps": [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]}],
+     "case": "«1»"}]},
+  {"tactic": "<;>",
+   "range": [22, 16, 22, 19],
+   "part": "learner",
+   "new": [],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "«<;>»",
+   "failed": false,
+   "decl": "LintReport.pair_sums",
+   "closed": [],
+   "before":
+   [{"text":
+     "case «0»\nv w : Fin 3 → ℚ\n⊢ ![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] ((fun i => i) ⟨0, ⋯⟩) =\n    (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) ((fun i => i) ⟨0, ⋯⟩)",
+     "target":
+     "![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] ((fun i => i) ⟨0, ⋯⟩) =\n  (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) ((fun i => i) ⟨0, ⋯⟩)",
+     "mvar": "g5",
+     "hyps": [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]}],
+     "case": "«0»"},
+    {"text":
+     "case «1»\nv w : Fin 3 → ℚ\n⊢ ![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] ((fun i => i) ⟨1, ⋯⟩) =\n    (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) ((fun i => i) ⟨1, ⋯⟩)",
+     "target":
+     "![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] ((fun i => i) ⟨1, ⋯⟩) =\n  (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) ((fun i => i) ⟨1, ⋯⟩)",
+     "mvar": "g6",
+     "hyps": [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]}],
+     "case": "«1»"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case «0»\nv w : Fin 3 → ℚ\n⊢ ![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] ((fun i => i) ⟨0, ⋯⟩) =\n    (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) ((fun i => i) ⟨0, ⋯⟩)",
+     "target":
+     "![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] ((fun i => i) ⟨0, ⋯⟩) =\n  (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) ((fun i => i) ⟨0, ⋯⟩)",
+     "mvar": "g5",
+     "hyps": [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]}],
+     "case": "«0»"},
+    {"text":
+     "case «1»\nv w : Fin 3 → ℚ\n⊢ ![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] ((fun i => i) ⟨1, ⋯⟩) =\n    (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) ((fun i => i) ⟨1, ⋯⟩)",
+     "target":
+     "![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] ((fun i => i) ⟨1, ⋯⟩) =\n  (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) ((fun i => i) ⟨1, ⋯⟩)",
+     "mvar": "g6",
+     "hyps": [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]}],
+     "case": "«1»"}]},
+  {"tactic": "simp",
+   "range": [22, 20, 22, 24],
+   "part": "learner",
+   "new": ["g3"],
+   "n": 5,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "LintReport.pair_sums",
+   "closed": ["g5"],
+   "before":
+   [{"text":
+     "case «0»\nv w : Fin 3 → ℚ\n⊢ ![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] ((fun i => i) ⟨0, ⋯⟩) =\n    (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) ((fun i => i) ⟨0, ⋯⟩)",
+     "target":
+     "![(v + w) 0 + (v + w) 1, (v + w) 1 + (v + w) 2] ((fun i => i) ⟨0, ⋯⟩) =\n  (![v 0 + v 1, v 1 + v 2] + ![w 0 + w 1, w 1 + w 2]) ((fun i => i) ⟨0, ⋯⟩)",
+     "mvar": "g5",
+     "hyps": [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]}],
+     "case": "«0»"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case «0»\nv w : Fin 3 → ℚ\n⊢ v 0 + w 0 + (v 1 + w 1) = v 0 + v 1 + (w 0 + w 1)",
+     "target": "v 0 + w 0 + (v 1 + w 1) = v 0 + v 1 + (w 0 + w 1)",
+     "mvar": "g3",
+     "hyps": [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]}],
+     "case": "«0»"}]},
+  {"tactic": "<;>",
+   "range": [22, 25, 22, 28],
+   "part": "learner",
+   "new": [],
+   "n": 6,
+   "messages": [],
+   "label": null,
+   "kind": "«<;>»",
+   "failed": false,
+   "decl": "LintReport.pair_sums",
+   "closed": [],
+   "before":
+   [{"text":
+     "case «0»\nv w : Fin 3 → ℚ\n⊢ v 0 + w 0 + (v 1 + w 1) = v 0 + v 1 + (w 0 + w 1)",
+     "target": "v 0 + w 0 + (v 1 + w 1) = v 0 + v 1 + (w 0 + w 1)",
+     "mvar": "g3",
+     "hyps": [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]}],
+     "case": "«0»"},
+    {"text":
+     "case «1»\nv w : Fin 3 → ℚ\n⊢ v 1 + w 1 + (v 2 + w 2) = v 1 + v 2 + (w 1 + w 2)",
+     "target": "v 1 + w 1 + (v 2 + w 2) = v 1 + v 2 + (w 1 + w 2)",
+     "mvar": "g4",
+     "hyps": [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]}],
+     "case": "«1»"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case «0»\nv w : Fin 3 → ℚ\n⊢ v 0 + w 0 + (v 1 + w 1) = v 0 + v 1 + (w 0 + w 1)",
+     "target": "v 0 + w 0 + (v 1 + w 1) = v 0 + v 1 + (w 0 + w 1)",
+     "mvar": "g3",
+     "hyps": [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]}],
+     "case": "«0»"},
+    {"text":
+     "case «1»\nv w : Fin 3 → ℚ\n⊢ v 1 + w 1 + (v 2 + w 2) = v 1 + v 2 + (w 1 + w 2)",
+     "target": "v 1 + w 1 + (v 2 + w 2) = v 1 + v 2 + (w 1 + w 2)",
+     "mvar": "g4",
+     "hyps": [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]}],
+     "case": "«1»"}]},
+  {"tactic": "ring",
+   "range": [22, 29, 22, 33],
+   "part": "learner",
+   "new": [],
+   "n": 7,
+   "messages": [],
+   "label": null,
+   "kind": "ring",
+   "failed": false,
+   "decl": "LintReport.pair_sums",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "case «0»\nv w : Fin 3 → ℚ\n⊢ v 0 + w 0 + (v 1 + w 1) = v 0 + v 1 + (w 0 + w 1)",
+     "target": "v 0 + w 0 + (v 1 + w 1) = v 0 + v 1 + (w 0 + w 1)",
+     "mvar": "g3",
+     "hyps": [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]}],
+     "case": "«0»"}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "ext i",
+   "range": [24, 4, 24, 9],
+   "part": "learner",
+   "new": ["g8"],
+   "n": 8,
+   "messages": [],
+   "label": null,
+   "kind": "ext",
+   "failed": false,
+   "decl": "LintReport.pair_sums",
+   "closed": ["g7"],
+   "before":
+   [{"text":
+     "c : ℚ\nv : Fin 3 → ℚ\n⊢ ![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] = (RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]",
+     "target":
+     "![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] = (RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]",
+     "mvar": "g7",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "c : ℚ\nv : Fin 3 → ℚ\ni : Fin (Nat.succ 1)\n⊢ ![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] i = ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) i",
+     "target":
+     "![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] i = ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) i",
+     "mvar": "g8",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]},
+      {"value": null, "type": "Fin (Nat.succ 1)", "names": ["i"]}],
+     "case": null}]},
+  {"tactic": "fin_cases i <;> simp <;> ring",
+   "range": [25, 4, 25, 33],
+   "part": "learner",
+   "new": [],
+   "n": 9,
+   "messages": [],
+   "label": null,
+   "kind": "«tactic_<;>_»",
+   "failed": false,
+   "decl": "LintReport.pair_sums",
+   "closed": ["g8"],
+   "before":
+   [{"text":
+     "c : ℚ\nv : Fin 3 → ℚ\ni : Fin (Nat.succ 1)\n⊢ ![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] i = ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) i",
+     "target":
+     "![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] i = ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) i",
+     "mvar": "g8",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]},
+      {"value": null, "type": "Fin (Nat.succ 1)", "names": ["i"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "fin_cases i",
+   "range": [25, 4, 25, 15],
+   "part": "learner",
+   "new": ["g11", "g12"],
+   "n": 10,
+   "messages": [],
+   "label": null,
+   "kind": "finCases",
+   "failed": false,
+   "decl": "LintReport.pair_sums",
+   "closed": ["g8"],
+   "before":
+   [{"text":
+     "c : ℚ\nv : Fin 3 → ℚ\ni : Fin (Nat.succ 1)\n⊢ ![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] i = ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) i",
+     "target":
+     "![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] i = ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) i",
+     "mvar": "g8",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]},
+      {"value": null, "type": "Fin (Nat.succ 1)", "names": ["i"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case «0»\nc : ℚ\nv : Fin 3 → ℚ\n⊢ ![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] ((fun i => i) ⟨0, ⋯⟩) =\n    ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) ((fun i => i) ⟨0, ⋯⟩)",
+     "target":
+     "![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] ((fun i => i) ⟨0, ⋯⟩) =\n  ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) ((fun i => i) ⟨0, ⋯⟩)",
+     "mvar": "g11",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]}],
+     "case": "«0»"},
+    {"text":
+     "case «1»\nc : ℚ\nv : Fin 3 → ℚ\n⊢ ![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] ((fun i => i) ⟨1, ⋯⟩) =\n    ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) ((fun i => i) ⟨1, ⋯⟩)",
+     "target":
+     "![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] ((fun i => i) ⟨1, ⋯⟩) =\n  ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) ((fun i => i) ⟨1, ⋯⟩)",
+     "mvar": "g12",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]}],
+     "case": "«1»"}]},
+  {"tactic": "<;>",
+   "range": [25, 16, 25, 19],
+   "part": "learner",
+   "new": [],
+   "n": 11,
+   "messages": [],
+   "label": null,
+   "kind": "«<;>»",
+   "failed": false,
+   "decl": "LintReport.pair_sums",
+   "closed": [],
+   "before":
+   [{"text":
+     "case «0»\nc : ℚ\nv : Fin 3 → ℚ\n⊢ ![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] ((fun i => i) ⟨0, ⋯⟩) =\n    ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) ((fun i => i) ⟨0, ⋯⟩)",
+     "target":
+     "![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] ((fun i => i) ⟨0, ⋯⟩) =\n  ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) ((fun i => i) ⟨0, ⋯⟩)",
+     "mvar": "g11",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]}],
+     "case": "«0»"},
+    {"text":
+     "case «1»\nc : ℚ\nv : Fin 3 → ℚ\n⊢ ![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] ((fun i => i) ⟨1, ⋯⟩) =\n    ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) ((fun i => i) ⟨1, ⋯⟩)",
+     "target":
+     "![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] ((fun i => i) ⟨1, ⋯⟩) =\n  ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) ((fun i => i) ⟨1, ⋯⟩)",
+     "mvar": "g12",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]}],
+     "case": "«1»"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case «0»\nc : ℚ\nv : Fin 3 → ℚ\n⊢ ![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] ((fun i => i) ⟨0, ⋯⟩) =\n    ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) ((fun i => i) ⟨0, ⋯⟩)",
+     "target":
+     "![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] ((fun i => i) ⟨0, ⋯⟩) =\n  ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) ((fun i => i) ⟨0, ⋯⟩)",
+     "mvar": "g11",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]}],
+     "case": "«0»"},
+    {"text":
+     "case «1»\nc : ℚ\nv : Fin 3 → ℚ\n⊢ ![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] ((fun i => i) ⟨1, ⋯⟩) =\n    ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) ((fun i => i) ⟨1, ⋯⟩)",
+     "target":
+     "![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] ((fun i => i) ⟨1, ⋯⟩) =\n  ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) ((fun i => i) ⟨1, ⋯⟩)",
+     "mvar": "g12",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]}],
+     "case": "«1»"}]},
+  {"tactic": "simp",
+   "range": [25, 20, 25, 24],
+   "part": "learner",
+   "new": ["g9"],
+   "n": 12,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "LintReport.pair_sums",
+   "closed": ["g11"],
+   "before":
+   [{"text":
+     "case «0»\nc : ℚ\nv : Fin 3 → ℚ\n⊢ ![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] ((fun i => i) ⟨0, ⋯⟩) =\n    ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) ((fun i => i) ⟨0, ⋯⟩)",
+     "target":
+     "![(c • v) 0 + (c • v) 1, (c • v) 1 + (c • v) 2] ((fun i => i) ⟨0, ⋯⟩) =\n  ((RingHom.id ℚ) c • ![v 0 + v 1, v 1 + v 2]) ((fun i => i) ⟨0, ⋯⟩)",
+     "mvar": "g11",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]}],
+     "case": "«0»"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case «0»\nc : ℚ\nv : Fin 3 → ℚ\n⊢ c * v 0 + c * v 1 = c * (v 0 + v 1)",
+     "target": "c * v 0 + c * v 1 = c * (v 0 + v 1)",
+     "mvar": "g9",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]}],
+     "case": "«0»"}]},
+  {"tactic": "<;>",
+   "range": [25, 25, 25, 28],
+   "part": "learner",
+   "new": [],
+   "n": 13,
+   "messages": [],
+   "label": null,
+   "kind": "«<;>»",
+   "failed": false,
+   "decl": "LintReport.pair_sums",
+   "closed": [],
+   "before":
+   [{"text":
+     "case «0»\nc : ℚ\nv : Fin 3 → ℚ\n⊢ c * v 0 + c * v 1 = c * (v 0 + v 1)",
+     "target": "c * v 0 + c * v 1 = c * (v 0 + v 1)",
+     "mvar": "g9",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]}],
+     "case": "«0»"},
+    {"text":
+     "case «1»\nc : ℚ\nv : Fin 3 → ℚ\n⊢ c * v 1 + c * v 2 = c * (v 1 + v 2)",
+     "target": "c * v 1 + c * v 2 = c * (v 1 + v 2)",
+     "mvar": "g10",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]}],
+     "case": "«1»"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case «0»\nc : ℚ\nv : Fin 3 → ℚ\n⊢ c * v 0 + c * v 1 = c * (v 0 + v 1)",
+     "target": "c * v 0 + c * v 1 = c * (v 0 + v 1)",
+     "mvar": "g9",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]}],
+     "case": "«0»"},
+    {"text":
+     "case «1»\nc : ℚ\nv : Fin 3 → ℚ\n⊢ c * v 1 + c * v 2 = c * (v 1 + v 2)",
+     "target": "c * v 1 + c * v 2 = c * (v 1 + v 2)",
+     "mvar": "g10",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]}],
+     "case": "«1»"}]},
+  {"tactic": "ring",
+   "range": [25, 29, 25, 33],
+   "part": "learner",
+   "new": [],
+   "n": 14,
+   "messages": [],
+   "label": null,
+   "kind": "ring",
+   "failed": false,
+   "decl": "LintReport.pair_sums",
+   "closed": ["g9"],
+   "before":
+   [{"text":
+     "case «0»\nc : ℚ\nv : Fin 3 → ℚ\n⊢ c * v 0 + c * v 1 = c * (v 0 + v 1)",
+     "target": "c * v 0 + c * v 1 = c * (v 0 + v 1)",
+     "mvar": "g9",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]}],
+     "case": "«0»"}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "intro w",
+   "range": [38, 2, 38, 9],
+   "part": "learner",
+   "new": ["g14"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "intro",
+   "failed": false,
+   "decl": "LintReport.pair_sums_surjective",
+   "closed": ["g13"],
+   "before":
+   [{"text":
+     "inst✝ : FiniteDimensional ℚ (Fin 3 → ℚ)\n⊢ Function.Surjective ⇑pair_sums",
+     "target": "Function.Surjective ⇑pair_sums",
+     "mvar": "g13",
+     "hyps":
+     [{"value": null,
+       "type": "FiniteDimensional ℚ (Fin 3 → ℚ)",
+       "names": ["inst✝"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "inst✝ : FiniteDimensional ℚ (Fin 3 → ℚ)\nw : Fin 2 → ℚ\n⊢ ∃ a, pair_sums a = w",
+     "target": "∃ a, pair_sums a = w",
+     "mvar": "g14",
+     "hyps":
+     [{"value": null,
+       "type": "FiniteDimensional ℚ (Fin 3 → ℚ)",
+       "names": ["inst✝"]},
+      {"value": null, "type": "Fin 2 → ℚ", "names": ["w"]}],
+     "case": null}]},
+  {"tactic": "refine ⟨![w 0, 0, w 1], ?_⟩",
+   "range": [39, 2, 39, 29],
+   "part": "learner",
+   "new": ["g15"],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "refine",
+   "failed": false,
+   "decl": "LintReport.pair_sums_surjective",
+   "closed": ["g14"],
+   "before":
+   [{"text":
+     "inst✝ : FiniteDimensional ℚ (Fin 3 → ℚ)\nw : Fin 2 → ℚ\n⊢ ∃ a, pair_sums a = w",
+     "target": "∃ a, pair_sums a = w",
+     "mvar": "g14",
+     "hyps":
+     [{"value": null,
+       "type": "FiniteDimensional ℚ (Fin 3 → ℚ)",
+       "names": ["inst✝"]},
+      {"value": null, "type": "Fin 2 → ℚ", "names": ["w"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "inst✝ : FiniteDimensional ℚ (Fin 3 → ℚ)\nw : Fin 2 → ℚ\n⊢ pair_sums ![w 0, 0, w 1] = w",
+     "target": "pair_sums ![w 0, 0, w 1] = w",
+     "mvar": "g15",
+     "hyps":
+     [{"value": null,
+       "type": "FiniteDimensional ℚ (Fin 3 → ℚ)",
+       "names": ["inst✝"]},
+      {"value": null, "type": "Fin 2 → ℚ", "names": ["w"]}],
+     "case": null}]},
+  {"tactic": "ext i",
+   "range": [40, 2, 40, 7],
+   "part": "learner",
+   "new": ["g16"],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "ext",
+   "failed": false,
+   "decl": "LintReport.pair_sums_surjective",
+   "closed": ["g15"],
+   "before":
+   [{"text":
+     "inst✝ : FiniteDimensional ℚ (Fin 3 → ℚ)\nw : Fin 2 → ℚ\n⊢ pair_sums ![w 0, 0, w 1] = w",
+     "target": "pair_sums ![w 0, 0, w 1] = w",
+     "mvar": "g15",
+     "hyps":
+     [{"value": null,
+       "type": "FiniteDimensional ℚ (Fin 3 → ℚ)",
+       "names": ["inst✝"]},
+      {"value": null, "type": "Fin 2 → ℚ", "names": ["w"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "inst✝ : FiniteDimensional ℚ (Fin 3 → ℚ)\nw : Fin 2 → ℚ\ni : Fin 2\n⊢ pair_sums ![w 0, 0, w 1] i = w i",
+     "target": "pair_sums ![w 0, 0, w 1] i = w i",
+     "mvar": "g16",
+     "hyps":
+     [{"value": null,
+       "type": "FiniteDimensional ℚ (Fin 3 → ℚ)",
+       "names": ["inst✝"]},
+      {"value": null, "type": "Fin 2 → ℚ", "names": ["w"]},
+      {"value": null, "type": "Fin 2", "names": ["i"]}],
+     "case": null}]},
+  {"tactic": "fin_cases i <;> simp [pair_sums_apply]",
+   "range": [41, 2, 41, 40],
+   "part": "learner",
+   "new": [],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "«tactic_<;>_»",
+   "failed": false,
+   "decl": "LintReport.pair_sums_surjective",
+   "closed": ["g16"],
+   "before":
+   [{"text":
+     "inst✝ : FiniteDimensional ℚ (Fin 3 → ℚ)\nw : Fin 2 → ℚ\ni : Fin 2\n⊢ pair_sums ![w 0, 0, w 1] i = w i",
+     "target": "pair_sums ![w 0, 0, w 1] i = w i",
+     "mvar": "g16",
+     "hyps":
+     [{"value": null,
+       "type": "FiniteDimensional ℚ (Fin 3 → ℚ)",
+       "names": ["inst✝"]},
+      {"value": null, "type": "Fin 2 → ℚ", "names": ["w"]},
+      {"value": null, "type": "Fin 2", "names": ["i"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "fin_cases i",
+   "range": [41, 2, 41, 13],
+   "part": "learner",
+   "new": ["g17", "g18"],
+   "n": 5,
+   "messages": [],
+   "label": null,
+   "kind": "finCases",
+   "failed": false,
+   "decl": "LintReport.pair_sums_surjective",
+   "closed": ["g16"],
+   "before":
+   [{"text":
+     "inst✝ : FiniteDimensional ℚ (Fin 3 → ℚ)\nw : Fin 2 → ℚ\ni : Fin 2\n⊢ pair_sums ![w 0, 0, w 1] i = w i",
+     "target": "pair_sums ![w 0, 0, w 1] i = w i",
+     "mvar": "g16",
+     "hyps":
+     [{"value": null,
+       "type": "FiniteDimensional ℚ (Fin 3 → ℚ)",
+       "names": ["inst✝"]},
+      {"value": null, "type": "Fin 2 → ℚ", "names": ["w"]},
+      {"value": null, "type": "Fin 2", "names": ["i"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case «0»\ninst✝ : FiniteDimensional ℚ (Fin 3 → ℚ)\nw : Fin 2 → ℚ\n⊢ pair_sums ![w 0, 0, w 1] ((fun i => i) ⟨0, ⋯⟩) = w ((fun i => i) ⟨0, ⋯⟩)",
+     "target":
+     "pair_sums ![w 0, 0, w 1] ((fun i => i) ⟨0, ⋯⟩) = w ((fun i => i) ⟨0, ⋯⟩)",
+     "mvar": "g17",
+     "hyps":
+     [{"value": null,
+       "type": "FiniteDimensional ℚ (Fin 3 → ℚ)",
+       "names": ["inst✝"]},
+      {"value": null, "type": "Fin 2 → ℚ", "names": ["w"]}],
+     "case": "«0»"},
+    {"text":
+     "case «1»\ninst✝ : FiniteDimensional ℚ (Fin 3 → ℚ)\nw : Fin 2 → ℚ\n⊢ pair_sums ![w 0, 0, w 1] ((fun i => i) ⟨1, ⋯⟩) = w ((fun i => i) ⟨1, ⋯⟩)",
+     "target":
+     "pair_sums ![w 0, 0, w 1] ((fun i => i) ⟨1, ⋯⟩) = w ((fun i => i) ⟨1, ⋯⟩)",
+     "mvar": "g18",
+     "hyps":
+     [{"value": null,
+       "type": "FiniteDimensional ℚ (Fin 3 → ℚ)",
+       "names": ["inst✝"]},
+      {"value": null, "type": "Fin 2 → ℚ", "names": ["w"]}],
+     "case": "«1»"}]},
+  {"tactic": "<;>",
+   "range": [41, 14, 41, 17],
+   "part": "learner",
+   "new": [],
+   "n": 6,
+   "messages": [],
+   "label": null,
+   "kind": "«<;>»",
+   "failed": false,
+   "decl": "LintReport.pair_sums_surjective",
+   "closed": [],
+   "before":
+   [{"text":
+     "case «0»\ninst✝ : FiniteDimensional ℚ (Fin 3 → ℚ)\nw : Fin 2 → ℚ\n⊢ pair_sums ![w 0, 0, w 1] ((fun i => i) ⟨0, ⋯⟩) = w ((fun i => i) ⟨0, ⋯⟩)",
+     "target":
+     "pair_sums ![w 0, 0, w 1] ((fun i => i) ⟨0, ⋯⟩) = w ((fun i => i) ⟨0, ⋯⟩)",
+     "mvar": "g17",
+     "hyps":
+     [{"value": null,
+       "type": "FiniteDimensional ℚ (Fin 3 → ℚ)",
+       "names": ["inst✝"]},
+      {"value": null, "type": "Fin 2 → ℚ", "names": ["w"]}],
+     "case": "«0»"},
+    {"text":
+     "case «1»\ninst✝ : FiniteDimensional ℚ (Fin 3 → ℚ)\nw : Fin 2 → ℚ\n⊢ pair_sums ![w 0, 0, w 1] ((fun i => i) ⟨1, ⋯⟩) = w ((fun i => i) ⟨1, ⋯⟩)",
+     "target":
+     "pair_sums ![w 0, 0, w 1] ((fun i => i) ⟨1, ⋯⟩) = w ((fun i => i) ⟨1, ⋯⟩)",
+     "mvar": "g18",
+     "hyps":
+     [{"value": null,
+       "type": "FiniteDimensional ℚ (Fin 3 → ℚ)",
+       "names": ["inst✝"]},
+      {"value": null, "type": "Fin 2 → ℚ", "names": ["w"]}],
+     "case": "«1»"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case «0»\ninst✝ : FiniteDimensional ℚ (Fin 3 → ℚ)\nw : Fin 2 → ℚ\n⊢ pair_sums ![w 0, 0, w 1] ((fun i => i) ⟨0, ⋯⟩) = w ((fun i => i) ⟨0, ⋯⟩)",
+     "target":
+     "pair_sums ![w 0, 0, w 1] ((fun i => i) ⟨0, ⋯⟩) = w ((fun i => i) ⟨0, ⋯⟩)",
+     "mvar": "g17",
+     "hyps":
+     [{"value": null,
+       "type": "FiniteDimensional ℚ (Fin 3 → ℚ)",
+       "names": ["inst✝"]},
+      {"value": null, "type": "Fin 2 → ℚ", "names": ["w"]}],
+     "case": "«0»"},
+    {"text":
+     "case «1»\ninst✝ : FiniteDimensional ℚ (Fin 3 → ℚ)\nw : Fin 2 → ℚ\n⊢ pair_sums ![w 0, 0, w 1] ((fun i => i) ⟨1, ⋯⟩) = w ((fun i => i) ⟨1, ⋯⟩)",
+     "target":
+     "pair_sums ![w 0, 0, w 1] ((fun i => i) ⟨1, ⋯⟩) = w ((fun i => i) ⟨1, ⋯⟩)",
+     "mvar": "g18",
+     "hyps":
+     [{"value": null,
+       "type": "FiniteDimensional ℚ (Fin 3 → ℚ)",
+       "names": ["inst✝"]},
+      {"value": null, "type": "Fin 2 → ℚ", "names": ["w"]}],
+     "case": "«1»"}]},
+  {"tactic": "simp [pair_sums_apply]",
+   "range": [41, 18, 41, 40],
+   "part": "learner",
+   "new": [],
+   "n": 7,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "LintReport.pair_sums_surjective",
+   "closed": ["g17"],
+   "before":
+   [{"text":
+     "case «0»\ninst✝ : FiniteDimensional ℚ (Fin 3 → ℚ)\nw : Fin 2 → ℚ\n⊢ pair_sums ![w 0, 0, w 1] ((fun i => i) ⟨0, ⋯⟩) = w ((fun i => i) ⟨0, ⋯⟩)",
+     "target":
+     "pair_sums ![w 0, 0, w 1] ((fun i => i) ⟨0, ⋯⟩) = w ((fun i => i) ⟨0, ⋯⟩)",
+     "mvar": "g17",
+     "hyps":
+     [{"value": null,
+       "type": "FiniteDimensional ℚ (Fin 3 → ℚ)",
+       "names": ["inst✝"]},
+      {"value": null, "type": "Fin 2 → ℚ", "names": ["w"]}],
+     "case": "«0»"}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "have h := LinearMap.finrank_range_add_finrank_ker pair_sums",
+   "range": [44, 2, 44, 61],
+   "part": "learner",
+   "new": ["g20"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "tacticHave__",
+   "failed": false,
+   "decl": "LintReport.finrank_ker_pair_sums",
+   "closed": ["g19"],
+   "before":
+   [{"text": "⊢ finrank ℚ ↥pair_sums.ker = 1",
+     "target": "finrank ℚ ↥pair_sums.ker = 1",
+     "mvar": "g19",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "h : finrank ℚ ↥pair_sums.range + finrank ℚ ↥pair_sums.ker = finrank ℚ (Fin 3 → ℚ)\n⊢ finrank ℚ ↥pair_sums.ker = 1",
+     "target": "finrank ℚ ↥pair_sums.ker = 1",
+     "mvar": "g20",
+     "hyps":
+     [{"value": null,
+       "type":
+       "finrank ℚ ↥pair_sums.range + finrank ℚ ↥pair_sums.ker = finrank ℚ (Fin 3 → ℚ)",
+       "names": ["h"]}],
+     "case": null}]},
+  {"tactic":
+   "rw [LinearMap.range_eq_top.mpr pair_sums_surjective, finrank_top, Module.finrank_fin_fun,\n    Module.finrank_fin_fun] at h",
+   "range": [45, 2, 46, 32],
+   "part": "learner",
+   "new": ["g21"],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "rwSeq",
+   "failed": false,
+   "decl": "LintReport.finrank_ker_pair_sums",
+   "closed": ["g20"],
+   "before":
+   [{"text":
+     "h : finrank ℚ ↥pair_sums.range + finrank ℚ ↥pair_sums.ker = finrank ℚ (Fin 3 → ℚ)\n⊢ finrank ℚ ↥pair_sums.ker = 1",
+     "target": "finrank ℚ ↥pair_sums.ker = 1",
+     "mvar": "g20",
+     "hyps":
+     [{"value": null,
+       "type":
+       "finrank ℚ ↥pair_sums.range + finrank ℚ ↥pair_sums.ker = finrank ℚ (Fin 3 → ℚ)",
+       "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "h : 2 + finrank ℚ ↥pair_sums.ker = 3\n⊢ finrank ℚ ↥pair_sums.ker = 1",
+     "target": "finrank ℚ ↥pair_sums.ker = 1",
+     "mvar": "g21",
+     "hyps":
+     [{"value": null,
+       "type": "2 + finrank ℚ ↥pair_sums.ker = 3",
+       "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "LinearMap.range_eq_top.mpr pair_sums_surjective",
+   "range": [45, 6, 45, 54],
+   "part": "learner",
+   "new": ["g22"],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "LintReport.finrank_ker_pair_sums",
+   "closed": ["g20"],
+   "before":
+   [{"text":
+     "h : finrank ℚ ↥pair_sums.range + finrank ℚ ↥pair_sums.ker = finrank ℚ (Fin 3 → ℚ)\n⊢ finrank ℚ ↥pair_sums.ker = 1",
+     "target": "finrank ℚ ↥pair_sums.ker = 1",
+     "mvar": "g20",
+     "hyps":
+     [{"value": null,
+       "type":
+       "finrank ℚ ↥pair_sums.range + finrank ℚ ↥pair_sums.ker = finrank ℚ (Fin 3 → ℚ)",
+       "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "h : finrank ℚ ↥⊤ + finrank ℚ ↥pair_sums.ker = finrank ℚ (Fin 3 → ℚ)\n⊢ finrank ℚ ↥pair_sums.ker = 1",
+     "target": "finrank ℚ ↥pair_sums.ker = 1",
+     "mvar": "g22",
+     "hyps":
+     [{"value": null,
+       "type":
+       "finrank ℚ ↥⊤ + finrank ℚ ↥pair_sums.ker = finrank ℚ (Fin 3 → ℚ)",
+       "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "finrank_top",
+   "range": [45, 55, 45, 67],
+   "part": "learner",
+   "new": ["g23"],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "LintReport.finrank_ker_pair_sums",
+   "closed": ["g22"],
+   "before":
+   [{"text":
+     "h : finrank ℚ ↥⊤ + finrank ℚ ↥pair_sums.ker = finrank ℚ (Fin 3 → ℚ)\n⊢ finrank ℚ ↥pair_sums.ker = 1",
+     "target": "finrank ℚ ↥pair_sums.ker = 1",
+     "mvar": "g22",
+     "hyps":
+     [{"value": null,
+       "type":
+       "finrank ℚ ↥⊤ + finrank ℚ ↥pair_sums.ker = finrank ℚ (Fin 3 → ℚ)",
+       "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "h : finrank ℚ (Fin 2 → ℚ) + finrank ℚ ↥pair_sums.ker = finrank ℚ (Fin 3 → ℚ)\n⊢ finrank ℚ ↥pair_sums.ker = 1",
+     "target": "finrank ℚ ↥pair_sums.ker = 1",
+     "mvar": "g23",
+     "hyps":
+     [{"value": null,
+       "type":
+       "finrank ℚ (Fin 2 → ℚ) + finrank ℚ ↥pair_sums.ker = finrank ℚ (Fin 3 → ℚ)",
+       "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "Module.finrank_fin_fun",
+   "range": [45, 68, 45, 91],
+   "part": "learner",
+   "new": ["g24"],
+   "n": 5,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "LintReport.finrank_ker_pair_sums",
+   "closed": ["g23"],
+   "before":
+   [{"text":
+     "h : finrank ℚ (Fin 2 → ℚ) + finrank ℚ ↥pair_sums.ker = finrank ℚ (Fin 3 → ℚ)\n⊢ finrank ℚ ↥pair_sums.ker = 1",
+     "target": "finrank ℚ ↥pair_sums.ker = 1",
+     "mvar": "g23",
+     "hyps":
+     [{"value": null,
+       "type":
+       "finrank ℚ (Fin 2 → ℚ) + finrank ℚ ↥pair_sums.ker = finrank ℚ (Fin 3 → ℚ)",
+       "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "h : 2 + finrank ℚ ↥pair_sums.ker = finrank ℚ (Fin 3 → ℚ)\n⊢ finrank ℚ ↥pair_sums.ker = 1",
+     "target": "finrank ℚ ↥pair_sums.ker = 1",
+     "mvar": "g24",
+     "hyps":
+     [{"value": null,
+       "type": "2 + finrank ℚ ↥pair_sums.ker = finrank ℚ (Fin 3 → ℚ)",
+       "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "Module.finrank_fin_fun",
+   "range": [46, 4, 46, 26],
+   "part": "learner",
+   "new": ["g21"],
+   "n": 6,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "LintReport.finrank_ker_pair_sums",
+   "closed": ["g24"],
+   "before":
+   [{"text":
+     "h : 2 + finrank ℚ ↥pair_sums.ker = finrank ℚ (Fin 3 → ℚ)\n⊢ finrank ℚ ↥pair_sums.ker = 1",
+     "target": "finrank ℚ ↥pair_sums.ker = 1",
+     "mvar": "g24",
+     "hyps":
+     [{"value": null,
+       "type": "2 + finrank ℚ ↥pair_sums.ker = finrank ℚ (Fin 3 → ℚ)",
+       "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "h : 2 + finrank ℚ ↥pair_sums.ker = 3\n⊢ finrank ℚ ↥pair_sums.ker = 1",
+     "target": "finrank ℚ ↥pair_sums.ker = 1",
+     "mvar": "g21",
+     "hyps":
+     [{"value": null,
+       "type": "2 + finrank ℚ ↥pair_sums.ker = 3",
+       "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "omega",
+   "range": [47, 2, 47, 7],
+   "part": "learner",
+   "new": [],
+   "n": 7,
+   "messages": [],
+   "label": null,
+   "kind": "omega",
+   "failed": false,
+   "decl": "LintReport.finrank_ker_pair_sums",
+   "closed": ["g21"],
+   "before":
+   [{"text":
+     "h : 2 + finrank ℚ ↥pair_sums.ker = 3\n⊢ finrank ℚ ↥pair_sums.ker = 1",
+     "target": "finrank ℚ ↥pair_sums.ker = 1",
+     "mvar": "g21",
+     "hyps":
+     [{"value": null,
+       "type": "2 + finrank ℚ ↥pair_sums.ker = 3",
+       "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "46-mathlib-in-depth/demos/LintReport",
+ "decl": "LintReport.pair_sums"}

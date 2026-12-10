@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 42-05-st's source. omega treats `remaining q` as an atom. Once `remaining` is unfolded the step
+# needs hl, hu, ha and hb; hw follows from hl and hu, and hn and hlog are about other variables.
+expect = "error omega-failed"

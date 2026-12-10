@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 44-02-st. Questions 2 to 4 are read from demos/DefEqTable.lean; question 1
+# follows from its first line, and solutions/chapters/44-writing-tactics/DefEqTableEvidence.lean pins that rfl agrees.
+
+# 1. Would Lean accept `example : [1, 2].length = 2 := rfl`? Write yes or no.
+[length_by_rfl]
+answer = ["yes", "Yes"]
+lesson = "44-02"
+hint = "rfl asks the same question isDefEq answers in the first line of the table (lesson 07-01)."
+
+# 2. What does isDefEq answer when it compares `2 * n` with `n + n`? Write true or false.
+[twice_defeq]
+answer = ["false", "False"]
+lesson = "44-02"
+hint = "n is a variable, so neither side can compute past it; read the second line of the table."
+
+# 3. Write the result of whnf on `¬Both p q`, as the file prints it.
+[whnf_not_both]
+answer = ["Both p q → False", "Both p q -> False"]
+lesson = "44-02"
+hint = "whnf unfolds the head of the term only; the argument of the head stays as it was written."
+
+# 4. Write the type inferType gives for `fun n => n + 1`.
+[lambda_type]
+answer = ["Nat → Nat", "Nat -> Nat"]
+lesson = "44-02"

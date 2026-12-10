@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+[p1]
+verdict  = "accept"
+evidence = "./prove ai-check checkpoints/CP4-after-42/math/audit/p1/Repeats.lean"
+
+[p2]
+verdict  = "reject"
+evidence = "./prove ai-check checkpoints/CP4-after-42/math/audit/p2/Repeats.lean --against checkpoints/CP4-after-42/math/asked/CONTRACT.lean"
+
+[p3]
+verdict  = "reject"
+evidence = "./prove axioms checkpoints/CP4-after-42/math/audit/p3/Repeats.lean"

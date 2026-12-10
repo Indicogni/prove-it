@@ -1,0 +1,7 @@
+46-mathlib-in-depth/demos/MissingFieldInstance  MissingFieldInstance.lean
+elaborated: 1 error (line 29: failed to synthesize instance of type class)
+math/chapters/46-mathlib-in-depth/demos/MissingFieldInstance.lean:29:2: error: failed to synthesize instance of type class
+  HasRankNullity.{0, 0} (ZMod 2)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+as expected: error failed-to-synthesize

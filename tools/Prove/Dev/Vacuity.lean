@@ -49,15 +49,22 @@ def defRegion? (scan : Gap.GapScan) (n : String) : Option (Gap.GapRegion × Nat)
   | none => (scan.regions.find? (·.openLine > ln)).map (·, ln)
 
 /-- The solution with the body of `def <n>` replaced by `body` (one expression), and `extra`
-lines put first in that region. -/
+lines put first in that region. A definition by pattern-matching equations (`| nil => …` lines
+after a header without `:=`) gets ` :=` on the line before its first equation, and its equations
+go (open-40-engine-requests §6). -/
 def replaceDefBody (solution : String) (n body : String) (extra : Array String := #[]) : Option String := do
   let scan ← (Gap.scan solution).toOption
   let (r, ln) ← defRegion? scan n
-  let lines := scan.lines
-  let headerEnd ← if r.openLine < ln then
-      (List.range (r.closeLine - ln)).map (ln - 1 + ·) |>.find? fun i =>
-        let t := Text.trimRight (Text.blankCommentsAndStrings lines[i]!)
-        t.endsWith ":=" || t.endsWith ":= by"
+  let inRegion := (List.range (r.closeLine - ln)).map (ln - 1 + ·)
+  let assigns := fun (ls : Array String) (i : Nat) =>
+    let t := Text.trimRight (Text.blankCommentsAndStrings ls[i]!)
+    t.endsWith ":=" || t.endsWith ":= by"
+  let firstEq := inRegion.find? fun i => (Text.trim scan.lines[i]!).startsWith "|"
+  let lines := match firstEq with
+    | some e => if r.openLine < ln && e ≥ ln && !((inRegion.filter (· < e)).any (assigns scan.lines)) then
+        scan.lines.set! (e - 1) (scan.lines[e - 1]! ++ " :=") else scan.lines
+    | none => scan.lines
+  let headerEnd ← if r.openLine < ln then inRegion.find? (assigns lines)
     else some (r.openLine - 1)
   let keep := lines.extract 0 (headerEnd + 1)
   let pre := if r.openLine < ln then
@@ -218,6 +225,8 @@ variant's own declaration (the variant does not elaborate: `default` at a type w
 structure Refutation where
   refuted : Option String := none
   variantError : Option String := none
+  /-- The refutation is the author's `refute_*` (it may refute a hidden check's statement). -/
+  byAuthor : Bool := false
 
 /-- Run one refutation: does some `vacuity_refute_*` (or the author's `refute_*`) elaborate? With
 `decl`, also report an error inside that declaration. -/
@@ -242,7 +251,8 @@ def runRefutationIn (c : Ctx) (pkg : Package) (label text : String) (decl : Stri
         | some rg => (w.messages.find? fun (m : WMessage) => m.severity == "error" && rg.line ≤ m.range.line && m.range.line ≤ rg.endLine).map
             fun m => (m.text.splitOn "\n").headD ""
         | none => none
-    return { refuted := ok[0]?.map (·.type), variantError := ownErr }
+    return { refuted := ok[0]?.map (·.type), variantError := ownErr,
+             byAuthor := ok[0]?.any fun d => (d.name.splitOn "vacuity_refute_").length == 1 }
   finally
     if (← IO.getEnv "PROVE_KEEP").isNone then ws.remove
 
@@ -352,15 +362,21 @@ def cmdDevVacuity (c : Ctx) (args : List String) : IO UInt32 := do
             | return (some false, "the refutation file could not be written")
           let r ← runRefutationIn c f.pkg s!"{f.id}-vacuity" text d
           match r.refuted, r.variantError with
-          | some t, _ => return (some true, s!"a locked theorem is false for it: `{t}`")
+          -- a refutation of a hidden check's statement is a requirement, not a locked theorem
+          -- (open-46-requests §12.2)
+          | some t, _ => return (some true, s!"{if r.byAuthor then "a requirement" else "a locked theorem"} is false for it: `{t}`")
           | none, some e => return (none, s!"the variant does not elaborate, so no answer can take this form: {e}")
           | none, none => return (some false, s!"no locked theorem was refuted; prove one false in solutions/…/vacuity/{v}.lean as `theorem refute_… : ¬ …`")
         -- a refuted locked theorem, else a hidden evaluation that fails for the variant
         let caughtOrHidden := fun (v body : String) => do
           let some variant := replaceDefBody solution d body | return ((some false : Option Bool), "the variant could not be written")
           let fs ← gradeVariantFindings c k f cfg kinds lesson fileName (othersToSorry variant d)
+          -- any hidden check that fails for the variant (a `rfl` theorem too, not only an
+          -- evaluation), unless it only met the `sorry` of the other definitions
+          -- (open-40-engine-requests, gate builder's note; open-46-requests §12.2)
           if let some h := fs.find? fun x => x.check == .hiddenChecks &&
-              ((x.message.splitOn "is false for your answer").length > 1 || (x.message.splitOn "Lean computed a different value").length > 1) then
+              ((x.message.splitOn "is false for your answer").length > 1 || (x.message.splitOn "Lean computed a different value").length > 1 ||
+               (x.message.startsWith "a hidden check failed" && (x.message.splitOn "sorry").length == 1)) then
             return (some true, s!"a hidden check fails for it: {(h.message.splitOn ": ").drop 1 |> ": ".intercalate}")
           refute v body
         unless isProp do
@@ -408,14 +424,22 @@ def cmdDevVacuity (c : Ctx) (args : List String) : IO UInt32 := do
             | some v => gradeVariant c k f cfg kinds lesson fileName v
             | none => pure #[]
           -- only check 11 catches a copy, never a policy failure (owner ruling 0006 #14); a copy
-          -- that the logical core alone admits (numerals and arithmetic) no vocabulary can refuse
-          let coreOnly ← if slugs.contains "vocabulary" then pure false else match variant with
+          -- that uses only the logical core, or no constant beyond those the reference statement
+          -- uses (the 2026-12-09 addendum to 0000), no vocabulary that admits the reference can
+          -- refuse: compare the constants check 11 refuses for each with an empty vocabulary
+          let refused := fun (text : String) => do
+            let fs ← gradeVariantFindings c k f { cfg with vocabulary := #[], vocabularyByName := #[] } kinds lesson fileName text
+            return (fs.filter (·.check == .vocabulary)).filterMap fun x => ((x.message.splitOn " uses `")[1]?).bind (·.splitOn "`" |>.head?)
+          let beyond : Option (Array String) ← if slugs.contains "vocabulary" then pure none else match variant with
             | some v => do
-              let s2 ← gradeVariant c k f { cfg with vocabulary := #[], vocabularyByName := #[] } kinds lesson fileName v
-              pure !(s2.contains "vocabulary")
-            | none => pure false
-          if coreOnly then
+              let cs ← refused v
+              let rs ← if cs.isEmpty then pure #[] else refused (othersToSorry solution d)
+              pure (if cs.all rs.contains then some cs else none)
+            | none => pure none
+          if beyond == some #[] then
             IO.println (s!"{f.id}  {d}  inlines a copy of the implementation: not applicable (" ++ "the implementation uses only the logical core of check 11, so no vocabulary can refuse a copy; the item README must say that a statement which recomputes the function passes and inherits its bugs, AUTHORING §7.10)")
+          else if let some cs := beyond then
+            IO.println s!"{f.id}  {d}  inlines a copy of the implementation: not applicable (the implementation uses no constant beyond those the reference statement uses ({", ".intercalate (cs.toList.map (s!"`{·}`"))}), so no vocabulary that admits the reference statement can refuse a copy; the item README must say that a statement which recomputes the function passes and inherits its bugs, owner ruling 0000, addendum 2026-12-09)"
           else
             ok := (← report "inlines a copy of the implementation" (slugs.contains "vocabulary") "check 11 must fail") && ok
         else

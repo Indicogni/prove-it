@@ -1,0 +1,5 @@
+42-04-ex2m  MigrateTheTriangle.lean  (theorem dvd_tri_two_mul, theorem succ_dvd_tri_two_mul_add_one)
+elaborated: no errors
+chapters/42-proof-engineering/exercises/04-ex2m-migrate-the-triangle/MigrateTheTriangle.lean:19:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/exercises/04-ex2m-migrate-the-triangle/MigrateTheTriangle.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry dvd_tri_two_mul succ_dvd_tri_two_mul_add_one); fill the GAP regions next

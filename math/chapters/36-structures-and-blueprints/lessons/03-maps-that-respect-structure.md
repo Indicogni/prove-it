@@ -49,9 +49,9 @@ The second prediction is about a map that does respect products. It sends each m
 id: b
 kind: choice
 prompt: `isFlip` sends each rotation of the square to 1 and each flip to −1, in `ℤˣ` (the integers that have an inverse: 1 and −1). What is its kernel?
-choice: x | The four rotations: everything it sends to 1. | correct
 choice: y | 1, the image of the identity. | misc=kernel-image-of-one
 choice: z | The four flips: the moves it changes. | misc=kernel-is-what-changes
+choice: x | The four rotations: everything it sends to 1. | correct
 choice: w | {1, −1}: everything it can produce. | misc=kernel-is-image
 feedback: x | Right. The kernel is a collection of moves, in the source, and these four are the moves the map sends to the identity of the target.
 feedback: y | 1 is where the kernel goes, not what it is. The kernel lives in the source: it is the moves of the square that land on 1, and the rotations all do.

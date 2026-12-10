@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 43-01-ex1 · Model answer
+
+`ne_flip` has two arrows that its text does not show. Its goal `b ≠ a` is `Ne b a`, which unfolds to `b = a → False`, so `intro hba` takes `hba : b = a` and leaves `False`. Its hypothesis `h : a ≠ b` is `a = b → False`: a function from a proof of `a = b` to `False`. So `apply h` turns the goal `False` into `a = b`, and `rw [hba]` rewrites `b` to `a` and closes `a = a`. `¬ 3 ∣ 13` is `Not (Dvd.dvd 3 13)`, which unfolds to `3 ∣ 13 → False`; `intro h` takes the hypothesis and `omega`, which reads divisibility by a numeral, finds that no multiple of 3 equals 13. `clamp_eq_ite` is closed by `rfl` because the two sides are the same term: `clamp`'s body is two nested `ite`s, and `if … then … else` is notation for `ite`. None of the three says anything about `Int` (the first two are about `Nat`), and the third says nothing about what `clamp` returns, only how it is written.

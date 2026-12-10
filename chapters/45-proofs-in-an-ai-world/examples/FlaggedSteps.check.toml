@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-03 (IN YOUR EDITOR) and 45-03-st: the agent's theorem of 45-ai3 with a four-step proof
+# (anchors f1 to f4). After f1 the target is `False`; after f3 `hbig` and `hfits` contradict each
+# other; no step needs `hcap`, so Lean's linter warns that it is unused.
+expect = "linter unusedVariables"

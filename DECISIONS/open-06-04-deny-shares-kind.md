@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-06-04 `tactics_deny` by id leaves a registry entry of the same kind, and the message points to a later lesson
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine). Not blocking: chapter 06 works around it. Recorded 2026-12-01 by the 06-04 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine). Not blocking: chapter 06 works around it. Recorded 2026-12-01 by the 06-04 lesson builder.
 
 ## Evidence
 
@@ -26,3 +26,7 @@ When an item denies an entry by `id`, also treat every entry of the same kind as
 Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
 
 - **Request:** **Resolved** with open-03-03-decide-deny-message (row 231).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-10-04 Lesson 10-04 (`try?` and the suggestion workflow): engine, policy and integrator notes
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (engine owner for §1 and §2; integrator for §3 to §5). Nothing here blocks the lesson's definition of done today: every reference passes `./prove check <ID> --reference` and every starter is in its declared state. Recorded 2026-12-01 by the 10-04 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (engine owner for §1 and §2; integrator for §3 to §5). Nothing here blocks the lesson's definition of done today: every reference passes `./prove check <ID> --reference` and every starter is in its declared state. Recorded 2026-12-01 by the 10-04 lesson builder.
 
 ## 1. A `grind => …` script passes the tactic policy
 
@@ -51,3 +51,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 
 - **§1:** **Resolved.** The worker reads `grind => …` as its own form (shape item `(=> script)`), which no registry entry lists, so it is refused ("this option is not available yet: `(=> script)`") until an entry introduces it.
 - **§2:** **Resolved.** `tactics_require` counts a tactic under `all_goals` or `any_goals` when Lean ran it (`WTactic.ran`); `try`, `first`, `repeat`, `iterate` and `<|>` still do not count.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

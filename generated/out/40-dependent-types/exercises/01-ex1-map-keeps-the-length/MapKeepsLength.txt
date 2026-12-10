@@ -1,0 +1,6 @@
+40-01-ex1  MapKeepsLength.lean  (theorem toList_map, theorem map_map, theorem map_id)
+elaborated: no errors
+chapters/40-dependent-types/exercises/01-ex1-map-keeps-the-length/MapKeepsLength.lean:29:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/01-ex1-map-keeps-the-length/MapKeepsLength.lean:36:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/01-ex1-map-keeps-the-length/MapKeepsLength.lean:43:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry toList_map map_map map_id); fill the GAP regions next

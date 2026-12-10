@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# The planted 43-03 item copied to 42-selftest is graded at lesson 42-05, before `notation` (43-02).
+row      = "notation a file declares is refused, with its lesson, before the lesson that introduces the commands that declare it (open-43-engine-requests §1: the same notation in a 42 item)"
+item     = "42-05-ex1"
+copy     = "chapters/43-selftest/exercises/03-ex1-macro chapters/42-selftest/exercises/05-ex1-macro solutions/chapters/43-selftest/exercises/03-ex1-macro solutions/chapters/42-selftest/exercises/05-ex1-macro"
+file     = "Both.lean"
+command  = "check"
+verdict  = "fail"
+exit     = 1
+check    = "policy"
+message  = '`p also q`, notation your file declares, is not available yet at lesson 42-05: it is introduced in 43-02'
+tolerate = ["hidden-checks"]
+owner    = "GRADE"

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 42-05 :::deps stage 1 (labs/models/blueprint-viewer/42-05-tri-bound.json): every statement of the
+# bound blueprint, every proof sorry.
+expect = "sorry two_mul_tri tri_le tri_between"

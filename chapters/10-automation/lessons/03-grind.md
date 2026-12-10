@@ -33,9 +33,9 @@ Three cards come back before you start: one from {{lesson 08-05}} on splitting a
 id: a
 kind: choice
 prompt: From `h1 : a = b` and `h2 : f b = c`, where `f : Nat → Nat` is any function, prove `f a = c`. Of `omega`, `decide`, `simp_all` and `grind`, which close it?
+choice: z | `simp_all` and `grind`, and neither `omega` nor `decide`. | correct
 choice: x | `omega`, because it is a statement about natural numbers. | misc=omega-sees-functions
 choice: y | `decide` and `omega`: every value involved is a natural number. | misc=M45
-choice: z | `simp_all` and `grind`, and neither `omega` nor `decide`. | correct
 choice: w | None of the four: nothing is known about `f`, so `f a` cannot be linked to `f b`. | misc=congruence-needs-f
 feedback: x | `omega` reads `+`, `≤`, numerals and the hypotheses that use them. A term it cannot read, such as `f a`, becomes an unknown number of its own, an atom. `f a` and `f b` are two atoms with no link between them, even when `a = b`.
 feedback: y | `decide` needs a closed question: no free variables, so that it can compute the answer. Here `a`, `b`, `c` and `f` are free variables, and {{lesson 10-02}} showed `decide` refusing such a goal before it computes anything.

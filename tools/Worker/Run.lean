@@ -42,7 +42,7 @@ unsafe def run (a : WorkerArgs) : IO UInt32 := do
   let fileMap := r.inputCtx.fileMap
   let cmds := indexCommands r.trees
   let messages ← collectMessages r.messages a.learnerEnd norm
-  let decls ← collectDecls r.env opts a.learnerEnd norm
+  let decls ← collectDecls r.env opts a.learnerEnd norm messages
   let tactics ← collectTactics r.env cmds r.input fileMap a.learnerEnd
   let syntaxNodes := collectSyntaxNodes r.env cmds fileMap a.learnerEnd
   let constants := collectConstants r.env cmds fileMap a.learnerEnd

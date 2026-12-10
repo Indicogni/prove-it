@@ -1,7 +1,7 @@
 ---
 id: 22-04
 title: Sound and complete
-minutes: 40
+minutes: 41
 track: core
 branch: software
 lane: none
@@ -75,8 +75,8 @@ feedback: w | That statement is false for `bsearch` as well: on values out of or
 
 ## LAB
 
-:::lab proof-theater model=22-hoare-triples/examples/BsearchComplete#bsearch_complete caption="What you're looking at: the completeness proof of bsearch, one tactic at a time. Its goals are long: after apply ih, choose case3.hhi or another case in the case menu to read one goal at a time."
-The lab opens on `BsearchComplete.bsearch_complete`, the completeness theorem of commit b, for the original `bsearch`. Its first line, `fun_induction` ({{lesson 08-05}}), opens one case for each way a call of the search can end. Before you pass it, predict how many cases appear and which of them will need `hSorted`, the hypothesis that the array is sorted. Then read the hypothesis `ih` in each case that calls the search again: which window does it talk about?
+:::lab proof-theater model=22-hoare-triples/examples/BsearchComplete#bsearch_complete caption="What you're looking at: the completeness proof of bsearch, one tactic at a time, with Lean's goals after each step. Each case that searches again hands the work on the cells to a lemma of the same file."
+The lab opens on `BsearchComplete.bsearch_complete`, the completeness theorem of commit b, for the original `bsearch`. Its first line, `fun_induction` ({{lesson 08-05}}), opens one case for each way a call of the search can end. Before you pass it, predict how many cases appear and in which of them the order of the cells matters. Then read the hypothesis `ih` in each case that calls the search again: which window does it talk about?
 :::
 
 :::reveal a
@@ -96,12 +96,11 @@ The promise that a target in the window is found. In {{lesson 09-02}} a function
 
 ```lean
 theorem bsearch_complete (arr : Array Nat) (target : Nat) (lo hi : Nat)
-    (hHi : hi ≤ arr.size) (hSorted : SortedArr arr)
-    (j : Nat) (hj : j < arr.size) (hlo : lo ≤ j) (hhi : j < hi) (hval : arr[j] = target) :
-    bsearch arr target lo hi hHi ≠ none := by
+    (hHi : hi ≤ arr.size) :
+    Findable arr target lo hi → bsearch arr target lo hi hHi ≠ none := by
 ```
 
-The symbol `≠` is read "is not equal to", typed `\ne`. The same theorem cannot be proved for `bsearchFast`, because it is false: `stamps` is sorted, cell 1 is between 0 and 4, it holds 8, and the result is `none`. REASON replays the proof on `bsearchFast` and shows where it gets stuck.
+`Findable arr target lo hi`, which REASON reads, says that the array is sorted and that the target sits in a cell `j` between `lo` and `hi - 1`. The symbol `≠` is read "is not equal to", typed `\ne`. The same theorem cannot be proved for `bsearchFast`, because it is false: `stamps` is sorted, cell 1 is between 0 and 4, it holds 8, and the result is `none`. REASON replays the proof on `bsearchFast` and shows where it gets stuck.
 :::
 
 :::misconception M71 src=chapters/22-hoare-triples/demos/NoneIsNotAbsent.lean
@@ -181,25 +180,16 @@ The lab's file also proves `bsearch_sound`, with the window: `arr[idx] = target 
 Nothing useful. The search calls itself on a smaller window, and `ih` is the theorem for that call. A theorem only about the whole array has nothing to say about the window from `mid + 1` to `hi - 1`, so the induction has no hypothesis to use. It is the lesson of {{lesson 08-04}}: state the claim for every value the recursion visits.
 :::
 
-The general statement, as the theorem has it, is binary search's **invariant**: *if the target is in a cell `j` with `lo ≤ j < hi`, the search of that window returns something.* For a recursive function the invariant is the generalized induction hypothesis of {{lesson 08-04}}; the parallel with `loop_rule` is an analogy, not the same theorem. Read each recursive call as one pass of a loop ({{lesson 22-03}}), and the invariant has the same three jobs:
-
-- **start**: the first call searches the whole array, so a target anywhere is in the window;
-- **step**: `case2` and `case3` show the target is still in the window they hand on, where `ih` applies;
-- **finish**: `case1` returns an answer, and `case4` cannot happen: an empty window holds no `j`.
-
-In `case2`, `ih` says: if `j` is between `mid + 1` and `hi - 1`, the next call returns something. `apply ih` leaves {{fact 22-hoare-triples/examples/BsearchComplete#c2 goals_after}} goals, `mid + 1 ≤ j` and `j < hi`. The second is `hhi`. The first is where order matters: the middle cell is smaller than the target, and if `j ≤ mid`, sortedness gives `arr[j] ≤ arr[mid] < target = arr[j]`, a contradiction. So `j` is to the right:
+The general statement is binary search's **invariant**, and the file gives it a name:
 
 ```lean
-  | case2 lo hi hHi hLo mid hMid hNe hLt ih =>
-    apply ih -- @at c2
-    · by_cases hjm : j ≤ mid -- @at c3
-      · have := hSorted j mid hj hMid hjm -- @at c4
-        omega
-      · omega
-    · exact hhi
+/-- The search can still answer on the window `lo` to `hi - 1`: the array is sorted, and the
+target sits in a cell `j` of the window. -/
+def Findable (arr : Array Nat) (target lo hi : Nat) : Prop :=
+  SortedArr arr ∧ ∃ j, ∃ hj : j < arr.size, lo ≤ j ∧ j < hi ∧ arr[j] = target
 ```
 
-`by_cases` splits on where `j` is. The branch `j ≤ mid` uses `hSorted` at the cells `j` and `mid`. Its definition, from the same file:
+The inner `∃ hj : j < arr.size` names a proof that `j` is in range, so that `arr[j]` can read the cell. `SortedArr` is sortedness, from the same file:
 
 ```lean
 /-- The array is sorted: an earlier cell is at most a later one. -/
@@ -207,29 +197,55 @@ def SortedArr (arr : Array Nat) : Prop :=
   ∀ i j (hi : i < arr.size) (hj : j < arr.size), i ≤ j → arr[i] ≤ arr[j]
 ```
 
-Read it aloud: for positions `i ≤ j` inside the array, cell `i` is at most cell `j`. So `hSorted j mid hj hMid hjm` takes `i := j` and `j := mid`, the in-range proofs `hj` and `hMid`, and `hjm : j ≤ mid`, and gives `arr[j] ≤ arr[mid]`. `have :=` without a name adds that fact as `this`, and `omega` finds the contradiction among `this`, `hLt` and `hval`.
+For a recursive function the invariant is the generalized induction hypothesis of {{lesson 08-04}}; the parallel with `loop_rule` is an analogy, not the same theorem. Read each recursive call as one pass of a loop ({{lesson 22-03}}), and the invariant has the same three jobs:
 
-`case3`, the middle cell too big, is not the mirror image, and the difference is this lesson's point. Here is its code, from the same file, to read line by line against `case2`'s:
+- **start**: the first call searches the whole array, so in a sorted array a target anywhere makes the window findable;
+- **step**: `case2` and `case3` show that the window they hand on is still findable, where `ih` applies;
+- **finish**: `case1` returns an answer, and `case4` cannot happen: an empty window holds no `j`.
+
+Here is `case2` after `intro hF`:
+
+:::state 22-hoare-triples/examples/BsearchComplete@c2 before
+
+Two marks are new. `mid : Nat := lo + (hi - lo) / 2` is a local definition, shown with its value after `:=`. `hi✝` is an older `hi` that the case shadowed: Lean marks a hidden variable with ✝, read "dagger" ({{lesson 06-02}}). `ih` says: if the window from `mid + 1` to `hi - 1` is findable, the next call returns something. The step is a lemma of its own:
 
 ```lean
-  | case3 lo hi hHi hLo mid hMid hNe hGe ih =>
-    apply ih -- @at c5
-    · exact hlo
-    · by_cases hjm : mid ≤ j -- @at c8
-      · have := hSorted mid j hMid hj hjm
-        have hEq : arr[mid] = target := by omega
-        simp [hEq] at hNe -- @at c6
-      · omega
+theorem findable_right (arr : Array Nat) (target lo hi mid : Nat) (hMid : mid < arr.size)
+    (hLt : arr[mid] < target) (hF : Findable arr target lo hi) :
+    Findable arr target (mid + 1) hi := by
+  obtain ⟨hSorted, j, hj, hlo, hhi, hval⟩ := hF
+  refine ⟨hSorted, j, hj, ?_, hhi, hval⟩ -- @at c3
+  by_cases hjm : j ≤ mid
+  · have := hSorted j mid hj hMid hjm -- @at c4
+    omega
+  · omega
 ```
 
-The goals come in the other order, and the one that needs order is the second. There `j` must land in the left window, so the branch to rule out is `mid ≤ j`, which includes `j = mid`. Sortedness gives `arr[mid] ≤ arr[j] = target`, and the case says `arr[mid]` is not less than the target, so `arr[mid] = target`, named `hEq`. That contradicts `hNe`, which says the test `arr[mid] == target` came out false. `demos/MiddleCellClash.lean` adds one line to the same proof, a `clear` of the hypotheses this branch no longer needs, so the state before the last step shows what clashes:
+`obtain` takes the invariant apart, and `refine` builds it again for the new window, with the same `j`. One goal is left, {{goals 22-hoare-triples/examples/BsearchComplete@c3}}, and it is where order matters: the middle cell is smaller than the target, and if `j ≤ mid`, sortedness gives `arr[j] ≤ arr[mid] < target = arr[j]`, a contradiction. `by_cases` splits on where `j` is. `hSorted j mid hj hMid hjm` takes `i := j` and `j := mid`, the in-range proofs `hj` and `hMid`, and `hjm : j ≤ mid`, and gives `arr[j] ≤ arr[mid]`. `have :=` without a name adds that fact as `this`, and `omega` finds the contradiction among `this`, `hLt` and `hval`. `case2` then hands the step's result to `ih`.
+
+`case3`, the middle cell too big, is not the mirror image, and the difference is this lesson's point. Read its step lemma line by line against `findable_right`:
+
+```lean
+theorem findable_left (arr : Array Nat) (target lo hi mid : Nat) (hMid : mid < arr.size)
+    (hNe : ¬(arr[mid] == target) = true) (hGe : ¬arr[mid] < target)
+    (hF : Findable arr target lo hi) : Findable arr target lo mid := by
+  obtain ⟨hSorted, j, hj, hlo, hhi, hval⟩ := hF
+  refine ⟨hSorted, j, hj, hlo, ?_, hval⟩ -- @at c10
+  by_cases hjm : mid ≤ j -- @at c8
+  · have := hSorted mid j hMid hj hjm
+    have hEq : arr[mid] = target := by omega
+    simp [hEq] at hNe -- @at c6
+  · omega
+```
+
+Now the goal left is {{goals 22-hoare-triples/examples/BsearchComplete@c10}}: `j` must land in the left window, so the branch to rule out is `mid ≤ j`, which includes `j = mid`. Sortedness gives `arr[mid] ≤ arr[j] = target`, and `hGe` says `arr[mid]` is not less than the target, so `arr[mid] = target`, named `hEq`. That contradicts `hNe`, which says the test `arr[mid] == target` came out false. `demos/MiddleCellClash.lean` adds one line to the same lemma, a `clear` of the hypotheses this branch no longer needs, so the state before the last step shows what clashes:
 
 :::state 22-hoare-triples/demos/MiddleCellClash@k1 before
 
-Two marks are new. `mid : Nat := lo + (hi - lo) / 2` is a local definition, shown with its value after `:=`. `hi✝` is an older `hi` that the case shadowed: Lean marks a hidden variable with ✝, read "dagger" ({{lesson 06-02}}). `simp [hEq] at hNe` rewrites `hNe` with `hEq`, and `hNe` becomes `False`; a hypothesis that is `False` closes the goal. Without `hSorted`, neither recursive case goes through: the search keeps one half on the evidence of one cell, and only order makes one cell speak for its neighbours.
+`simp [hEq] at hNe` rewrites `hNe` with `hEq`, and `hNe` becomes `False`; a hypothesis that is `False` closes the goal. Without sortedness, neither step lemma goes through: the search keeps one half on the evidence of one cell, and only order makes one cell speak for its neighbours.
 
-:::fold Write something before opening: neither `case1` nor `case4` uses `hSorted`. Why not?
-`case1` found the target in the middle cell and returns it, whatever the other cells hold. `case4` has an empty window but hypotheses that put `j` inside it; they contradict each other before any cell is read. Order matters only where the search throws half the window away.
+:::fold Write something before opening: neither `case1` nor `case4` calls a step lemma, so neither uses sortedness. Why not?
+`case1` found the target in the middle cell and returns it, whatever the other cells hold. In `case4` the window is empty, but `hF` puts `j` inside it; after `obtain` takes `hF` apart, the facts that put `j` inside contradict the empty window before any cell is read. Order matters only where the search throws half the window away.
 :::
 
 ### The off-by-one, caught
@@ -241,12 +257,12 @@ bsearch      …  bsearch arr target lo mid (by omega)
 bsearchFast  …  bsearchFast arr target lo (mid - 1) (by omega)
 ```
 
-`hi` is exclusive: the window `[lo, hi)` stops one cell before `hi`. Whoever wrote `mid - 1` read it as inclusive, "search up to the cell before `mid`", and so the new window ends two cells before `mid`. The demo `demos/OffByOneCaught.lean` replays the completeness proof on `bsearchFast`, with the same case split. One goal stays open.
+`hi` is exclusive: the window `[lo, hi)` stops one cell before `hi`. Whoever wrote `mid - 1` read it as inclusive, "search up to the cell before `mid`", and so the new window ends two cells before `mid`. The demo `demos/OffByOneCaught.lean` replays the completeness proof on `bsearchFast`, with the same cases and step lemmas; the step lemma of `case3` must now reach the window `lo` to `mid - 2`. One goal stays open.
 
 :::read-the-error 22-hoare-triples/demos/OffByOneCaught
-- Lean underlines line {{fact 22-hoare-triples/demos/OffByOneCaught first_error_line}}, the bullet that starts the `¬mid ≤ j` branch of `case3`. The demo removes the hypotheses this branch does not need, so the list is short; `hi✝` and `mid : Nat := …` read as in `MiddleCellClash`.
+- Lean underlines line {{fact 22-hoare-triples/demos/OffByOneCaught first_error_line}}, the bullet that starts the `¬mid ≤ j` branch of `findable_left_fast`, the step lemma of `case3`. The demo removes the hypotheses this branch does not need, so the list is short.
 - The message says that this branch ended with a goal still open. Its tag, `neg`, says it is the second branch of `by_cases`.
-- The goal `j < mid - 1` is what `ih` needs before it applies: the target's cell must be in the new window. `hjm : ¬mid ≤ j` gives only `j < mid`, which gives `j < mid - 1` in every case but `j = mid - 1`: the cell left of the middle, which the new window leaves out. That case is a real counterexample, not a weak proof.
+- The goal `j < mid - 1` is what `Findable` needs for the new window: the target's cell must be in it. `hjm : ¬mid ≤ j` gives only `j < mid`, which gives `j < mid - 1` in every case but `j = mid - 1`: the cell left of the middle, which the new window leaves out. That case is a real counterexample, not a weak proof.
 - The fix is in the program, not the proof: search `lo` to `mid - 1`, with `hi := mid`, as `bsearch` does.
 :::
 
@@ -326,7 +342,7 @@ Open `chapters/22-hoare-triples/examples/BsearchComplete.lean` and put the curso
 
 :::state 22-hoare-triples/examples/BsearchComplete@s4 before
 
-The goal is about the answer as returned, `mid` packed with its range proof `hMid`; `show` restates it about the midpoint itself, and `omega` then proves it. Next, put the cursor on the `apply ih` line of `case2` in `bsearch_complete`, line {{fact 22-hoare-triples/examples/BsearchComplete#c2 line}}, and read `ih`, the invariant at the next window. Then try the bug yourself: in `bsearch`, change `bsearch arr target lo mid (by omega)` to search `lo` to `mid - 1`, and watch which case of `bsearch_complete` turns red. Change it back.
+The goal is about the answer as returned, `mid` packed with its range proof `hMid`; `show` restates it about the midpoint itself, and `omega` then proves it. Next, put the cursor on the `exact ih` line of `case2` in `bsearch_complete`, line {{fact 22-hoare-triples/examples/BsearchComplete#c2 line}}, and read `ih`, the invariant at the next window. Then try the bug yourself: in `bsearch`, change `bsearch arr target lo mid (by omega)` to search `lo` to `mid - 1`, and watch which case of `bsearch_complete` turns red. Change it back.
 
 Run this lesson's checks from the repository root:
 
@@ -365,5 +381,5 @@ a: Nothing. Soundness says that a `some idx` answer holds the key; its hypothesi
 ```card
 id: 22-04-b
 q: Why does binary search's completeness need the array sorted, and where in the proof is it used?
-a: The search keeps one half of the window on the evidence of the middle cell; only order lets that cell speak for its neighbours. In the proof, the two recursive cases use `hSorted` to show the target's cell is in the half the search keeps (`j ≤ mid` would give `arr[j] ≤ arr[mid] < target`, a contradiction).
+a: The search keeps one half of the window on the evidence of the middle cell; only order lets that cell speak for its neighbours. In the proof, the step lemmas of the two recursive cases use sortedness to show the target's cell is in the half the search keeps (`j ≤ mid` would give `arr[j] ≤ arr[mid] < target`, a contradiction).
 ```

@@ -1,0 +1,11 @@
+40-dependent-types/demos/MatchForgetsFin  MatchForgetsFin.lean
+elaborated: 1 error (line 21: omega could not prove the goal:)
+chapters/40-dependent-types/demos/MatchForgetsFin.lean:21:38: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+where
+ a := ↑k
+ b := ↑n✝
+as expected: error omega-failed

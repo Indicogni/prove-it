@@ -1,0 +1,34 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "close_with_trivial",
+   "range": [29, 2, 29, 20],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "tacticClose_with_trivial",
+   "failed": false,
+   "decl": "CheckBeforeAssign._example",
+   "closed": [],
+   "before":
+   [{"text": "p : Prop\nhp : p\n⊢ p",
+     "target": "p",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["p"]},
+      {"value": null, "type": "p", "names": ["hp"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text": "p : Prop\nhp : p\n⊢ p",
+     "target": "p",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["p"]},
+      {"value": null, "type": "p", "names": ["hp"]}],
+     "case": null}]}],
+ "mathlib": null,
+ "file": "44-writing-tactics/demos/CheckBeforeAssign",
+ "decl": "CheckBeforeAssign._example"}

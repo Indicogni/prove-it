@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-01 (the local baseline any assistant must beat): `grind` alone fails on `le_total` and
+# prints the assignment it found; `try?` searches combinations and finds `fun_induction` then
+# `grind`; `exact?` finds the library lemma for the gcd goal. All three pinned by #guard_msgs.
+# Needs 10-03 and 10-04 on every path through 45-01 (45-01 `requires`, DECISIONS/open-45-integrator-requests.md).
+expect = "pass"
+version_scoped = true

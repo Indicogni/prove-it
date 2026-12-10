@@ -1,0 +1,4 @@
+40-02-st  AppendSlot.lean  (theorem get_append_left)
+elaborated: no errors
+chapters/40-dependent-types/exercises/02-st-where-the-index-changed/AppendSlot.lean:29:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry get_append_left get_append_left_witness); fill the GAP regions next

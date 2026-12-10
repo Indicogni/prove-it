@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 46-01 COMMIT primer: the worked table of the pair-sums map on four inputs, two of them in the
+# kernel ((1, -1, 1) and twice it), two not. Each output is a fact (`#t1` to `#t4`, `eval`).
+expect = "pass"

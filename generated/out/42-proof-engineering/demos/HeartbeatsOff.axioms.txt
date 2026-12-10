@@ -1,0 +1,2 @@
+def HeartbeatsOff.tri: axioms: none (within the allow-list)
+theorem HeartbeatsOff.tri_10: axioms: none (within the allow-list)

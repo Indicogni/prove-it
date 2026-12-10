@@ -81,3 +81,9 @@ One entry per round, newest last (AUTHORING §12.13). Reviewers are named by rol
   - `./prove dev vacuity capstone-policy-engine-sessions`: always true, always false, lists the reference objects and the extra `Safe g` alone are each caught by a refuted locked theorem.
   - `./prove hint capstone-policy-engine-sessions 1` prints hint 1 of 4. `node site/build.mjs`: "lint: 0 errors"; the capstone page reads "about 14 h: 12 h 30 min for the required part, 1 h 30 min for the documents" (was 12 h 30 min in all).
   - `node scripts/ci/gate-attacks.mjs --only capstone-policy-engine`: "26 attacks run, 2 accepted variants run, 0 failed". `./prove dev gen --check`: every output up to date, no item lint. `answer-leak-lint.mjs`, `fixture-lint.mjs`: 0 errors. `dev facts` was not rerun in full: its shards are per chapter and no capstone file is in them.
+
+## README Cedar source link (2026-12-09, chapter 45 fixer, round 3)
+
+- Finding (chapter 45 review, minor): the README's Cedar sentence named no source; AWS's own account is arXiv 2407.01688.
+- Change: links to "How We Built Cedar: A Verification-Guided Approach" (arXiv 2407.01688) and the Lean FRO use-case page after the §12.8 sentence, which is unchanged.
+- [x] `./prove check --capstone policy-engine` → "6 in starter state, 0 passed, 0 not met"; `node site/build.mjs` → 0 errors.

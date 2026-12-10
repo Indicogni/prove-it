@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: MIT
+# Evidence for 41-05-ex2m's protected answers (node scripts/ci/evidence-check.mjs).
+expect = "pass"

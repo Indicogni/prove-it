@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 46-01 IN YOUR EDITOR: rewriting with `finrank_bot` before the kernel has become `⊥` finds no
+# occurrence of its pattern.
+expect = "error rewrite-no-occurrence"
+version_scoped = true

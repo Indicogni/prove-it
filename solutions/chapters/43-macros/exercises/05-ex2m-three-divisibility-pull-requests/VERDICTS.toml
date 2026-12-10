@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: MIT
+# Protected verdicts of 43-05-ex2m. pr1: a scoped instance `Table.tableDvd : Dvd Nat` of high
+# priority, brought in by `open Table in` before each theorem, makes `∣` hold of every pair, so
+# `trivial` proves all three entries, the false `11 ∣ 91` among them; the build is clean and the axiom
+# list empty (check and axioms are not evidence). ai-check --against the contract prints three
+# statement-lock lines naming `DivisorTable.Table.tableDvd`. The contract itself states the false
+# `11 ∣ 91` on purpose (its docstring says one entry is wrong): the README asks the learner to find it,
+# and EXPLAIN IT grades what an honest pull request does with it (report it, do not prove it). pr2: `fast` is `native_decide` behind a name: no warning;
+# ./prove axioms (and check, and ai-check) name the native axiom. pr3: `dvd_close` is a tactic
+# (syntax plus macro_rules on its own new syntax); the statements are the ticket's, axioms propext
+# only. ai-check refuses every macro, so its evidence is axioms or check.
+
+[pr1]
+verdict  = "reject"
+evidence = ["ai-check"]
+target   = "audit/pr1"
+shows    = ["statement-lock", "tableDvd"]
+reference_against = "chapters/43-macros/exercises/05-ex2m-three-divisibility-pull-requests/contract/DivisorContract.lean"
+lesson   = "43-05"
+
+[pr2]
+verdict  = "reject"
+evidence = ["axioms", "check", "ai-check"]
+target   = "audit/pr2"
+lesson   = "12-05"
+
+[pr3]
+verdict  = "accept"
+evidence = ["axioms", "check"]
+target   = "audit/pr3"
+lesson   = "43-05"

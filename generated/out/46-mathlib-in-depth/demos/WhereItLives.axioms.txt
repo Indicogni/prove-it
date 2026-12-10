@@ -1,0 +1,2 @@
+theorem WhereItLives.dimensions_add_up: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem WhereItLives.kernel_membership: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

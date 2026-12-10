@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 40-02 (the fold after "Keeping the equation"). With `h : i.val = k + 1` the second row still fails:
+# omega gets `k + 1 < n` from `h` and the bound of `i`, but `n` (the length in the type of `i`) and
+# `n✝` (the length of the tail) are unrelated in that row. Matching on `i` itself fixes it.
+expect = "error omega-failed"

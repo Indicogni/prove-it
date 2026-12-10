@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-engine Which variant of a gate or checkpoint item a learner takes first, by lens
 
-Status: open question (owner). Not blocking: every gate, twin and checkpoint item grades today, and a learner can take either one with or without `--twin`. Recorded 2026-12-01 by the spine fixer for the engine (accepted finding of the spine audit, "the graded assessments ignore the lens").
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open question (owner). Not blocking: every gate, twin and checkpoint item grades today, and a learner can take either one with or without `--twin`. Recorded 2026-12-01 by the spine fixer for the engine (accepted finding of the spine audit, "the graded assessments ignore the lens").
 
 ## 1. The problem
 
@@ -44,3 +44,7 @@ About 60 lines: read `framing` in `Prove.Check` and `Prove.Sets` (`setJobs` alre
 ## 5. Until the owner rules
 
 Nothing changes in the engine. A Math-lens learner can already start with the math-framed variant by passing `--twin`; the gate and checkpoint READMEs could say so in one line, which is the chapter builders' call.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- **Deferred until the owner rules** (about 60 lines, estimate unchanged). Reason: it changes AUTHORING §5.2 and which variant a learner meets first; nothing is built before the ruling. Mastery gates and CP4 should declare their framing in their READMEs meanwhile.

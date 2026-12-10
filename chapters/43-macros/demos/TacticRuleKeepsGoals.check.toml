@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# The newest rule, `skip`, runs without throwing, so Lean uses it and the goal stays open; the older
+# `rfl` rule is never tried. The error is pinned; error recovery leaves `n_eq_n` with a sorry.
+expect = "sorry n_eq_n"

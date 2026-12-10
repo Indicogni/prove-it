@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Rep 18 (write a macro), lesson 43-03. Maintainer notes, if any, are in the protected
+# mirror: solutions/drills/reps/18-write-a-macro/.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["valid_hour", "valid_minute"]
+witness         = ["valid_hour_witness", "valid_minute_witness"]
+witness_applies = { valid_hour_witness = "valid_hour", valid_minute_witness = "valid_minute" }
+hypotheses      = "all-used"
+meta            = "same-file"
+hidden          = "Hidden.lean"
+banned          = "gate"

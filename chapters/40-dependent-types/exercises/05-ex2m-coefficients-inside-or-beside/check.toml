@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 40-05 core, math lens (fade stage IV, blank page including the definitions): the same operation,
+# multiplying every coefficient by `c`, written in the vector design and in the plain-list design.
+# The closed examples are the kills; the sum theorem is stated in both designs and has the same
+# proof in both; the plain design also owes the length theorem, which the vector design carries in
+# the type of `Vec.scale`. No hypotheses, so no witness.
+expect       = "sorry Vec.scale scaleL truncL scale_example scaleL_example scaleL_zero_example scaleL_three truncL_example truncL_short sum_scale ScalesSum sumL_scaleL kills_scaleHead length_scaleL dvd_sum_scale length_truncL"
+goal         = "pass"
+learner_defs = ["Vec.scale", "scaleL", "truncL"]
+locked       = ["scale_example", "scaleL_example", "scaleL_zero_example", "scaleL_three", "truncL_example", "truncL_short", "sum_scale", "sumL_scaleL", "kills_scaleHead", "length_scaleL", "dvd_sum_scale", "length_truncL"]
+learner_statements = ["ScalesSum"]
+hidden       = "Hidden.lean"
+kills        = ["scale_example", "scaleL_example", "scaleL_zero_example", "scaleL_three", "truncL_example", "truncL_short", "length_truncL", "sumL_scaleL", "kills_scaleHead"]
+vocabulary   = ["ScaleTwoWays.sumL", "Vec", "Vec.nil", "Vec.cons", "Vec.casesOn", "Vec.below", "Vec.brecOn", "List", "List.nil", "List.cons", "List.casesOn", "List.below", "List.brecOn", "Nat.casesOn", "Nat.below", "Nat.brecOn", "Nat.succ", "HMul.hMul", "PProd", "Unit", "Unit.unit", "Eq.refl", "Eq.ndrec", "HEq", "HEq.refl"]
+witness      = "none reason=no hypotheses beyond a number and a vector or list"
+hypotheses   = "all-used"

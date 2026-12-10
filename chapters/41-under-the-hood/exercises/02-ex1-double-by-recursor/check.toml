@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# 41-02 warm-up: `double n = 2 * n` as one application of `Nat.rec`, written by the learner.
+# `induction`, `cases`, `match`, `fun_induction` and `fun_cases` are refused, and so are the
+# induction and case principles Lean generates for `double`, because each of them takes a number
+# apart for the learner. Known gap: names_used counts a `Nat.rec` whose step ignores its claim for
+# `k`, so a step that re-proves the statement by a route still allowed here would pass
+# (open-41-engine-requests §4).
+expect          = "sorry double_eq"
+goal            = "pass"
+locked          = ["double_eq"]
+witness         = "none reason=no hypotheses: the statement holds for every n"
+hypotheses      = "all-used"
+names_used      = { double_eq = ["Nat.rec"] }
+tactics_deny    = ["induction", "cases", "fun_induction", "fun_cases"]
+forbid_local    = { double_eq = ["double.induct", "double.induct_unfolding", "double.fun_cases", "double.fun_cases_unfolding", "double.eq_def", "double.eq_unfold"] }
+constructs_deny = ["match", "Nat.casesOn", "Nat.recOn", "Nat.recAux", "Nat.le_induction", "Nat.strongRecOn"]
+constructs_deny_reason = "write the proof as one application of Nat.rec; induction, cases, match, fun_induction and fun_cases take the number apart for you"
+axioms          = "constructive"

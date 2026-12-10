@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-30: `simpa` and `grind` on math-express (registry rows, and the four-tactic cap at 31-03)
 
-Status: open, for the owner (grind) and the engine owner (the registry row the fixer added). Recorded 2026-12-02 by the chapter 30 fixer, finding "math-express never teaches simpa or grind" (mathematician-math-branch). Not blocking.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open, for the owner (grind) and the engine owner (the registry row the fixer added). Recorded 2026-12-02 by the chapter 30 fixer, finding "math-express never teaches simpa or grind" (mathematician-math-branch). Not blocking.
 
 ## Evidence
 
@@ -21,3 +21,7 @@ Status: open, for the owner (grind) and the engine owner (the registry row the f
    (a) a full introduction of `grind` on math-express at a lesson with room under the cap (30-02, 30-04, 31-01, 32-05 or 33-03 introduce none), with a teaching section there; or
    (b) count the cap per path, so that a path-scoped introduction of a tactic another path already met counts only on the path where it is new (31-03 would then introduce five on math-express, which still breaks the cap there); or
    (c) keep the preview only, as now.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1 **confirmed** by the engine owner: the `simpa-math` entry (`tools/registry/tactics.math.json`, demo region in `tools/registry/math/Tactics.lean`) is the right place; `./prove dev tactics --check` is clean. §2 is the owner's.

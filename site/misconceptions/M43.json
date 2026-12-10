@@ -1,8 +1,8 @@
 {
   "v": 1,
   "id": "M43",
-  "belief": "Matching on `n` refines everything that mentions `n`.",
-  "truth": "Dependents must be matched together or generalized.",
+  "belief": "Matching on `i.val` refines `i` and its dependents.",
+  "truth": "Only a match on a variable refines its dependents; matching an expression records no equation. Keep the equation with `cases h : e`, or match on the variable or the structure itself.",
   "placements": [
     {
       "lesson": "21-05",

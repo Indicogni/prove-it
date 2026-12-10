@@ -1,0 +1,2 @@
+theorem SwapAnywhere.refactor: axioms: propext, Quot.sound (within the allow-list)
+theorem SwapAnywhere.restate: axioms: propext (within the allow-list)

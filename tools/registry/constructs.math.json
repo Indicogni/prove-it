@@ -961,7 +961,7 @@
       "id": "equiv-rel",
       "kind": "«term_≈_»",
       "constant": null,
-      "reading": "is equivalent to",
+      "reading": "is related to",
       "meaning": "`a ≈ b`: `a` and `b` are related by the setoid",
       "counts": true
     },
@@ -2692,6 +2692,222 @@
       "reading": null,
       "meaning": "the distance between two points; on ℝ it is `|x - y|`",
       "counts": false
+    },
+    {
+      "key": "→ₗ[K]",
+      "id": "linear-map",
+      "kind": "«term_→ₗ[_]_»",
+      "constant": null,
+      "reading": "linear map over K",
+      "meaning": "`V →ₗ[K] W`: the maps from `V` to `W` that respect addition and scaling by `K`",
+      "counts": true
+    },
+    {
+      "key": "![a, b, c]",
+      "id": "vec-notation",
+      "kind": "Matrix.vecNotation",
+      "constant": null,
+      "reading": "the vector with entries a, b, c",
+      "meaning": "a vector literal: the function on `Fin 3` with entries `a`, `b`, `c`",
+      "counts": true
+    },
+    {
+      "key": "↥",
+      "id": "coe-sort",
+      "kind": "coeSortNotation",
+      "constant": null,
+      "reading": "the type of elements of",
+      "meaning": "`↥S`: a subspace (or set) `S` used as a type; Lean prints it, learners rarely write it",
+      "counts": true
+    },
+    {
+      "key": "LinearMap",
+      "id": "LinearMap",
+      "kind": null,
+      "constant": "LinearMap",
+      "reading": null,
+      "meaning": "the structure of linear maps between modules",
+      "counts": false
+    },
+    {
+      "key": "Module",
+      "id": "Module",
+      "kind": null,
+      "constant": "Module",
+      "reading": null,
+      "meaning": "the class of a vector space (a module) over a ring",
+      "counts": false
+    },
+    {
+      "key": "Module.finrank",
+      "id": "Module.finrank",
+      "kind": null,
+      "constant": "Module.finrank",
+      "reading": null,
+      "meaning": "the dimension of a vector space (0 when it is infinite-dimensional)",
+      "counts": false
+    },
+    {
+      "key": "FiniteDimensional",
+      "id": "FiniteDimensional",
+      "kind": null,
+      "constant": "FiniteDimensional",
+      "reading": null,
+      "meaning": "the class of finite-dimensional vector spaces",
+      "counts": false
+    },
+    {
+      "key": "Submodule",
+      "id": "Submodule",
+      "kind": null,
+      "constant": "Submodule",
+      "reading": null,
+      "meaning": "the type of subspaces of a module",
+      "counts": false
+    },
+    {
+      "key": "LinearMap.ker",
+      "id": "LinearMap.ker",
+      "kind": null,
+      "constant": "LinearMap.ker",
+      "reading": null,
+      "meaning": "the kernel of a linear map: the vectors it sends to 0",
+      "counts": false
+    },
+    {
+      "key": "LinearMap.range",
+      "id": "LinearMap.range",
+      "kind": null,
+      "constant": "LinearMap.range",
+      "reading": null,
+      "meaning": "the range of a linear map, as a subspace",
+      "counts": false
+    },
+    {
+      "key": "LinearMap.mem_ker",
+      "id": "LinearMap.mem_ker",
+      "kind": null,
+      "constant": "LinearMap.mem_ker",
+      "reading": null,
+      "meaning": "`v ∈ ker f ↔ f v = 0`",
+      "counts": false
+    },
+    {
+      "key": "LinearMap.mem_range",
+      "id": "LinearMap.mem_range",
+      "kind": null,
+      "constant": "LinearMap.mem_range",
+      "reading": null,
+      "meaning": "`w ∈ range f ↔ ∃ v, f v = w`",
+      "counts": false
+    },
+    {
+      "key": "LinearMap.map_add",
+      "id": "LinearMap.map_add",
+      "kind": null,
+      "constant": "LinearMap.map_add",
+      "reading": null,
+      "meaning": "a linear map respects addition",
+      "counts": false
+    },
+    {
+      "key": "LinearMap.map_smul",
+      "id": "LinearMap.map_smul",
+      "kind": null,
+      "constant": "LinearMap.map_smul",
+      "reading": null,
+      "meaning": "a linear map respects scaling",
+      "counts": false
+    },
+    {
+      "key": "LinearMap.ker_eq_bot",
+      "id": "LinearMap.ker_eq_bot",
+      "kind": null,
+      "constant": "LinearMap.ker_eq_bot",
+      "reading": null,
+      "meaning": "the kernel is `⊥` exactly when the map is injective",
+      "counts": false
+    },
+    {
+      "key": "LinearMap.range_eq_top",
+      "id": "LinearMap.range_eq_top",
+      "kind": null,
+      "constant": "LinearMap.range_eq_top",
+      "reading": null,
+      "meaning": "the range is `⊤` exactly when the map is surjective",
+      "counts": false
+    },
+    {
+      "key": "LinearMap.finrank_range_add_finrank_ker",
+      "id": "LinearMap.finrank_range_add_finrank_ker",
+      "kind": null,
+      "constant": "LinearMap.finrank_range_add_finrank_ker",
+      "reading": null,
+      "meaning": "rank–nullity: dim range + dim kernel = dim source",
+      "counts": false
+    },
+    {
+      "key": "Module.finrank_fin_fun",
+      "id": "Module.finrank_fin_fun",
+      "kind": null,
+      "constant": "Module.finrank_fin_fun",
+      "reading": null,
+      "meaning": "the dimension of `Fin n → K` is `n`",
+      "counts": false
+    },
+    {
+      "key": "Module.finrank_self",
+      "id": "Module.finrank_self",
+      "kind": null,
+      "constant": "Module.finrank_self",
+      "reading": null,
+      "meaning": "the dimension of `K` over itself is 1",
+      "counts": false
+    },
+    {
+      "key": "Submodule.finrank_le",
+      "id": "Submodule.finrank_le",
+      "kind": null,
+      "constant": "Submodule.finrank_le",
+      "reading": null,
+      "meaning": "a subspace has at most the dimension of the space",
+      "counts": false
+    },
+    {
+      "key": "finrank_top",
+      "id": "finrank_top",
+      "kind": null,
+      "constant": "finrank_top",
+      "reading": null,
+      "meaning": "the whole space as a subspace has the space's dimension",
+      "counts": false
+    },
+    {
+      "key": "finrank_bot",
+      "id": "finrank_bot",
+      "kind": null,
+      "constant": "finrank_bot",
+      "reading": null,
+      "meaning": "the zero subspace has dimension 0",
+      "counts": false
+    },
+    {
+      "key": "#lint",
+      "id": "cmd-lint",
+      "kind": "Batteries.Tactic.Lint.«command#lint+-*Only___»",
+      "constant": null,
+      "reading": null,
+      "meaning": "runs Mathlib's linters (`#lint only docBlame in Ns`): missing docstrings, unused arguments and more",
+      "counts": true
+    },
+    {
+      "key": "alias",
+      "id": "cmd-alias",
+      "kind": "Batteries.Tactic.Alias.alias",
+      "constant": null,
+      "reading": null,
+      "meaning": "`alias new := old` makes a second name for a theorem (Batteries)",
+      "counts": true
     }
   ]
 }

@@ -1,0 +1,7 @@
+43-macros/examples/OverrideState  OverrideState.lean
+elaborated: no errors
+chapters/43-macros/examples/OverrideState.lean:21:18: warning: Variable name `n` is not explicitly referenced.
+chapters/43-macros/examples/OverrideState.lean:26:19: warning: Variable name `a` is not explicitly referenced.
+chapters/43-macros/examples/OverrideState.lean:26:21: warning: Variable name `b` is not explicitly referenced.
+chapters/43-macros/examples/OverrideState.lean:26:44: warning: Variable name `hb` is not explicitly referenced.
+goal met: pass  (no sorry; axioms: propext, Quot.sound)

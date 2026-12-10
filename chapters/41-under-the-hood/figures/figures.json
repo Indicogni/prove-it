@@ -57,6 +57,136 @@
         }
       ],
       "misread": "if `rfl` fails the terms are different"
+    },
+    {
+      "id": "I4101",
+      "title": "A function on classes is well defined when it gives one answer per class",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "41-00"
+        }
+      ],
+      "misread": "any function on the elements gives a function on the classes"
+    },
+    {
+      "id": "I4102",
+      "title": "Where a `∀` lands: `Prop` is impredicative",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "41-01"
+        }
+      ],
+      "misread": "quantifying over a universe always climbs a floor"
+    },
+    {
+      "id": "I4103",
+      "title": "From pattern matching to the recursor: what the kernel runs and what the compiler runs",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "41-02"
+        }
+      ],
+      "misread": "the compiled program runs the recursor term the kernel checks"
+    },
+    {
+      "id": "I4104",
+      "title": "Diaconescu's argument: two choices that must agree when `p` holds",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "41-03"
+        }
+      ],
+      "misread": "choice alone gives excluded middle"
+    },
+    {
+      "id": "I4105",
+      "title": "Which recursors may return data: large elimination and its limits",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "41-04"
+        }
+      ],
+      "misread": "a proof can be inspected like data"
+    },
+    {
+      "id": "I4106",
+      "title": "Who runs what during a check: your file's code, the clean grader, the sandbox",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "41-05"
+        }
+      ],
+      "misread": "a local check is a sandbox"
+    },
+    {
+      "id": "I18b",
+      "title": "The full universe tower, with each floor's `Sort` number",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "41-01"
+        }
+      ],
+      "misread": "you need universes to write ordinary proofs"
+    },
+    {
+      "id": "I4108",
+      "title": "The `decide` pipeline: instance search, then reduction, and where each can stop",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "41-04"
+        }
+      ],
+      "misread": "decide can settle any true statement"
+    },
+    {
+      "id": "I4109",
+      "title": "The table `brecOn` builds for `node (node leaf leaf) leaf`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "41-02"
+        }
+      ],
+      "misread": "brecOn calls size again for each subtree"
+    },
+    {
+      "id": "I60b",
+      "title": "The trust ladder in full: 12-05's rungs and the three above them",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "41-05"
+        }
+      ],
+      "misread": "the top rung means “correct”"
     }
   ]
 }

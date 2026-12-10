@@ -6,5 +6,5 @@ command = "check"
 verdict = "fail"
 exit    = 1
 check   = "hidden-checks"
-message = 'fixture `Known.lean` \(line 13\) with your modules(.|\n)*revisit 44-05'
+message = 'fixture `Known.lean` \(line [0-9]+\) with your modules(.|\n)*revisit 44-05'
 owner   = "CLI"

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. After the first `intro_h` (anchor t1), write the name Lean shows for the new hypothesis.
+[name_t1]
+answer = ""
+
+# 2. After the second `intro_h` (anchor t2), write the name Lean shows for the hypothesis of type `p`.
+[name_p_t2]
+answer = ""
+
+# 3. After t2, write the type of the hypothesis whose name has no raised number.
+[type_plain_t2]
+answer = ""
+
+# 4. At t2, is there a hypothesis that `exact h` can refer to? Write yes or no.
+[exact_h_t2]
+answer = ""

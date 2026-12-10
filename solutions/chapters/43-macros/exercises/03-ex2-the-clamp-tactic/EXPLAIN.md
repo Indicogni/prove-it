@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 43-03-ex2 · Model answer
+
+`clamp_cases` stands for `simp only [clamp] at *` followed by `grind`. The first step replaces `clamp` by its definition everywhere it occurs, in the goal and in the hypotheses; the lesson's `unfold clamp` works on the goal only, so it fails on `mem_of_clamp_eq`, where `clamp` sits in `hc`. `grind` then splits both `if`s and closes each case with the order facts on `Int` (`omega` closes them too, and `grind [clamp]` alone also works). The proofs rest on `h : lo ≤ hi` where a bound needs it: without it, `clamp lo hi x ≤ hi` fails for `x < lo` with `lo` above `hi`. The tactic proves nothing by itself; each use is checked on its own goal, so a fact about `clamp` that is false, or one with `clamp` inside another function `grind` cannot see through, still fails.

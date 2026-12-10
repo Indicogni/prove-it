@@ -56,8 +56,8 @@ The second prediction is about a different pair of functions. `countIf p xs` cou
 id: b
 kind: choice
 prompt: The test `p x` gives a `Bool`, `true` or `false`; inside an `if`, Lean shows it as the statement `p x = true`. Does `omega` close this goal?
-choice: x | Yes: apart from the `if`s it is sums and one equation, which is `omega`'s territory. | misc=omega-sees-if
 choice: y | No: to `omega`, each `if` is an unknown number. | correct
+choice: x | Yes: apart from the `if`s it is sums and one equation, which is `omega`'s territory. | misc=omega-sees-if
 choice: z | Not directly; `simp` first, and then `omega` closes it. | misc=simp-splits-if
 feedback: x | `omega` handles sums and equations of natural numbers, but an `if` is not arithmetic. Like `x * y` in {{lesson 07-05}}, it becomes an atom, a letter `omega` knows nothing about. Nothing then ties the two `if`s together, although both test `p x`.
 feedback: y | Right. The goal is true, but `omega` cannot see why: the two `if`s become two unrelated unknowns. REASON shows its message, and the tactic that takes an `if` apart.

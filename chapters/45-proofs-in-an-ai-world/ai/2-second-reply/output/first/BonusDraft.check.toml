@@ -1,0 +1,5 @@
+# UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+# SPDX-License-Identifier: MIT
+# The agent's first reply to the bonus contract, checked here as a file on its own: it builds, with
+# no sorry and the standard axioms. Lesson 45-03 (COMMIT b) quotes ai-check against the contract.
+expect = "linter unusedVariables"

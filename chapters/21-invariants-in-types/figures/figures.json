@@ -12,9 +12,6 @@
       "placements": [
         {
           "lesson": "21-02"
-        },
-        {
-          "lesson": "40-00"
         }
       ],
       "misread": "a set is a smaller type"
@@ -54,9 +51,6 @@
       "placements": [
         {
           "lesson": "21-03"
-        },
-        {
-          "lesson": "40-00"
         }
       ],
       "misread": "`Fin` values are small integers in memory"
@@ -70,12 +64,6 @@
       "placements": [
         {
           "lesson": "21-05"
-        },
-        {
-          "lesson": "40-00"
-        },
-        {
-          "lesson": "40-05"
         }
       ],
       "misread": "one style is always better"

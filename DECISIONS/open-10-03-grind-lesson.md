@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-10-03 What lesson 10-03 (`grind`) needs from the site, the engine and the integrator
 
-Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open. Recorded 2026-12-01 by the 10-03 lesson builder. Blocking only for 10-03's "lint: 0 errors" (§16.2, item 1); everything else has a working form today and a restore step below. The lesson does not edit `tools/`, `site/`, `chapter.json` or `figures.json`.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open. Recorded 2026-12-01 by the 10-03 lesson builder. Blocking only for 10-03's "lint: 0 errors" (§16.2, item 1); everything else has a working form today and a restore step below. The lesson does not edit `tools/`, `site/`, `chapter.json` or `figures.json`.
 
 ## 1. The construct `@[grind]` cannot be written in lesson front matter (site and engine readers)
 
@@ -66,3 +66,7 @@ New figure: I66b (the e-matching cascade, three frames), registered in `figures/
 ## Integrator resolution (2026-12-01)
 
 - **§1: resolved.** The registry key `@[grind]` is respelled `attr-grind` in the registry and the schedule.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1 engine half done (quoted `"@[grind]"` parses), §5 done (answers under `--reference`), §6 done (kind `grind-failed` exists). No engine item open.

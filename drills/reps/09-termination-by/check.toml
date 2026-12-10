@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Rep 09 (termination_by), lesson 09-03. Maintainer notes, if any, are in the protected
+# mirror: solutions/drills/reps/09-termination-by/.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["squares_zero", "squares_pos"]
+learner_defs    = ["squares"]
+vocabulary      = ["if", "Nat.decEq", "instDecidableEqNat", "WellFounded.fix", "WellFounded.Nat.fix", "InvImage", "WellFoundedRelation", "invImage", "Nat.lt_wfRel", "measure", "sizeOf", "PSigma", "PSigma.casesOn", "PSigma.mk", "PSigma.fst", "PSigma.snd", "Prod.Lex", "WellFoundedRelation.rel"]
+witness         = ["squares_pos_witness"]
+witness_applies = { squares_pos_witness = "squares_pos" }
+hidden          = "Hidden.lean"
+hypotheses      = "all-used"
+search          = true
+banned          = "gate"

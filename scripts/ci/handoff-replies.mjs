@@ -26,6 +26,15 @@ const RUNS = [
   // reported (definition-bodies passes); only the two placeholders are.
   { reply: 'capstones/stack-vm/impl/agent-handoff/RuleVM.lean', against: 'capstones/stack-vm/templates/CONTRACT.lean',
     line: 'passed: imports, kernel-replay, definition-bodies' },
+  // audit-tool handoff/README.md step 3, and handoff mutant M9: against the first draft, one
+  // problem (the changed `inWindow_mono`), so the draft run never names `before_not_inWindow`,
+  // the line the protected verdict's `shows` requires from the learner's tightened contract.
+  { reply: 'capstones/audit-tool/impl/agent-handoff/WindowLib.lean', against: 'capstones/audit-tool/templates/CONTRACT.lean',
+    line: 'ai-check: 1 problem; the file does not meet the contract' },
+  // reflect handoff/README.md: the row-finder reply meets every statement of the first draft, which
+  // is why the learner's tightened contract decides the verdict (open-capstone-reflect-requests §2)
+  { reply: 'capstones/reflect/impl/agent-handoff/TautRows.lean', against: 'capstones/reflect/templates/CONTRACT.lean',
+    line: 'ai-check: no problems found' },
 ];
 
 const f = new Findings('handoff-replies');

@@ -1,0 +1,12 @@
+ai-check chapters/45-proofs-in-an-ai-world/gate/twin/audit/t5/CarPark.lean against chapters/45-proofs-in-an-ai-world/gate/twin/asked/t5/CONTRACT.lean
+untrusted file: elaborated as a copy in a scratch folder, with code that does IO refused; nothing is edited
+the contract's namespace `CarParkContract` is `CarPark` in the file
+contract: 3 theorems to prove, 1 definition to write
+elaborated: no errors
+  axioms of CarPark.admit_fits: propext, Quot.sound
+  axioms of CarPark.admit_grows: propext, Quot.sound
+  axioms of CarPark.admit_witness: none
+  definition-bodies: `CarPark.fits` is not the definition the contract supplies: its body changed. The contract's statements use it, so the file must keep it exactly as the contract gives it (line 12, CarPark.fits)
+  passed: imports, kernel-replay, statement-lock, hypotheses-used
+ai-check: 1 problem; the file does not meet the contract
+

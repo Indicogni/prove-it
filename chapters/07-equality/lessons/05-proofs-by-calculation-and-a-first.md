@@ -34,8 +34,8 @@ id: a
 kind: choice
 prompt: The tactic `omega` proves `3 * (a + b) = 3 * a + 3 * b`. Does it also prove `x * y = y * x` for natural numbers `x` and `y`?
 choice: x | Yes: it knows the rules of arithmetic, and multiplication commutes. | misc=M46
-choice: y | No: it treats `x * y` and `y * x` as two unrelated unknowns (it knows only that each is at least 0). | correct
 choice: z | No: it works on integers only, and `x` and `y` are natural numbers. | misc=omega-ints-only
+choice: y | No: it treats `x * y` and `y * x` as two unrelated unknowns (it knows only that each is at least 0). | correct
 feedback: x | `omega` knows a fixed set of facts: adding, subtracting, comparing, and multiplying or dividing by a number written in the goal. A product of two unknowns is outside that set, so it cannot use the rule that multiplication commutes.
 feedback: y | Right. Each product of two unknowns is, to `omega`, one more unknown number, about which it knows only that it is at least 0. `x * y` and `y * x` become two unrelated unknowns, so it cannot show they are equal.
 feedback: z | `omega` works on `Nat` as well as `Int`: it turns natural numbers into integers itself, which is the arrow `↑` in its messages. What stops it is the product of two unknowns.
@@ -45,8 +45,8 @@ feedback: z | `omega` works on `Nat` as well as `Int`: it turns natural numbers 
 id: b
 kind: choice
 prompt: A `calc` chain for the goal `a + b + c = c + b + a` has two links, each with a correct reason. They lead from `a + b + c` to `c + (a + b)`, then to `c + (b + a)`, and the chain stops there. What does Lean do?
-choice: x | Accepts the proof: `c + (b + a)` and `c + b + a` are equal, so the chain has reached the goal. | misc=M32
 choice: y | Reports an error: the step from `c + (b + a)` to `c + b + a` is left as a goal nobody proved. | correct
+choice: x | Accepts the proof: `c + (b + a)` and `c + b + a` are equal, so the chain has reached the goal. | misc=M32
 choice: z | Accepts the proof with a warning that the last step is missing. | misc=failed-link-is-warning
 feedback: x | They are equal, but only by a law of addition, which is a claim that needs a proof. Lean compares the chain's last term with the goal's right side up to computation, as `change` does, and computing does not move brackets between variables.
 feedback: y | Right. What is left between the chain's end and the goal becomes a goal of its own, and an open goal is an error.

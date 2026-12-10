@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-CP3S Requests from checkpoint CP3-S (construct rows, path placement, engine wording)
 
-Status: open, nothing release-blocking. §1 and §2 were resolved on 2026-12-02 by the CP3-S fixer (round 1); §3 and §4 are open and not blocking. Recorded 2026-12-02 by the CP3-S checkpoint builder, updated by the CP3-S fixer. Owners: integrator (§1), engine owner (§2–§4).
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open, nothing release-blocking. §1 and §2 were resolved on 2026-12-02 by the CP3-S fixer (round 1); §3 and §4 are open and not blocking. Recorded 2026-12-02 by the CP3-S checkpoint builder, updated by the CP3-S fixer. Owners: integrator (§1), engine owner (§2–§4).
 
 ## 1. The 23-01 construct rows (resolved, 2026-12-02)
 
@@ -48,3 +48,7 @@ Lemma family (engineer review): `UInt64.ofNat`, `UInt64.toNat_mul`, `UInt64.toNa
 
 - §4: two of the keys landed: `vocabulary_by_name = { spec = [...] }` gives one learner definition or statement its own vocabulary in place of `vocabulary` (selftest row 283), and `max_tactics = { thm = N }` refuses more than N tactics in the learner's part of `thm` (row 282). The `must_use` check for learner statements, the "unguarded ∀" form check, a structure admitted without its projections and an explicit-application requirement remain open.
 - §2: the two CP3-S starter lines have no selftest rows yet.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §2 done (the fixer). §4: `vocabulary_by_name` and `max_tactics` done. Deferred, later: §3 (as open-CP3M-requests §5); §4's `must_use` for learner statements, the unguarded-`∀` form check, a structure without its projections, explicit application (reason: the hand mutants refuse the recorded cheats; these are new check keys for one checkpoint, planned with the consolidation pass); the two CP3-S starter lines' selftest rows (reason: covered by the checkpoint's own `--checkpoint 3S` runs in CI).

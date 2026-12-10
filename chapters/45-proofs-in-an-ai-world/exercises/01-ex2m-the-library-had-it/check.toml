@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 45-01-ex2m core (math). The assistant's hand proof is audit/HandProof.lean (its own sidecar
+# pins its first error); the starter has the locked statement with a blank proof. Finding the
+# library's result is the task, so `search` is on and the search tactics are denied in the answer.
+# The item lives in the core package: the result and `Nat.Coprime` are core
+# (DECISIONS/open-45-01-math-lens-and-lab.md §1). The witness applies the theorem at 2, 3, 6.
+expect          = "sorry mul_dvd_of_coprime mul_dvd_of_coprime_witness"
+goal            = "pass"
+locked          = ["mul_dvd_of_coprime"]
+witness         = ["mul_dvd_of_coprime_witness"]
+witness_applies = { mul_dvd_of_coprime_witness = "mul_dvd_of_coprime" }
+hypotheses      = "all-used"
+search          = true
+tactics_deny    = ["exact?", "apply?", "rw?", "simp?", "show_term", "try?"]

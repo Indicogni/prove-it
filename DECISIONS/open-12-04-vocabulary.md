@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-12-04 Vocabulary and vacuity-guard findings from lesson 12-04
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); §3 resolved 2026-12-01 by the owner (DECISIONS/0006 #14); otherwise open question (engine owner). Not blocking: every 12-04 item ships with the workaround below and passes `./prove dev vacuity`. Recorded 2026-12-01 by the 12-04 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); §3 resolved 2026-12-01 by the owner (DECISIONS/0006 #14); otherwise open question (engine owner). Not blocking: every 12-04 item ships with the workaround below and passes `./prove dev vacuity`. Recorded 2026-12-01 by the 12-04 lesson builder.
 
 ## 1. Check 11's logical core admits `Dvd.dvd`
 
@@ -40,3 +40,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 - **§1:** **Resolved by a key.** `vocabulary_deny = ["Dvd.dvd"]` removes logical-core names for one item (check 11); the core itself keeps `Dvd.dvd`, so no other item changes. 12-04-ex2m can replace its `constructs_deny` with it.
 - **§2:** **Resolved.** An explicit `vocabulary = []` is accepted ("the logical core only"); only a missing key is reported.
 - **§3 (owner ruling 0006 #14, engine applied):** `./prove dev vacuity` reports "inlines a copy of the implementation: not applicable (the implementation uses only the logical core of check 11, …)" when a copy passes check 11 even with an empty vocabulary, and counts only a check-11 failure as catching a copy (selftest row 226). 12-04-ex1 may return to `roundToTen n := (n + 5) / 10 * 10`; its README needs the sentence of AUTHORING §7.10.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

@@ -1,0 +1,4 @@
+45-04-ex1  TopScoreSkeleton.lean  (theorem le_best, theorem best_mem, theorem best_is_top, theorem best_is_top_witness)
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/exercises/04-ex1-skeleton-first/TopScoreSkeleton.lean:40:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry best_is_top best_is_top_witness); fill the GAP regions next

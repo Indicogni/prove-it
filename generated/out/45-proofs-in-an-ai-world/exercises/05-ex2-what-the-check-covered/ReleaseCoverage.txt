@@ -1,0 +1,6 @@
+45-05-ex2  ReleaseCoverage.lean  (theorem le_best, theorem best_le, theorem best_mem, theorem best_is_max, theorem best_is_max_witness, theorem pageClaim_model, statement PageClaim)
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/exercises/05-ex2-what-the-check-covered/ReleaseCoverage.lean:61:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/05-ex2-what-the-check-covered/ReleaseCoverage.lean:71:4: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/05-ex2-what-the-check-covered/ReleaseCoverage.lean:76:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-24-05 Subtype projections in learner regions
 
-Status: open, not blocking. Depends on `DECISIONS/open-21-registry.md` (the `Subtype.val` and `Subtype.property` registry entries). Recorded 2026-12-01 by the 24-05 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open, not blocking. Depends on `DECISIONS/open-21-registry.md` (the `Subtype.val` and `Subtype.property` registry entries). Recorded 2026-12-01 by the 24-05 lesson builder.
 
 ## Evidence
 
@@ -30,3 +30,7 @@ Integrator and engine owner: land the `Subtype.val` and `Subtype.property` entri
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Landed with open-21-registry: `.val` and `.property` resolve to `Subtype.val`/`Subtype.property`, registered at 21-02. Verified on a scratch copy: the 24-mx proof written with `p.val`/`p.property` passes. Applied: the README sentence is gone; `obtain` stays as one way.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done with open-21-registry. No engine item open.

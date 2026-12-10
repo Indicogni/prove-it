@@ -1,0 +1,9 @@
+40-dependent-types/demos/ImpossibleNil  ImpossibleNil.lean
+elaborated: 1 error (line 18: Type mismatch)
+chapters/40-dependent-types/demos/ImpossibleNil.lean:18:4: error: Type mismatch
+  nil
+has type
+  Vec ?m.1 0
+but is expected to have type
+  Vec Nat (n + 1)
+as expected: error type-mismatch

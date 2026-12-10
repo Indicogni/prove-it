@@ -1,0 +1,6 @@
+def CapWitness.above: axioms: none (within this file's allow-list)
+theorem CapWitness.above_cap_eq_zero: axioms: propext, Quot.sound (within this file's allow-list)
+def CapWitness.best: axioms: none (within this file's allow-list)
+theorem CapWitness.best_le_total: axioms: propext, Quot.sound (within this file's allow-list)
+theorem CapWitness.cap_witness: axioms: propext, sorryAx, Quot.sound (uses sorry)
+def CapWitness.total: axioms: none (within this file's allow-list)

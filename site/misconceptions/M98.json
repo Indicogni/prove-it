@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M98",
+  "belief": "A quotient keeps one representative of each class, so it is a part of the original type.",
+  "truth": "`Quotient s` is a new type whose values are whole classes. No member is stored or chosen; a function on it must give the same answer for every member of a class (`Quotient.lift`).",
+  "placements": [
+    {
+      "lesson": "32-05"
+    },
+    {
+      "lesson": "41-00"
+    }
+  ]
+}

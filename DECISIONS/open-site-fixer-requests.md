@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-site-fixer: the spine review's site findings, and what is left for others
 
-Status: site findings applied 2026-12-01 by the site fixer (spine review); the requests below (§12 engine, §13 engine, §22 integrator, §24 later) are open. Code comments cite these sections as "open-site-fixer §N". The audit entry is `AUDIT-LOG/site.md`.
+Status: engine side triaged 2026-12-08, engine requests resolved 2026-12-08 (Mastery pre-flight) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: site findings applied 2026-12-01 by the site fixer (spine review); the requests below (§12 engine, §13 engine, §22 integrator, §24 later) are open. Code comments cite these sections as "open-site-fixer §N". The audit entry is `AUDIT-LOG/site.md`.
 
 | § | Finding | State |
 |---|---|---|
@@ -30,3 +30,8 @@ Status: site findings applied 2026-12-01 by the site fixer (spine review); the r
 | 23 | home page and Labs index | applied: unwritten groups collapse into "Coming next"; the course map wraps titles and links rows to the list; lab cards with a preview, three featured lessons and the full list in a fold |
 | 24 | no glossary | applied: a generated Glossary section on the reference page (`/reference/glossary` lands on it). **Later:** a static search index (titles, headings, tactics, glossary), og:image and Course JSON-LD |
 | 25 | the suite missed these defects | applied: `site/test/dist.test.mjs` (visible-text scan, duplicate ids, URL shapes) and an optional headless-Chrome deep-link test (`PROVE_IT_BROWSER=1`) |
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §12 **resolved 2026-12-08** (`Prove.shortUrlOf`): `./prove url essentials` prints `/x/capstone-essentials`, and `./prove url essentials-sort` (a capstone part) `/x/capstone-essentials-sort`; selftest row 294.
+- §13 (`./prove dev facts --env`, `generated/env.json`): **deferred, later** (about 80 lines). Reason: the disk and memory facts must be measured on the CI runners and the dev containers (§9.6), not on a build machine; START keeps the design-time figures meanwhile.

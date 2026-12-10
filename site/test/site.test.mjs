@@ -169,7 +169,14 @@ test('build: the course repository builds; old URLs go to built chapters, or to 
       // §10.1: a released chapter gets its own page; an unreleased one, its course-map anchor.
       if (built) { shipped++; assert.equal(m[1].split('#')[0], page, from); } else { waiting++; assert.match(m[1], /^\/learn\/prove-it\/(#ch-\d\d)?$/, from); }
     }
-    assert.ok(shipped > 0 && waiting > 0, `${shipped} redirects to built pages, ${waiting} to the map`);
+    // some old URL waits for its page only while redirects.old.json names a target the build has not written (open-CP4-requests §3)
+    const unbuilt = want.filter(([, to]) => !existsSync(join(out, to.split('#')[0], 'index.html'))).length;
+    assert.ok(shipped > 0, `${shipped} redirects to built pages`);
+    assert.equal(waiting, unbuilt, `${waiting} redirects to the map, for ${unbuilt} targets with no page`);
+    // no row loops: the drills page once redirected to itself (Mastery review)
+    for (const l of red.split('\n').filter(Boolean)) { const [a, b] = l.split(' '); assert.notEqual(a, b.split('#')[0], l); }
+    assert.ok(existsSync(join(out, 'learn/prove-it/drills/index.html')));
+    assert.doesNotMatch(red, /^\/learn\/prove-it\/drills\/ /m);
     assert.match(red, /^\/learn\/prove-it\/chapters\/05 \/learn\/prove-it\/05-connectives\/ 301$/m);
     const index = readFileSync(join(out, 'learn/prove-it/index.html'), 'utf8');
     for (const d of readdirSync(join(REPO, 'chapters'))) assert.match(index, new RegExp(`id="ch-${d.slice(0, 2)}"`), d);

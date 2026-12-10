@@ -1,0 +1,11 @@
+41-under-the-hood/demos/RwNoUnfold  RwNoUnfold.lean
+elaborated: 1 error (line 13: Tactic `rewrite` failed: Did not find an occurrence of the pattern)
+chapters/41-under-the-hood/demos/RwNoUnfold.lean:13:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  n + n
+in the target expression
+  double n = 4
+
+n : Nat
+h : n + n = 4
+⊢ double n = 4
+as expected: error rewrite-no-occurrence

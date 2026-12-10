@@ -1,0 +1,5 @@
+41-01-ex2m  Leibniz.lean  (theorem leibniz_iff, theorem leibniz_symm)
+elaborated: no errors
+chapters/41-under-the-hood/exercises/01-ex2m-leibniz-equality/Leibniz.lean:20:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/01-ex2m-leibniz-equality/Leibniz.lean:26:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry leibniz_iff leibniz_symm leibniz_symm_witness); fill the GAP regions next

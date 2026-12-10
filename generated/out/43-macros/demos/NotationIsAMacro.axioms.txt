@@ -1,0 +1,2 @@
+theorem NotationIsAMacro.seventeen_five: axioms: none (within the allow-list)
+def NotationIsAMacro.«term_≡_[MOD_]»: axioms: none (within the allow-list)

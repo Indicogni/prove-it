@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 45-04-ex2 core, code variant (stage IV: blank proofs from locked statements). The leaves of the
+# skeleton the assistant was given; the assistant's reply is the fixture under audit/, judged with
+# `./prove ai-check` first. The GAPs are the two leaf bodies only; `best` and the main theorem sit
+# outside them, so the overlay rule keeps them as they are.
+expect          = "sorry best_is_max best_is_max_witness best_mem le_best"
+goal            = "pass"
+locked          = ["le_best", "best_mem", "best_is_max", "best_is_max_witness"]
+witness         = ["best_is_max_witness"]
+witness_applies = { best_is_max_witness = "best_is_max" }
+hypotheses      = "all-used"

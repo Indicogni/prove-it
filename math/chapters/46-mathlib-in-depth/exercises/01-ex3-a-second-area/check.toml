@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 46-01-ex3 stretch (the chapter's one Stretch): the four layers of an area, applied to Mathlib's
+# one-variable derivatives. Blank proof; the statement is supplied and locked. Finding the names
+# is the exercise, so the item may require library constants the learner looks up.
+expect     = "sorry deriv_example"
+goal       = "pass"
+locked     = ["deriv_example"]
+witness    = "none reason=the theorem has no hypotheses; a ranges over every real number"
+hypotheses = "all-used"
+search     = true

@@ -1,0 +1,3 @@
+44-ai1  PropClose.lean  (theorem swap, theorem keep_left, theorem pair, theorem two_hyps, theorem nested)
+elaborated: no errors
+starter state: the AI item as shipped; judge it before you change anything

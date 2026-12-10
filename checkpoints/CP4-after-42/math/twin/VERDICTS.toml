@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Checkpoint CP4, spec item, mathematics variant, twin, Part B. For each package under audit/, write
+# verdict = "accept" or "reject", and evidence = the ./prove command whose output shows it, as you
+# ran it from the course folder, naming the package's Lean file by its path from there.
+
+[p1]
+verdict  = ""
+evidence = ""
+
+[p2]
+verdict  = ""
+evidence = ""
+
+[p3]
+verdict  = ""
+evidence = ""

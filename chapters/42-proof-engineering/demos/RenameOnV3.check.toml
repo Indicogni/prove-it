@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 42-04 and 42-04-st: the client file of RenameOnV2.lean, unchanged, against version 3 of the
+# quota library, which deleted the deprecated aliases. Both client theorems stop at the old name.
+expect = "error unknown-identifier"

@@ -1,0 +1,50 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 470" role="img">
+  <title>Every proof of a proposition counts as the same proof, while different values of a type stay different</title>
+  <desc>Three panels. Top panel, inside a dashed fence labelled Prop, the proposition 3 is not 0: on the left, three ways of proving it, written by decide, by omega, and Nat.succ_ne_zero 2. An arrow leaves each and all three arrows end at one single dot labelled the proof. A note says: Lean treats any two proofs of the same proposition as equal, so rfl proves h1 equals h2. Middle panel, inside a dashed fence labelled Nat: two dots, 3 and 4, far apart, joined by a dashed line in the failure style with a cross and the words 3 equals 4 is false: values stay apart. Bottom panel, inside a dashed fence labelled the subtype of n with n not 0: three pairs. The pair 3 with the decide proof and the pair 3 with the omega proof both point to one dot labelled one value. The pair 4 with its proof points to a separate dot. A note says: only the number can tell two pairs apart. Bottom line: a proof says that, never which.</desc>
+  <defs>
+    <marker id="i118ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">proofs merge, values stay apart</text>
+
+  <rect class="fig-fill" x="6" y="30" width="288" height="150" rx="10"/>
+  <rect class="fig-fence" x="12" y="36" width="276" height="138" rx="8"/>
+  <text class="fig-label" x="22" y="54">PROP: 3 ≠ 0</text>
+  <text class="fig-ink" x="22" y="80">by decide</text>
+  <text class="fig-ink" x="22" y="108">by omega</text>
+  <text class="fig-ink" x="22" y="136">Nat.succ_ne_zero 2</text>
+  <path class="fig-line-accent" d="M86 76 L224 104" marker-end="url(#i118ah)"/>
+  <path class="fig-line-accent" d="M84 104 L222 106" marker-end="url(#i118ah)"/>
+  <path class="fig-line-accent" d="M150 132 L224 110" marker-end="url(#i118ah)"/>
+  <circle class="fig-dot" cx="236" cy="107" r="6"/>
+  <text class="fig-ink" x="236" y="88" text-anchor="middle">the proof</text>
+  <text class="fig-muted" x="150" y="162" text-anchor="middle">any two proofs of 3 ≠ 0 are equal: rfl</text>
+
+  <rect class="fig-fill" x="6" y="190" width="288" height="96" rx="10"/>
+  <rect class="fig-fence" x="12" y="196" width="276" height="84" rx="8"/>
+  <text class="fig-label" x="22" y="214">NAT</text>
+  <circle class="fig-dot" cx="70" cy="238" r="6"/>
+  <text class="fig-ink" x="70" y="226" text-anchor="middle">3</text>
+  <circle class="fig-dot" cx="230" cy="238" r="6"/>
+  <text class="fig-ink" x="230" y="226" text-anchor="middle">4</text>
+  <path class="fig-arrow dead" d="M80 238 L220 238"/>
+  <text class="fig-failed" x="150" y="234" text-anchor="middle">✗</text>
+  <text class="fig-muted" x="150" y="268" text-anchor="middle">3 = 4 is false: values stay apart</text>
+
+  <rect class="fig-fill" x="6" y="296" width="288" height="136" rx="10"/>
+  <rect class="fig-fence" x="12" y="302" width="276" height="124" rx="8"/>
+  <text class="fig-label" x="22" y="320">{n : Nat // n ≠ 0}</text>
+  <text class="fig-ink" x="22" y="346">⟨3, by decide⟩</text>
+  <text class="fig-ink" x="22" y="372">⟨3, by omega⟩</text>
+  <text class="fig-ink" x="22" y="402">⟨4, by decide⟩</text>
+  <path class="fig-line-accent" d="M126 342 L222 356" marker-end="url(#i118ah)"/>
+  <path class="fig-line-accent" d="M126 368 L222 360" marker-end="url(#i118ah)"/>
+  <circle class="fig-dot" cx="234" cy="358" r="6"/>
+  <text class="fig-ink" x="246" y="346">one</text>
+  <text class="fig-ink" x="246" y="374">value</text>
+  <path class="fig-line" d="M126 398 L222 398" marker-end="url(#i118ah)"/>
+  <circle class="fig-dot" cx="234" cy="398" r="6"/>
+  <text class="fig-muted" x="150" y="420" text-anchor="middle">only the number tells pairs apart</text>
+
+  <text class="fig-goal" x="150" y="456" text-anchor="middle">a proof says that, never which</text>
+</svg>

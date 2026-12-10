@@ -1,0 +1,108 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "simp only [Pi.add_apply]",
+   "range": [18, 4, 18, 28],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "DoubleUnderscore.coordSum",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "v w : Fin 3 → ℚ\n⊢ (v + w) 0 + (v + w) 1 + (v + w) 2 = v 0 + v 1 + v 2 + (w 0 + w 1 + w 2)",
+     "target":
+     "(v + w) 0 + (v + w) 1 + (v + w) 2 = v 0 + v 1 + v 2 + (w 0 + w 1 + w 2)",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "v w : Fin 3 → ℚ\n⊢ v 0 + w 0 + (v 1 + w 1) + (v 2 + w 2) = v 0 + v 1 + v 2 + (w 0 + w 1 + w 2)",
+     "target":
+     "v 0 + w 0 + (v 1 + w 1) + (v 2 + w 2) = v 0 + v 1 + v 2 + (w 0 + w 1 + w 2)",
+     "mvar": "g2",
+     "hyps": [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]}],
+     "case": null}]},
+  {"tactic": "ring",
+   "range": [19, 4, 19, 8],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "ring",
+   "failed": false,
+   "decl": "DoubleUnderscore.coordSum",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "v w : Fin 3 → ℚ\n⊢ v 0 + w 0 + (v 1 + w 1) + (v 2 + w 2) = v 0 + v 1 + v 2 + (w 0 + w 1 + w 2)",
+     "target":
+     "v 0 + w 0 + (v 1 + w 1) + (v 2 + w 2) = v 0 + v 1 + v 2 + (w 0 + w 1 + w 2)",
+     "mvar": "g2",
+     "hyps": [{"value": null, "type": "Fin 3 → ℚ", "names": ["v", "w"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]",
+   "range": [21, 4, 21, 60],
+   "part": "learner",
+   "new": ["g4"],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "DoubleUnderscore.coordSum",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "c : ℚ\nv : Fin 3 → ℚ\n⊢ (c • v) 0 + (c • v) 1 + (c • v) 2 = (RingHom.id ℚ) c • (v 0 + v 1 + v 2)",
+     "target":
+     "(c • v) 0 + (c • v) 1 + (c • v) 2 = (RingHom.id ℚ) c • (v 0 + v 1 + v 2)",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "c : ℚ\nv : Fin 3 → ℚ\n⊢ c * v 0 + c * v 1 + c * v 2 = c * (v 0 + v 1 + v 2)",
+     "target": "c * v 0 + c * v 1 + c * v 2 = c * (v 0 + v 1 + v 2)",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]}],
+     "case": null}]},
+  {"tactic": "ring",
+   "range": [22, 4, 22, 8],
+   "part": "learner",
+   "new": [],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "ring",
+   "failed": false,
+   "decl": "DoubleUnderscore.coordSum",
+   "closed": ["g4"],
+   "before":
+   [{"text":
+     "c : ℚ\nv : Fin 3 → ℚ\n⊢ c * v 0 + c * v 1 + c * v 2 = c * (v 0 + v 1 + v 2)",
+     "target": "c * v 0 + c * v 1 + c * v 2 = c * (v 0 + v 1 + v 2)",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "ℚ", "names": ["c"]},
+      {"value": null, "type": "Fin 3 → ℚ", "names": ["v"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "46-mathlib-in-depth/demos/DoubleUnderscore",
+ "decl": "DoubleUnderscore.coordSum"}

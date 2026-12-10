@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the state before the failing step first:
+#   ./prove goals chapters/42-proof-engineering/demos/DayEndStuck.lean --anchors
+
+# omega's message names, after `:=`, the terms it treated as unknown numbers. Which one hides
+# arithmetic that omega needed? Copy it as the message prints it, without the ↑ in front.
+[atom]
+answer = ""
+
+# Once that term is unfolded, how many of the seven hypotheses named h… does omega need, at least?
+# Answer with a number.
+[needed]
+answer = ""
+
+# One hypothesis mentions the quota's fields, yet follows from two others. Which one? Its name.
+[redundant]
+answer = ""

@@ -285,6 +285,19 @@ def hiddenDrift (c : GradeCtx) : IO (Array Finding) := do
         (decl := some n.toString) (lesson := c.lessonOf? n))
   return fs
 
+/-- A type mismatch whose two types print alike ("has type X … expected to have type X"). -/
+def samePrinted (text : String) : Bool :=
+  match text.splitOn "expected to have type" with
+  | [a, b] =>
+    let norm := fun (s : String) => " ".intercalate (((s.splitOn "\n").flatMap (·.splitOn " ")).filter (· != ""))
+    match (a.splitOn "has type").getLast? with
+    | some x => (a.splitOn "has type").length > 1 && norm (((norm x).dropSuffix " but it is").dropSuffix " but is").toString == norm b
+    | none => false
+  | _ => false
+
+#guard samePrinted "type mismatch\n  h\nhas type\n  a ==> b ==> c : Prop\nbut is expected to have type\n  a ==> b ==> c : Prop"
+#guard !samePrinted "type mismatch\n  h\nhas type\n  1 = 1 : Prop\nbut is expected to have type\n  2 = 2 : Prop"
+
 def checkHidden : Check := fun c => do
   let mut fs := #[]
   -- an override the challenge records too is course text, not the learner's: Lean adds
@@ -328,6 +341,26 @@ def checkHidden : Check := fun c => do
       if failed.contains d.name then continue
       failed := failed.push d.name
     let about := (d?.map fun d => s!" (`{d.name}`)").getD ""
+    -- the kernel refused a proof the learner's code built: no statement was changed
+    -- (open-44-05-hidden-kernel-wording request 2)
+    let why := if m.text.startsWith "(kernel)" then
+      "The kernel refused the proof this hidden check built with your code; a step your code produced does not hold"
+      -- an elaborator that read the goal outside its local context (open-44-unknown-fvar-wording)
+      else if (m.text.splitOn "unknown free variable").length > 1 then
+        "Your elaborator built a term that mentions a variable from another local context; read the goal inside `withMainContext` (or the new goal's `withContext`)"
+      -- the two statements print alike, so the trees differ (open-43-engine-requests §7)
+      else if samePrinted m.text then
+        "The two statements print the same, but Lean reads them as different terms: check the precedence and associativity your notation declares, and that it expands to the function itself"
+      else why
+    -- a failed hidden `#lint`: the whole report, one block per line, about names and docstrings,
+    -- not about what a definition computes (open-46-lint-failure-message)
+    if m.text.startsWith "-- Found " then
+      let blocks := ((m.text.splitOn "/- ").map Text.trim).filter (!·.isEmpty)
+      fs := fs.push (Finding.mk' .hiddenChecks .fail
+        s!"a hidden `#lint` failed{about}: {"\n    ".intercalate blocks}\n    Mathlib's declaration linters report the declarations above; answer each report"
+        (decl := d?.map (·.name)) (line := some m.range.line) (lesson := (d?.bind fun d => c.lessonOf? d.name.toName).orElse fun _ =>
+          (c.req.lessonSpans.find? fun ((a, b), _) => a ≤ fragmentLine c m.range.line && fragmentLine c m.range.line ≤ b).map (·.2)))
+      continue
     let fl := fragmentLine c m.range.line
     -- a hidden theorem about a statement the learner wrote: the statement is what falls short,
     -- said with the check's own `fail` message and no proof state (open-24-engine-messages §6)

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 41-01-ex1 (warm-up, answers only): the type `#check` prints for seven terms, none of them shown in
+# the lesson's demos. Graded against the protected ANSWERS.toml; evidence in the solutions mirror's
+# residue/ folder (node scripts/ci/evidence-check.mjs).
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

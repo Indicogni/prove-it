@@ -1,0 +1,7 @@
+theorem Footprints.by_decide: axioms: none (within this file's allow-list)
+theorem Footprints.by_declared: axioms: Footprints.fastPath (outside this file's allow-list (propext, Quot.sound, Classical.choice): Footprints.fastPath)
+theorem Footprints.by_em: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem Footprints.by_funext: axioms: Quot.sound (within this file's allow-list)
+theorem Footprints.by_rfl: axioms: none (within this file's allow-list)
+theorem Footprints.by_simp: axioms: propext (within this file's allow-list)
+axiom Footprints.fastPath: axioms: Footprints.fastPath (outside this file's allow-list (propext, Quot.sound, Classical.choice): Footprints.fastPath)

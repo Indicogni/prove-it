@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-35 `./prove goals` at an `@at` anchor
 
-Status: open (engine owner). Not blocking: the chapter's read-the-state READMEs work around it. Recorded 2026-12-02 by the chapter 35 fixer (round 1).
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner). Not blocking: the chapter's read-the-state READMEs work around it. Recorded 2026-12-02 by the chapter 35 fixer (round 1).
 
 ## Evidence
 
@@ -21,3 +21,7 @@ Each read-the-state README of chapter 35 gives the exact `./prove goals <file>:<
 Resolved: see open-25-goals-anchor.md (`./prove goals <file>@<anchor>`, `--anchors`).
 
 Chapter applied (fixer round 3, 2026-12-02): the six read-the-state READMEs and HINTS 35-04-st hint 3 use `./prove goals <file>@<anchor>` (and `--anchors` where several states are read); no line numbers remain. 01-st no longer sends the nested-`by` anchors to the Infoview: `@a5` to `@a7` print the outermost tactic's states.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done. No engine item open.

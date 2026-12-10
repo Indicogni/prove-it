@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 42-05-st. Needed: hl, hu, ha, hb (each one's removal makes omega fail, checked
+# on a scratch copy). hw follows from hl and hu; hn and hlog are about variables the goal lacks.
+
+[atom]
+answer = ["remaining q", "↑(remaining q)"]
+lesson = "42-05"
+hint = "read the lines after `where`: which term is not a variable of the statement?"
+
+[needed]
+answer = "4"
+lesson = "42-05"
+hint = "delete hypotheses one at a time in a scratch copy, after the unfold; keep the ones whose removal makes omega fail"
+
+[redundant]
+answer = "hw"
+lesson = "42-05"
+hint = "which hypothesis about q.used and q.limit would you get for free from the two equations?"

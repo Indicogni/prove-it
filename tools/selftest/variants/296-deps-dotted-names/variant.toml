@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`./prove deps`: `Box.uses` is its own node with its own arrows, names are printed relative to the file's namespace, an instance has kind `instance`, and a `sorry` reached through an instance is named (open-capstone-your-theorem-requests §5)"
+item    = "05-01-ex1"
+dest    = "blueprint"
+command = "deps Dotted.lean"
+target  = "none"
+cwd     = "blueprint"
+exit    = 0
+message = 'Box \(inductive, line 10\): defined\n  Box.pos_lemma \(theorem, line 13\): sorry; uses Box\n  Box.uses \(theorem, line 15\): blocked; uses Box, Box.pos_lemma\n  top \(theorem, line 17\): blocked; uses Box, Box.uses(.|\n)*inst \(instance, line 22\): sorry(.|\n)*via_instance_used \(theorem, line 26\): blocked; uses via_instance; its `sorry` comes through a declaration its source does not name \(perhaps the instance `inst`\)'
+owner   = "CLI"

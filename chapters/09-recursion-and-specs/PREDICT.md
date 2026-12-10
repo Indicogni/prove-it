@@ -9,8 +9,8 @@ Write your answer and how sure you are before you open the lesson.
 (a number)
 
 **09-01-b.** The test `p x` gives a `Bool`, `true` or `false`; inside an `if`, Lean shows it as the statement `p x = true`. Does `omega` close this goal?
-- x) Yes: apart from the `if`s it is sums and one equation, which is `omega`'s territory.
 - y) No: to `omega`, each `if` is an unknown number.
+- x) Yes: apart from the `if`s it is sums and one equation, which is `omega`'s territory.
 - z) Not directly; `simp` first, and then `omega` closes it.
 
 ## 09-02 · Specifying a sort
@@ -31,13 +31,13 @@ Write your answer and how sure you are before you open the lesson.
 ## 09-03 · Termination
 
 **09-03-a.** The remainder `a % b` is smaller than `b` whenever `b` is not 0, so the second argument shrinks at every call and the walk ends. `euclid` is written with nothing else. Does Lean accept it?
-- x) Yes: the decrease is plain to see, and Lean sees it too.
 - y) No: Lean asks for more than the code shows.
+- x) Yes: the decrease is plain to see, and Lean sees it too.
 - z) No: Lean refuses every recursion that is not on a list tail or on a number minus one.
 
 **09-03-b.** Lean accepted both `ack` and `gcdSub`, so both are total. Which statement is true?
-- x) `example : gcdSub 12 18 = 6 := by decide` succeeds, and so does `rfl`, since Lean accepted the definition.
 - z) `#guard gcdSub 12 18 == 6` passes.
+- x) `example : gcdSub 12 18 = 6 := by decide` succeeds, and so does `rfl`, since Lean accepted the definition.
 - y) `#eval ack 4 2` is safe to run, since every call is known to end.
 - v) `#guard gcdSub 12 18 == 6` is refused: Lean cannot run a definition that needed a measure.
 
@@ -45,13 +45,13 @@ Write your answer and how sure you are before you open the lesson.
 
 **09-04-a.** Lean accepts `collatzSteps` because it is marked `partial`, and `#eval` runs it. From `1` the walk takes no steps at all. Can you prove `collatzSteps 1 = 0`?
 - x) Yes, by `rfl`: Lean computes `collatzSteps 1`, as `#eval` did.
-- y) Yes: `unfold collatzSteps` opens the body, and the `if` gives `0`.
 - z) No: inside proofs `collatzSteps` is a name whose body Lean never shows.
+- y) Yes: `unfold collatzSteps` opens the body, and the `if` gives `0`.
 - w) No: `partial` adds an axiom to the file, and that axiom blocks proofs.
 
 **09-04-b.** With a budget of `100` steps, the budgeted count returns `none` for `27`. What does that tell you about the walk from `27`?
-- x) It never reaches `1`: a walk that long has entered a loop.
 - y) Either the walk is long, or it never ends.
+- x) It never reaches `1`: a walk that long has entered a loop.
 - z) `27` is not a valid input for the count.
 
 ## 09-05 · Verifying `insert`
@@ -67,8 +67,8 @@ Write your answer and how sure you are before you open the lesson.
 ## 09-06 · Run it: a verified function in a real program, in your own project
 
 **09-06-a.** What is the value of `#[10, 20, 30][5]?`?
-- x) An error that stops the program, since index 5 does not exist.
 - y) `none`.
+- x) An error that stops the program, since index 5 does not exist.
 - z) `0`, the default number.
 - w) `some 0`.
 

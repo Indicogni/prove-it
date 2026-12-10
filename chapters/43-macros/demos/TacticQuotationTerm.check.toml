@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# A tactic quotation is parsed in the tactic category when the macro is declared: a term inside it is
+# a parse error on the declaration line, though the macro is never used.
+expect = "parse-error"

@@ -1,0 +1,3 @@
+def RankNullityFailsInfinite.constantTerm: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem RankNullityFailsInfinite.constantTerm_surjective: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem RankNullityFailsInfinite.dimensions_do_not_add_up: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

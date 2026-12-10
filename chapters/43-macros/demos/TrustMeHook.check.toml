@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# The theorem's proof is `sorry` reached through a macro; the warning and the axiom list are
+# pinned with #guard_msgs.
+expect = "sorry t"

@@ -1,0 +1,4 @@
+43-macros/demos/TacticQuotationTerm  TacticQuotationTerm.lean
+elaborated: 1 error (line 10, column 33: unexpected token; expected tactic)
+chapters/43-macros/demos/TacticQuotationTerm.lean:10:33: error: unexpected token; expected tactic
+as expected: parse-error

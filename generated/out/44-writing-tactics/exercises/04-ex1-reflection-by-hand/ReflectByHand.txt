@@ -1,0 +1,5 @@
+44-04-ex1  ReflectByHand.lean  (theorem peirce_by_hand, theorem curry_by_hand)
+elaborated: no errors
+chapters/44-writing-tactics/exercises/04-ex1-reflection-by-hand/ReflectByHand.lean:88:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/exercises/04-ex1-reflection-by-hand/ReflectByHand.lean:94:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry peirce_by_hand curry_by_hand); fill the GAP regions next

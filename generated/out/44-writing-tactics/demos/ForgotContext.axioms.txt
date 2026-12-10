@@ -1,0 +1,2 @@
+theorem ForgotContext.keep_first: axioms: sorryAx (uses sorry)
+def ForgotContext.tacticHyp: axioms: none (within this file's allow-list)

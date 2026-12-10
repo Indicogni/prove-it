@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Rep 10 (cases and induction on a hypothesis built by rules), lesson 08-06. Maintainer notes, if any, are in the protected
+# mirror: solutions/drills/reps/10-cases-on-a-predicate/.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["not_paired_one", "paired_of_add_two", "paired_even"]
+witness         = ["paired_of_add_two_witness", "paired_even_witness"]
+witness_applies = { paired_of_add_two_witness = "paired_of_add_two", paired_even_witness = "paired_even" }
+hypotheses      = "all-used"
+tactics_deny    = ["grind", "decide"]
+tactics_require = { not_paired_one = ["cases"], paired_of_add_two = ["cases"], paired_even = ["induction"] }
+banned          = "gate"

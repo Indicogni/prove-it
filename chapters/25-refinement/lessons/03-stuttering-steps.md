@@ -67,8 +67,8 @@ band: other | If you kept only the write to `a`, you let the delete marker for `
 id: b
 kind: choice
 prompt: "`compact` changes the log and changes no read." Which statement should a team prove before shipping it?
-choice: x | None: compaction is internal, so there is nothing to prove. | misc=stutter-needs-no-proof
 choice: y | `s.compact.view = s.view` for every log `s`. | correct
+choice: x | None: compaction is internal, so there is nothing to prove. | misc=stutter-needs-no-proof
 choice: z | `s.compact.log = s.log` for every log `s`. | misc=refine-equal-states
 feedback: x | Internal steps are where bugs hide, because no client watches them happen. A teammate's compaction in the same file walks the log oldest first and keeps the first entry it meets; afterwards key `"a"` reads differently, as the pair {{fact 25-refinement/demos/CompactEffects#oldest eval}} shows (before, after). "Changes no read" is a claim, and a claim can be false.
 feedback: y | Right. It is a square whose model side does nothing: compact, then view; or view, and stay. REASON proves it.

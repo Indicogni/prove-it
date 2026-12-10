@@ -1,0 +1,5 @@
+43-04-ex2  FirewallRules.lean  (theorem port_23_refused, theorem first_rule_decides)
+elaborated: no errors
+chapters/43-macros/exercises/04-ex2-the-rule-table/FirewallRules.lean:33:8: warning: declaration uses `sorry`
+chapters/43-macros/exercises/04-ex2-the-rule-table/FirewallRules.lean:40:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry port_23_refused first_rule_decides); fill the GAP regions next

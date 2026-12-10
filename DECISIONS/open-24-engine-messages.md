@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-24 Engine messages that confuse learners
 
-Status: open, not blocking. Owner: the engine owner (`tools/`), and for §4 the CI script owner (`scripts/ci/`). Filed 2026-12-02 by the chapter 24 fixer (review round 1). Chapter 24 does not edit `tools/` or `scripts/`; each section says what the chapter does meanwhile.
+Status: engine side triaged 2026-12-08, engine requests resolved 2026-12-08 (Mastery pre-flight) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open, not blocking. Owner: the engine owner (`tools/`), and for §4 the CI script owner (`scripts/ci/`). Filed 2026-12-02 by the chapter 24 fixer (review round 1). Chapter 24 does not edit `tools/` or `scripts/`; each section says what the chapter does meanwhile.
 
 ## 1. A `show … by omega` term is refused as "`by omega`"
 
@@ -127,3 +127,9 @@ theorem headerSpec_full (dec : List UInt8 → Option ((List UInt8 × List UInt8)
 - §2: landed (open-21-registry); README of 24-mx updated.
 - §3: already printed as progress ("starter state: partly done; g1, s1 done; g2 still has its GAP marker"), verified on a scratch copy of Gate 24.
 - §6 and §7 (hidden-check wording for learner statements) remain open.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1 to §3 done (2026-12-02). §6 done: a hidden check whose theorem uses a `learner_statements` name says "your statement `<Name>` does not yet say what the exercise requires" with the check's `fail` message and no proof state (`Grade.checkHidden`).
+- §7 **resolved 2026-12-08**: `survives <Name>` also accepts failed hidden checks that report "your statement `<Name>`" (`Common.Outcome`, `#guard`s), as long as a mutation survivor is among the failures. Checked on a scratch copy with `headerSpec_full` of §7 appended to `solutions/chapters/24-round-trips/review/Hidden.lean`: the starter prints "starter state: as shipped, as expected (survives HeaderSpec)", the reference "goal met: pass … every wrong version rejected; hidden checks pass".
+- Restore step (chapter 24): add `headerSpec_full` (with the gate's full list of alternatives) to the review's `Hidden.lean`, add the sentence to `REVIEW.md` step 3, rerun the starter, the reference and the review's attacks.

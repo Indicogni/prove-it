@@ -1,0 +1,65 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 476" role="img">
+  <title>The same text read at two levels is two different terms</title>
+  <desc>Two panels, each showing one line of text parsed into two different trees. Top panel, the text a ==> b ==> c. Left tree, labelled infixl: the root is ==>, its left child is another ==> with leaves a and b, and its right child is the leaf c; it reads (a ==> b) ==> c, and the curry law is false for it. Right tree, labelled infixr: the root is ==>, its left child is the leaf a, and its right child is another ==> with leaves b and c; it reads a ==> (b ==> c), and the curry law is true for it. Bottom panel, the text 10 + 7 ≡ 5 [MOD 12]. Left tree, labelled level 50: the root is the congruence modulo 12, its left child is + with leaves 10 and 7, and its right child is the leaf 5; it reads (10 + 7) ≡ 5 [MOD 12], a congruence. Right tree, labelled level max: the root is +, drawn dashed and marked Nat + Prop with a cross; its left child is the leaf 10, and its right child is the congruence modulo 12 with leaves 7 and 5, a well-formed statement. It reads 10 + (7 ≡ 5 [MOD 12]), a number plus a statement, marked with a cross: does not typecheck, because the + node has no meaning for a number and a statement.</desc>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">one text: a ==> b ==> c</text>
+  <!-- left tree: infixl -->
+  <path class="fig-line" d="M66 61 L45 81 M84 61 L113 85 M36 103 L26 121 M54 103 L64 121"/>
+  <g class="fig-card"><rect x="53" y="39" width="44" height="22" rx="6"/></g>
+  <text x="75" y="54" text-anchor="middle">==&gt;</text>
+  <g class="fig-card"><rect x="23" y="81" width="44" height="22" rx="6"/></g>
+  <text x="45" y="96" text-anchor="middle">==&gt;</text>
+  <text class="fig-goal" x="115" y="96" text-anchor="middle">c</text>
+  <text class="fig-goal" x="25" y="134" text-anchor="middle">a</text>
+  <text class="fig-goal" x="65" y="134" text-anchor="middle">b</text>
+  <!-- right tree: infixr -->
+  <path class="fig-line" d="M216 61 L187 85 M234 61 L255 81 M246 103 L236 121 M264 103 L274 121"/>
+  <g class="fig-card"><rect x="203" y="39" width="44" height="22" rx="6"/></g>
+  <text x="225" y="54" text-anchor="middle">==&gt;</text>
+  <text class="fig-goal" x="185" y="96" text-anchor="middle">a</text>
+  <g class="fig-card"><rect x="233" y="81" width="44" height="22" rx="6"/></g>
+  <text x="255" y="96" text-anchor="middle">==&gt;</text>
+  <text class="fig-goal" x="235" y="134" text-anchor="middle">b</text>
+  <text class="fig-goal" x="275" y="134" text-anchor="middle">c</text>
+  <!-- labels, top -->
+  <text class="fig-label" x="75" y="160" text-anchor="middle">infixl</text>
+  <text class="fig-label" x="225" y="160" text-anchor="middle">infixr</text>
+  <text x="75" y="176" text-anchor="middle">(a ==&gt; b) ==&gt; c</text>
+  <text x="225" y="176" text-anchor="middle">a ==&gt; (b ==&gt; c)</text>
+  <text class="fig-muted" x="75" y="192" text-anchor="middle">curry law: false</text>
+  <text class="fig-muted" x="225" y="192" text-anchor="middle">curry law: true</text>
+  <path class="fig-line" d="M8 208 H292"/>
+  <text class="fig-goal" x="150" y="230" text-anchor="middle">one text: 10 + 7 ≡ 5 [MOD 12]</text>
+  <!-- left tree: level 50 -->
+  <path class="fig-line" d="M60 266 L42 286 M90 266 L113 290 M32 308 L22 326 M50 308 L60 326"/>
+  <g class="fig-card"><rect x="35" y="244" width="80" height="22" rx="6"/></g>
+  <text x="75" y="259" text-anchor="middle">≡ [MOD 12]</text>
+  <g class="fig-card"><rect x="24" y="286" width="36" height="22" rx="6"/></g>
+  <text x="42" y="301" text-anchor="middle">+</text>
+  <text class="fig-goal" x="115" y="301" text-anchor="middle">5</text>
+  <text class="fig-goal" x="20" y="339" text-anchor="middle">10</text>
+  <text class="fig-goal" x="62" y="339" text-anchor="middle">7</text>
+  <!-- right tree: level max -->
+  <path class="fig-line" d="M214 266 L187 290 M236 266 L250 286"/>
+  <path class="fig-line" d="M240 308 L232 326 M270 308 L276 326"/>
+  <g class="fig-card failed"><rect x="207" y="244" width="36" height="22" rx="6"/></g>
+  <text x="225" y="259" text-anchor="middle">+</text>
+  <text class="fig-failed" x="201" y="259" text-anchor="end">Nat + Prop ✗</text>
+  <text class="fig-goal" x="185" y="301" text-anchor="middle">10</text>
+  <g class="fig-card"><rect x="215" y="286" width="80" height="22" rx="6"/></g>
+  <text x="255" y="301" text-anchor="middle">≡ [MOD 12]</text>
+  <text class="fig-goal" x="230" y="339" text-anchor="middle">7</text>
+  <text class="fig-goal" x="278" y="339" text-anchor="middle">5</text>
+  <!-- labels, bottom -->
+  <text class="fig-label" x="75" y="366" text-anchor="middle">level 50</text>
+  <text class="fig-label" x="225" y="366" text-anchor="middle">level max</text>
+  <text x="75" y="382" text-anchor="middle">(10 + 7) ≡ 5</text>
+  <text x="75" y="396" text-anchor="middle">[MOD 12]</text>
+  <text x="225" y="382" text-anchor="middle">10 + (7 ≡ 5</text>
+  <text x="225" y="396" text-anchor="middle">[MOD 12])</text>
+  <text class="fig-muted" x="75" y="414" text-anchor="middle">a congruence</text>
+  <text class="fig-muted" x="225" y="414" text-anchor="middle">a number plus</text>
+  <text class="fig-muted" x="225" y="428" text-anchor="middle">a statement</text>
+  <text class="fig-failed" x="225" y="444" text-anchor="middle">✗ does not typecheck</text>
+  <text class="fig-muted" x="150" y="466" text-anchor="middle">higher level: takes its arguments first</text>
+</svg>

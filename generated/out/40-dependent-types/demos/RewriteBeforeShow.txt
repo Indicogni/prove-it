@@ -1,0 +1,17 @@
+40-dependent-types/demos/RewriteBeforeShow  RewriteBeforeShow.lean
+elaborated: 1 error (line 32: Tactic `rewrite` failed: Did not find an occurrence of the pattern)
+chapters/40-dependent-types/demos/RewriteBeforeShow.lean:32:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (xs.append ys).toList
+in the target expression
+  ((Vec.cons a xs).append ys).toList = (Vec.cons a xs).toList ++ ys.toList
+
+case cons
+α : Type
+n m : Nat
+ys : Vec α m
+n✝ : Nat
+a : α
+xs : Vec α n✝
+ih : (xs.append ys).toList = xs.toList ++ ys.toList
+⊢ ((Vec.cons a xs).append ys).toList = (Vec.cons a xs).toList ++ ys.toList
+as expected: error rewrite-no-occurrence

@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: MIT
+# 46-02-st. Write each answer between the quotes; ./prove check grades them. README.md has the
+# questions in full.
+
+# 1. Which declaration does the `unusedArguments` report of demos/LintReport.lean name?
+[unused_decl]
+answer = ""
+
+# 2. If the draft renamed only its definition, `pair_sums`, to `pairSums` (with every use), which
+# linter's report would disappear?
+[rename_only]
+answer = ""
+
+# 3. Which report stays after that rename, still naming the definition?
+[still_reported]
+answer = ""
+
+# 4. In demos/DeprecatedWrongTarget.lean, which declaration should the attribute name instead?
+[right_target]
+answer = ""
+
+# 5. What does Lean's hint there add to the attribute to silence the warning, when the type
+# difference is intended?
+[silence]
+answer = ""
+
+# 6. In demos/PrTitle.lean, what is the kind of the title `validateTitle` accepts?
+[title_kind]
+answer = ""
+
+# 7. What does the refused title lack, according to the check? One word.
+[title_missing]
+answer = ""
+
+# 8. The name Mathlib's naming convention gives the statement
+# `finrank ℚ (LinearMap.range pairSums) = 2` (no namespace prefix).
+[name_range]
+answer = ""

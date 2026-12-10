@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 45-03-st. Before `exfalso` (f1) the target is the agent's conclusion,
+# `above cap xs = 0`; after it the target is `False`: the proof stops talking about the board. The
+# step f2 adds `h : best xs ≤ total xs`. Fixer round 2 re-pointed the questions at states the
+# lesson does not narrate (it narrates f3: the clash of hbig with hfits, and the unused hcap).
+
+[target_before_f1]
+answer = ["above cap xs = 0", "⊢ above cap xs = 0", "`above cap xs = 0`"]
+lesson = "45-03"
+hint   = "print the states with ./prove goals … --anchors and copy the text after the turnstile in the before state of f1."
+
+[target_after_f1]
+answer = ["False", "⊢ False", "`False`"]
+lesson = "45-03"
+hint   = "copy the text after the turnstile in the after state of f1."
+
+[added_at_f2]
+answer = ["best xs ≤ total xs", "h : best xs ≤ total xs", "`best xs ≤ total xs`"]
+lesson = "45-03"
+hint   = "in the after state of f2, find the line that starts with h and copy what follows the colon."

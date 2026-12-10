@@ -1,0 +1,2 @@
+theorem TacticTerm.four: axioms: none (within the allow-list)
+theorem TacticTerm.swap: axioms: none (within the allow-list)

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text); the flaw and its fix are in the protected mirror
+# (solutions/chapters/43-macros/review/REVIEW-ANSWER.md). Review 43 (AUTHORING §7.11), one flaw.
+# The pull request's tactic sits in region s1 and each lemma's proof in its own region g1 to g6,
+# all marked `-- @shipped`: the lemmas need the tactic, so their proofs cannot sit outside the GAPs
+# (the challenge has no tactic). Statements are outside the GAPs and locked. The hidden fragment
+# runs the tactic on one unseen goal and applies every lemma. Policy: lesson 43-05.
+expect          = "sorry level_le_hi"
+goal            = "pass"
+locked          = ["clamp_le_hi", "lo_le_clamp", "clamp_of_mem", "clamp_mono", "level_le_hi", "clamp_add_le"]
+meta            = "same-file"
+hidden          = "Hidden.lean"
+witness         = ["clamp_le_hi_witness", "lo_le_clamp_witness", "clamp_of_mem_witness", "clamp_mono_witness", "level_le_hi_witness", "clamp_add_le_witness"]
+witness_applies = { clamp_le_hi_witness = "clamp_le_hi", lo_le_clamp_witness = "lo_le_clamp", clamp_of_mem_witness = "clamp_of_mem", clamp_mono_witness = "clamp_mono", level_le_hi_witness = "level_le_hi", clamp_add_le_witness = "clamp_add_le" }
+tactics_deny    = ["sorry"]
+hypotheses      = "all-used"
+axioms          = "standard"

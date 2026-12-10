@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-03 (:::read-the-error, REASON): the witness attempt for 45-ai3's theorem fails at its
+# third `decide`, on `hflagged` (15 < best [3, 7, 5] is false), while the first two hold. No board
+# and cap can meet `hfits` and `hflagged` together, because `best_le_total` puts the top score at
+# or below the total. The unused-variable warning on `hcap` comes first in the file; the first
+# error is the decide failure.
+expect = "error decide-failed"

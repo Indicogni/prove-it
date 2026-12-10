@@ -1,0 +1,9 @@
+{
+  "_comment": "Lesson 45-04: the skeleton of the scoreboard's main theorem at three stages. Statements first (every proof sorry), then the main theorem proved from two lemmas with two leaves proved (one sorry, the main theorem blocked, best_le with no edge into it), then every leaf proved. No statement moves between stages.",
+  "title": "The top score is the largest score",
+  "stages": [
+    "chapters/45-proofs-in-an-ai-world/examples/TopScorePlan.lean",
+    "chapters/45-proofs-in-an-ai-world/examples/TopScoreHalf.lean",
+    "chapters/45-proofs-in-an-ai-world/examples/TopScore.lean"
+  ]
+}

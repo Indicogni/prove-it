@@ -7,7 +7,7 @@ lesson: 22-04
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Where sortedness is used
 
-`SortedUse.lean` holds the lesson's binary search and its completeness theorem, `bsearch_complete`, with its proof supplied. The anchored lines carry `-- @at c1` to `-- @at c8`. Read the state just before the lines anchored `c8` and `c7`: in your editor, put the cursor at the start of each anchored line. You can also list every step with
+`SortedUse.lean` holds the lesson's binary search and a completeness theorem, `bsearch_complete`, with its proof supplied. It states the facts about `j` as separate hypotheses instead of `Findable`, so the proof does the steps of `findable_right` and `findable_left` inside its cases. The anchored lines carry `-- @at c1` to `-- @at c8`. Read the state just before the lines anchored `c8` and `c7`: in your editor, put the cursor at the start of each anchored line. You can also list every step with
 
 ```sh
 ./prove goals chapters/22-hoare-triples/exercises/04-st-where-sortedness-is-used/SortedUse.lean

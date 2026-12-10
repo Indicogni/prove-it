@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# At precedence max the notation grabs `7` alone, so the statement reads `10 + (7 ≡ 5 [MOD 12])`:
+# a number plus a proposition, and instance search for that `+` fails.
+expect = "error failed-to-synthesize"

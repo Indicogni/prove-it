@@ -1,0 +1,4 @@
+43-macros/demos/contract/ClampContract  ClampContract.lean
+elaborated: no errors
+chapters/43-macros/demos/contract/ClampContract.lean:16:8: warning: declaration uses `sorry`
+as expected: sorry clamp_le_hi

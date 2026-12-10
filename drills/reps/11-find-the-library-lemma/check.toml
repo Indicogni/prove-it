@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Rep 11 (find the library lemma), lesson 11-03. Maintainer notes, if any, are in the protected
+# mirror: solutions/drills/reps/11-find-the-library-lemma/.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["filled_length", "replay_twice", "clipped_le"]
+witness         = "none reason=no theorem has a hypothesis"
+hypotheses      = "all-used"
+search          = true
+term_only       = ["filled_length", "replay_twice", "clipped_le"]
+tactics_deny    = ["exact?", "apply?", "rw?", "simp", "simp_all", "simpa", "simp?", "grind", "omega", "decide"]
+banned          = "gate"

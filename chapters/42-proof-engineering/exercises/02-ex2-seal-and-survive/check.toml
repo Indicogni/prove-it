@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 42-02-ex2 (core, code), fade stage IV: the learner states the helper lemma. The file is graded
+# against both versions of the course library `QuotaSealed` (check 19); the versions export the
+# same lemma statements and differ in the body of the sealed `remaining`. `names_used` asks the
+# two-charge theorem to use the learner's `remaining_charge`, which the README names.
+expect          = "sorry remaining_charge_example remaining_charge_charge remaining_charge_of_le witness_charge_of_le"
+goal            = "pass"
+hidden     = "Hidden.lean"
+helpers_checked = ["remaining_charge"]
+locked          = ["remaining_charge_example", "remaining_charge_charge", "remaining_charge_of_le"]
+witness         = ["witness_charge_of_le"]
+witness_applies = { witness_charge_of_le = "remaining_charge_of_le" }
+hypotheses      = "all-used"
+libs            = ["QuotaSealed.v1", "QuotaSealed.v2"]
+names_used      = { remaining_charge_charge = ["remaining_charge"] }

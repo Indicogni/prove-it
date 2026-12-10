@@ -1,0 +1,5 @@
+43-01-ex2m  ModRead.lean  (theorem seven_mul_add, theorem add_two_mod)
+elaborated: no errors
+chapters/43-macros/exercises/01-ex2m-read-through-the-notation/ModRead.lean:19:8: warning: declaration uses `sorry`
+chapters/43-macros/exercises/01-ex2m-read-through-the-notation/ModRead.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry seven_mul_add add_two_mod add_two_mod_witness); fill the GAP regions next

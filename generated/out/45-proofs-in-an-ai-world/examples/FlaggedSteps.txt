@@ -1,0 +1,4 @@
+45-proofs-in-an-ai-world/examples/FlaggedSteps  FlaggedSteps.lean
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/examples/FlaggedSteps.lean:38:5: warning: Variable name `hcap` is not explicitly referenced.
+as expected: linter unusedVariables

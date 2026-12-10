@@ -1,0 +1,1 @@
+def SwapElabRefuses.«termSwap%_»: axioms: none (within this file's allow-list)

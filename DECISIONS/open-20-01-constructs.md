@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-20-01 Constructs and engine notes from the 20-01 builder
 
-Status: open (integrator: §1; engine owner: §2). Not blocking beyond `DECISIONS/open-20-requests.md` §2, which stays the one blocking request for 20-01. Recorded 2026-12-01 by the 20-01 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (integrator: §1; engine owner: §2). Not blocking beyond `DECISIONS/open-20-requests.md` §2, which stays the one blocking request for 20-01. Recorded 2026-12-01 by the 20-01 lesson builder.
 
 ## §1 Library constants and notation 20-01 shows (additions to open-20-requests §3)
 
@@ -38,3 +38,7 @@ and not the marker message. The same answer split over two lines with the marker
 ## Integrator, branch fixes (2026-12-02)
 
 Resolved with the chapter's rows (see `open-20-requests.md`, integrator section): the names of this file have rows at their lesson, reading-only where this file says so, and the items dropped `search = true` (except 20-03-ex1). Chapter applied.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §2 done: a finished line that keeps its marker reports "g1 still has its GAP marker" (`Prove.Refine`, selftest row 276). Registry demos for the 20-01 row exist. No engine item open.

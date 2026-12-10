@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 42-04-ex4m (math-lens extra, Mathlib; optional, off the clock; the chapter's Stretch is the core item 42-04-ex4m): two facts, graded against two
+# versions of a course library built on Mathlib (check 19, `libs`, compiled through the math
+# package): version 2 renames a Finset-sum lemma and keeps a deprecated alias, version 3 deletes it.
+expect     = "sorry two_mul_sum_range not_sum_le_two_mul"
+goal       = "pass"
+locked     = ["two_mul_sum_range", "not_sum_le_two_mul"]
+witness    = "none reason=no hypotheses: each statement is about every natural number"
+hypotheses = "all-used"
+libs       = ["TriSumLib.v2", "TriSumLib.v3"]

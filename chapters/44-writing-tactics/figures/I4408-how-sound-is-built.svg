@@ -1,0 +1,40 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img">
+  <title>sound is built from three lemmas, and the classical step sits in the first one only</title>
+  <desc>Four cards. At the top left, getD_decide: reading a proposition as a truth value agrees with the proposition, atom by atom; a note says this is the classical step, where Classical.propDecidable enters. An arrow labelled induction on the formula leads down to eval_iff: the Bool reading of any formula agrees with the statement it makes. At the top right, mem_assignments: every list of truth values is one of the rows. Arrows from eval_iff and from mem_assignments meet at the bottom card, sound: if taut says true, the statement holds. A note says that the kernel checked these proofs once, for every formula, and that nothing in them runs.</desc>
+  <defs>
+    <marker id="i4408ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <g class="fig-card"><rect x="6" y="8" width="140" height="74" rx="6"/></g>
+  <text class="fig-goal" x="76" y="26" text-anchor="middle">getD_decide</text>
+  <text class="fig-muted" x="76" y="42" text-anchor="middle">each atom read as a</text>
+  <text class="fig-muted" x="76" y="56" text-anchor="middle">truth value agrees</text>
+  <text class="fig-muted" x="76" y="70" text-anchor="middle">with the proposition</text>
+  <text class="fig-accent" x="12" y="98">the classical step:</text>
+  <text class="fig-muted" x="12" y="112">Classical.propDecidable</text>
+
+  <g class="fig-card"><rect x="154" y="8" width="140" height="74" rx="6"/></g>
+  <text class="fig-goal" x="224" y="26" text-anchor="middle">mem_assignments</text>
+  <text class="fig-muted" x="224" y="42" text-anchor="middle">every list of truth</text>
+  <text class="fig-muted" x="224" y="56" text-anchor="middle">values is one of</text>
+  <text class="fig-muted" x="224" y="70" text-anchor="middle">the rows</text>
+
+  <path class="fig-arrow" d="M76 120 V146" marker-end="url(#i4408ah)"/>
+  <text class="fig-label" x="84" y="136">by induction</text>
+
+  <g class="fig-card"><rect x="6" y="150" width="140" height="60" rx="6"/></g>
+  <text class="fig-goal" x="76" y="168" text-anchor="middle">eval_iff</text>
+  <text class="fig-muted" x="76" y="184" text-anchor="middle">every formula: Bool</text>
+  <text class="fig-muted" x="76" y="198" text-anchor="middle">reading = statement</text>
+
+  <path class="fig-arrow" d="M76 210 C76 228 110 232 124 242" marker-end="url(#i4408ah)"/>
+  <path class="fig-arrow" d="M224 82 V230 C224 236 200 240 180 244" marker-end="url(#i4408ah)"/>
+
+  <g class="fig-card closed"><rect x="56" y="246" width="188" height="44" rx="6"/></g>
+  <text class="fig-goal" x="150" y="264" text-anchor="middle">sound</text>
+  <text class="fig-muted" x="150" y="280" text-anchor="middle">taut says true ⇒ it holds</text>
+
+  <text class="fig-muted" x="150" y="308" text-anchor="middle">checked once by the kernel, for every</text>
+  <text class="fig-muted" x="150" y="322" text-anchor="middle">formula; nothing in these proofs runs</text>
+</svg>

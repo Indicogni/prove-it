@@ -758,6 +758,12 @@
       "introduced_in": [
         {
           "lesson": "21-02"
+        },
+        {
+          "lesson": "40-03",
+          "paths": [
+            "mastery-math"
+          ]
         }
       ]
     },
@@ -918,6 +924,17 @@
       "introduced_in": [
         {
           "lesson": "40-03"
+        }
+      ]
+    },
+    {
+      "key": "with_reducible",
+      "name": "with_reducible",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "41-04"
         }
       ]
     },

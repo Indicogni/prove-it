@@ -11,7 +11,7 @@ This folder holds the course text of the AI thread that belongs to no single cha
 
 ## Bring your own assistant
 
-In 26-05 and 36-05 (and 45-04 when it is built) you may hand a contract and its prompt to any assistant or agent you already use, then judge its reply yourself:
+In 26-05, 36-05 and 45-04 you may hand a contract and its prompt to any assistant or agent you already use, then judge its reply yourself:
 
 ```sh
 ./prove ai-check <reply> --against ai/byo/26-05/CONTRACT.lean

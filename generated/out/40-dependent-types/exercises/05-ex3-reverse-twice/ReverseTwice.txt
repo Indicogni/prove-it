@@ -1,0 +1,5 @@
+40-05-ex3  ReverseTwice.lean  (theorem reverse_snoc, theorem reverse_reverse)
+elaborated: no errors
+chapters/40-dependent-types/exercises/05-ex3-reverse-twice/ReverseTwice.lean:32:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/05-ex3-reverse-twice/ReverseTwice.lean:39:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry reverse_snoc reverse_reverse); fill the GAP regions next

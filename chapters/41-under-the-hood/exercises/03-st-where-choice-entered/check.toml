@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 41-03-st: read the states of the supplied proof `even_either_way_split` (anchors r1 to r3),
+# answer in ANSWERS.toml, then prove the locked copy under the constructive allow-list. The
+# witness applies the theorem to a batch of 4 records.
+expect          = "sorry even_either_way even_either_way_witness"
+goal            = "pass"
+locked          = ["even_either_way"]
+witness         = ["even_either_way_witness"]
+witness_applies = { even_either_way_witness = "even_either_way" }
+hypotheses      = "all-used"
+axioms          = "constructive"

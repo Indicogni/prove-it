@@ -1,4 +1,7 @@
+def OffByOneCaught.Findable: axioms: none (within this file's allow-list)
 def OffByOneCaught.SortedArr: axioms: none (within this file's allow-list)
 def OffByOneCaught.bsearchFast: axioms: propext, Quot.sound (within this file's allow-list)
 theorem OffByOneCaught.bsearchFast_complete: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)
+theorem OffByOneCaught.findable_left_fast: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)
+theorem OffByOneCaught.findable_right: axioms: propext, Quot.sound (within this file's allow-list)
 theorem OffByOneCaught.bsearchFast.induct_unfolding: axioms: propext, Quot.sound (within this file's allow-list)

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-01 (REASON, "What a benchmark score measures"): pass@k = 1 - (1 - p)^k on one problem,
+# for p = 0.01 and k = 1024, computed in `Float` and pinned. The lesson quotes the two `#eval` lines.
+expect = "pass"

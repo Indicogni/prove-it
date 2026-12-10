@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 41-02-st: read the states after plain `induction t` (anchor r1), match each goal to a minor
+# premise of `Tree.rec` and each hypothesis to the subtree it is about, answer in ANSWERS.toml,
+# then finish both cases. No hypotheses besides the tree, so no witness.
+expect     = "sorry size_mirror"
+goal       = "pass"
+locked     = ["size_mirror"]
+witness    = "none reason=no hypotheses: the statement is about every tree"
+hypotheses = "all-used"

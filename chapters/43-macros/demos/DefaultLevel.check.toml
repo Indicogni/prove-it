@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Default levels: a production that starts and ends with fixed text gets `max`; any other gets
+# `lead`, a level below `max` (`lead` is 1022, `max` 1024, `arg` 1023 between; Init/Notation.lean
+# L117-L121 at v4.36.0). The default `num` production and the explicit `syntax:lead` one fit the `lead`
+# slot and both fail the `max` slot (two parse errors); the bracketed one fits `max`.
+expect = "parse-error"

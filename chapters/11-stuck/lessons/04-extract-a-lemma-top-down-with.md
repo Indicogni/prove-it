@@ -68,8 +68,8 @@ id: b
 kind: choice
 prompt: The plan checks: no errors, only `sorry` warnings. What has been shown?
 choice: x | The theorem itself: Lean checked it, and only the lemma proofs are left as details. | misc=plan-is-proof
-choice: y | That the lemmas, if true, give the theorem; each `sorry` is still an open claim. | correct
 choice: z | Nothing yet: a file that uses `sorry` anywhere proves nothing until every hole is filled. | misc=sorry-voids-file
+choice: y | That the lemmas, if true, give the theorem; each `sorry` is still an open claim. | correct
 feedback: x | A `sorry` is not a detail. It is the axiom `sorryAx`, which proves any statement, false ones included ({{lesson 03-03}}). Until each lemma has a proof, the theorem rests on claims nobody has checked.
 feedback: z | It proves less than the theorem, but not nothing: Lean checked that each lemma's statement fits where the assembly uses it. That is not automatic. REASON shows a plan that fails this check before any lemma is proved.
 ```

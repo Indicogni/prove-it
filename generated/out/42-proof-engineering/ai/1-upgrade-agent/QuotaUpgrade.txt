@@ -1,0 +1,5 @@
+42-ai1  QuotaUpgrade.lean  (theorem remaining_charge_split, theorem within_apply)
+elaborated: no errors
+chapters/42-proof-engineering/ai/1-upgrade-agent/QuotaUpgrade.lean:23:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/ai/1-upgrade-agent/QuotaUpgrade.lean:30:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

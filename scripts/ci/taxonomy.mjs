@@ -5,7 +5,8 @@
 // The AI taxonomy has one source, ai/TAXONOMY.md (AUTHORING §4.11;
 // DECISIONS/open-capstone-policy-engine-requests.md §6). This script checks it against
 // site/site.json `ai_tags` and regenerates every `<!-- taxonomy: tag … -->` … `<!-- /taxonomy -->`
-// table in the capstones' Markdown files, so no capstone defines a tag in its own words.
+// table in the capstones' Markdown files and the chapters' gate READMEs, so no capstone or gate
+// defines a tag in its own words.
 //
 //   node scripts/ci/taxonomy.mjs            rewrite the tables
 //   node scripts/ci/taxonomy.mjs --check    exit 1 if a table is stale or the taxonomy disagrees
@@ -30,9 +31,13 @@ const walk = (d) => readdirSync(d).flatMap((n) => {
   return statSync(p).isDirectory() ? walk(p) : n.endsWith('.md') ? [p] : [];
 });
 let files = 0;
-for (const base of ['capstones', join('math', 'capstones')]) {
-  if (!existsSync(join(ROOT, base))) continue;
-  for (const p of walk(join(ROOT, base))) {
+// the capstones, and the gate and twin READMEs of every chapter (Gate 45 audits agent packages with
+// the same tags; open-45-gate-requests §3)
+const gateReadmes = (pre) => existsSync(join(ROOT, pre, 'chapters')) ? readdirSync(join(ROOT, pre, 'chapters')).flatMap((ch) =>
+  ['gate', join('gate', 'twin')].map((g) => join(ROOT, pre, 'chapters', ch, g, 'README.md')).filter((p) => existsSync(p))) : [];
+for (const base of ['capstones', join('math', 'capstones'), 'gates']) {
+  if (base !== 'gates' && !existsSync(join(ROOT, base))) continue;
+  for (const p of (base === 'gates' ? [...gateReadmes(''), ...gateReadmes('math')] : walk(join(ROOT, base)))) {
     const text = readFileSync(p, 'utf8');
     if (!text.includes('<!-- taxonomy:')) continue;
     files++;

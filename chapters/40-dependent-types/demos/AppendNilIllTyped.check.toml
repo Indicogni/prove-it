@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 40-04 read-the-error. `xs.append Vec.nil : Vec α (0 + n)` and `xs : Vec α n`; `=` needs one type, and
+# `0 + n` does not compute to `n` for a variable `n` (07-01). The statement itself is ill typed.
+expect = "error type-mismatch"

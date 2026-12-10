@@ -1,0 +1,5 @@
+def WhereTheWorkWent.tri: axioms: none (within this file's allow-list)
+theorem WhereTheWorkWent.tri_30: axioms: propext (within this file's allow-list)
+theorem WhereTheWorkWent.tri_30': axioms: propext, Quot.sound (within this file's allow-list)
+theorem WhereTheWorkWent.tri_60: axioms: propext (within this file's allow-list)
+theorem WhereTheWorkWent.two_mul_tri: axioms: propext, Quot.sound (within this file's allow-list)

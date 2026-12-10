@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-05 (the Equational Theories Project in miniature): one implication between magma laws
+# proved for every magma, one non-implication refuted by `nand` on Bool. Anchors m1-m2, n1-n5.
+expect = "pass"

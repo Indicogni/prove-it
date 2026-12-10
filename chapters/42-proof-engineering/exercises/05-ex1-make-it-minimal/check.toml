@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 42-05-ex1 (Warm-up): the learner writes a minimal working example of a failure. The goal is the
+# failure itself: omega fails, and its message still names the charged quota's `used` as an atom.
+expect  = "sorry charge"
+goal    = "error omega-failed \\(charge n q\\)\\.used"
+hidden  = "Hidden.lean"
+imports = ["Init"]

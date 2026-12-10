@@ -1,4 +1,296 @@
-{"x/36-review": "/learn/prove-it/36-structures-and-blueprints/#36-review",
+{"x/46-review": "/learn/prove-it/46-mathlib-in-depth/#46-review",
+ "x/46-mx": "/learn/prove-it/46-mathlib-in-depth/#46-mx",
+ "x/46-gate-twin": "/learn/prove-it/46-mathlib-in-depth/#46-gate-twin",
+ "x/46-gate": "/learn/prove-it/46-mathlib-in-depth/#46-gate",
+ "x/46-ai1": "/learn/prove-it/46-mathlib-in-depth/#46-ai1",
+ "x/46-02-st":
+ "/learn/prove-it/46-mathlib-in-depth/02-your-first-mathlib-pr/#46-02-st",
+ "x/46-02-ex2":
+ "/learn/prove-it/46-mathlib-in-depth/02-your-first-mathlib-pr/#46-02-ex2",
+ "x/46-02-ex1":
+ "/learn/prove-it/46-mathlib-in-depth/02-your-first-mathlib-pr/#46-02-ex1",
+ "x/46-01-st":
+ "/learn/prove-it/46-mathlib-in-depth/01-entering-an-unfamiliar-mathlib-area/#46-01-st",
+ "x/46-01-ex3":
+ "/learn/prove-it/46-mathlib-in-depth/01-entering-an-unfamiliar-mathlib-area/#46-01-ex3",
+ "x/46-01-ex2":
+ "/learn/prove-it/46-mathlib-in-depth/01-entering-an-unfamiliar-mathlib-area/#46-01-ex2",
+ "x/46-01-ex1":
+ "/learn/prove-it/46-mathlib-in-depth/01-entering-an-unfamiliar-mathlib-area/#46-01-ex1",
+ "x/45-review": "/learn/prove-it/45-proofs-in-an-ai-world/#45-review",
+ "x/45-mx": "/learn/prove-it/45-proofs-in-an-ai-world/#45-mx",
+ "x/45-gate-twin": "/learn/prove-it/45-proofs-in-an-ai-world/#45-gate-twin",
+ "x/45-gate": "/learn/prove-it/45-proofs-in-an-ai-world/#45-gate",
+ "x/45-ai3": "/learn/prove-it/45-proofs-in-an-ai-world/#45-ai3",
+ "x/45-ai2": "/learn/prove-it/45-proofs-in-an-ai-world/#45-ai2",
+ "x/45-ai1": "/learn/prove-it/45-proofs-in-an-ai-world/#45-ai1",
+ "x/45-05-st":
+ "/learn/prove-it/45-proofs-in-an-ai-world/05-what-large-ai-assisted-formalizations-show/#45-05-st",
+ "x/45-05-ex3":
+ "/learn/prove-it/45-proofs-in-an-ai-world/05-what-large-ai-assisted-formalizations-show/#45-05-ex3",
+ "x/45-05-ex2m":
+ "/learn/prove-it/45-proofs-in-an-ai-world/05-what-large-ai-assisted-formalizations-show/#45-05-ex2m",
+ "x/45-05-ex2":
+ "/learn/prove-it/45-proofs-in-an-ai-world/05-what-large-ai-assisted-formalizations-show/#45-05-ex2",
+ "x/45-05-ex1":
+ "/learn/prove-it/45-proofs-in-an-ai-world/05-what-large-ai-assisted-formalizations-show/#45-05-ex1",
+ "x/45-04-st":
+ "/learn/prove-it/45-proofs-in-an-ai-world/04-proving-with-an-assistant/#45-04-st",
+ "x/45-04-ex2m":
+ "/learn/prove-it/45-proofs-in-an-ai-world/04-proving-with-an-assistant/#45-04-ex2m",
+ "x/45-04-ex2":
+ "/learn/prove-it/45-proofs-in-an-ai-world/04-proving-with-an-assistant/#45-04-ex2",
+ "x/45-04-ex1":
+ "/learn/prove-it/45-proofs-in-an-ai-world/04-proving-with-an-assistant/#45-04-ex1",
+ "x/45-03-st":
+ "/learn/prove-it/45-proofs-in-an-ai-world/03-auditing-an-ai-proof/#45-03-st",
+ "x/45-03-ex2m":
+ "/learn/prove-it/45-proofs-in-an-ai-world/03-auditing-an-ai-proof/#45-03-ex2m",
+ "x/45-03-ex2":
+ "/learn/prove-it/45-proofs-in-an-ai-world/03-auditing-an-ai-proof/#45-03-ex2",
+ "x/45-03-ex1":
+ "/learn/prove-it/45-proofs-in-an-ai-world/03-auditing-an-ai-proof/#45-03-ex1",
+ "x/45-02-st":
+ "/learn/prove-it/45-proofs-in-an-ai-world/02-the-specification-problem/#45-02-st",
+ "x/45-02-ex2m":
+ "/learn/prove-it/45-proofs-in-an-ai-world/02-the-specification-problem/#45-02-ex2m",
+ "x/45-02-ex2":
+ "/learn/prove-it/45-proofs-in-an-ai-world/02-the-specification-problem/#45-02-ex2",
+ "x/45-02-ex1":
+ "/learn/prove-it/45-proofs-in-an-ai-world/02-the-specification-problem/#45-02-ex1",
+ "x/45-01-st":
+ "/learn/prove-it/45-proofs-in-an-ai-world/01-how-ai-provers-work/#45-01-st",
+ "x/45-01-ex2m":
+ "/learn/prove-it/45-proofs-in-an-ai-world/01-how-ai-provers-work/#45-01-ex2m",
+ "x/45-01-ex2":
+ "/learn/prove-it/45-proofs-in-an-ai-world/01-how-ai-provers-work/#45-01-ex2",
+ "x/45-01-ex1":
+ "/learn/prove-it/45-proofs-in-an-ai-world/01-how-ai-provers-work/#45-01-ex1",
+ "x/44-review": "/learn/prove-it/44-writing-tactics/#44-review",
+ "x/44-mx": "/learn/prove-it/44-writing-tactics/#44-mx",
+ "x/44-gate-twin": "/learn/prove-it/44-writing-tactics/#44-gate-twin",
+ "x/44-gate": "/learn/prove-it/44-writing-tactics/#44-gate",
+ "x/44-ai1": "/learn/prove-it/44-writing-tactics/#44-ai1",
+ "x/44-05-st":
+ "/learn/prove-it/44-writing-tactics/05-extending-automation-safely/#44-05-st",
+ "x/44-05-ex2m":
+ "/learn/prove-it/44-writing-tactics/05-extending-automation-safely/#44-05-ex2m",
+ "x/44-05-ex2":
+ "/learn/prove-it/44-writing-tactics/05-extending-automation-safely/#44-05-ex2",
+ "x/44-05-ex1":
+ "/learn/prove-it/44-writing-tactics/05-extending-automation-safely/#44-05-ex1",
+ "x/44-04-st":
+ "/learn/prove-it/44-writing-tactics/04-proof-by-reflection/#44-04-st",
+ "x/44-04-ex3":
+ "/learn/prove-it/44-writing-tactics/04-proof-by-reflection/#44-04-ex3",
+ "x/44-04-ex2m":
+ "/learn/prove-it/44-writing-tactics/04-proof-by-reflection/#44-04-ex2m",
+ "x/44-04-ex2":
+ "/learn/prove-it/44-writing-tactics/04-proof-by-reflection/#44-04-ex2",
+ "x/44-04-ex1":
+ "/learn/prove-it/44-writing-tactics/04-proof-by-reflection/#44-04-ex1",
+ "x/44-03-st": "/learn/prove-it/44-writing-tactics/03-a-first-tactic/#44-03-st",
+ "x/44-03-ex3":
+ "/learn/prove-it/44-writing-tactics/03-a-first-tactic/#44-03-ex3",
+ "x/44-03-ex2m":
+ "/learn/prove-it/44-writing-tactics/03-a-first-tactic/#44-03-ex2m",
+ "x/44-03-ex2":
+ "/learn/prove-it/44-writing-tactics/03-a-first-tactic/#44-03-ex2",
+ "x/44-03-ex1":
+ "/learn/prove-it/44-writing-tactics/03-a-first-tactic/#44-03-ex1",
+ "x/44-02-st":
+ "/learn/prove-it/44-writing-tactics/02-inspecting-and-building-terms/#44-02-st",
+ "x/44-02-ex2m":
+ "/learn/prove-it/44-writing-tactics/02-inspecting-and-building-terms/#44-02-ex2m",
+ "x/44-02-ex2":
+ "/learn/prove-it/44-writing-tactics/02-inspecting-and-building-terms/#44-02-ex2",
+ "x/44-02-ex1":
+ "/learn/prove-it/44-writing-tactics/02-inspecting-and-building-terms/#44-02-ex1",
+ "x/44-01-st":
+ "/learn/prove-it/44-writing-tactics/01-the-monad-stack/#44-01-st",
+ "x/44-01-ex2m":
+ "/learn/prove-it/44-writing-tactics/01-the-monad-stack/#44-01-ex2m",
+ "x/44-01-ex2":
+ "/learn/prove-it/44-writing-tactics/01-the-monad-stack/#44-01-ex2",
+ "x/44-01-ex1":
+ "/learn/prove-it/44-writing-tactics/01-the-monad-stack/#44-01-ex1",
+ "x/43-review": "/learn/prove-it/43-macros/#43-review",
+ "x/43-mx": "/learn/prove-it/43-macros/#43-mx",
+ "x/43-gate-twin": "/learn/prove-it/43-macros/#43-gate-twin",
+ "x/43-gate": "/learn/prove-it/43-macros/#43-gate",
+ "x/43-ai1": "/learn/prove-it/43-macros/#43-ai1",
+ "x/43-05-st": "/learn/prove-it/43-macros/05-what-macros-can-hide/#43-05-st",
+ "x/43-05-ex2m":
+ "/learn/prove-it/43-macros/05-what-macros-can-hide/#43-05-ex2m",
+ "x/43-05-ex2": "/learn/prove-it/43-macros/05-what-macros-can-hide/#43-05-ex2",
+ "x/43-05-ex1": "/learn/prove-it/43-macros/05-what-macros-can-hide/#43-05-ex1",
+ "x/43-04-st": "/learn/prove-it/43-macros/04-syntax-categories/#43-04-st",
+ "x/43-04-ex2m": "/learn/prove-it/43-macros/04-syntax-categories/#43-04-ex2m",
+ "x/43-04-ex2": "/learn/prove-it/43-macros/04-syntax-categories/#43-04-ex2",
+ "x/43-04-ex1": "/learn/prove-it/43-macros/04-syntax-categories/#43-04-ex1",
+ "x/43-03-st": "/learn/prove-it/43-macros/03-macro-and-macro-rules/#43-03-st",
+ "x/43-03-ex3m":
+ "/learn/prove-it/43-macros/03-macro-and-macro-rules/#43-03-ex3m",
+ "x/43-03-ex3": "/learn/prove-it/43-macros/03-macro-and-macro-rules/#43-03-ex3",
+ "x/43-03-ex2m":
+ "/learn/prove-it/43-macros/03-macro-and-macro-rules/#43-03-ex2m",
+ "x/43-03-ex2": "/learn/prove-it/43-macros/03-macro-and-macro-rules/#43-03-ex2",
+ "x/43-03-ex1": "/learn/prove-it/43-macros/03-macro-and-macro-rules/#43-03-ex1",
+ "x/43-02-st": "/learn/prove-it/43-macros/02-notation-and-infix/#43-02-st",
+ "x/43-02-ex2m": "/learn/prove-it/43-macros/02-notation-and-infix/#43-02-ex2m",
+ "x/43-02-ex2": "/learn/prove-it/43-macros/02-notation-and-infix/#43-02-ex2",
+ "x/43-02-ex1": "/learn/prove-it/43-macros/02-notation-and-infix/#43-02-ex1",
+ "x/43-01-st": "/learn/prove-it/43-macros/01-how-lean-reads-a-file/#43-01-st",
+ "x/43-01-ex2m":
+ "/learn/prove-it/43-macros/01-how-lean-reads-a-file/#43-01-ex2m",
+ "x/43-01-ex2": "/learn/prove-it/43-macros/01-how-lean-reads-a-file/#43-01-ex2",
+ "x/43-01-ex1": "/learn/prove-it/43-macros/01-how-lean-reads-a-file/#43-01-ex1",
+ "x/42-review": "/learn/prove-it/42-proof-engineering/#42-review",
+ "x/42-mx": "/learn/prove-it/42-proof-engineering/#42-mx",
+ "x/42-gate-twin": "/learn/prove-it/42-proof-engineering/#42-gate-twin",
+ "x/42-gate": "/learn/prove-it/42-proof-engineering/#42-gate",
+ "x/42-ai1": "/learn/prove-it/42-proof-engineering/#42-ai1",
+ "x/42-05-st":
+ "/learn/prove-it/42-proof-engineering/05-working-at-community-scale/#42-05-st",
+ "x/42-05-ex2m":
+ "/learn/prove-it/42-proof-engineering/05-working-at-community-scale/#42-05-ex2m",
+ "x/42-05-ex2":
+ "/learn/prove-it/42-proof-engineering/05-working-at-community-scale/#42-05-ex2",
+ "x/42-05-ex1":
+ "/learn/prove-it/42-proof-engineering/05-working-at-community-scale/#42-05-ex1",
+ "x/42-04-st": "/learn/prove-it/42-proof-engineering/04-upgrades/#42-04-st",
+ "x/42-04-ex4m": "/learn/prove-it/42-proof-engineering/04-upgrades/#42-04-ex4m",
+ "x/42-04-ex3": "/learn/prove-it/42-proof-engineering/04-upgrades/#42-04-ex3",
+ "x/42-04-ex2m": "/learn/prove-it/42-proof-engineering/04-upgrades/#42-04-ex2m",
+ "x/42-04-ex2": "/learn/prove-it/42-proof-engineering/04-upgrades/#42-04-ex2",
+ "x/42-04-ex1": "/learn/prove-it/42-proof-engineering/04-upgrades/#42-04-ex1",
+ "x/42-03-st": "/learn/prove-it/42-proof-engineering/03-projects/#42-03-st",
+ "x/42-03-ex2m": "/learn/prove-it/42-proof-engineering/03-projects/#42-03-ex2m",
+ "x/42-03-ex2": "/learn/prove-it/42-proof-engineering/03-projects/#42-03-ex2",
+ "x/42-03-ex1": "/learn/prove-it/42-proof-engineering/03-projects/#42-03-ex1",
+ "x/42-02-st":
+ "/learn/prove-it/42-proof-engineering/02-designing-a-lemma-api/#42-02-st",
+ "x/42-02-ex2m":
+ "/learn/prove-it/42-proof-engineering/02-designing-a-lemma-api/#42-02-ex2m",
+ "x/42-02-ex2":
+ "/learn/prove-it/42-proof-engineering/02-designing-a-lemma-api/#42-02-ex2",
+ "x/42-02-ex1":
+ "/learn/prove-it/42-proof-engineering/02-designing-a-lemma-api/#42-02-ex1",
+ "x/42-01-st":
+ "/learn/prove-it/42-proof-engineering/01-stable-and-fast-proofs/#42-01-st",
+ "x/42-01-ex2m":
+ "/learn/prove-it/42-proof-engineering/01-stable-and-fast-proofs/#42-01-ex2m",
+ "x/42-01-ex2":
+ "/learn/prove-it/42-proof-engineering/01-stable-and-fast-proofs/#42-01-ex2",
+ "x/42-01-ex1":
+ "/learn/prove-it/42-proof-engineering/01-stable-and-fast-proofs/#42-01-ex1",
+ "x/41-review": "/learn/prove-it/41-under-the-hood/#41-review",
+ "x/41-mx": "/learn/prove-it/41-under-the-hood/#41-mx",
+ "x/41-gate-twin": "/learn/prove-it/41-under-the-hood/#41-gate-twin",
+ "x/41-gate": "/learn/prove-it/41-under-the-hood/#41-gate",
+ "x/41-ai1": "/learn/prove-it/41-under-the-hood/#41-ai1",
+ "x/41-05-st":
+ "/learn/prove-it/41-under-the-hood/05-the-trust-ladder-in-full/#41-05-st",
+ "x/41-05-ex2m":
+ "/learn/prove-it/41-under-the-hood/05-the-trust-ladder-in-full/#41-05-ex2m",
+ "x/41-05-ex2":
+ "/learn/prove-it/41-under-the-hood/05-the-trust-ladder-in-full/#41-05-ex2",
+ "x/41-05-ex1":
+ "/learn/prove-it/41-under-the-hood/05-the-trust-ladder-in-full/#41-05-ex1",
+ "x/41-04-st":
+ "/learn/prove-it/41-under-the-hood/04-proof-irrelevance-decidable-transparency-computability/#41-04-st",
+ "x/41-04-ex2m":
+ "/learn/prove-it/41-under-the-hood/04-proof-irrelevance-decidable-transparency-computability/#41-04-ex2m",
+ "x/41-04-ex2":
+ "/learn/prove-it/41-under-the-hood/04-proof-irrelevance-decidable-transparency-computability/#41-04-ex2",
+ "x/41-04-ex1":
+ "/learn/prove-it/41-under-the-hood/04-proof-irrelevance-decidable-transparency-computability/#41-04-ex1",
+ "x/41-03-st":
+ "/learn/prove-it/41-under-the-hood/03-the-three-axioms/#41-03-st",
+ "x/41-03-ex4m":
+ "/learn/prove-it/41-under-the-hood/03-the-three-axioms/#41-03-ex4m",
+ "x/41-03-ex3":
+ "/learn/prove-it/41-under-the-hood/03-the-three-axioms/#41-03-ex3",
+ "x/41-03-ex2m":
+ "/learn/prove-it/41-under-the-hood/03-the-three-axioms/#41-03-ex2m",
+ "x/41-03-ex2":
+ "/learn/prove-it/41-under-the-hood/03-the-three-axioms/#41-03-ex2",
+ "x/41-03-ex1":
+ "/learn/prove-it/41-under-the-hood/03-the-three-axioms/#41-03-ex1",
+ "x/41-02-st":
+ "/learn/prove-it/41-under-the-hood/02-what-inductive-generates/#41-02-st",
+ "x/41-02-ex2m":
+ "/learn/prove-it/41-under-the-hood/02-what-inductive-generates/#41-02-ex2m",
+ "x/41-02-ex2":
+ "/learn/prove-it/41-under-the-hood/02-what-inductive-generates/#41-02-ex2",
+ "x/41-02-ex1":
+ "/learn/prove-it/41-under-the-hood/02-what-inductive-generates/#41-02-ex1",
+ "x/41-01-st": "/learn/prove-it/41-under-the-hood/01-universes/#41-01-st",
+ "x/41-01-ex2m": "/learn/prove-it/41-under-the-hood/01-universes/#41-01-ex2m",
+ "x/41-01-ex2": "/learn/prove-it/41-under-the-hood/01-universes/#41-01-ex2",
+ "x/41-01-ex1": "/learn/prove-it/41-under-the-hood/01-universes/#41-01-ex1",
+ "x/41-00-st":
+ "/learn/prove-it/41-under-the-hood/00-equivalence-relations-and-quotients-from-zero/#41-00-st",
+ "x/41-00-ex2m":
+ "/learn/prove-it/41-under-the-hood/00-equivalence-relations-and-quotients-from-zero/#41-00-ex2m",
+ "x/41-00-ex2":
+ "/learn/prove-it/41-under-the-hood/00-equivalence-relations-and-quotients-from-zero/#41-00-ex2",
+ "x/41-00-ex1":
+ "/learn/prove-it/41-under-the-hood/00-equivalence-relations-and-quotients-from-zero/#41-00-ex1",
+ "x/40-review": "/learn/prove-it/40-dependent-types/#40-review",
+ "x/40-mx": "/learn/prove-it/40-dependent-types/#40-mx",
+ "x/40-gate-twin": "/learn/prove-it/40-dependent-types/#40-gate-twin",
+ "x/40-gate": "/learn/prove-it/40-dependent-types/#40-gate",
+ "x/40-ai1": "/learn/prove-it/40-dependent-types/#40-ai1",
+ "x/40-05-st":
+ "/learn/prove-it/40-dependent-types/05-choosing-a-design/#40-05-st",
+ "x/40-05-ex4m":
+ "/learn/prove-it/40-dependent-types/05-choosing-a-design/#40-05-ex4m",
+ "x/40-05-ex3":
+ "/learn/prove-it/40-dependent-types/05-choosing-a-design/#40-05-ex3",
+ "x/40-05-ex2m":
+ "/learn/prove-it/40-dependent-types/05-choosing-a-design/#40-05-ex2m",
+ "x/40-05-ex2":
+ "/learn/prove-it/40-dependent-types/05-choosing-a-design/#40-05-ex2",
+ "x/40-05-ex1":
+ "/learn/prove-it/40-dependent-types/05-choosing-a-design/#40-05-ex1",
+ "x/40-04-st":
+ "/learn/prove-it/40-dependent-types/04-cast-and-equality-of-types/#40-04-st",
+ "x/40-04-ex2m":
+ "/learn/prove-it/40-dependent-types/04-cast-and-equality-of-types/#40-04-ex2m",
+ "x/40-04-ex2":
+ "/learn/prove-it/40-dependent-types/04-cast-and-equality-of-types/#40-04-ex2",
+ "x/40-04-ex1":
+ "/learn/prove-it/40-dependent-types/04-cast-and-equality-of-types/#40-04-ex1",
+ "x/40-03-st": "/learn/prove-it/40-dependent-types/03-motives/#40-03-st",
+ "x/40-03-ex2m": "/learn/prove-it/40-dependent-types/03-motives/#40-03-ex2m",
+ "x/40-03-ex2": "/learn/prove-it/40-dependent-types/03-motives/#40-03-ex2",
+ "x/40-03-ex1": "/learn/prove-it/40-dependent-types/03-motives/#40-03-ex1",
+ "x/40-02-st":
+ "/learn/prove-it/40-dependent-types/02-dependent-pattern-matching/#40-02-st",
+ "x/40-02-ex2m":
+ "/learn/prove-it/40-dependent-types/02-dependent-pattern-matching/#40-02-ex2m",
+ "x/40-02-ex2":
+ "/learn/prove-it/40-dependent-types/02-dependent-pattern-matching/#40-02-ex2",
+ "x/40-02-ex1":
+ "/learn/prove-it/40-dependent-types/02-dependent-pattern-matching/#40-02-ex1",
+ "x/40-01-st":
+ "/learn/prove-it/40-dependent-types/01-indexed-families/#40-01-st",
+ "x/40-01-ex2m":
+ "/learn/prove-it/40-dependent-types/01-indexed-families/#40-01-ex2m",
+ "x/40-01-ex2":
+ "/learn/prove-it/40-dependent-types/01-indexed-families/#40-01-ex2",
+ "x/40-01-ex1":
+ "/learn/prove-it/40-dependent-types/01-indexed-families/#40-01-ex1",
+ "x/40-00-st":
+ "/learn/prove-it/40-dependent-types/00-values-that-carry-proofs/#40-00-st",
+ "x/40-00-ex2m":
+ "/learn/prove-it/40-dependent-types/00-values-that-carry-proofs/#40-00-ex2m",
+ "x/40-00-ex2":
+ "/learn/prove-it/40-dependent-types/00-values-that-carry-proofs/#40-00-ex2",
+ "x/40-00-ex1":
+ "/learn/prove-it/40-dependent-types/00-values-that-carry-proofs/#40-00-ex1",
+ "x/36-review": "/learn/prove-it/36-structures-and-blueprints/#36-review",
  "x/36-mx": "/learn/prove-it/36-structures-and-blueprints/#36-mx",
  "x/36-gate-twin": "/learn/prove-it/36-structures-and-blueprints/#36-gate-twin",
  "x/36-gate": "/learn/prove-it/36-structures-and-blueprints/#36-gate",
@@ -1125,8 +1417,7 @@
  "40-03": "/learn/prove-it/40-dependent-types/03-motives/",
  "40-02": "/learn/prove-it/40-dependent-types/02-dependent-pattern-matching/",
  "40-01": "/learn/prove-it/40-dependent-types/01-indexed-families/",
- "40-00":
- "/learn/prove-it/40-dependent-types/00-values-that-carry-proofs-subtypes-and/",
+ "40-00": "/learn/prove-it/40-dependent-types/00-values-that-carry-proofs/",
  "36-05":
  "/learn/prove-it/36-structures-and-blueprints/05-formalizing-a-paper-result/",
  "36-04":

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 40-mx · Model answer
+
+`sumAcc_eq` is the work; `sumAcc_zero` is the case `acc = 0`, one rewrite and `0 + s = s`. The loop passes `acc + a`, not `acc`, to the rest of the batch, so an induction on `xs` with `acc` fixed gives a hypothesis about the wrong starting total, and the step cannot use it. `induction xs generalizing acc` (lesson 08-04) gives `ih : ∀ acc, xs.sumAcc acc = acc + xs.sum`, which the step applies at `acc + a`; after unfolding one step of each definition the goal is `acc + a + xs.sum = acc + (a + xs.sum)`, which `omega` closes. The vector's length plays no part in the proof: `induction` on a `Vec` works as on a list (lesson 40-01), and the index only guarantees that the batch has `n` readings. What the proof does not show: anything about the cost of the loop, or about overflow on a device with fixed-width numbers.

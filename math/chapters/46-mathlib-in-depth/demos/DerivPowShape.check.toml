@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 46-01-ex3: `exact h3` before cleaning fails with a type mismatch (the general shape of
+# `hasDerivAt_pow`: a cast of 2, the exponent 2 - 1, the factor `id`), pinned on the first
+# example (an `example`, so the pinned failure leaves no declaration with `sorry`). After `simp at h3`, `exact h3` closes the goal: `exact` checks at default
+# transparency, so it unfolds `+` on functions, `(f + g) x = f x + g x`. `simpa using h3` fails
+# (pinned): its closing check matches only up to reducible unfolding, so it does not see that
+# `f + g` is `fun x => f x + g x`; `simpa [Pi.add_def] using h3` rewrites that and closes the goal.
+expect = "pass"
+version_scoped = true

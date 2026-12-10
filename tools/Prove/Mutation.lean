@@ -97,7 +97,10 @@ def splice (s : String) (a b : Nat) (r : String) : String :=
 
 #guard splice "x < y" 2 3 "≤" == "x ≤ y"
 
-/-- The `def` block of `impl` in a file's lines: `(first, last)` 0-based line indices. -/
+/-- The `def` block of `impl` in a file's lines: `(first, last)` 0-based line indices. The block
+runs to the last indented (or `|`) line after the `def`, and takes in a `termination_by` or
+`decreasing_by` clause written at column 0 with its indented lines (lesson 09's style), so that
+the copy keeps its termination proof. -/
 def implBlock? (lines : Array String) (impl : String) : Option (Nat × Nat) := Id.run do
   let short := (impl.splitOn ".").getLastD impl
   let mut start : Option Nat := none
@@ -115,7 +118,9 @@ def implBlock? (lines : Array String) (impl : String) : Option (Nat × Nat) := I
   while j < lines.size do
     let l := lines[j]!
     if Text.isBlank l then j := j + 1; continue
-    if l.startsWith " " || l.startsWith "\t" || (Text.trim l).startsWith "|" then last := j; j := j + 1
+    let t := Text.trim l
+    if l.startsWith " " || l.startsWith "\t" || t.startsWith "|" ||
+        t.startsWith "termination_by" || t.startsWith "decreasing_by" then last := j; j := j + 1
     else break
   return some (s, last)
 
@@ -197,7 +202,9 @@ def candidates (block : String) : Array Candidate := Id.run do
     if t.startsWith "|" && (t.splitOn "=>").length > 1 then
       let ind := l.length - (Text.trimLeft l).length
       let rhs := Text.trim ("=>".intercalate ((t.splitOn "=>").drop 1))
-      some (k, ind, rhs)
+      -- an arm whose right side starts on the next line is left alone: swapping it in or out
+      -- wrote a mutant that does not parse and failed every hidden check (open-drills-engine-requests §5)
+      if rhs.isEmpty then none else some (k, ind, rhs)
     else none
   for (k, ind, _) in arms do
     for (k', ind', rhs') in arms do
@@ -288,9 +295,10 @@ def rename (text old new : String) : String := Id.run do
 #guard rename "def insertImpl (x : Nat) : List Nat → List Nat\n  | y :: ys => insertImpl x ys" "insertImpl" "sm1" ==
   "def sm1 (x : Nat) : List Nat → List Nat\n  | y :: ys => sm1 x ys"
 
-/-- The namespace a course file opens first (its file namespace, §7.5), or `""`. -/
+/-- The namespace a course file opens first (its file namespace, §7.5), or `""`. Comments are
+blanked first: a doc comment line that starts with the word "namespace" is not a command. -/
 def fileNamespace (text : String) : String :=
-  ((Text.splitLines text).findSome? fun l =>
+  ((Text.splitLines (Text.blankCommentsAndStrings text)).findSome? fun l =>
     match (tokens l).map (·.text) |>.toList with
     | "namespace" :: n :: _ => some n
     | _ => none).getD ""
@@ -326,6 +334,9 @@ private def blockI : String := "def insertImpl (x : Nat) : List Nat → List Nat
    (5, "| y :: ys => if x ≤ y then x :: y :: ys else insertImpl x ys"), (6, "| [] => []"), (6, "| [] => 0"),
    (6, "| [] => none"), (6, "| [] => false"), (6, "| [] => #[]")]
 #guard implBlock? #["namespace A", "/-- doc -/", "def insertImpl (x : Nat) : List Nat → List Nat", "  | [] => [x]", "", "  | _ => []", "", "theorem t : True := trivial"] "insertImpl" == some (2, 5)
+#guard implBlock? #["def pages (k : Nat) (xs : List Nat) : List (List Nat) :=", "  if h : 0 < k then xs :: pages k (xs.drop k) else []",
+  "termination_by xs.length", "decreasing_by", "  omega", "", "def inputs := 1"] "pages" == some (0, 4)
 #guard fileNamespace "-- x\nnamespace Sorting\ndef f := 1\n" == "Sorting"
+#guard fileNamespace "/-! The\nnamespace is the file's own. -/\nnamespace Sorting\n" == "Sorting"
 
 end Prove.Mutation

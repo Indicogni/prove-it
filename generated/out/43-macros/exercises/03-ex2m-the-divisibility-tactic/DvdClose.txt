@@ -1,0 +1,6 @@
+43-03-ex2m  DvdClose.lean  (theorem three_dvd, theorem seven_dvd, theorem three_dvd_six_mul)
+elaborated: no errors
+chapters/43-macros/exercises/03-ex2m-the-divisibility-tactic/DvdClose.lean:16:8: warning: declaration uses `sorry`
+chapters/43-macros/exercises/03-ex2m-the-divisibility-tactic/DvdClose.lean:22:8: warning: declaration uses `sorry`
+chapters/43-macros/exercises/03-ex2m-the-divisibility-tactic/DvdClose.lean:28:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry three_dvd seven_dvd three_dvd_six_mul); fill the GAP regions next

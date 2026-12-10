@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 42-05 COMMIT a: Lean accepts main_bound; the `sorry` warning appears on log_bound only, and
+# `#print axioms main_bound` (pinned) lists sorryAx. Local tag sorry-blocks-use.
+expect = "sorry log_bound main_bound"

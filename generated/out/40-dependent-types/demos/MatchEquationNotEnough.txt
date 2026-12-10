@@ -1,0 +1,14 @@
+40-dependent-types/demos/MatchEquationNotEnough  MatchEquationNotEnough.lean
+elaborated: 1 error (line 20: omega could not prove the goal:)
+chapters/40-dependent-types/demos/MatchEquationNotEnough.lean:20:38: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a - b ≤ -2
+  a - c ≥ 0
+where
+ a := ↑k
+ b := ↑n
+ c := ↑n✝
+as expected: error omega-failed

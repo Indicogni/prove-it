@@ -1,0 +1,7 @@
+41-00-ex2m  AddMod7.lean  (theorem add7_cls, theorem four_plus_five, theorem div_not_respected, def add7)
+elaborated: no errors
+chapters/41-under-the-hood/exercises/00-ex2m-addition-mod-seven/AddMod7.lean:27:4: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/00-ex2m-addition-mod-seven/AddMod7.lean:32:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/00-ex2m-addition-mod-seven/AddMod7.lean:38:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/00-ex2m-addition-mod-seven/AddMod7.lean:45:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry add7 add7_cls four_plus_five div_not_respected); fill the GAP regions next

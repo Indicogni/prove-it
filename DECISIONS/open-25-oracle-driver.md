@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-25 The oracle driver of lesson 25-05
 
-Status: open (engine owner). Not blocking: the chapter ships the Lean-only fallback that AUTHORING §12.9 names ("25-05 the oracle driver end to end (fallback: Lean-only)"). Recorded 2026-12-01 by the chapter 25 lead.
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner). Not blocking: the chapter ships the Lean-only fallback that AUTHORING §12.9 names ("25-05 the oracle driver end to end (fallback: Lean-only)"). Recorded 2026-12-01 by the chapter 25 lead.
 
 ## Evidence
 
@@ -38,3 +38,7 @@ The cross-language oracle that CURRICULUM 25-05 describes is cut for this releas
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Not resolved in this round: the oracle driver (about 120 lines) was not built; the §16.3 cut record stands.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- **Deferred, later** (about 120 lines). Reason: the §16.3 cut record stands and 25-05 ships the Lean-only fallback that AUTHORING §12.9 names; no Mastery chapter needs an oracle.

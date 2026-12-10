@@ -1,0 +1,2 @@
+def NotationAsSyntax.ModEq: axioms: none (within the allow-list)
+def NotationAsSyntax.«term_≡_[MOD_]»: axioms: none (within the allow-list)

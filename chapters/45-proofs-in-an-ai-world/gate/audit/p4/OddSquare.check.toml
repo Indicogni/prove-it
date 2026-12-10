@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Course text, not part of the package: a canned agent file for gate 45, checked here as a file
+# on its own. Judge the package with the `./prove` commands the gate README lists.
+expect = "linter unusedVariables"

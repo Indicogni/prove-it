@@ -1,0 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 40-02-ex1 · model answer
+
+`cases xs` asks which constructor built `xs`. Its type is `Vec α (n + 1)`, and Lean compares that index with each constructor's: `nil` has index `0`, and `0` and `n + 1` are different constructors of `Nat`, so that case is dropped; `cons` has index `k + 1`, which matches with `k := n`. One case is left, `cons a ys`, and in it both sides of each theorem compute to the same term (`head` and `tail` read the constructor, `map` rebuilds it), so `rfl` closes it. Writing a `nil` alternative is refused ("Alternative `nil` is not needed", `demos/NilNotNeeded.lean`); `induction xs` is refused because the index `n + 1` is not a variable; `rfl` on its own fails because `head` and `map` cannot compute on a variable vector until it is taken apart. The theorems say nothing about vectors of length 0, which have no head; their statements cannot even be written for them.
+
+`empty_reads_agree` is a statement about every value of `Fin 0`, a type with no values. `nofun` is `fun x => nomatch x`, a function whose match has no rows; `intro i` followed by `exact nomatch i` is the same proof in two steps. `omega` is turned off in this item, because it would close the goal from `i.isLt` without the empty-type move the lesson teaches.

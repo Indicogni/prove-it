@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 43-01-st: read the states after `intro n` (i1) and `intro hn` (i2) in the supplied start of
+# `pred_ne_self`, answer in ANSWERS.toml, then finish the proof.
+expect     = "sorry pred_ne_self"
+goal       = "pass"
+locked     = ["pred_ne_self"]
+witness    = "none reason=no hypotheses outside the statement; the bound n > 0 is a premise inside it, and the proof uses it"
+hypotheses = "all-used"

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = 'check 11: an object a kill names (`sample`) is allowed in the learner definition when the vocabulary names it exactly (41-03-ex4m and its setoid)'
+item    = "05-05-ex2"
+file    = "ObjK.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+message = 'vocabulary respected'
+owner   = "GRADE"

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 41-03 core, code lens (stage IV): the learner proves `sumAcc_eq` and `fast_eq_spec` and states and
+# proves `transport` in `helpers`; the hidden fragment pins its statement and applies it (witness).
+expect          = "sorry sumAcc_eq fast_eq_spec"
+goal            = "pass"
+locked          = ["sumAcc_eq", "fast_eq_spec"]
+hidden          = "Hidden.lean"
+helpers_checked = ["transport"]
+witness         = ["transport_witness"]
+hypotheses      = "all-used"
+axioms          = "constructive"

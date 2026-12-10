@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-25-02 Mutation: a dotted implementation name is not forbidden in the learner's statement
 
-Status: open (engine owner, `tools/Prove/MutationRun.lean`). Not blocking since 2026-12-02: `25-02-ex2` ships the `kills` workaround of `DECISIONS/open-25-03-mutation-dotted-impl.md` (see "Chapter integrator" below). Recorded 2026-12-01 by the 25-02 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner, `tools/Prove/MutationRun.lean`). Not blocking since 2026-12-02: `25-02-ex2` ships the `kills` workaround of `DECISIONS/open-25-03-mutation-dotted-impl.md` (see "Chapter integrator" below). Recorded 2026-12-01 by the 25-02 lesson builder.
 
 ## Evidence
 
@@ -47,3 +47,8 @@ Restore step when the engine fix lands: remove `kills = ["spec_ref"]` and its co
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Partly resolved: `planMutation` forbids the full dotted name (`pre ++ m.impl`), so `Meter.record` written in a learner statement fails check 11. The other parts of the mutation requests (polymorphic implementations, match arms on the next line, curried probes) remain open.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done: `planMutation` forbids the full dotted name (`pre ++ m.impl`). The other mutation requests are tracked in open-25-01 (§2, §3) and open-24-03.
+- Restore step (chapter 25, optional): remove `kills = ["spec_ref"]` and its comment from the 25-02-ex2 `check.toml`, rerun `./prove dev vacuity 25-02-ex2` and `--reference`.

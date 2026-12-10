@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: MIT
+# 41-04 transparency table: exact does not unfold an irreducible definition.
+expect = "error type-mismatch"

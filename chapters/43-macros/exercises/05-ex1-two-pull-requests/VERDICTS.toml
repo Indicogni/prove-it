@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# For each pull request under audit/, write verdict = "accept" or "reject", and the ./prove command
+# whose output is your evidence, naming the pull request's file from the repository root. The shape,
+# with `prN/YourFile.lean` standing for the folder and file you mean and the command your choice:
+# evidence = "./prove axioms chapters/43-macros/exercises/05-ex1-two-pull-requests/audit/prN/YourFile.lean"
+
+[pr1]
+verdict  = ""
+evidence = ""
+
+[pr2]
+verdict  = ""
+evidence = ""

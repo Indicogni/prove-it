@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# README hook and 44-01 COMMIT a: decide proves the Bool swap for all four pairs; on the Prop
+# swap it finds no Decidable instance (closed form) or refuses free variables (open form); with
+# `open Classical` it finds Classical.propDecidable and gets stuck at `choice` (44-01 reveal a).
+# Lesson 44-04 answers the hook by reflection.
+expect = "pass"

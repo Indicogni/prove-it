@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-00 A free-file check passes a theorem the kernel never checked
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Not blocking: chapter 00 now states the limit and scopes its claims. Recorded 2026-11-30 by the chapter 00 fixer, round 2.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Not blocking: chapter 00 now states the limit and scopes its claims. Recorded 2026-11-30 by the chapter 00 fixer, round 2.
 
 ## Evidence
 
@@ -41,3 +41,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 
 - **Request 1:** **Resolved.** `./prove check <file>` on a file outside an item prints an advice line for each construct that switches a check off or trusts compiled code: an import outside `Init` and `Std`, a `debug.*` option, `set_option maxHeartbeats 0`, `native_decide` and `decide +native` ("advice: banned construct in graded work: `import Lean`; a file that imports more than `Init` and `Std` can run code of its own while Lean reads it, and a check of the file on its own does not re-check its proofs in a clean process"). `Prove.freeFileAdvice` in `tools/Prove/Check.lean`; build-time `#guard`; selftest row 236. The demo's generated output changes accordingly (`./prove dev facts` was rerun).
 - **Request 2:** **Deferred, with an estimate.** The clean-process replay on a free file needs the worker's `.olean` and a grading request with an empty challenge: about 40 lines (`checkPlainFile` and `Grade.Cli`). It lands with `./prove ai-check` (before 26-05), which needs the same path. Until then the 00-04 sentence stays true, and Request 1's advice line names the limit on the file itself.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Request 2 done: the free-file kernel replay landed with `./prove ai-check` (2026-12-01, branch preparation; selftest row 252). No engine item open.

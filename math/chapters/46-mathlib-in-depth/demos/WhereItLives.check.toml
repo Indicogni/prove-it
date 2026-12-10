@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 46-01 folder layer and 46-02 import minimization: `#min_imports in` names the modules one
+# declaration needs, so it also names where a lemma lives.
+expect = "pass"
+version_scoped = true

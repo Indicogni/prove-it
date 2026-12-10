@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# 45-02 core (math), a kills item (AUTHORING §5.1 kind 5): the learner defines `IsGcd` and proves
+# the locked theorems about it: one reference object, three mutant objects, two holds families
+# (`holds_family`, whose n = 0 case refuses a "greatest" read as `≤`; `holds_scaled`, whose answer is
+# neither number, which refuses a clause the test numbers happen to meet: solutions mirror cheats C1
+# and C2), a kills family, a uniqueness check at 12 and 18, and witnesses. Fixer round 2 removed the
+# sandwiches `gcd_dvd_both` and `common_dvd_gcd`: their statements dictated the definition.
+# The lesson's math lens is the lcm (demos/ProductNotLeast), so the lesson never prints IsGcd.
+# `./prove dev vacuity 45-02-ex2m` reports always-true, always-false and object-listing caught.
+expect       = "sorry"
+goal         = "pass"
+learner_defs = ["IsGcd"]
+locked       = ["holds_ref", "kills_m1", "kills_m2", "kills_m3", "holds_family", "kills_family", "holds_scaled", "unique_ref", "unique_ref_witness", "exists_gcd"]
+kills        = ["holds_ref", "kills_m1", "kills_m2", "kills_m3", "holds_family", "kills_family", "holds_scaled", "unique_ref", "exists_gcd"]
+vocabulary   = ["Dvd.dvd"]
+witness         = ["exists_gcd", "unique_ref_witness"]
+witness_applies = { unique_ref_witness = "unique_ref" }
+hypotheses   = "all-used"

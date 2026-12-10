@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Write one word per answer between the quotes: none, constructive or classical.
+# README.md, next to this file, says what each word means and which theorem each key names.
+
+[prime_seven]
+answer = ""
+
+[nat_add_comm]
+answer = ""
+
+[int_add_comm]
+answer = ""
+
+[real_add_comm]
+answer = ""
+
+[card_three]
+answer = ""

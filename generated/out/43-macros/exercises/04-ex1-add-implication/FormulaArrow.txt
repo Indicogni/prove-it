@@ -1,0 +1,4 @@
+43-04-ex1  FormulaArrow.lean  (theorem imp_self)
+elaborated: no errors
+chapters/43-macros/exercises/04-ex1-add-implication/FormulaArrow.lean:59:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry imp_self); fill the GAP regions next

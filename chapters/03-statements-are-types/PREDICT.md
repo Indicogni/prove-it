@@ -6,10 +6,10 @@ Write your answer and how sure you are before you open the lesson.
 ## 03-01 · Prop is not Bool
 
 **03-01-a.** You type `#check 2 + 2 = 5` into Lean. `#check` prints the type of what follows it. What does it print?
+- w) `2 + 2 = 5 : Prop`
 - x) `false`: the claim is wrong
 - y) An error: a false claim
 - z) `2 + 2 = 5 : Bool`
-- w) `2 + 2 = 5 : Prop`
 
 **03-01-b.** 01-05 A test is a theorem about one input proved `theorem double_three : double 3 = 6 := by rfl`. A later line reads `theorem again : double 3 = 6 := double_three`, with no `by` and no `rfl`. What does Lean do with that line?
 - x) Refuses it: `double_three` holds the Bool `true`, and a Bool proves nothing.
@@ -21,14 +21,14 @@ Write your answer and how sure you are before you open the lesson.
 
 **03-02-a.** A file contains the line `theorem two : Nat := 2`. Lean checks the file. What happens?
 - x) Lean accepts it: `theorem` and `def` mean the same thing, so this names the number 2.
-- y) An error: the type after the colon of a `theorem` must be a statement, and `Nat` is not one.
 - z) An error: the proof of a theorem must be a script after `by`, not a plain value such as `2`.
+- y) An error: the type after the colon of a `theorem` must be a statement, and `Nat` is not one.
 
 **03-02-b.** `p ∧ q` (read "p and q") is a structure, like those of chapter 02. The context holds `hp : p` and `hq : q`. Which term proves `q ∧ p`?
 - x) `⟨hp, hq⟩`: both proofs, in any order
-- y) `⟨hq, hp⟩`: both proofs, in this order
 - z) `hq`: one half shows that the pair holds
 - w) `true`: both facts hold, so it is true
+- y) `⟨hq, hp⟩`: both proofs, in this order
 
 ## 03-03 · Holes and what they cost
 
@@ -36,8 +36,8 @@ Write your answer and how sure you are before you open the lesson.
 (a number)
 
 **03-03-b.** In the same file, what does `#print axioms even_twelve` report? (00-04 Who checks the checker used this command: it lists the axioms a theorem rests on.)
-- x) That it depends on no axioms: `even_twelve` has no `sorry` of its own.
 - y) That it depends on `sorryAx`.
+- x) That it depends on no axioms: `even_twelve` has no `sorry` of its own.
 - z) An error: `even_twelve` is not proved.
 - w) That `even_twelve` depends on no axioms, because `sorry` is skipped.
 
@@ -50,6 +50,6 @@ Write your answer and how sure you are before you open the lesson.
 - w) None of them: only a proof that a machine has checked is rigorous.
 
 **03-04-b.** You type `theorem t : 3 | 12 := by decide`, using the vertical bar key on your keyboard. What happens?
+- z) Lean stops with a parse error before `decide` runs.
 - x) Lean proves that 3 divides 12.
 - y) Lean proves "3 or 12", as `|` means "or" in many programming languages.
-- z) Lean stops with a parse error before `decide` runs.

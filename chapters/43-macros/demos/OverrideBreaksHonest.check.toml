@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# After the override, the statement `3 ∣ 3 * 4` parses to `True`, while the lemma's type, read
+# from the library, still prints with `∣`: a type mismatch between two texts that look related.
+expect = "error type-mismatch"

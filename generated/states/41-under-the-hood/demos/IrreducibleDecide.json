@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [13, 2, 13, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Tactic `decide` failed to reduce\n  @decide (doubleI 2 = 4) (instDecidableEqNat (doubleI 2) 4)\nto `true` or `false`.\n\nAfter unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at\n  (doubleI 2).beq 4",
+     "severity": "error",
+     "range": [13, 2, 13, 8]}],
+   "label": null,
+   "kind": "decide",
+   "failed": true,
+   "decl": "IrreducibleDecide._example",
+   "closed": [],
+   "before":
+   [{"text": "⊢ doubleI 2 = 4",
+     "target": "doubleI 2 = 4",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "41-under-the-hood/demos/IrreducibleDecide",
+ "decl": "IrreducibleDecide._example"}

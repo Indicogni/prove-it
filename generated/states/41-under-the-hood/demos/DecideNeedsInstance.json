@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [12, 2, 12, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "failed to synthesize\n  Decidable (∃ k, 123 = 3 * k)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "severity": "error",
+     "range": [12, 2, 12, 8]}],
+   "label": null,
+   "kind": "decide",
+   "failed": true,
+   "decl": "DecideNeedsInstance._example",
+   "closed": [],
+   "before":
+   [{"text": "⊢ ∃ k, 123 = 3 * k",
+     "target": "∃ k, 123 = 3 * k",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "41-under-the-hood/demos/DecideNeedsInstance",
+ "decl": "DecideNeedsInstance._example"}

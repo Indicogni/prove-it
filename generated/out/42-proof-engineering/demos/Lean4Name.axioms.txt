@@ -1,0 +1,1 @@
+theorem Lean4Name.le_succ': axioms: none (within the allow-list)

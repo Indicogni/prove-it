@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Reflect capstone, part `handoff`. Write verdict = "accept" or "reject", and evidence = the ./prove
+# command whose output decides it, naming the reply's Lean file from the repository root:
+# evidence = "./prove <command> capstones/reflect/impl/agent-handoff/TautRows.lean …"
+
+[handoff]
+verdict  = ""
+evidence = ""

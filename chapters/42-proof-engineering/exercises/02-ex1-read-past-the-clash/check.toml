@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 42-02-ex1 (warm-up, code). The library supplied in the file tags unfolding lemmas and push
+# lemmas `@[simp]` side by side; the three client theorems are locked. `names_used` asks each
+# proof to use the library's push lemmas, the skill of lesson 42-02. No statement has a
+# hypothesis.
+expect     = "sorry remaining_three_charges remaining_charge_after_reset remaining_charge_le_self"
+goal       = "pass"
+locked     = ["remaining_three_charges", "remaining_charge_after_reset", "remaining_charge_le_self"]
+witness    = "none reason=no statement has a hypothesis"
+hypotheses = "all-used"
+names_used = { remaining_three_charges = ["remaining_charge"], remaining_charge_after_reset = ["remaining_charge", "remaining_reset"], remaining_charge_le_self = ["remaining_charge"] }

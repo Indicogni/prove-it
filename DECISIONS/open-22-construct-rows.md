@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-22 Construct and tactic rows chapter 22 needs
 
-Status: open (integrator: schedule rows and the matching `chapter.json` lists; engine owner: registry demos). Not blocking for 22-01 to 22-04 once the workaround below is used; blocking for the graded practice of the experimental lesson 22-05 only. Recorded 2026-12-01 by the chapter 22 lead.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (integrator: schedule rows and the matching `chapter.json` lists; engine owner: registry demos). Not blocking for 22-01 to 22-04 once the workaround below is used; blocking for the graded practice of the experimental lesson 22-05 only. Recorded 2026-12-01 by the chapter 22 lead.
 
 ## Evidence
 
@@ -52,3 +52,7 @@ The experimental lesson is never on a core path (AUTHORING §4.2, §12.10), so t
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Engine part: `vcgen` registered (tactic registry, demo region in `tools/registry/core/Tactics.lean`, schedule entry at 22-05). Its kind is recorded as `Lean.Parser.Tactic.vcgenMacro`: the worker records a `tactic_alt` of another package as the kind it stands for. The triple notation and contracts sit in supplied statements, which check 12 does not police; `List.sum` has its 20-05 row. 22-05-ex3 passes `--reference` with `goal = "pass"`. The 22-02 row for `decide_eq_true_eq` is the integrator's.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Engine part done (`vcgen` registered). No engine item open.

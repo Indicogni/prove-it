@@ -1,0 +1,9 @@
+41-under-the-hood/demos/IrreducibleExact  IrreducibleExact.lean
+elaborated: 1 error (line 13: Type mismatch)
+chapters/41-under-the-hood/demos/IrreducibleExact.lean:13:2: error: Type mismatch
+  h
+has type
+  n + n = 4
+but is expected to have type
+  doubleI n = 4
+as expected: error type-mismatch

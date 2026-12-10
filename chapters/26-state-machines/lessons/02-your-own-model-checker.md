@@ -13,7 +13,7 @@ constructs: []
 requires: []
 lens: both
 lab: proof-theater
-lab_model: 26-state-machines/examples/LeaseChecker#replay_reach
+lab_model: 26-state-machines/examples/LeaseChecker#replay_cons
 figures: [I63b, I2604]
 recall: [09-04-b, 26-01-a, 12-05-b]
 skills: [evidence, abstraction]
@@ -39,8 +39,8 @@ The checker comes in two versions. One answers one of three reports. The other a
 id: a
 kind: choice
 prompt: The checker gets a budget of six looks on the handoff with expiry. The `Option` version answers `none`. What does that `none` tell you?
-choice: x | No run of the protocol reaches two leaders. | misc=M66
 choice: y | Nothing about the states past the budget: the search stopped. | correct
+choice: x | No run of the protocol reaches two leaders. | misc=M66
 choice: z | Nothing yet: only a `complete` from the `Report` version would prove that no run reaches two leaders. | misc=complete-is-a-proof
 choice: w | The same as any budget would: more fuel only makes the search take longer. | misc=more-fuel-same-answer
 feedback: x | `none` is also what the search answers when its budget runs out before it gets to a bad state. One value covers "safe" and "I stopped looking". The reveal raises the budget, and the same search finds two leaders.
@@ -264,7 +264,27 @@ inductive Reach {S A : Type} (next : S → A → Option S) (start : S) : S → P
   | step (s t : S) (a : A) (hs : Reach next start s) (ha : next s a = some t) : Reach next start t
 ```
 
-`replay_reach` connects the two: if replaying a path from a reachable state ends in a state, that state is reachable. Here it is in full:
+`replay_reach` connects the two: if replaying a path from a reachable state ends in a state, that state is reachable. Its proof takes the path one event at a time, so first a lemma about one event. `replay_cons` says what a replay of `a :: rest` that ends in `t` tells you: the event `a` happened from `s`, and replaying `rest` from where it led ends in `t`.
+
+```lean
+theorem replay_cons {S A : Type} (next : S → A → Option S) (s t : S) (a : A) (rest : List A)
+    (h : replay next s (a :: rest) = some t) :
+    ∃ u, next s a = some u ∧ replay next u rest = some t := by
+  unfold replay at h -- @at r6
+  split at h -- @at r7
+  next u hu =>
+    exact ⟨u, hu, h⟩ -- @at r8
+  next hu =>
+    cases h -- @at r9
+```
+
+:::lab proof-theater model=26-state-machines/examples/LeaseChecker#replay_cons caption="What you're looking at: replay_cons, step by step, with Lean's goals. After split at h, pick `h_1` in the case menu to read that goal by itself, then the case where the event could not happen."
+Step to `split at h` in `replay_cons`. Before you step past it: how many goals will it leave, and what will `h` say in each? One case closes with `cases h`. Why is there nothing to prove there?
+:::
+
+`unfold replay at h` shows the `match` inside `replay`, and `split at h` splits on it: one goal where the first event happened, and one where it could not. In the first, the `next u hu =>` line names the state the event led to `u` and the equation `hu : next s a = some u`. Here `next` is the tactic of {{lesson 05-04}}, which names the new hypotheses of the next goal; it has nothing to do with the function argument that happens to be called `next` too. There `h` is the replay of `rest` from `u`, and `⟨u, hu, h⟩` is the answer. In the other goal, `h` says `none = some t`; no constructor of `Option` makes those equal, so `cases h` closes it.
+
+Now `replay_reach` itself:
 
 ```lean
 theorem replay_reach {S A : Type} (next : S → A → Option S) (start : S) (path : List A) :
@@ -277,23 +297,15 @@ theorem replay_reach {S A : Type} (next : S → A → Option S) (start : S) (pat
     exact hs -- @at r4
   | cons a rest ih =>
     intro s t hs h -- @at r5
-    unfold replay at h -- @at r6
-    split at h -- @at r7
-    next u hu =>
-      exact ih u t (Reach.step s u a hs hu) h -- @at r8
-    next hu =>
-      cases h -- @at r9
+    obtain ⟨u, hu, hrest⟩ := replay_cons next s t a rest h -- @at r10
+    exact ih u t (Reach.step s u a hs hu) hrest -- @at r11
 ```
-
-:::lab proof-theater model=26-state-machines/examples/LeaseChecker#replay_reach caption="What you're looking at: replay_reach, step by step, with Lean's goals. After split at h, pick `h_1` in the case menu to read that goal by itself, then the case where the event could not happen."
-Step to `split at h` in the `cons` case of `replay_reach`. Before you step past it: how many goals will it leave, and what will `h` say in each? One case closes with `cases h`. Why is there nothing to prove there?
-:::
 
 It is an induction on the path, for all `s` and `t` at once. In the `nil` case, `replay next s []` is `some s`, so `h` says `some s = some t`; `cases h` makes `t` into `s`, and `hs` closes it. Here is the `cons` case after `intro`:
 
 :::state 26-state-machines/examples/LeaseChecker@r5 after
 
-`unfold replay at h` shows the `match` inside `replay`, and `split at h` splits on it: one goal where the first event happened, and one where it could not. In the first, the `next u hu =>` line names the state the event led to `u` and the equation `hu : next s a = some u`. Here `next` is the tactic of {{lesson 05-04}}, which names the new hypotheses of the next goal; it has nothing to do with the function argument that happens to be called `next` too. `hu` gives one `Reach.step`, and `ih` handles the rest of the path. In the other goal, `h` says `none = some t`; no constructor of `Option` makes those equal, so `cases h` closes it.
+`replay_cons` takes the first event off the path: `obtain` names the state it led to `u`, the equation `hu : next s a = some u`, and `hrest`, the replay of `rest` from `u`. `hu` gives one `Reach.step`, and `ih` handles the rest of the path.
 
 Now the certificate. `two_leaders_real` names the bad state, then lets `replay_reach` carry the trace:
 
@@ -356,7 +368,7 @@ Open `chapters/26-state-machines/examples/LeaseChecker.lean`. Put the cursor on 
 
 :::state 26-state-machines/examples/LeaseChecker@w1 after
 
-Move up to the `split at h` line of `replay_reach`, line {{fact 26-state-machines/examples/LeaseChecker#r7 line}}, and the Infoview shows two goals, one per branch of the `match`. Lean names their new hypotheses with a `✝` (`x✝`, `t✝`, `heq✝`): you cannot refer to them until the `next u hu =>` line names them. `x✝` is the value the `match` was on; nothing uses it. Then check this lesson's exercises from the repository root:
+Move up to the `split at h` line of `replay_cons`, line {{fact 26-state-machines/examples/LeaseChecker#r7 line}}, and the Infoview shows two goals, one per branch of the `match`. Lean names their new hypotheses with a `✝` (`x✝`, `t✝`, `heq✝`): you cannot refer to them until the `next u hu =>` line names them. `x✝` is the value the `match` was on; nothing uses it. Then check this lesson's exercises from the repository root:
 
 ```sh
 ./prove check 26-02

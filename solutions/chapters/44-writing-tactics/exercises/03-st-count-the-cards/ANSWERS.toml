@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 44-03-st. States from `./prove goals … --anchors` on the starter (r1, r2);
+# question 7 from the pins of demos/GoalListBookkeeping.lean.
+
+# 1. After the first `split_and` (anchor r1), how many goals are open? Write a number.
+[goals_r1]
+answer = ["2", "two"]
+lesson = "44-03"
+
+# 2. After r1, what is the case name of the main goal (the first one)? Write the name.
+[case_r1]
+answer = "left"
+lesson = "44-03"
+hint = "the Infoview prints the name after the word `case`; `split_and` chose it with `userName :=`."
+
+# 3. After r1, write the target of the main goal exactly as Lean prints it, without the ⊢.
+[target_r1]
+answer = "q ∧ r"
+lesson = "44-03"
+
+# 4. After the second `split_and` (anchor r2), how many goals are open? Write a number.
+[goals_r2]
+answer = ["3", "three"]
+lesson = "44-03"
+hint = "the second split replaced only the main goal; the other goal stayed in the list."
+
+# 5. After r2, how many of the open goals have the case name `right`? Write a number.
+[right_r2]
+answer = ["2", "two"]
+lesson = "44-03"
+hint = "each `split_and` names its second hole `right`, and nothing renames the older one."
+
+# 6. After r2, which hypothesis closes the last goal in the list? Write its name.
+[closes_last]
+answer = "hp"
+lesson = "44-03"
+
+# 7. In chapters/44-writing-tactics/demos/GoalListBookkeeping.lean, `assign_only` fills the goal but never calls `replaceMainGoal`. How many unsolved goals does Lean report for the proof that uses it? Write a number.
+[assign_only]
+answer = ["0", "zero", "none"]
+lesson = "44-03"
+hint = "the pinned output of that proof is empty: Lean drops a goal that is already filled."

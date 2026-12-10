@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-11-04 Constructs the 11-04 items need
 
-Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (integrator: construct rows, together with `DECISIONS/open-11-construct-rows.md`). Not blocking for the lesson; blocking for "goal met" on the three 11-04 proof items until `+`, `*` and `≤` are registered. Recorded 2026-12-01 by the 11-04 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (integrator: construct rows, together with `DECISIONS/open-11-construct-rows.md`). Not blocking for the lesson; blocking for "goal met" on the three 11-04 proof items until `+`, `*` and `≤` are registered. Recorded 2026-12-01 by the 11-04 lesson builder.
 
 ## Evidence
 
@@ -28,3 +28,7 @@ All three items set `search = true` (allowed from 11-03 on core paths, §3.7 rul
 
 - **1: resolved** (`+`, `*` at 01-01, `≤` at 01-02).
 - **2: resolved.** `Nat.mul_dvd_mul` is in an 11-04 row (registered by the engine); the warm-up can drop `search = true` (chapter 11 applies).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done: `Nat.mul_dvd_mul` is registered. No engine item open.

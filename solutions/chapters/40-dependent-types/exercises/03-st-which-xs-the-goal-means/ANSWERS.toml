@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 40-03-st. The states are the ones `./prove goals` prints for the starter.
+# Single strings or lists, no `lesson` field: `--reference` grades this file against itself
+# (the 07-01-st workaround, as in 21-05-st).
+
+# 1. After `generalize hk : n + m = k at xs` (anchor r1), how many vectors are in the context
+# (hypotheses whose type starts with `Vec`)? Write a number.
+[vectors_r1]
+answer = ["1", "one"]
+
+# 2. After r1, write the type of `xs` exactly as Lean prints it.
+[xs_type_r1]
+answer = "Vec α k"
+
+# 3. After r1, one hypothesis other than `hk` still mentions `n + m`. Write its name.
+[untouched_r1]
+answer = "h"
+
+# 4. In the `nil` case, write what `hk` says, exactly as Lean prints it.
+[hk_nil]
+answer = "n + m = 0"

@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 45-01-st. The goal after s2 is from generated/states (SearchGoal@s2, after);
+# the two values are the [assign] lines of generated/out/45-proofs-in-an-ai-world/demos/GrindAlone.txt.
+# They cannot belong to a board with x ∈ xs: le_total gives x ≤ total xs, and the values put x
+# above total xs. `least_total` (fixer round 1, replacing a yes/no question the lesson answered)
+# asks for that step as a number: a board holding the score 1 has a total of at least 1, because
+# every score is at most the total and scores are natural numbers; grind's 0 is below it. The locked proof states the consequence: a positive score makes the total positive.
+
+[goal_after_s2]
+answer = "x ≤ y + total ys"
+lesson = "45-01"
+hint   = "the line after ⊢ in the state after simp only [total], at anchor s2"
+
+[grind_total]
+answer = "0"
+lesson = "45-01"
+hint   = "the [assign] line for total xs in the report of grind alone"
+
+[grind_x]
+answer = "1"
+lesson = "45-01"
+hint   = "the [assign] line for x in the same report"
+
+[least_total]
+answer = "1"
+lesson = "45-01"
+hint   = "every score on a board is at most its total, and no score is negative"

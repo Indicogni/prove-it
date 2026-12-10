@@ -1,0 +1,4 @@
+45-proofs-in-an-ai-world/demos/StaleName  StaleName.lean
+elaborated: 1 error (line 12: Unknown constant `List.length_pos.mpr`)
+chapters/45-proofs-in-an-ai-world/demos/StaleName.lean:12:2: error: Unknown constant `List.length_pos.mpr`
+as expected: error unknown-constant

@@ -1,0 +1,10 @@
+45-proofs-in-an-ai-world/gate/asked/p2/CONTRACT  CONTRACT.lean
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/gate/asked/p2/CONTRACT.lean:30:4: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/asked/p2/CONTRACT.lean:34:4: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/asked/p2/CONTRACT.lean:37:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/asked/p2/CONTRACT.lean:40:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/asked/p2/CONTRACT.lean:43:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/asked/p2/CONTRACT.lean:47:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/asked/p2/CONTRACT.lean:50:8: warning: declaration uses `sorry`
+as expected: sorry Queue.enqueue Queue.dequeue? toList_empty toList_enqueue dequeue?_toList dequeue?_none dequeue?_witness

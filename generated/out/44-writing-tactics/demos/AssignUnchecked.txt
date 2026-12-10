@@ -1,0 +1,8 @@
+44-writing-tactics/demos/AssignUnchecked  AssignUnchecked.lean
+elaborated: 1 error (line 19: (kernel) declaration type mismatch, 'AssignUnchecked.claim' has type)
+chapters/44-writing-tactics/demos/AssignUnchecked.lean:19:8: error: (kernel) declaration type mismatch, 'AssignUnchecked.claim' has type
+  ∀ (p : Prop), p → True
+but it is expected to have type
+  ∀ (p : Prop), p → p
+as expected: error kernel-type-mismatch
+  advice: banned construct in graded work: `import Lean`; a file that imports more than `Init` and `Std` can run code of its own while Lean reads it, and a check of the file on its own does not re-check its proofs in a clean process (line 3)

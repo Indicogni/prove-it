@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Rep 14 (casts), lesson 31-02, math package. Maintainer notes, if any, are in the
+# protected mirror: math/solutions/drills/reps/14-casts/.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["used_as_int", "fewer_as_nat", "mean_split"]
+witness         = ["used_as_int_witness", "fewer_as_nat_witness"]
+witness_applies = { used_as_int_witness = "used_as_int", fewer_as_nat_witness = "fewer_as_nat" }
+hypotheses      = "all-used"
+search          = true
+imports         = ["Init", "Mathlib.Basic.Real.Basic", "Mathlib.Tactic.NormNum"]
+tactics_deny    = ["omega", "linarith", "nlinarith", "grind"]
+banned          = "gate"

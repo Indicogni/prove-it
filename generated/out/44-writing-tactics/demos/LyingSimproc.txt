@@ -1,0 +1,8 @@
+44-writing-tactics/demos/LyingSimproc  LyingSimproc.lean
+elaborated: 1 error (line 25: (kernel) declaration type mismatch, 'LyingSimproc.double_21_lie' has type)
+chapters/44-writing-tactics/demos/LyingSimproc.lean:25:8: error: (kernel) declaration type mismatch, 'LyingSimproc.double_21_lie' has type
+  43 = 43
+but it is expected to have type
+  double 21 = 43
+as expected: error kernel-type-mismatch
+  advice: banned construct in graded work: `import Lean`; a file that imports more than `Init` and `Std` can run code of its own while Lean reads it, and a check of the file on its own does not re-check its proofs in a clean process (line 3)

@@ -1,0 +1,5 @@
+42-04-ex4m  BumpTheMathlibFile.lean  (theorem two_mul_sum_range, theorem not_sum_le_two_mul)
+elaborated: no errors
+math/chapters/42-proof-engineering/exercises/04-ex4m-bump-the-mathlib-file/BumpTheMathlibFile.lean:17:8: warning: declaration uses `sorry`
+math/chapters/42-proof-engineering/exercises/04-ex4m-bump-the-mathlib-file/BumpTheMathlibFile.lean:23:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry two_mul_sum_range not_sum_le_two_mul); fill the GAP regions next

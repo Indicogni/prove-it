@@ -33,10 +33,10 @@ This lesson is about functions and the sets they move. A function `f : α → β
 id: a
 kind: choice
 prompt: `f ⁻¹' t`, read "the preimage of `t` under `f`", is the set of all `x` with `f x ∈ t`. Take the squaring map on the integers, `f := fun x : ℤ => x * x`. Which set is `f ⁻¹' {4}`?
-choice: x | The set of 2 and -2. | correct
 choice: y | The set of 2 only. | misc=preimage-is-inverse
 choice: z | The set of 16. | misc=preimage-is-image
 choice: w | There is none: squaring has no inverse on ℤ. | misc=preimage-is-inverse
+choice: x | The set of 2 and -2. | correct
 feedback: x | Right. An integer `x` is in the preimage when `x * x ∈ {4}`, that is when `x * x = 4`, and two integers pass that test. Nothing needs to be undone: the preimage only asks a question of each input.
 feedback: y | That is what an inverse function would give: one answer, the square root. The preimage is not a function back. It collects every input whose output lands in `{4}`, and `-2` lands there too.
 feedback: z | 16 is `f 4`: you applied `f` to the element of `{4}`. That set is the image of `{4}`, written `f '' {4}`. The preimage goes the other way, from outputs back to the inputs that produce them.
@@ -47,8 +47,8 @@ feedback: w | Squaring has no inverse on ℤ, but the preimage never asks for on
 id: b
 kind: choice
 prompt: Mathlib's `Function.cantor_surjective` says no `f : α → Set α` hits every set. Its proof: assume some `a` has `f a = {x | x ∉ f x}`; rewriting with that equation shows `a ∈ f a` exactly when `a ∉ f a`, and a statement equivalent to its own negation gives `False`, with no case split. Which axioms does `#print axioms` list for it?
-choice: x | None. | correct
 choice: y | `Classical.choice` at least, because the proof argues by contradiction. | misc=negation-needs-classical
+choice: x | None. | correct
 choice: z | `propext` and `Quot.sound`, because the proof compares sets. | misc=uses-ext-axioms
 feedback: x | Right. The theorem is a negation, proved by assuming its statement and deriving `False`. That proof is a function into `False`, and this one only rewrites with an equation it is given: it reaches no axiom.
 feedback: y | Assuming `P` and deriving `False` proves `¬P`, and that is constructive ({{lesson 05-03}}). The classical step is the other one: proving `P` by refuting `¬P` ({{lesson 05-06}}). Cantor's proof never takes it.

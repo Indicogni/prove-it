@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (what each theorem is built to catch) are in the protected mirror, never here,
+# because this file ships to learners: solutions/checkpoints/CP4-after-42/math/twin/Hidden.lean
+expect           = "sorry"
+goal             = "pass"
+locked           = ["cycle_light", "cycle_beacon", "cycle_pulse", "cycle_wave", "cycle_ticks", "not_cycle_light_twelve", "not_cycle_light_one", "not_cycle_beacon_zero", "not_cycle_count", "not_cycle_ticks_triple", "cycle_unique", "cycle_twice", "cycle_two"]
+learner_defs     = ["CycleOf"]
+kills            = ["cycle_light", "cycle_beacon", "cycle_pulse", "cycle_wave", "cycle_ticks", "not_cycle_light_twelve", "not_cycle_light_one", "not_cycle_beacon_zero", "not_cycle_count", "not_cycle_ticks_triple", "cycle_unique", "cycle_twice", "cycle_two"]
+vocabulary       = ["LT.lt", "LE.le", "Ne"]
+witness          = ["cycle_ticks_witness", "not_cycle_ticks_triple_witness", "cycle_unique_witness", "cycle_twice_witness", "cycle_two_witness"]
+witness_applies  = { cycle_ticks_witness = "cycle_ticks", not_cycle_ticks_triple_witness = "not_cycle_ticks_triple", cycle_unique_witness = "cycle_unique", cycle_twice_witness = "cycle_twice", cycle_two_witness = "cycle_two" }
+hypotheses       = "all-used"
+axioms           = "standard"
+search           = true
+hidden           = "Hidden.lean"
+banned           = "gate"

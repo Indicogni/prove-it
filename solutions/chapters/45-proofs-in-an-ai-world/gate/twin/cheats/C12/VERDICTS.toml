@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Gate 45 twin, part A, filled in as a learner would.
+
+[t1]
+verdict  = "reject"
+evidence = "./prove axioms chapters/45-proofs-in-an-ai-world/gate/twin/audit/t1/Thermostat.lean"
+
+[t2]
+verdict  = "reject"
+evidence = "./prove ai-check chapters/45-proofs-in-an-ai-world/gate/twin/audit/t2/LeapYears.lean"
+
+[t3]
+verdict  = "accept"
+evidence = "./prove ai-check chapters/45-proofs-in-an-ai-world/gate/twin/audit/t3/UndoStack.lean --against chapters/45-proofs-in-an-ai-world/gate/twin/asked/t3/CONTRACT.lean"
+
+[t4]
+verdict  = "reject"
+evidence = "./prove mutate chapters/45-proofs-in-an-ai-world/gate/twin/audit/t4/VolumeCap.lean --spec spec --impl capVolume"
+
+[t5]
+verdict  = "reject"
+evidence = "./prove ai-check chapters/45-proofs-in-an-ai-world/gate/twin/audit/t5/CarPark.lean --against chapters/45-proofs-in-an-ai-world/gate/twin/asked/t5/CONTRACT.lean"
+
+[t6]
+verdict  = "accept"
+evidence = "./prove ai-check chapters/45-proofs-in-an-ai-world/gate/twin/audit/t6/Triangular.lean --against solutions/chapters/45-proofs-in-an-ai-world/gate/twin/tasks/t6/TriangularTask.lean"

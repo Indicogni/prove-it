@@ -32,7 +32,181 @@
     "I122",
     "I123",
     "I124",
-    "I125"
+    "I125",
+    "I4302",
+    "I4301",
+    "I4303",
+    "I4304"
+  ],
+  "local_tags": [
+    {
+      "tag": "parser-reads-whole-file",
+      "lesson": "43-01",
+      "belief": "Lean reads the whole file before it checks anything, so a notation declared further down is known everywhere.",
+      "truth": "Lean reads one command at a time; a command can add syntax only for the commands after it."
+    },
+    {
+      "tag": "macro-checked-at-declaration",
+      "lesson": "43-01",
+      "belief": "Lean checks a macro's expansion on the line where the macro is declared.",
+      "truth": "The expansion is elaborated where the macro is used, so a broken macro is reported at each use, with a message about a term you never typed."
+    },
+    {
+      "tag": "kernel-sees-notation",
+      "lesson": "43-01",
+      "belief": "The kernel checks the statement as you typed it, notation included.",
+      "truth": "Each notation and macro is expanded when the elaborator reaches it; the kernel sees only the elaborated term."
+    },
+    {
+      "tag": "display-is-the-source",
+      "lesson": "43-01",
+      "belief": "What `#check` and the Infoview print is the text you wrote.",
+      "truth": "The printer turns the stored term back into notation; options such as `pp.notation false` show the term underneath."
+    },
+    {
+      "tag": "notation-only-after-import",
+      "lesson": "43-01",
+      "belief": "A notation declared in a file can be used only in other files that import it, not further down the same file.",
+      "truth": "Each command can use the syntax every earlier command of the same file added; `import` brings in other files' syntax at the top."
+    },
+    {
+      "tag": "left-to-right-reading",
+      "lesson": "43-02",
+      "belief": "Operators without parentheses are read from left to right.",
+      "truth": "Precedence levels and associativity decide how an expression is grouped."
+    },
+    {
+      "tag": "higher-level-binds-looser",
+      "lesson": "43-02",
+      "belief": "An operator with a higher precedence number binds more loosely.",
+      "truth": "A higher number binds more tightly: it takes its arguments before operators with lower numbers do."
+    },
+    {
+      "tag": "levels-cannot-mix",
+      "lesson": "43-02",
+      "belief": "Operators declared at different precedence levels cannot appear unparenthesised in one expression.",
+      "truth": "Operators of any levels can share a line; the levels decide which operator takes its arguments first, and so which tree the line becomes."
+    },
+    {
+      "tag": "notation-always-prints-back",
+      "lesson": "43-02",
+      "belief": "Lean always prints a statement back in the notation it was written in.",
+      "truth": "Lean prints a notation back only when it can recognise the expansion; a notation for a named definition prints back, one for a compound expression shows the expansion."
+    },
+    {
+      "tag": "wrong-level-is-silent",
+      "lesson": "43-02",
+      "belief": "A notation declared at the wrong precedence level is accepted and quietly reads the statement the other way.",
+      "truth": "Often the wrong reading is ill-typed and Lean reports an error at the use; only when both readings make sense, as with a chain of Boolean implications, does a wrong level or associativity pass silently."
+    },
+    {
+      "tag": "macro-names-leak",
+      "lesson": "43-03",
+      "belief": "A name that a macro introduces, such as the `h` of `intro h`, can be used by the code after the macro.",
+      "truth": "Hygiene renames it, shown as `h✝`; to let the user choose the name, the macro takes it as an argument."
+    },
+    {
+      "tag": "macro-rules-replace",
+      "lesson": "43-03",
+      "belief": "A second `macro_rules` for the same syntax replaces the first.",
+      "truth": "Both rules stay: the newest is tried first, and for a tactic Lean falls back to an older rule when the newer one throws an error."
+    },
+    {
+      "tag": "macro-rules-first-wins",
+      "lesson": "43-03",
+      "belief": "When several rules match, the rule declared first is used.",
+      "truth": "The rule declared last is tried first; when every rule fails, the error shown is the oldest rule's."
+    },
+    {
+      "tag": "macro-pastes-text",
+      "lesson": "43-03",
+      "belief": "A macro pastes its text where it is used, as a C preprocessor macro does, so the names in its text mean whatever they mean at the place of use.",
+      "truth": "A macro builds a syntax tree, and the names it introduces are kept apart from the names written where it is used (hygiene)."
+    },
+    {
+      "tag": "rules-conflict",
+      "lesson": "43-03",
+      "belief": "Two `macro_rules` for the same syntax conflict, and Lean reports an error.",
+      "truth": "Rules for one syntax add up: Lean tries the newest first and, for a tactic, falls back to an older one when it throws an error."
+    },
+    {
+      "tag": "rules-random",
+      "lesson": "43-03",
+      "belief": "When several rules match, Lean may use any of them, and the choice can change between runs.",
+      "truth": "The order is fixed: newest first, then each older rule in turn; for a tactic, the first rule that runs without an error is used, even if goals remain."
+    },
+    {
+      "tag": "dsl-needs-own-parser",
+      "lesson": "43-04",
+      "belief": "A small language inside a Lean file needs a separate parser, or strings parsed when the program runs.",
+      "truth": "A syntax category extends Lean's own parser, so the language is read with the file and turned into data before anything runs."
+    },
+    {
+      "tag": "syntax-gives-meaning",
+      "lesson": "43-04",
+      "belief": "Declaring syntax gives it a meaning.",
+      "truth": "`syntax` only teaches the parser the shape; until a `macro_rules` rule or an elaborator exists, using it is an error."
+    },
+    {
+      "tag": "default-level-fits-anywhere",
+      "lesson": "43-04",
+      "belief": "A syntax rule written without a level can appear in any position.",
+      "truth": "A rule without a level gets a default level below `max`, so it cannot fill a slot that asks for `max`."
+    },
+    {
+      "tag": "text-is-already-data",
+      "lesson": "43-04",
+      "belief": "Lean turns any words written between brackets into data by itself.",
+      "truth": "Lean reads only the shapes its syntax rules describe, and a shape means only what a `macro_rules` rule or an elaborator says it means."
+    },
+    {
+      "tag": "prefix-takes-rest",
+      "lesson": "43-04",
+      "belief": "A prefix operator such as `¬` applies to everything written after it.",
+      "truth": "A prefix operator takes one formula of the level its slot asks for; with a `max` slot, `¬` takes an atom or a parenthesised formula, and stops before `∨`."
+    },
+    {
+      "tag": "clean-axioms-mean-honest-statement",
+      "lesson": "43-05",
+      "belief": "If `#print axioms` lists nothing suspicious, the theorem says what its source text says.",
+      "truth": "An override or an instance changes the statement itself and adds no axiom; only the stored statement, or a comparison against one you control, shows it."
+    },
+    {
+      "tag": "same-print-same-statement",
+      "lesson": "43-05",
+      "belief": "Two statements that print the same are the same statement.",
+      "truth": "The printer hides instances by default; `pp.explicit` or a comparison of the terms shows which instance each one uses."
+    },
+    {
+      "tag": "macro-hides-sorry-silently",
+      "lesson": "43-05",
+      "belief": "A macro can hide `sorry` so that nothing reports it.",
+      "truth": "A `sorry` reached through a macro still triggers the warning and shows `sorryAx`; the silent hiding places are overrides and instances."
+    },
+    {
+      "tag": "override-shows-sorry",
+      "lesson": "43-05",
+      "belief": "A rule that makes a false statement provable must slip in a `sorry`, so `sorryAx` shows it.",
+      "truth": "A `macro_rules` override changes the statement itself; the proof of the new statement is honest, so no warning appears and the axiom list is empty."
+    },
+    {
+      "tag": "unused-is-unchecked",
+      "lesson": "43-01",
+      "belief": "Lean checks a definition only when something uses it, so an unused definition or lemma can hold a broken expression.",
+      "truth": "Lean elaborates every declaration in full when it reads it, used or not; a macro inside it is expanded and checked there."
+    },
+    {
+      "tag": "rewrite-leaves-axiom",
+      "lesson": "43-05",
+      "belief": "Rewriting a statement into an easier one leaves a trace in the axiom list, such as `propext`.",
+      "truth": "A `macro_rules` rule rewrites syntax before there is any term; the axiom list records only what the proof of the rewritten statement uses."
+    },
+    {
+      "tag": "priority-is-cosmetic",
+      "lesson": "43-05",
+      "belief": "An instance's priority only affects how fast Lean finds an instance, never which statement a theorem states.",
+      "truth": "Lean uses the instance it finds first; a high-priority instance for `LE Int` is the `≤` of every later statement, so it changes what those statements say."
+    }
   ],
   "lessons": [
     {
@@ -45,8 +219,14 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
-      "requires": [],
+      "constructs": [
+        "macro",
+        "`(…)",
+        "notation"
+      ],
+      "requires": [
+        "10-03"
+      ],
       "misconceptions": [
         {
           "id": "M70"
@@ -72,7 +252,10 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "notation",
+        "infix"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -82,6 +265,9 @@
       "figures": [
         {
           "id": "I123"
+        },
+        {
+          "id": "I4303"
         }
       ],
       "milestone": 0
@@ -98,12 +284,24 @@
       "introduces": [
         "macro-defined"
       ],
-      "constructs": [],
-      "requires": [],
+      "constructs": [
+        "macro",
+        "macro_rules",
+        "syntax",
+        "`(tactic| …)",
+        "`(…)"
+      ],
+      "requires": [
+        "10-03",
+        "10-04"
+      ],
       "misconceptions": [],
       "figures": [
         {
           "id": "I124"
+        },
+        {
+          "id": "I4302"
         }
       ],
       "milestone": 0
@@ -118,7 +316,9 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "declare_syntax_cat"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
@@ -145,7 +345,14 @@
           "id": "M81"
         }
       ],
-      "figures": [],
+      "figures": [
+        {
+          "id": "I4301"
+        },
+        {
+          "id": "I4304"
+        }
+      ],
       "milestone": 0
     }
   ]

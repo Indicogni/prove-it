@@ -16,8 +16,12 @@ open Lean
 def missingConstName (n : Name) : Name := n.str "<missing>"
 
 /-- Every axiom reachable from `root` through types, values and inductive constructors, sorted.
-A constant that cannot be found is reported as `<name>.<missing>`. -/
+A constant that cannot be found is reported as `<name>.<missing>`. Each constant is read from the
+kernel's environment first: after the kernel refuses a theorem or definition, Lean's error recovery
+adds it to the kernel as an axiom while the elaborator keeps the refused value, and `#print axioms`
+reports the axiom (open-44-05-hidden-kernel-wording; `.prove-out/scratch/arbiter/lean/KR3.lean`). -/
 partial def axiomsOf (env : Environment) (root : Name) : Array Name := Id.run do
+  let kenv := env.toKernelEnv
   let mut seen : NameSet := {}
   let mut todo : Array Name := #[root]
   let mut out : Array Name := #[]
@@ -26,7 +30,7 @@ partial def axiomsOf (env : Environment) (root : Name) : Array Name := Id.run do
     todo := todo.pop
     if seen.contains n then continue
     seen := seen.insert n
-    match env.find? n with
+    match (kenv.find? n).orElse fun _ => env.find? n with
     | none => out := out.push (missingConstName n)
     | some ci =>
       if let .axiomInfo _ := ci then out := out.push n
@@ -40,6 +44,13 @@ partial def axiomsOf (env : Environment) (root : Name) : Array Name := Id.run do
       for e in exprs do
         todo := todo ++ e.getUsedConstants
   return out.qsort Name.lt
+
+/-- A constant that Lean's error recovery added (`addDecl`'s `addAsAxiom`): the kernel holds an
+axiom where the elaborator holds a theorem, definition or opaque constant. Meaningful in the
+worker's environment only; an environment read from an `.olean` holds the kernel's view alone. -/
+def recoveredAxiom (env : Environment) (n : Name) : Bool :=
+  (env.toKernelEnv.find? n).any (· matches .axiomInfo _) &&
+    (env.find? n).any fun ci => ci matches .thmInfo _ | .defnInfo _ | .opaqueInfo _
 
 /-- Is this axiom one of the native-code axioms (`native_decide`, `decide +native`, §8.5 check 9)?
 Used only to word the message: allow-lists are by exact name, and names are forgeable. -/

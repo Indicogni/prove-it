@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 42-04-ex2 (Core, code lens), fade stage IV: three client facts, graded against three versions of
+# the quota library (check 19, `libs`): version 1 has the old lemma names, version 2 renames two
+# lemmas and keeps deprecated aliases, version 3 deletes the aliases. The learner states helper
+# lemmas from what all three share. The learner file writes `import QuotaLib`.
+expect     = "sorry charge_comm remaining_two_charges_le remaining_two_charges"
+goal       = "pass"
+hidden     = "Hidden.lean"
+helpers_checked = ["merge_charges", "remaining_le_limit'"]
+locked     = ["charge_comm", "remaining_two_charges_le", "remaining_two_charges"]
+witness    = "none reason=no hypotheses: each statement holds for every quota and every amount"
+hypotheses = "all-used"
+libs       = ["QuotaLib.v1", "QuotaLib.v2", "QuotaLib.v3"]
+# Every version tags its merge lemma @[simp], so a bare simp closes the merge goals without a helper;
+# simp only stays allowed.
+tactics_deny = ["simp", "simp_all", "grind"]

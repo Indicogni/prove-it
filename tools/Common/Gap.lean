@@ -49,6 +49,10 @@ structure GapRegion where
   review's flawed proof, an AI item's proof), so the authoring lint takes the region's body from
   the starter instead of `sorry -- GAP` (review and AI items only). -/
   shipped : Bool := false
+  /-- The open marker ends with `-- @header-extras`: the doc comment and attribute lines before the
+  region's declaration header are the learner's (a docstring, a `@[deprecated …]` alias), so the
+  starter and the challenge leave them out (open-46-requests §1, open-42-engine-requests §9 (a)). -/
+  headerExtras : Bool := false
   deriving Repr, BEq, Inhabited
 
 def GapRegion.kind (r : GapRegion) : GapKind :=
@@ -179,7 +183,9 @@ def scan (text : String) : Except GapError GapScan := do
         unless oid == id do
           throw { line := ln, msg := s!"GAP {id} closes, but the open region is GAP {oid}" }
         let (task, shipped) := splitShipped task
-        regions := regions.push { id, tier, task, openLine := oln, closeLine := ln, shipped }
+        let extras := trimRight task |>.endsWith "-- @header-extras"
+        let task := if extras then trimRight ((trimRight task).dropEnd "-- @header-extras".length).toString else task
+        regions := regions.push { id, tier, task, openLine := oln, closeLine := ln, shipped, headerExtras := extras }
         cur := none
   if let some (id, _, _, oln) := cur then
     throw { line := oln, msg := s!"GAP {id} is never closed (add `-- <<< GAP {id}`)" }
@@ -334,15 +340,39 @@ private def startsDecl (line : String) : Bool :=
 commands, so its starter placeholder is a comment line `-- GAP` (a marker that elaborates). -/
 private def metaStarts : List String :=
   ["macro ", "macro_rules", "syntax ", "notation", "infix", "prefix ", "postfix ", "elab ", "elab_rules",
-   "declare_syntax_cat", "initialize "]
+   "declare_syntax_cat", "initialize ",
+   -- with a level or a name (`syntax:25 …`, `macro (name := n) …`; open-43-engine-requests §5),
+   -- and the 44-05 commands (open-44-requests §2 (b))
+   "syntax:", "syntax(", "macro:", "macro(", "elab:", "elab(", "simproc ", "dsimproc ", "grind_pattern "]
 
 private def endsHeader (line : String) : Bool :=
   let t := trimRight (blankCommentsAndStrings line)
   t.endsWith ":=" || t.endsWith ":= by"
 
+/-- `body` without the doc comment and attribute lines before its first declaration line. -/
+def dropHeaderExtras (body : Array String) : Array String := Id.run do
+  let mut out := #[]
+  let mut lead := true
+  let mut inDoc := false
+  for l in body do
+    let t := trimLeft l
+    if lead then
+      if inDoc then
+        if (t.splitOn "-/").length > 1 then inDoc := false
+        continue
+      if t.startsWith "/--" then inDoc := (t.splitOn "-/").length == 1; continue
+      if t.startsWith "@[" then continue
+      if !isBlank l then lead := false
+    out := out.push l
+  return out
+
+#guard dropHeaderExtras #["/-- The old name. -/", "@[deprecated t (since := \"x\")]", "theorem u : True :=", "  t"] ==
+  #["theorem u : True :=", "  t"]
+
 /-- The starter body for one solution region body. -/
 def placeholderBody (r : GapRegion) (body : Array String) : Except GapError (Array String) := do
   if r.kind == .helpers then return #[]
+  let body := if r.headerExtras then dropHeaderExtras body else body
   if body.any isPlaceholder then return body
   let some start := body.findIdx? (!isBlank ·) | return #["  " ++ placeholderText]
   if metaStarts.any (fun (p : String) => (trimLeft body[start]!).startsWith p) then return #[indentOf body[start]! ++ "-- GAP"]
@@ -383,6 +413,26 @@ def reconstructWith (solution : String) (shipped : String → Option (Array Stri
 `-- @shipped` region also becomes its placeholder here: the challenge needs only the statements. -/
 def reconstructChallenge (solution : String) : Except GapError String :=
   reconstructWith solution fun _ => none
+
+/-- The challenge of a file still in its starter state: `reconstructChallenge`, except that a
+`-- @shipped` region holding a declaration header takes that header from `starter` (a review
+whose flaw is the statement itself). The starter is then judged against the header it ships, and
+the solution's statement becomes the lock once the region's marker is gone; the first run never
+prints the fixed statement (open-20-review-statement-lock, open-32-integrator-requests §9). -/
+def reconstructShippedHeaders (solution starter : String) : Except GapError String := do
+  let st ← scan starter
+  reconstructWith solution fun id => do
+    let r ← st.regions.find? (·.id == id)
+    let body := st.body r
+    let i ← body.findIdx? (!isBlank ·)
+    guard (startsDecl body[i]!)
+    let h ← (body.extract i body.size).findIdx? endsHeader
+    return (body.extract 0 (i + h + 1)).push (indentOf body[i]! ++ "  " ++ placeholderText)
+
+#guard (reconstructShippedHeaders
+    "-- >>> GAP g1 (review): fix it. -- @shipped\ntheorem t : 1 = 1 := by\n  rfl\n-- <<< GAP g1\n"
+    "-- >>> GAP g1 (review): fix it. -- @shipped\ntheorem t : 2 = 2 := by\n  rfl -- GAP\n-- <<< GAP g1\n").toOption ==
+  some "-- >>> GAP g1 (review): fix it. -- @shipped\ntheorem t : 2 = 2 := by\n  sorry -- GAP\n-- <<< GAP g1\n"
 
 /-- The starter as shipped, rebuilt from the solution: `reconstructChallenge`, except that each
 `-- @shipped` region keeps the starter's own body (the content a review or AI item ships). The

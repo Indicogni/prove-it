@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 40-00-ex1 · model answer
+
+`residue d n` is the pair `⟨n % d.1, _⟩`, so its number is `n % d.1` by computation, and `residue_val`, `residue_23_mod_7` and `residue_val_congr` close by `rfl` or by `exact h`: Lean unfolds `residue` and reads the first field. `residue_lt` is the second field of the residue, `(residue d n).isLt`: the bound was proved once, inside the definition, and every residue carries it. `one_le` needs the proof inside the divisor. `obtain ⟨v, hv⟩ := d` takes the pair apart into a number `v` and a proof `hv : 0 < v`, and `0 < v` already says `1 ≤ v` for natural numbers, so `exact hv` closes it; `exact d.2` reads the same proof without taking the pair apart. Nothing here checks positivity: the proof was supplied when the divisor was built. The theorems say nothing about divisors that are not positive (they cannot be built) or about how `%` relates to division on paper.

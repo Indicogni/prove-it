@@ -1,0 +1,143 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 472" role="img">
+  <title>An edit can make Lake rebuild only the modules above it, and one import line brings in everything below it</title>
+  <desc>Top panel: the import graph of a small project. Each box is one module and each arrow points from a module to a module it imports. Billing imports QuotaKit.Events; QuotaKit.Events imports QuotaKit.Basic; Reports imports QuotaKit.Basic directly; QuotaKit.Basic imports only Init, Lean's own core, drawn as a card with muted text and the tag core library. QuotaKit.Events is marked edited. QuotaKit.Events is rebuilt, and Billing, the module above it, is marked may be rebuilt. Reports, QuotaKit.Basic and Init are marked not rebuilt: nothing they import changed. A note says that arrows mean imports and that an edit can reach only what is above it. Bottom panel: what one import line brings. The line import Mathlib points to a wide box full of dots, labelled its whole closure, all of Mathlib. The line import Mathlib.Data.Nat.Prime.Defs points to a small box with a few dots, labelled only what that module needs.</desc>
+  <defs>
+    <marker id="i120ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="150" y="16" text-anchor="middle">an edit to QuotaKit.Events</text>
+  <g class="fig-card"><rect x="14" y="28" width="122" height="34" rx="6"/></g>
+  <rect class="fig-line-accent" x="14" y="28" width="122" height="34" rx="6"/>
+  <text class="fig-goal" x="75" y="43" text-anchor="middle">Billing</text>
+  <text class="fig-tag" x="75" y="56" text-anchor="middle">may be rebuilt</text>
+  <g class="fig-card"><rect x="164" y="28" width="122" height="34" rx="6"/></g>
+  <text class="fig-goal" x="225" y="43" text-anchor="middle">Reports</text>
+  <text class="fig-tag fig-muted" x="225" y="56" text-anchor="middle">not rebuilt</text>
+  <path class="fig-arrow" d="M75 62 V96" marker-end="url(#i120ah)"/>
+  <g class="fig-card"><rect x="14" y="100" width="122" height="34" rx="6"/></g>
+  <rect class="fig-line-accent" x="14" y="100" width="122" height="34" rx="6"/>
+  <text class="fig-goal" x="75" y="115" text-anchor="middle">QuotaKit.Events</text>
+  <text class="fig-tag" x="75" y="128" text-anchor="middle">edited, so rebuilt</text>
+  <path class="fig-arrow" d="M75 134 V178 Q75 189 85 189" marker-end="url(#i120ah)"/>
+  <path class="fig-arrow" d="M225 62 V178 Q225 189 215 189" marker-end="url(#i120ah)"/>
+  <g class="fig-card"><rect x="89" y="172" width="122" height="34" rx="6"/></g>
+  <text class="fig-goal" x="150" y="187" text-anchor="middle">QuotaKit.Basic</text>
+  <text class="fig-tag fig-muted" x="150" y="200" text-anchor="middle">not rebuilt</text>
+  <path class="fig-arrow" d="M150 206 V226" marker-end="url(#i120ah)"/>
+  <g class="fig-card"><rect x="100" y="230" width="100" height="34" rx="6"/></g>
+  <text class="fig-muted" x="150" y="245" text-anchor="middle">Init</text>
+  <text class="fig-tag fig-muted" x="150" y="258" text-anchor="middle">core library</text>
+  <text class="fig-muted" x="8" y="284">arrow: imports</text>
+  <text class="fig-muted" x="8" y="298">an edit can reach only what is above it</text>
+  <path class="fig-line" d="M8 312 H292"/>
+  <text class="fig-label" x="150" y="330" text-anchor="middle">what one import line brings</text>
+  <text class="fig-goal" x="8" y="346">import Mathlib</text>
+  <path class="fig-arrow" d="M104 342 H118" marker-end="url(#i120ah)"/>
+  <text class="fig-muted" x="124" y="346">its whole closure</text>
+  <g class="fig-card"><rect x="12" y="354" width="280" height="48" rx="6"/></g>
+  <circle class="fig-dot" cx="22" cy="363" r="2"/>
+  <circle class="fig-dot" cx="34" cy="363" r="2"/>
+  <circle class="fig-dot" cx="46" cy="363" r="2"/>
+  <circle class="fig-dot" cx="58" cy="363" r="2"/>
+  <circle class="fig-dot" cx="70" cy="363" r="2"/>
+  <circle class="fig-dot" cx="82" cy="363" r="2"/>
+  <circle class="fig-dot" cx="94" cy="363" r="2"/>
+  <circle class="fig-dot" cx="106" cy="363" r="2"/>
+  <circle class="fig-dot" cx="118" cy="363" r="2"/>
+  <circle class="fig-dot" cx="130" cy="363" r="2"/>
+  <circle class="fig-dot" cx="142" cy="363" r="2"/>
+  <circle class="fig-dot" cx="154" cy="363" r="2"/>
+  <circle class="fig-dot" cx="166" cy="363" r="2"/>
+  <circle class="fig-dot" cx="178" cy="363" r="2"/>
+  <circle class="fig-dot" cx="190" cy="363" r="2"/>
+  <circle class="fig-dot" cx="202" cy="363" r="2"/>
+  <circle class="fig-dot" cx="214" cy="363" r="2"/>
+  <circle class="fig-dot" cx="226" cy="363" r="2"/>
+  <circle class="fig-dot" cx="238" cy="363" r="2"/>
+  <circle class="fig-dot" cx="250" cy="363" r="2"/>
+  <circle class="fig-dot" cx="262" cy="363" r="2"/>
+  <circle class="fig-dot" cx="274" cy="363" r="2"/>
+  <circle class="fig-dot" cx="286" cy="363" r="2"/>
+  <circle class="fig-dot" cx="22" cy="373" r="2"/>
+  <circle class="fig-dot" cx="34" cy="373" r="2"/>
+  <circle class="fig-dot" cx="46" cy="373" r="2"/>
+  <circle class="fig-dot" cx="58" cy="373" r="2"/>
+  <circle class="fig-dot" cx="70" cy="373" r="2"/>
+  <circle class="fig-dot" cx="82" cy="373" r="2"/>
+  <circle class="fig-dot" cx="94" cy="373" r="2"/>
+  <circle class="fig-dot" cx="106" cy="373" r="2"/>
+  <circle class="fig-dot" cx="118" cy="373" r="2"/>
+  <circle class="fig-dot" cx="130" cy="373" r="2"/>
+  <circle class="fig-dot" cx="142" cy="373" r="2"/>
+  <circle class="fig-dot" cx="154" cy="373" r="2"/>
+  <circle class="fig-dot" cx="166" cy="373" r="2"/>
+  <circle class="fig-dot" cx="178" cy="373" r="2"/>
+  <circle class="fig-dot" cx="190" cy="373" r="2"/>
+  <circle class="fig-dot" cx="202" cy="373" r="2"/>
+  <circle class="fig-dot" cx="214" cy="373" r="2"/>
+  <circle class="fig-dot" cx="226" cy="373" r="2"/>
+  <circle class="fig-dot" cx="238" cy="373" r="2"/>
+  <circle class="fig-dot" cx="250" cy="373" r="2"/>
+  <circle class="fig-dot" cx="262" cy="373" r="2"/>
+  <circle class="fig-dot" cx="274" cy="373" r="2"/>
+  <circle class="fig-dot" cx="286" cy="373" r="2"/>
+  <circle class="fig-dot" cx="22" cy="383" r="2"/>
+  <circle class="fig-dot" cx="34" cy="383" r="2"/>
+  <circle class="fig-dot" cx="46" cy="383" r="2"/>
+  <circle class="fig-dot" cx="58" cy="383" r="2"/>
+  <circle class="fig-dot" cx="70" cy="383" r="2"/>
+  <circle class="fig-dot" cx="82" cy="383" r="2"/>
+  <circle class="fig-dot" cx="94" cy="383" r="2"/>
+  <circle class="fig-dot" cx="106" cy="383" r="2"/>
+  <circle class="fig-dot" cx="118" cy="383" r="2"/>
+  <circle class="fig-dot" cx="130" cy="383" r="2"/>
+  <circle class="fig-dot" cx="142" cy="383" r="2"/>
+  <circle class="fig-dot" cx="154" cy="383" r="2"/>
+  <circle class="fig-dot" cx="166" cy="383" r="2"/>
+  <circle class="fig-dot" cx="178" cy="383" r="2"/>
+  <circle class="fig-dot" cx="190" cy="383" r="2"/>
+  <circle class="fig-dot" cx="202" cy="383" r="2"/>
+  <circle class="fig-dot" cx="214" cy="383" r="2"/>
+  <circle class="fig-dot" cx="226" cy="383" r="2"/>
+  <circle class="fig-dot" cx="238" cy="383" r="2"/>
+  <circle class="fig-dot" cx="250" cy="383" r="2"/>
+  <circle class="fig-dot" cx="262" cy="383" r="2"/>
+  <circle class="fig-dot" cx="274" cy="383" r="2"/>
+  <circle class="fig-dot" cx="286" cy="383" r="2"/>
+  <circle class="fig-dot" cx="22" cy="393" r="2"/>
+  <circle class="fig-dot" cx="34" cy="393" r="2"/>
+  <circle class="fig-dot" cx="46" cy="393" r="2"/>
+  <circle class="fig-dot" cx="58" cy="393" r="2"/>
+  <circle class="fig-dot" cx="70" cy="393" r="2"/>
+  <circle class="fig-dot" cx="82" cy="393" r="2"/>
+  <circle class="fig-dot" cx="94" cy="393" r="2"/>
+  <circle class="fig-dot" cx="106" cy="393" r="2"/>
+  <circle class="fig-dot" cx="118" cy="393" r="2"/>
+  <circle class="fig-dot" cx="130" cy="393" r="2"/>
+  <circle class="fig-dot" cx="142" cy="393" r="2"/>
+  <circle class="fig-dot" cx="154" cy="393" r="2"/>
+  <circle class="fig-dot" cx="166" cy="393" r="2"/>
+  <circle class="fig-dot" cx="178" cy="393" r="2"/>
+  <circle class="fig-dot" cx="190" cy="393" r="2"/>
+  <circle class="fig-dot" cx="202" cy="393" r="2"/>
+  <circle class="fig-dot" cx="214" cy="393" r="2"/>
+  <circle class="fig-dot" cx="226" cy="393" r="2"/>
+  <circle class="fig-dot" cx="238" cy="393" r="2"/>
+  <circle class="fig-dot" cx="250" cy="393" r="2"/>
+  <circle class="fig-dot" cx="262" cy="393" r="2"/>
+  <circle class="fig-dot" cx="274" cy="393" r="2"/>
+  <circle class="fig-dot" cx="286" cy="393" r="2"/>
+  <text class="fig-muted" x="150" y="416" text-anchor="middle">all of Mathlib</text>
+  <text class="fig-goal" x="8" y="432">import Mathlib.Data.Nat.Prime.Defs</text>
+  <g class="fig-card"><rect x="12" y="438" width="56" height="28" rx="6"/></g>
+  <circle class="fig-dot" cx="22" cy="447" r="2"/>
+  <circle class="fig-dot" cx="34" cy="447" r="2"/>
+  <circle class="fig-dot" cx="46" cy="447" r="2"/>
+  <circle class="fig-dot" cx="58" cy="447" r="2"/>
+  <circle class="fig-dot" cx="22" cy="457" r="2"/>
+  <circle class="fig-dot" cx="34" cy="457" r="2"/>
+  <circle class="fig-dot" cx="46" cy="457" r="2"/>
+  <circle class="fig-dot" cx="58" cy="457" r="2"/>
+  <path class="fig-arrow" d="M74 452 H88" marker-end="url(#i120ah)"/>
+  <text class="fig-muted" x="94" y="456">only what that module needs</text>
+</svg>

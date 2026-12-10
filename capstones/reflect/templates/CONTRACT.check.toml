@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# The first draft of the row-finder contract: the body of `Formula.falsifier` and every proof are
+# `sorry` on purpose. The canned reply under impl/agent-handoff/ answers this draft; learners check
+# it with `./prove ai-check <reply> --against <contract>`.
+expect = "sorry"

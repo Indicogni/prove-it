@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 41-01 core, math lens (stage IV, blank proofs): Leibniz equality on `Nat`, an impredicative
+# definition (a `∀` over every predicate, still a `Prop`). `leibniz_symm` may not cite
+# `leibniz_iff`: the point is to instantiate the quantified property yourself.
+expect          = "sorry leibniz_iff leibniz_symm leibniz_symm_witness"
+goal            = "pass"
+locked          = ["leibniz_iff", "leibniz_symm"]
+witness         = ["leibniz_symm_witness"]
+witness_applies = { leibniz_symm_witness = "leibniz_symm" }
+forbid_local    = { leibniz_symm = ["leibniz_iff"] }
+hypotheses      = "all-used"
+axioms          = "constructive"

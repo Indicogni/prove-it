@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 42-01-ex2m · Model answer
+
+Checking every pair below 30 with `decide` evaluates `tri` for each pair, and that costs more work than the budget allows; unfolding `tri 1000` needs a thousand nested steps and stops at the recursion limit. Two lemmas for every number replace that work. `tri_add` says `tri (m + n) = tri m + tri n + m * n`: the triangle of a sum is the two triangles plus an `m` by `n` rectangle, proved by induction on `n`. With it, the first claim is `tri m + tri n ≤ tri m + tri n + m * n`, which `omega` proves with `m * n` as an atom; the bounds `m < 30` and `n < 30` are not needed. `two_mul_tri` is Gauss's formula doubled, `2 * tri n = n * (n + 1)`; at `n = 1000` it gives `2 * tri 1000 = 1001000`, and `omega` divides by 2. Each lemma is checked once, for every `n`, at a cost that does not grow with the numbers in the claims.

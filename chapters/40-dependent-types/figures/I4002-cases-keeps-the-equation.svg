@@ -1,0 +1,25 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img">
+  <title>Splitting on an expression with cases h : e keeps an equation in each case, so each case knows what the expression was</title>
+  <desc>Two rows. Top row, a dashed panel with a cross: a bare split on the expression k % 2 gives a case 0 and a case j plus 1, with a fresh number j, and no equation; a hypothesis that still mentions k % 2 is not told which case it is in. Bottom row: the split written cases h : k % 2. Two arrows lead to two cards with check marks. The left card is the case 0, and it holds the equation h : k % 2 = 0. The right card is the case j plus 1, and it holds the equation h : k % 2 = j + 1. Under the cards: rewrite a hypothesis with h, or let omega find that j is 0. The last line says: the name h keeps the link that a bare split loses.</desc>
+  <defs>
+    <marker id="i4002ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="14" y="20">SPLIT ON AN EXPRESSION, BARE</text>
+  <g class="fig-card failed"><rect x="10" y="30" width="280" height="62" rx="4"/></g>
+  <text class="fig-ink" x="150" y="50" text-anchor="middle">cases on k % 2: case 0, case j + 1</text>
+  <text class="fig-failed" x="150" y="72" text-anchor="middle">✗ no equation: which value was it?</text>
+  <text class="fig-label" x="14" y="118">KEEP THE EQUATION: cases h : e</text>
+  <g class="fig-card"><rect x="40" y="128" width="220" height="30" rx="4"/></g>
+  <text class="fig-goal" x="150" y="147" text-anchor="middle">cases h : k % 2</text>
+  <path class="fig-arrow" d="M120 158 L82 188" marker-end="url(#i4002ah)"/>
+  <path class="fig-arrow" d="M180 158 L218 188" marker-end="url(#i4002ah)"/>
+  <g class="fig-card closed"><rect x="10" y="192" width="136" height="56" rx="4"/></g>
+  <text class="fig-goal" x="78" y="212" text-anchor="middle">case 0</text>
+  <text class="fig-ink" x="78" y="234" text-anchor="middle">h : k % 2 = 0</text>
+  <g class="fig-card closed"><rect x="154" y="192" width="136" height="56" rx="4"/></g>
+  <text class="fig-goal" x="222" y="212" text-anchor="middle">case j + 1, j new</text>
+  <text class="fig-ink" x="222" y="234" text-anchor="middle">h : k % 2 = j + 1</text>
+  <text class="fig-closed" x="150" y="270" text-anchor="middle">✓ rewrite with h, or let omega find j = 0</text>
+  <text class="fig-ink" x="150" y="292" text-anchor="middle">the name h keeps the link</text>
+</svg>

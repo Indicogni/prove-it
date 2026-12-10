@@ -1,0 +1,5 @@
+41-under-the-hood/exercises/05-st-read-the-report/report/CONTRACT  CONTRACT.lean
+elaborated: no errors
+chapters/41-under-the-hood/exercises/05-st-read-the-report/report/CONTRACT.lean:17:8: warning: declaration uses `sorry`
+chapters/41-under-the-hood/exercises/05-st-read-the-report/report/CONTRACT.lean:21:8: warning: declaration uses `sorry`
+as expected: sorry tally_le_length tally_append

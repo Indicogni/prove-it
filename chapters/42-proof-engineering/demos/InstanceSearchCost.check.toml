@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Lesson 42-01: instance search as a cost. The [type_class] counter grows with n (40 uses of the
+# step instance for `Counted 40`); `Counted 400` runs out of a 50-heartbeat search budget; a local
+# instance from a lemma for every n answers in one step, and no counter reaches the default
+# threshold. Counts are deterministic for this file on this pin; keep the order of declarations
+# (kernel counts depend on what the file checked before).
+expect = "pass"
+version_scoped = true

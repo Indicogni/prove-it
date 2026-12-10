@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`check --sandbox` (AUTHORING §8.3 step 8, the trust ladder of 41-05): after Layer A, the reference goes through `lake comparator` in a self-contained project (challenge rebuilt from the solution, locked theorems by full name) and is checked in a sandbox"
+item    = "05-01-ex1"
+command = "check --sandbox"
+role    = "reference"
+exit    = 0
+message = 'through lake comparator \(sandbox\)\n05-01-ex1  [^\n]*\n  sandbox: checked in a sandbox: comparator accepts `AndSwap.and_swap`'
+owner   = "CLI"
+needs   = "sandbox"

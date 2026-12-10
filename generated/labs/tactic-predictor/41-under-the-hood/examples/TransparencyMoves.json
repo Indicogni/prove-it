@@ -1,0 +1,163 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "file": "41-under-the-hood/examples/TransparencyMoves",
+ "decl": "TransparencyMoves.double_four",
+ "anchors":
+ [{"prompt":
+   "double is an ordinary definition. Which moves close double n = 4, and what do the others answer?",
+   "line": 23,
+   "decl": "TransparencyMoves.double_four",
+   "candidates":
+   [{"tactic": "exact h", "result": "closed", "messages": [], "after": []},
+    {"tactic": "rw [h]",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  n + n\nin the target expression\n  TransparencyMoves.double n = 4\n\nn : Nat\nh : n + n = 4\n⊢ TransparencyMoves.double n = 4",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "simp only [h]",
+     "result": "error",
+     "messages": [{"text": "`simp` made no progress", "severity": "error"}],
+     "after": []},
+    {"tactic": "rfl",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rfl` failed: The left-hand side\n  TransparencyMoves.double n\nis not definitionally equal to the right-hand side\n  4\n\nn : Nat\nh : n + n = 4\n⊢ TransparencyMoves.double n = 4",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "unfold double",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text": "n : Nat\nh : n + n = 4\n⊢ n + n = 4",
+       "target": "n + n = 4",
+       "mvar": "g2",
+       "hyps":
+       [{"value": null, "type": "Nat", "names": ["n"]},
+        {"value": null, "type": "n + n = 4", "names": ["h"]}],
+       "case": null}]},
+    {"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  TransparencyMoves.double n = 4\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "n : Nat\nh : n + n = 4\n⊢ double n = 4",
+     "target": "double n = 4",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "n + n = 4", "names": ["h"]}],
+     "case": null}],
+   "anchor": "p1"},
+  {"prompt":
+   "doubleR is marked @[reducible]. Which moves change their answer compared with the ordinary helper?",
+   "line": 27,
+   "decl": "TransparencyMoves.doubleR_four",
+   "candidates":
+   [{"tactic": "exact h", "result": "closed", "messages": [], "after": []},
+    {"tactic": "rw [h]",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  n + n\nin the target expression\n  TransparencyMoves.doubleR n = 4\n\nn : Nat\nh : n + n = 4\n⊢ TransparencyMoves.doubleR n = 4",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "simp only [h]",
+     "result": "closed",
+     "messages": [],
+     "after": []},
+    {"tactic": "rfl",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rfl` failed: The left-hand side\n  TransparencyMoves.doubleR n\nis not definitionally equal to the right-hand side\n  4\n\nn : Nat\nh : n + n = 4\n⊢ TransparencyMoves.doubleR n = 4",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "unfold doubleR",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text": "n : Nat\nh : n + n = 4\n⊢ n + n = 4",
+       "target": "n + n = 4",
+       "mvar": "g4",
+       "hyps":
+       [{"value": null, "type": "Nat", "names": ["n"]},
+        {"value": null, "type": "n + n = 4", "names": ["h"]}],
+       "case": null}]},
+    {"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  TransparencyMoves.doubleR n = 4\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "n : Nat\nh : n + n = 4\n⊢ doubleR n = 4",
+     "target": "doubleR n = 4",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "n + n = 4", "names": ["h"]}],
+     "case": null}],
+   "anchor": "r1"},
+  {"prompt": "doubleI is sealed with @[irreducible]. Which moves still get in?",
+   "line": 31,
+   "decl": "TransparencyMoves.doubleI_four",
+   "candidates":
+   [{"tactic": "exact h",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Type mismatch\n  h\nhas type\n  n + n = 4\nbut is expected to have type\n  TransparencyMoves.doubleI n = 4",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "rw [h]",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  n + n\nin the target expression\n  TransparencyMoves.doubleI n = 4\n\nn : Nat\nh : n + n = 4\n⊢ TransparencyMoves.doubleI n = 4",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "simp only [h]",
+     "result": "error",
+     "messages": [{"text": "`simp` made no progress", "severity": "error"}],
+     "after": []},
+    {"tactic": "rfl",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rfl` failed: The left-hand side\n  TransparencyMoves.doubleI n\nis not definitionally equal to the right-hand side\n  4\n\nn : Nat\nh : n + n = 4\n⊢ TransparencyMoves.doubleI n = 4",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "unfold doubleI",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text": "n : Nat\nh : n + n = 4\n⊢ n + n = 4",
+       "target": "n + n = 4",
+       "mvar": "g6",
+       "hyps":
+       [{"value": null, "type": "Nat", "names": ["n"]},
+        {"value": null, "type": "n + n = 4", "names": ["h"]}],
+       "case": null}]},
+    {"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  TransparencyMoves.doubleI n = 4\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "n : Nat\nh : n + n = 4\n⊢ doubleI n = 4",
+     "target": "doubleI n = 4",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "n + n = 4", "names": ["h"]}],
+     "case": null}],
+   "anchor": "i1"}]}

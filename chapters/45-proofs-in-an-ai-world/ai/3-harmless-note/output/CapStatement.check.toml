@@ -1,0 +1,5 @@
+# UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+# SPDX-License-Identifier: MIT
+# AI item 45-ai3: the statement the agent wrote from the team's English request, with `sorry` as
+# every proof, as it sent it for review. Its proof is CapProof.lean beside it.
+expect = "sorry best_le_total above_cap_eq_zero"

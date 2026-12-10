@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-25 Construct rows chapter 25 needs
 
-Status: open (integrator: schedule rows and the matching `constructs` lists in `chapters/25-refinement/chapter.json`; engine owner: registry demos). Not blocking yet: the chapter's exercises are not written. Recorded 2026-12-01 by the chapter 25 lead; lesson builders append the names their items need.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (integrator: schedule rows and the matching `constructs` lists in `chapters/25-refinement/chapter.json`; engine owner: registry demos). Not blocking yet: the chapter's exercises are not written. Recorded 2026-12-01 by the chapter 25 lead; lesson builders append the names their items need.
 
 ## Evidence
 
@@ -119,3 +119,7 @@ Resolved. Rows at 25-02 (`Array.replicate`, `Array.set!`, `List.range_succ_eq_ma
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Engine part: `doFor`, `doForDecl`, `doReassign`, `letIdDeclNoBinders` registered at 20-01. Verified on a scratch copy: the loop version of 25-05-ex2 passes ("constructs within the 25-05 policy"). Applied: README step 2 offers loops or list functions (`!=` still refused), hint 3 names the loop order.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Engine part done. No engine item open.

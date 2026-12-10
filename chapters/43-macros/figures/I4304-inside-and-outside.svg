@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380" role="img">
+  <title>Inside a file its own rules are in force; a statement lock compares the stored terms in a clean process outside it</title>
+  <desc>Two boxes. The upper box, drawn as a fenced region, is your file as Lean reads it: its notations, macro rules and instances are in force, and every check that runs inside it, the build, the warnings and #print axioms, reads the text through those rules. Inside the box, the text 7 ∣ 10 becomes the stored term True. An arrow labelled the stored term only leaves the box downward. The lower box is a clean process, with none of the file's rules: it holds the stored term from the file and, beside it, the term the course built from its own text, 7 ∣ 10 read the library's way, Dvd.dvd 7 10. The two terms are compared as terms. A cross marks them as different: the lock reports the change, whatever the file printed.</desc>
+  <defs>
+    <marker id="i4304ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <text class="fig-tag" x="12" y="14">INSIDE YOUR FILE</text>
+  <rect class="fig-fence" x="6" y="22" width="288" height="146" rx="8"/>
+  <text class="fig-muted" x="16" y="42">its rules are in force:</text>
+  <text class="fig-ink" x="16" y="58">notation, macro_rules, instances</text>
+  <g class="fig-card"><rect x="16" y="70" width="110" height="24" rx="4"/></g>
+  <text class="fig-ink" x="71" y="86" text-anchor="middle">text: 7 ∣ 10</text>
+  <path class="fig-arrow" d="M126 82 H168" marker-end="url(#i4304ah)"/>
+  <g class="fig-card"><rect x="172" y="70" width="110" height="24" rx="4"/></g>
+  <text class="fig-ink" x="227" y="86" text-anchor="middle">stored: True</text>
+  <text class="fig-muted" x="16" y="118">the build, the warnings and</text>
+  <text class="fig-muted" x="16" y="134">#print axioms run here, and</text>
+  <text class="fig-muted" x="16" y="150">read through the same rules</text>
+
+  <path class="fig-arrow" d="M227 94 V198" marker-end="url(#i4304ah)"/>
+  <text class="fig-label" x="219" y="180" text-anchor="end">the stored term only</text>
+
+  <text class="fig-tag" x="12" y="196">OUTSIDE: A CLEAN PROCESS</text>
+  <g class="fig-card"><rect x="6" y="204" width="288" height="168" rx="8"/></g>
+  <text class="fig-muted" x="16" y="224">none of the file's rules</text>
+  <g class="fig-card"><rect x="16" y="236" width="122" height="40" rx="4"/></g>
+  <text class="fig-muted" x="77" y="252" text-anchor="middle">the course's text</text>
+  <text class="fig-ink" x="77" y="268" text-anchor="middle">Dvd.dvd 7 10</text>
+  <g class="fig-card"><rect x="162" y="236" width="122" height="40" rx="4"/></g>
+  <text class="fig-muted" x="223" y="252" text-anchor="middle">from your file</text>
+  <text class="fig-ink" x="223" y="268" text-anchor="middle">True</text>
+  <text class="fig-goal" x="150" y="300" text-anchor="middle">compared as terms</text>
+  <g class="fig-card failed"><rect x="40" y="312" width="220" height="44" rx="6"/></g>
+  <text class="fig-failed" x="150" y="330" text-anchor="middle">✗ different statements</text>
+  <text class="fig-failed" x="150" y="346" text-anchor="middle">whatever the file printed</text>
+</svg>

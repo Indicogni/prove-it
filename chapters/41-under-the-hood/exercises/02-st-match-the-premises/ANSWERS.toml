@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. After `induction t` (anchor r1), the first goal stands for one minor premise of `Tree.rec`.
+# Write the name of its constructor.
+[premise_first]
+answer = ""
+
+# 2. After r1, one goal has induction hypotheses. Write the name of the constructor whose minor
+# premise it stands for.
+[premise_with_ih]
+answer = ""
+
+# 3. In `case node l r ihl ihr`, which name holds the recursor's result for the right subtree `r`?
+[result_for_r]
+answer = ""
+
+# 4. After r1, before `case` gives names, Lean prints a hypothesis `a_ih✝¹`. Which name does
+# `case node l r ihl ihr` give it?
+[dagger_one]
+answer = ""

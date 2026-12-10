@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 42-04-ex1 (Warm-up, code lens): two client facts, graded against two versions of the quota
+# library (check 19, `libs`): version 2 renames two lemmas and keeps deprecated aliases, version 3
+# deletes the aliases. The learner file writes `import QuotaLib`.
+expect     = "sorry charge_three charged_remaining_le"
+goal       = "pass"
+locked     = ["charge_three", "charged_remaining_le"]
+witness    = "none reason=no hypotheses: each statement holds for every quota and every amount"
+hypotheses = "all-used"
+libs       = ["QuotaLib.v2", "QuotaLib.v3"]
+names_used = { charge_three = ["charge_add"], charged_remaining_le = ["remaining_le_limit"] }

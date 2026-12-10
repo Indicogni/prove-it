@@ -5,16 +5,18 @@
 # as shipped against `expect`, every protected solution as a reference against `goal`), the
 # generated-data checks, and `./prove dev selftest` (the planted variants, the grader's attack
 # corpus, the authoring lints on the planted courses and the extractor golden cases); the lab
-# cross-checks, every recorded gate, checkpoint and capstone attack (scripts/ci/gate-attacks.mjs),
+# cross-checks, every recorded gate, checkpoint, capstone, drill and rep attack
+# (scripts/ci/gate-attacks.mjs),
 # the protected evidence files (scripts/ci/evidence-check.mjs) and the capstone hand-off replies
 # against their first drafts (scripts/ci/handoff-replies.mjs).
 # Sharding by chapter lands with the chapters (Phase 1); today one job runs the core package. The
 # `math` job fetches the Mathlib cache (keyed by the math manifest) and runs every math chapter,
-# CP3-M and the blueprint capstone as references, their attacks and the referenced-items check,
-# one Mathlib elaboration at a time; `math-comparator` runs the same references through the
-# comparator, non-blocking like `comparator`.
+# CP3-M, the blueprint capstone, the math reps and the drills' math variants as references, their
+# attacks and the referenced-items check, one Mathlib elaboration at a time; `math-comparator` runs
+# the same references through the comparator, non-blocking like `comparator`.
 # The comparator job is non-blocking (`continue-on-error`) until it has passed on main five times
-# in a row (owner ruling 6, DECISIONS/0000-owner-rulings.md); `--sandbox` is still a stub.
+# in a row (owner ruling 6, DECISIONS/0000-owner-rulings.md). `--sandbox` runs core items through
+# comparator; math-package items are not supported by the engine yet (reported as setup problems).
 # Required status check: "proofs".
 name: proofs
 
@@ -117,6 +119,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: node scripts/ci/handoff-replies.mjs
 
+      - name: The audit-tool capstone's pinned reports agree with ./prove axioms and ai-check
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/audit-tool-oracle.mjs
+
       - name: Keep the raw logs of a failing run
         if: ${{ failure() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -189,6 +195,15 @@ jobs:
           done
           exit $rc
 
+      - name: Math-lens items of the core Mastery chapters (math/chapters/4x without lessons), every reference
+        if: ${{ !cancelled() }}
+        run: |
+          rc=0
+          for d in math/chapters/*/; do
+            if [ ! -d "$d/lessons" ] && [ -d "$d/exercises" ]; then ./prove check "$d" --reference || rc=1; fi
+          done
+          exit $rc
+
       - name: CP3-M and its twin, every reference
         if: ${{ !cancelled() }}
         run: |
@@ -198,6 +213,12 @@ jobs:
       - name: The blueprint capstone, every reference
         if: ${{ !cancelled() }}
         run: ./prove check --capstone blueprint --reference
+
+      - name: The math reps and the drills' math variants and twins, every reference
+        if: ${{ !cancelled() }}
+        run: |
+          ./prove check math/drills/reps --reference
+          ./prove check math/drills/mastery --reference
 
       - name: Every recorded math gate, checkpoint, capstone and exercise attack is refused
         if: ${{ !cancelled() }}

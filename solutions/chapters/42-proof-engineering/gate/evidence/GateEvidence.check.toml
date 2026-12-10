@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Maintainer evidence (protected): the version-1 proofs of Gate 42 and its twin against each
+# library version, and the review's flaw, pinned with #guard_msgs. Checked by
+# scripts/ci/evidence-check.mjs.
+expect = "pass"

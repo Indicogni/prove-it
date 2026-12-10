@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 46-02: a theorem-form deprecated alias keeps a downstream file compiling, with a warning that
+# names the new lemma.
+expect = "pass"
+version_scoped = true

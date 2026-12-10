@@ -1,0 +1,4 @@
+43-03-st  InaccessibleNames.lean  (theorem pair_up)
+elaborated: no errors
+chapters/43-macros/exercises/03-st-the-name-you-cannot-type/InaccessibleNames.lean:16:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry pair_up); fill the GAP regions next

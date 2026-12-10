@@ -1,0 +1,8 @@
+40-02-ex2m  DivisorEach.lean  (theorem dividesEach_nil, theorem dividesEach_cons, theorem dvd_sum, theorem parity_zero, statement DividesEach)
+elaborated: no errors
+chapters/40-dependent-types/exercises/02-ex2m-a-divisor-of-every-entry/DivisorEach.lean:27:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/02-ex2m-a-divisor-of-every-entry/DivisorEach.lean:32:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/02-ex2m-a-divisor-of-every-entry/DivisorEach.lean:39:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/02-ex2m-a-divisor-of-every-entry/DivisorEach.lean:46:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/02-ex2m-a-divisor-of-every-entry/DivisorEach.lean:58:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

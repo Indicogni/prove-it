@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 41-05-ex2m supplied file (course text, not graded): the learner runs ./prove axioms on it. Its
+# axiom lists are the item's answers: no lesson quotes them.
+expect = "pass"

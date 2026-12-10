@@ -1,0 +1,5 @@
+44-03-ex1  SplitIff.lean  (theorem iff_self', theorem and_comm_iff)
+elaborated: no errors
+chapters/44-writing-tactics/exercises/03-ex1-split-the-iff/SplitIff.lean:17:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/exercises/03-ex1-split-the-iff/SplitIff.lean:23:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry iff_self' and_comm_iff); fill the GAP regions next

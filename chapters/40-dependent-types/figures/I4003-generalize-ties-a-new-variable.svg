@@ -1,0 +1,28 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img">
+  <title>generalize replaces an index that is an expression by a new variable and keeps an equation that ties the two together, so that cases can take the vector apart</title>
+  <desc>Two panels, before and after. Before: a card holding xs : Vec α (n + m), with the index n + m marked as an expression. Below it a dashed path with a cross: cases xs is refused, because n + m is not a variable and does not compute. An arrow labelled generalize hk : n + m = k at xs leads down to the after panel. After: a card holding xs : Vec α k, with k a new variable, and beside it a card holding hk : n + m = k. A tether line joins the k in the type of xs to the k in hk. Below, a tick: cases xs works, and in each case hk still says what k was, so a case where k is 0 can clash with a hypothesis such as 0 &lt; n + m. A last line says: without the name hk, the tether is cut.</desc>
+  <defs>
+    <marker id="i4003a" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="14" y="20">BEFORE</text>
+  <g class="fig-card"><rect x="40" y="30" width="220" height="30" rx="4"/></g>
+  <text class="fig-goal" x="150" y="50" text-anchor="middle">xs : Vec α (n + m)</text>
+  <path class="fig-arrow dead" d="M150 60 L150 80"/>
+  <text class="fig-failed" x="150" y="96" text-anchor="middle">✗ cases xs: n + m is not a variable</text>
+
+  <path class="fig-arrow" d="M150 106 L150 146" marker-end="url(#i4003a)"/>
+  <text class="fig-ink" x="158" y="124">generalize hk :</text>
+  <text class="fig-ink" x="158" y="138">n + m = k at xs</text>
+
+  <text class="fig-label" x="14" y="168">AFTER</text>
+  <g class="fig-card"><rect x="10" y="178" width="132" height="30" rx="4"/></g>
+  <text class="fig-goal" x="76" y="198" text-anchor="middle">xs : Vec α k</text>
+  <g class="fig-card"><rect x="158" y="178" width="132" height="30" rx="4"/></g>
+  <text class="fig-goal" x="224" y="198" text-anchor="middle">hk : n + m = k</text>
+  <path class="fig-line" d="M110 210 Q 180 236 270 210"/>
+  <text class="fig-muted" x="190" y="244" text-anchor="middle">the same k: hk is the tether</text>
+  <text class="fig-closed" x="150" y="272" text-anchor="middle">✓ cases xs works; each case keeps hk</text>
+  <text class="fig-ink" x="150" y="292" text-anchor="middle">k = 0 can clash with 0 &lt; n + m</text>
+  <text class="fig-muted" x="150" y="318" text-anchor="middle">without the name hk, the tether is cut</text>
+</svg>

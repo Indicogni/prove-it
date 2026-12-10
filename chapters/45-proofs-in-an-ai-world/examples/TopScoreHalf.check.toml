@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-04, blueprint stage 2: le_best and best_le proved, best_mem still `sorry`, best_is_max
+# proved from best_mem and le_best and therefore blocked (no `sorry` of its own, `sorryAx` through
+# best_mem). best_le has no edge into best_is_max. 45-04-st reads this stage with `./prove deps`.
+expect = "sorry best_is_max best_mem"

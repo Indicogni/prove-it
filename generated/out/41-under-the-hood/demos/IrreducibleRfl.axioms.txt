@@ -1,0 +1,1 @@
+def IrreducibleRfl.doubleI: axioms: none (within this file's allow-list)

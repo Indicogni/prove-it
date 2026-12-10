@@ -1,0 +1,4 @@
+45-proofs-in-an-ai-world/examples/TopScoreHalf  TopScoreHalf.lean
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/examples/TopScoreHalf.lean:29:8: warning: declaration uses `sorry`
+as expected: sorry best_is_max best_mem

@@ -1,0 +1,2 @@
+41-gate-twin  ANSWERS.toml  (boxes_twelve, some_empty_or_all_boxed, table_le_42, cost_eq_formula, two_orders_le, cost_split)
+starter state: no answer yet; write one for boxes_twelve, some_empty_or_all_boxed, table_le_42, cost_eq_formula, two_orders_le, cost_split

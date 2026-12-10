@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-34-04 Requests from lesson 34-04 (double counting)
 
-Status: open; §1 is blocking for chapter release with `open-34-02-requests.md` §1 (fixer round 1). Recorded 2026-12-02 by the 34-04 lesson builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open; §1 is blocking for chapter release with `open-34-02-requests.md` §1 (fixer round 1). Recorded 2026-12-02 by the 34-04 lesson builder.
 
 ## 1. The binders of `∑` are refused in learner regions (same request as open-34-02-requests §1)
 
@@ -24,3 +24,7 @@ No 34-04 learner region needs to write `∑`. The reference of `34-04-ex2` lets 
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 - §1: resolved with open-34-02-requests.md §1 (binder sub-nodes).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1 done. No engine item open.

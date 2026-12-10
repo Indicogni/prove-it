@@ -59,7 +59,9 @@ export function checkPredictor(d) {
     if (!Array.isArray(a.before) || !a.before.every((g) => typeof g.text === 'string')) p.push(`anchor ${a.anchor}: "before" must be goals with their Lean text`);
     if (!Array.isArray(a.candidates) || a.candidates.length < 2) p.push(`anchor ${a.anchor}: at least two candidates`);
     for (const c of a.candidates || []) {
-      if (!['progress', 'closed', 'error', 'no-change', 'closed-with-sorry'].includes(c.result)) p.push(`anchor ${a.anchor}: candidate "${c.tactic}" has result "${c.result}" (progress, closed, error, no-change or closed-with-sorry)`);
+      // `dead-end` comes from the model, laid over a recorded `progress` by the build (open-40-site-requests §1)
+      if (!['progress', 'closed', 'error', 'no-change', 'closed-with-sorry', 'dead-end'].includes(c.result)) p.push(`anchor ${a.anchor}: candidate "${c.tactic}" has result "${c.result}" (progress, closed, error, no-change, closed-with-sorry or dead-end)`);
+      if (c.result === 'dead-end' && !(typeof c.why === 'string' && c.why.trim())) p.push(`anchor ${a.anchor}: candidate "${c.tactic}" is a dead end without the sentence that says why`);
       if (!Array.isArray(c.after) || !c.after.every((g) => typeof g.text === 'string')) p.push(`anchor ${a.anchor}: candidate "${c.tactic}" needs "after" goals with their Lean text`);
       if (c.result === 'error' && !(c.messages || []).some((m) => m.severity === 'error')) p.push(`anchor ${a.anchor}: candidate "${c.tactic}" is an error without Lean's message`);
     }

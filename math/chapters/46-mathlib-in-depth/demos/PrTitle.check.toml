@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 46-02: Mathlib`s PR title check, run on two titles (`#eval` of `validateTitle`).
+expect = "pass"
+version_scoped = true

@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 41-01-st, read from generated/out/41-under-the-hood/demos/TwiceOnBox.txt.
+# Plausible wrong answers and what they show: argument_floor = "Type 2" (the sort of `Type 1` read
+# as the floor of `Box`), parameter_floor = "Type 1" (the sort of `Type` read as the floor the
+# parameter accepts), placeholder = "f" or "a" (the value read for its type), fix = "Type 1" (fixes
+# this call and breaks every call on numbers: universes are not cumulative), fix = "Type u" (every
+# floor except `Prop`). Evidence for `Sort u` and `Sort _`: residue/TwiceOnBoxEvidence.lean.
+
+[argument_floor]
+answer = ["Type 1", "Sort 2"]
+lesson = "41-01"
+hint = "the message prints the type of the argument and then, after \"of sort\", the floor that type lives on"
+
+[parameter_floor]
+answer = ["Type", "Type 0", "Sort 1"]
+lesson = "41-01"
+hint = "read the \"of sort\" after \"is expected to have type\": it is the floor the binder `{α : Type}` allows"
+
+[placeholder]
+answer = ["α", "alpha"]
+lesson = "41-01"
+hint = "a name beginning with `?` is a value Lean has not worked out yet; which implicit argument of `twiceT` is a type Lean must work out from the arguments?"
+
+[fix]
+answer = ["Sort u", "{α : Sort u}", "Sort _", "{α : Sort _}"]
+lesson = "41-01"
+hint = "`twice` in the lesson accepts numbers and propositions alike; copy the binder it uses, with the universe the file already declares"

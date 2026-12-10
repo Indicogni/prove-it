@@ -7,8 +7,8 @@ import Common.Text
 Course-wide identifiers (AUTHORING §7.1): chapters `NN`, lessons `NN-LL`, and graded items
 (`NN-LL-exK`, `NN-LL-exKm`, `NN-LL-st`, `NN-mx`, `NN-review`, `NN-aiK`, `NN-gate`,
 `NN-gate-twin`), with the folder each one lives in, and the parts of checkpoints, capstones and
-mastery drills (`CP1-spec`, `capstone-essentials-sort`, `D1-software-twin`; their folders are
-found by `Common.resolveItem`). Pure, tested with `#guard`. FROZEN.
+mastery drills (`CP1-spec`, `capstone-essentials-sort`, `D1-software-twin`) and the reps
+(`rep-04`; their folders are found by `Common.resolveItem`). Pure, tested with `#guard`. FROZEN.
 -/
 
 namespace Common
@@ -28,7 +28,8 @@ inductive ItemKind where
   | gate
   /-- `NN-gate-twin` -/
   | gateTwin
-  /-- A part of a set outside the chapters: `scope` is `CP1` (`CP3S`, …), `D1` or `capstone`;
+  /-- A part of a set outside the chapters: `scope` is `CP1` (`CP3S`, …), `D1` or `capstone`
+  (or `rep` for a rep, `rep-04`, whose `path` is its two digits);
   `path` the rest of the ID (`spec`, `spec-twin`, `st1`; `essentials-sort` for a capstone, whose
   name may hold `-`). The ID is `<scope>-<path>`; `chapter` is 0. -/
   | part (scope path : String)
@@ -68,7 +69,9 @@ def setScope? (s : String) : Option String :=
 /-- Parse an ID. Lesson `00` is valid (`NN-00` lanes, §7.1). -/
 def Target.parse (s : String) : Option Target :=
   let ok := fun (t : String) => !t.isEmpty && t.toList.all fun ch => ch.isLower || ch.isDigit || ch == '-'
-  if let some rest := Text.dropPrefix? s "capstone-" then
+  if let some rest := Text.dropPrefix? s "rep-" then
+    if rest.length == 2 && rest.toList.all Char.isDigit then some (.item { chapter := 0, kind := .part "rep" rest }) else none
+  else if let some rest := Text.dropPrefix? s "capstone-" then
     if ok rest then some (.item { chapter := 0, kind := .part "capstone" rest }) else none
   else if let some sc := setScope? ((s.splitOn "-").headD "") then
     let rest := (s.drop (sc.length + 1)).toString
@@ -140,8 +143,12 @@ def location (i : ItemId) : String × String × Bool :=
 rules (§7.9: `banned = "gate"`, `IO` refused) and a remediation lesson per check. -/
 def isGate (i : ItemId) : Bool := i.kind == .gate || i.kind == .gateTwin || i.kind matches .part _ _
 
-/-- A part of a checkpoint, drill or capstone. -/
+/-- A part of a checkpoint, drill or capstone, or a rep. -/
 def isPart (i : ItemId) : Bool := i.kind matches .part _ _
+
+/-- A ten-minute rep (`rep-04`, CURRICULUM §4.13): graded with the gate rules like a part, but at
+its README's `lesson:`, with hints, and in no set. -/
+def isRep (i : ItemId) : Bool := i.kind matches .part "rep" _
 
 end ItemId
 
@@ -180,6 +187,8 @@ def chapterDirPrefix (nn : Nat) : String := pad2 nn ++ "-"
 #guard (ItemId.parse? "capstone-stack-vm-spec").map toString == some "capstone-stack-vm-spec"
 #guard (ItemId.parse? "D2-math-twin").map (·.kind) == some (.part "D2" "math-twin")
 #guard Target.parse "CP2" == some (.set "CP2") && Target.parse "D1" == some (.set "D1")
+#guard (ItemId.parse? "rep-04").map (·.kind) == some (.part "rep" "04") && (ItemId.parse? "rep-04").map toString == some "rep-04"
+#guard (ItemId.parse? "rep-4") == none && (ItemId.parse? "rep-04-twin") == none && (ItemId.parse? "rep-04").any (·.isRep)
 #guard Target.parse "CP" == none && Target.parse "CP1-Spec" == none && Target.parse "Dx-a" == none
 
 end Common

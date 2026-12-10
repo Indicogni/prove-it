@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-34-01 Requests from lesson 34-01
 
-Status: open, not blocking (integrator: §1, §3; chapter 34 lead or integrator: §2, §4). Recorded 2026-12-02 by the lesson builder for 34-01. The lesson ships with the workaround named in each section.
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open, not blocking (integrator: §1, §3; chapter 34 lead or integrator: §2, §4). Recorded 2026-12-02 by the lesson builder for 34-01. The lesson ships with the workaround named in each section.
 
 ## 1. RECALL ids from chapters 30–33
 
@@ -52,3 +52,7 @@ Each was reproduced on a scratch copy of the course (`.prove-out/scratch/fix34/c
 ## Integrator, branch fixes (2026-12-02)
 
 §1: already applied by the chapter (recall `32-05-b`, `10-02-a`, `31-03-a`). §3: the 34-01 row has the constants of `open-34-construct-rows.md`; the §3 prose names stay code spans. §5: M37 is placed at 34-03 too (revisit); commit a's choice y is `misc=M37`, and a `:::misconception M37 src=…MapsToCoercion.lean` callout follows reveal a; the 34-01 callout stays. §6.2: `∉` has a row with `∈` (06-01, and 32-01 on the math paths); the advice to write `¬ (x ∈ s)` is gone.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §6.1 done (`show T by tac` accepted), §6.2 done (integrator). §6.3 (skip check 11 on a definition still holding its GAP `sorry`, and say "write `s1` first"): **deferred, later**. Reason: wording and noise only; the last line already names the region to fill.

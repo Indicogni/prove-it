@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 45-02-st · Model answer
+
+After `simp only [List.cons_append, total]` at `a1`, the target of `bestSum_le_append` is `total ys ≤ x + total (xs ++ ys)`, and after `simp only [total]` at `z1` the target of `bestSum_zeros` is `y + total ys = 0`. In both, unfolding `total` turns the top score into a sum, and `omega` finishes from the induction hypothesis: the proofs are about a sum, and nothing in them mentions a largest score, which is why the total meets the clauses of commit b. In `le_bestMax`, the target before `m2` holds an `if` whose condition is `bestMax ys ≤ x`, and the proof splits on it. Both proofs prove the same contract theorem. `bestMax_le_bestSum` says why one theorem cannot tell them apart: the largest score is at most the total on every board, so anything that is at least the largest score, the total included, meets "every score is at most it".

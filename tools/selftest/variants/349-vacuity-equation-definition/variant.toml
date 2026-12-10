@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`dev vacuity`: a definition by pattern-matching equations gets its constant variant (` :=` before the first equation), so the probe is caught, never \"the variant could not be written\" (open-40-engine-requests §6)"
+item    = "05-05-ex2"
+file    = "ObjK.lean"
+role    = "reference"
+command = "dev vacuity"
+exit    = 0
+message = 'shifted  a constant \(`default`\): caught'
+absent  = 'could not be written'
+owner   = "CLI"

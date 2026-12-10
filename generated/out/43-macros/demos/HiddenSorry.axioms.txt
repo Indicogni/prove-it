@@ -1,0 +1,2 @@
+def HiddenSorry.tacticFinish: axioms: none (within this file's allow-list)
+theorem HiddenSorry.two_eq_three: axioms: sorryAx (uses sorry)

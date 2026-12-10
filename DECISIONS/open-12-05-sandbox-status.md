@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-12-05 The comparator rung is not in force yet
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (engine owner: §1; CI owner: §2). Not blocking for the chapter's definition of done; it decides what 12-05, the gate READMEs and figure I60 may say about the top rung. Recorded 2026-12-01 by the chapter 12 fixer (round 1).
+Status: engine side triaged 2026-12-08, engine requests resolved 2026-12-08 (Mastery pre-flight) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (engine owner: §1; CI owner: §2). Not blocking for the chapter's definition of done; it decides what 12-05, the gate READMEs and figure I60 may say about the top rung. Recorded 2026-12-01 by the chapter 12 fixer (round 1).
 
 ## 1. `./prove check --sandbox` is a stub (engine owner)
 
@@ -33,3 +33,7 @@ not implemented yet: Prove.cmdSandbox (a Phase 0 stub; see tools/ARCHITECTURE.md
 Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
 
 - **§1:** **Resolved (help text); the command is estimated.** `./prove help` now says that `--sandbox` is not built yet and prints "not implemented yet". `Prove.cmdSandbox` (comparator in a self-contained copy, bwrap) is about 200 lines and lands before Release 1's CI sandbox job.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1 **resolved 2026-12-08**: `./prove check … --sandbox` is built (`Prove.Sandbox`, selftest row 287): after Layer A, each Lean file that passed goes through `lake comparator` in a self-contained project and prints "checked in a sandbox"; `./prove doctor` says whether the sandbox can run here and why not. Core items only; math-package items are reported as not supported yet.

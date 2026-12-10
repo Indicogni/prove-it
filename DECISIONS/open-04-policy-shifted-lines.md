@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-04 Policy check reads a supplied statement as learner text after inserted lines
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Recorded 2026-11-30 by the chapter 04 gate builder. Not blocking: Gate 04 and its twin work around it.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Recorded 2026-11-30 by the chapter 04 gate builder. Not blocking: Gate 04 and its twin work around it.
 
 ## Evidence
 
@@ -26,3 +26,7 @@ Police only the lines the learner wrote (a line-level diff against the starter, 
 Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
 
 - **Request:** **Resolved.** Check 12 polices the lines of a GAP region that are not equal to a header line the challenge keeps for that region, wherever learner lines moved them (`Grade.learnerRanges`), so an inserted helper above a supplied statement no longer makes the statement learner text.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

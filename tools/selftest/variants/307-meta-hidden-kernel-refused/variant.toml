@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row      = 'a hidden check the kernel refuses (the learner tactic assigns a proof of another type): check 16 says the kernel refused a step the code produced, and no reserved-name finding for the hidden theorem Lean kept as an axiom (open-44-05-hidden-kernel-wording)'
+item     = "44-05-ex2"
+file     = "Close.lean"
+command  = "check"
+verdict  = "fail"
+exit     = 1
+check    = "hidden-checks"
+message  = 'The kernel refused the proof this hidden check built with your code; a step your code produced does not hold'
+absent   = 'reserved for the course|keep each statement and its binders'
+tolerate = ["policy"]
+owner    = "GRADE"

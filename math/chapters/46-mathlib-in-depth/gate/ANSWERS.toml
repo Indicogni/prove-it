@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Gate 46, part B. Three lemmas the reviewers want next, none of them in NullityApi.lean yet. For each
+# statement, write the name Mathlib's naming convention gives it, as it would appear inside
+# `namespace NullityApi` (no namespace prefix). The statements are in gate/README.md, part B.
+
+[name_le]
+answer = ""
+
+[name_comp]
+answer = ""
+
+[name_pos_iff]
+answer = ""

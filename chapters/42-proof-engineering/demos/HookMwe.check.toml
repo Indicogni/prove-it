@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 42-05 :::read-the-error source: the hook's omega failure (demos/QuotaHook, demos/BrittleOnV2) as a
+# minimal working example. The goal is the one `simp` left in BrittleOnV2 at b1; the message must
+# list the same atoms as the hook's pinned message.
+expect = "error omega-failed"

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 46-01 hierarchy layer: `#print LinearMap` (a function plus two proof fields; the semilinear
+# notation `→ₛₗ[σ]`), `Module.finrank`, the two instances found for `Fin 3 → ℚ`, `ker` and `range`.
+expect = "pass"
+version_scoped = true

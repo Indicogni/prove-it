@@ -1,0 +1,2 @@
+41-04-st  ANSWERS.toml  (exact_ordinary, rw_reducible, simp_reducible, simp_ordinary, decide_irreducible, goal_after_unfold)
+starter state: no answer yet; write one for exact_ordinary, rw_reducible, simp_reducible, simp_ordinary, decide_irreducible, goal_after_unfold

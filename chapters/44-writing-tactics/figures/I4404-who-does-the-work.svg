@@ -1,0 +1,58 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 372" role="img">
+  <title>A searched proof puts the work in the term; a reflective proof puts it in the kernel's computation</title>
+  <desc>Two columns. The left column, by search, shows a tall term card made of many small step boxes, one per inference, above a short kernel box that checks the type of each step; under it, axioms: whatever the steps use. The right column, by reflection, shows a short term card holding sound applied to the atoms, the formula and Eq.refl true, above a tall kernel box in which the kernel unfolds the decider and evaluates every row of the truth table; under it, axioms: those of the soundness theorem. Both columns end in a proved card. The height of each box stands for how much work sits there.</desc>
+  <defs>
+    <marker id="i4404ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <text class="fig-label" x="76" y="16" text-anchor="middle">by search</text>
+  <text class="fig-label" x="224" y="16" text-anchor="middle">by reflection</text>
+  <path class="fig-line" d="M150 6 V316"/>
+
+  <!-- left: a large term -->
+  <text class="fig-muted" x="76" y="36" text-anchor="middle">the term</text>
+  <g class="fig-card"><rect x="12" y="42" width="128" height="132" rx="6"/></g>
+  <g class="fig-card"><rect x="22" y="52" width="108" height="16" rx="3"/></g>
+  <g class="fig-card"><rect x="22" y="72" width="108" height="16" rx="3"/></g>
+  <g class="fig-card"><rect x="22" y="92" width="108" height="16" rx="3"/></g>
+  <g class="fig-card"><rect x="22" y="112" width="108" height="16" rx="3"/></g>
+  <g class="fig-card"><rect x="22" y="132" width="108" height="16" rx="3"/></g>
+  <text class="fig-muted" x="76" y="166" text-anchor="middle">one per inference</text>
+
+  <path class="fig-arrow" d="M76 174 V196" marker-end="url(#i4404ah)"/>
+  <text class="fig-muted" x="76" y="214" text-anchor="middle">the kernel</text>
+  <g class="fig-card"><rect x="12" y="220" width="128" height="40" rx="6"/></g>
+  <text class="fig-goal" x="76" y="237" text-anchor="middle">checks the type</text>
+  <text class="fig-goal" x="76" y="252" text-anchor="middle">of each step</text>
+
+  <!-- right: a small term -->
+  <text class="fig-muted" x="224" y="36" text-anchor="middle">the term</text>
+  <g class="fig-card"><rect x="160" y="42" width="128" height="40" rx="6"/></g>
+  <text class="fig-ink" x="224" y="59" text-anchor="middle">sound atoms f</text>
+  <text class="fig-ink" x="224" y="74" text-anchor="middle">(Eq.refl true)</text>
+
+  <path class="fig-arrow" d="M224 82 V104" marker-end="url(#i4404ah)"/>
+  <text class="fig-muted" x="224" y="122" text-anchor="middle">the kernel</text>
+  <g class="fig-card"><rect x="160" y="128" width="128" height="132" rx="6"/></g>
+  <text class="fig-goal" x="224" y="148" text-anchor="middle">unfolds taut</text>
+  <g class="fig-card"><rect x="170" y="158" width="108" height="16" rx="3"/></g>
+  <g class="fig-card"><rect x="170" y="178" width="108" height="16" rx="3"/></g>
+  <g class="fig-card"><rect x="170" y="198" width="108" height="16" rx="3"/></g>
+  <g class="fig-card"><rect x="170" y="218" width="108" height="16" rx="3"/></g>
+  <text class="fig-muted" x="224" y="252" text-anchor="middle">runs every row</text>
+
+  <!-- results -->
+  <path class="fig-arrow" d="M76 260 V276" marker-end="url(#i4404ah)"/>
+  <g class="fig-card closed"><rect x="22" y="280" width="108" height="26" rx="6"/></g>
+  <text class="fig-closed" x="76" y="297" text-anchor="middle">✓ proved</text>
+  <path class="fig-arrow" d="M224 260 V276" marker-end="url(#i4404ah)"/>
+  <g class="fig-card closed"><rect x="170" y="280" width="108" height="26" rx="6"/></g>
+  <text class="fig-closed" x="224" y="297" text-anchor="middle">✓ proved</text>
+
+  <text class="fig-muted" x="76" y="334" text-anchor="middle">axioms: what</text>
+  <text class="fig-muted" x="76" y="349" text-anchor="middle">the steps use</text>
+  <text class="fig-muted" x="224" y="334" text-anchor="middle">axioms: those</text>
+  <text class="fig-muted" x="224" y="349" text-anchor="middle">of sound</text>
+  <text class="fig-muted" x="150" y="368" text-anchor="middle">box height: where the work is</text>
+</svg>

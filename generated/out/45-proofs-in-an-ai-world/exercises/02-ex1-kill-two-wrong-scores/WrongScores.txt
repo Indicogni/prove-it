@@ -1,0 +1,5 @@
+45-02-ex1  WrongScores.lean  (theorem kill_head, theorem kill_plus_one)
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/exercises/02-ex1-kill-two-wrong-scores/WrongScores.lean:26:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/02-ex1-kill-two-wrong-scores/WrongScores.lean:31:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry kill_head kill_plus_one); fill the GAP regions next

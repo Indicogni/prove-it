@@ -61,8 +61,8 @@ id: b
 kind: choice
 prompt: Inside a proof, `obtain ⟨n, hn⟩ := h` takes `h : ∃ n : Nat, n > 0` apart and hands you a number `n`. Can a program, a definition whose result is a `Nat`, take `h` apart the same way and return that number?
 choice: x | Yes: the number is stored inside `h`, so `obtain` can read it out for a program too. | misc=witness-is-data
-choice: y | No: Lean lets `obtain` take an `∃` apart only while proving a proposition. | correct
 choice: z | Yes, with `Classical.choose h`, which opens `h` and returns the number inside. | misc=choose-returns-witness
+choice: y | No: Lean lets `obtain` take an `∃` apart only while proving a proposition. | correct
 feedback: x | A proof of `∃` does contain a number, as the lesson shows. Containing it is not the same as giving it out: `obtain` and `cases` open an `∃` only while the goal is a proposition. Figure I9 in {{lesson 03-02}} warned about this row: a sealed pair, not data you can take out.
 feedback: y | Right. Inside a proof the goal is a proposition, and Lean opens the `∃`. With a `Nat` as the result, it refuses, with a message the reveal shows.
 feedback: z | `Classical.choose` does not open the box. It picks *some* number with the property, by the axiom of choice, the same one for every proof of the statement. Lean cannot run it, and it adds `Classical.choice` to the axiom list. A deeper note in REASON shows all three; the question was about opening `h` the way `obtain` does.

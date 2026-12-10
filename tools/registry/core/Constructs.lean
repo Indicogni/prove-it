@@ -2,6 +2,7 @@
 -- Copyright (c) 2026 Indicogni LLC
 -- @readonly
 import Std.Data.HashMap
+import Lean
 /-!
 # Constructs
 Registry demos for generated/constructs.core.json (AUTHORING 3.7 rule 4). Each `-- @entry <id>`
@@ -1654,5 +1655,350 @@ abbrev Small := {n : Nat // n < 10}
 
 -- @entry show-by
 example (n : Nat) : n + 0 = n := show n + 0 = n by simp
+
+-- Metaprogramming (chapters 43 and 44, the `reflect` and `audit-tool` capstones): registered
+-- ahead of their schedule rows, so the policy refuses them until a row introduces them.
+
+-- @entry cmd-macro
+macro "demo_both" : tactic => `(tactic| (constructor <;> assumption))
+
+-- @entry cmd-macro-rules
+syntax "demo_refl" : tactic
+macro_rules | `(tactic| demo_refl) => `(tactic| rfl)
+
+-- @entry cmd-syntax
+syntax "demo_triv" : tactic
+
+-- @entry cmd-syntax-cat
+declare_syntax_cat demoProp
+
+-- @entry cmd-notation
+notation:65 a " +++ " b => a ++ b
+
+-- @entry cmd-infix
+infixl:65 " <+> " => HAppend.hAppend
+
+-- @entry cmd-elab
+open Lean Elab Tactic in
+elab "demo_close" : tactic => do
+  let g ← getMainGoal
+  g.assign (mkConst ``True.intro)
+
+-- @entry cmd-elab-rules
+open Lean Elab Tactic in
+elab_rules : tactic | `(tactic| demo_triv) => do evalTactic (← `(tactic| trivial))
+
+-- @entry cmd-initialize
+initialize demoCounter : IO.Ref Nat ← IO.mkRef 0
+
+-- @entry quot-tactic
+example : Lean.MacroM Lean.Syntax := `(tactic| rfl)
+
+-- @entry quot-term
+example : Lean.MacroM Lean.Syntax := `(1 + 2)
+
+-- @entry nested-action
+example : IO Nat := do return (← pure 1) + 1
+
+-- @entry double-quoted-name
+example : Lean.Name := ``Nat.succ
+
+-- @entry m-bang
+example (n : Nat) : Lean.MessageData := m!"n = {n}"
+
+-- Mastery rows (integrator, 2026-12-09): chapters 41, 42 and 44.
+
+-- @entry Quotient.exact
+#check @Quotient.exact
+
+-- @entry Quotient.ind
+#check @Quotient.ind
+
+-- @entry Quotient.lift₂
+#check @Quotient.lift₂
+
+-- @entry Equivalence
+#check @Equivalence
+
+-- @entry Equivalence.refl
+#check @Equivalence.refl
+
+-- @entry Equivalence.symm
+#check @Equivalence.symm
+
+-- @entry Equivalence.trans
+#check @Equivalence.trans
+
+-- @entry equiv-rel
+example (s : Setoid Nat) (a b : Nat) : Prop := @HasEquiv.Equiv Nat _ a b ∧ (letI := s; a ≈ b)
+
+-- @entry cmd-universe
+universe uDemo
+
+-- @entry sort
+example : Type := Sort 0
+
+-- @entry Nat.rec
+#check @Nat.rec
+
+-- @entry noncomputable
+noncomputable def demoPick : Nat := Classical.choose (⟨0, rfl⟩ : ∃ n : Nat, n = n)
+
+-- @entry Quot
+#check @Quot
+
+-- @entry Quot.mk
+#check @Quot.mk
+
+-- @entry Quot.lift
+#check @Quot.lift
+
+-- @entry Quot.ind
+#check @Quot.ind
+
+-- @entry Nonempty
+#check @Nonempty
+
+-- @entry Classical.choose
+#check @Classical.choose
+
+-- @entry Classical.choose_spec
+#check @Classical.choose_spec
+
+-- @entry proof_irrel
+#check @proof_irrel
+
+-- @entry isTrue
+#check @Decidable.isTrue
+
+-- @entry isFalse
+#check @Decidable.isFalse
+
+-- @entry Bool.Reflects
+#check @Bool.Reflects
+
+-- @entry Lean.Expr
+#check @Lean.Expr
+
+-- @entry Lean.Expr.bvar
+#check @Lean.Expr.bvar
+
+-- @entry Lean.Expr.fvar
+#check @Lean.Expr.fvar
+
+-- @entry Lean.Expr.sort
+#check @Lean.Expr.sort
+
+-- @entry Lean.Expr.const
+#check @Lean.Expr.const
+
+-- @entry Lean.Expr.app
+#check @Lean.Expr.app
+
+-- @entry Lean.Expr.lam
+#check @Lean.Expr.lam
+
+-- @entry Lean.Expr.forallE
+#check @Lean.Expr.forallE
+
+-- @entry Lean.Expr.isAppOfArity
+#check @Lean.Expr.isAppOfArity
+
+-- @entry Lean.Name
+#check @Lean.Name
+
+-- @entry Lean.mkConst
+#check @Lean.mkConst
+
+-- @entry Lean.mkApp2
+#check @Lean.mkApp2
+
+-- @entry Lean.Meta.MetaM
+#check @Lean.Meta.MetaM
+
+-- @entry Lean.Core.CoreM
+#check @Lean.Core.CoreM
+
+-- @entry Lean.Elab.Term.TermElabM
+#check @Lean.Elab.Term.TermElabM
+
+-- @entry Lean.Elab.Tactic.TacticM
+#check @Lean.Elab.Tactic.TacticM
+
+-- @entry Lean.getConstInfo
+#check @Lean.getConstInfo
+
+-- @entry Lean.ConstantInfo.type
+#check @Lean.ConstantInfo.type
+
+-- @entry Lean.ConstantInfo.value!
+#check @Lean.ConstantInfo.value!
+
+-- @entry Lean.logInfo
+#check @Lean.logInfo
+
+-- @entry Dvd.dvd
+#check @Dvd.dvd
+
+-- @entry Eq
+#check @Eq
+
+-- @entry Lean.Meta.whnf
+#check @Lean.Meta.whnf
+
+-- @entry Lean.Meta.inferType
+#check @Lean.Meta.inferType
+
+-- @entry Lean.Meta.isDefEq
+#check @Lean.Meta.isDefEq
+
+-- @entry Lean.Meta.mkAppM
+#check @Lean.Meta.mkAppM
+
+-- @entry Lean.Elab.Term.elabTerm
+#check @Lean.Elab.Term.elabTerm
+
+-- @entry Lean.throwError
+#check @Lean.throwError
+
+-- @entry throw-error
+example : Lean.MetaM Unit := throwError m!"no"
+
+-- @entry Lean.indentExpr
+#check @Lean.indentExpr
+
+-- @entry Lean.Syntax
+#check @Lean.Syntax
+
+-- @entry Lean.mkNatLit
+#check @Lean.mkNatLit
+
+-- @entry Lean.mkApp
+#check @Lean.mkApp
+
+-- @entry Lean.Expr.getArg!
+#check @Lean.Expr.getArg!
+
+-- @entry And.left
+#check @And.left
+
+-- @entry And.right
+#check @And.right
+
+-- @entry Lean.MVarId
+#check @Lean.MVarId
+
+-- @entry Lean.Elab.Tactic.getMainGoal
+#check @Lean.Elab.Tactic.getMainGoal
+
+-- @entry Lean.MVarId.getType
+#check @Lean.MVarId.getType
+
+-- @entry Lean.MVarId.assign
+#check @Lean.MVarId.assign
+
+-- @entry Lean.Elab.Tactic.replaceMainGoal
+#check @Lean.Elab.Tactic.replaceMainGoal
+
+-- @entry Lean.Elab.Tactic.withMainContext
+#check @Lean.Elab.Tactic.withMainContext
+
+-- @entry Lean.Meta.mkFreshExprMVar
+#check @Lean.Meta.mkFreshExprMVar
+
+-- @entry Lean.Expr.mvarId!
+#check @Lean.Expr.mvarId!
+
+-- @entry Lean.MonadLCtx.getLCtx
+#check @Lean.MonadLCtx.getLCtx
+
+-- @entry Lean.LocalContext.findDeclM?
+#check @Lean.LocalContext.findDeclM?
+
+-- @entry Lean.LocalDecl.type
+#check @Lean.LocalDecl.type
+
+-- @entry Lean.LocalDecl.toExpr
+#check @Lean.LocalDecl.toExpr
+
+-- @entry Lean.mkArrow
+#check @Lean.mkArrow
+
+-- @entry Lean.LocalDecl.isImplementationDetail
+#check @Lean.LocalDecl.isImplementationDetail
+
+-- @entry quoted-name
+example : Lean.Name := `demoName
+
+-- @entry Unit
+#check @Unit
+
+-- @entry Iff
+#check @Iff
+
+-- @entry Lean.ToExpr
+#check @Lean.ToExpr
+
+-- @entry Lean.ToExpr.toExpr
+#check @Lean.ToExpr.toExpr
+
+-- @entry Lean.Meta.mkEqRefl
+#check @Lean.Meta.mkEqRefl
+
+-- @entry Lean.Meta.mkListLit
+#check @Lean.Meta.mkListLit
+
+-- @entry Lean.Expr.hasLooseBVars
+#check @Lean.Expr.hasLooseBVars
+
+-- @entry Array.findIdxM?
+#check @Array.findIdxM?
+
+-- @entry StateT.run
+#check @StateT.run
+
+-- @entry Lean.Level.zero
+#check @Lean.Level.zero
+
+-- @entry Lean.mkApp3
+#check @Lean.mkApp3
+
+-- @entry List.getD
+#check @List.getD
+
+-- @entry Lean.Meta.check
+#check @Lean.Meta.check
+
+-- @entry Lean.MVarId.intro
+#check @Lean.MVarId.intro
+
+-- @entry Lean.MVarId.withContext
+#check @Lean.MVarId.withContext
+
+-- @entry cmd-simproc
+open Lean Meta in
+simproc demoReduce (Nat.succ _) := fun _ => return .continue
+
+-- @entry cmd-grind-pattern
+theorem demo_len_le (x : Nat) (xs : List Nat) : xs.length ≤ (x :: xs).length := by simp
+grind_pattern demo_len_le => (x :: xs).length
+
+-- @entry Lean.Meta.Simp.Step
+#check @Lean.Meta.Simp.Step
+
+-- @entry Lean.Meta.Simp.Step.done
+#check @Lean.Meta.Simp.Step.done
+
+-- @entry Lean.Meta.Simp.Step.continue
+#check @Lean.Meta.Simp.Step.continue
+
+-- @entry Lean.Expr.appArg!
+#check @Lean.Expr.appArg!
+
+-- @entry Lean.Expr.nat?
+#check @Lean.Expr.nat?
+
+-- @entry Lean.MVarId.admit
+#check @Lean.MVarId.admit
 
 end Constructs

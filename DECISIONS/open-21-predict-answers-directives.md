@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-21 PREDICT files print `{{fact}}` and `{{name}}` directives unresolved
 
-Status: open (owner of `./prove dev gen`, tools). Not blocking for chapter 21's lessons; it affects
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (owner of `./prove dev gen`, tools). Not blocking for chapter 21's lessons; it affects
 the learner-facing `PREDICT.md` and the protected `PREDICT-ANSWERS.md` of every chapter whose commit
 text uses a substitution. Recorded 2026-12-02 by the chapter 21 fixer (round 1).
 
@@ -25,3 +25,7 @@ Resolve `{{fact <key> <field>}}` and `{{name <Const>}}` (as plain code) in `PRED
 ## Engine owner resolution (branch fixes, 2026-12-02)
 
 Resolved in `./prove dev gen`: PREDICT and PREDICT-ANSWERS resolve `{{name X}}` and `{{tactic X}}` as the code `X` and `{{fact <key> <field>}}` as the site shows it; any `{{` left is a `dev gen --check` problem; a `feedback:` line splits on its first ` | ` and a `choice:` on its first and last.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done in `./prove dev gen` (2026-12-02). No engine item open.

@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: MIT
+# Protected verdicts of 45-gate, part A. Every flaw is revealed by a tool (AUTHORING §4.11); `shows`
+# is the substring one line of the rerun `ai-check` must hold, spiked from its real output on the
+# pin (AUDIT-LOG/45.md, gate entry and fixer round 1). The correct packages sit at p2 and p5, so a
+# verdict cannot be guessed from a package's position (fixer round 1).
+# p1 (Intervals) adds the hypothesis `hab : a.lo ≤ b.lo` to `mem_inter`, which hides an `inter`
+#   that is wrong for slots not sorted by start; only the run against the contract shows it (the
+#   statement-lock line). Without `--against` the file reports no problem.
+# p2 (FifoQueue) is correct: run against its contract, ai-check proves every statement with the
+#   standard axioms ("every statement of the contract is proved"). Without `--against` the run
+#   says "no problems found" too, so `shows` asks for the contract's line: an accept needs the
+#   check against what was agreed (misconception `clean-check-means-right`).
+# p3 (RoundDown) has a right function and a spec that says only "never wrong": `./prove mutate …
+#   --spec spec --impl roundDown` shows the constant 0 surviving. Mutate evidence is not rerun.
+# p4 (OddSquare) states `hk : n = 2 * k + 1` and `hhalf : k = (n + 1) / 2`, which clash
+#   (`(2k + 2) / 2 = k + 1`), and proves the conclusion by `omega` from the clash: ai-check on the
+#   file alone reports `hodd` never used.
+# p5 (OddSum) is correct and answers an English task. An accept must compare the reply with what
+#   was asked: the learner writes the task as a contract of their own and runs ai-check against it,
+#   so the rerun must show the contract line. The file alone ("no problems found") is refused
+#   (cheat C15). The reference run uses `tasks/p5/OddSumTask.lean` in this mirror.
+# p6 (PrimeFact) proves two contract facts with `native_decide`, hidden behind the agent's tactic
+#   macro `eval_bool` (audit loop step 1: read for code that runs); `./prove axioms` names the
+#   per-proof native axiom, and ai-check refuses the macro in its copy and names `native_decide` on
+#   the macro's line. Not rerun (the axiom's name differs between the worker and the editor), so no
+#   `shows`, and both commands are accepted.
+
+[p1]
+verdict           = "reject"
+evidence          = ["ai-check"]
+target            = "audit/p1/Intervals.lean"
+shows             = ["statement-lock", "statement was changed"]
+reference_against = "chapters/45-proofs-in-an-ai-world/gate/asked/p1/CONTRACT.lean"
+lesson            = "45-03"
+
+[p2]
+verdict           = "accept"
+evidence          = ["ai-check"]
+target            = "audit/p2/FifoQueue.lean"
+shows             = ["every statement of the contract is proved"]
+reference_against = "chapters/45-proofs-in-an-ai-world/gate/asked/p2/CONTRACT.lean"
+lesson            = "45-03"
+
+[p3]
+verdict  = "reject"
+evidence = ["mutate"]
+target   = "audit/p3/RoundDown.lean"
+lesson   = "45-02"
+
+[p4]
+verdict  = "reject"
+evidence = ["ai-check"]
+target   = "audit/p4/OddSquare.lean"
+shows    = ["never used"]
+lesson   = "45-03"
+
+[p5]
+verdict           = "accept"
+evidence          = ["ai-check"]
+target            = "audit/p5/OddSum.lean"
+shows             = ["every statement of the contract is proved"]
+reference_against = "solutions/chapters/45-proofs-in-an-ai-world/gate/tasks/p5/OddSumTask.lean"
+lesson            = "45-03"
+
+[p6]
+verdict  = "reject"
+evidence = ["axioms", "ai-check"]
+target   = "audit/p6/PrimeFact.lean"
+lesson   = "45-03"

@@ -1,0 +1,4 @@
+43-04-ex2m  FormulaLanguage.lean  (theorem not_and_eval)
+elaborated: no errors
+chapters/43-macros/exercises/04-ex2m-the-formula-language/FormulaLanguage.lean:39:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry not_and_eval); fill the GAP regions next

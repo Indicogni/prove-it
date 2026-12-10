@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "a conv-mode word (`lhs`) is judged with the `conv` that holds it and named as inside it, never as a tactic unknown to the course (open-40-engine-requests §2)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`lhs` inside `conv`'
+absent  = 'unknown to the course registry'
+owner   = "GRADE"

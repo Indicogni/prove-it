@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-02 What still stands between chapter 02 and its definition of done
 
-Status: §6 applied 2026-12-01 by the chapter 05 fixer (I21 placed in 05-02 and 05-03, `open-05-integrator-requests.md` "Chapter 05 fixer resolution"); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open. Items 1 and 2 are **blocking** (§16.2); items 3 to 6 are not. Updated by the chapter 02 fixer, round 1 (2026-12-01): §1 now points to the BLOCKING status of `open-02-registry.md`; §3 is rewritten with the corrected construct counts. Updated by the fixer, round 2 (2026-12-01): §1 brought up to date (4 of 22, two more rows); §3 adds `>>=` in 02-06 and `∘`, `|>` in 02-03. Recorded 2026-12-01 by the chapter 02 integrator. This file adds no new request: it collects the open ones, with one verification run that the owners can repeat, so that the chapter can close as soon as they land. Site requests resolved 2026-12-01 by the site owner (2, 4; a note under each). §5 applied 2026-12-01 by the chapter 02 fixer, round 3 (note under §5): resolved.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: §6 applied 2026-12-01 by the chapter 05 fixer (I21 placed in 05-02 and 05-03, `open-05-integrator-requests.md` "Chapter 05 fixer resolution"); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open. Items 1 and 2 are **blocking** (§16.2); items 3 to 6 are not. Updated by the chapter 02 fixer, round 1 (2026-12-01): §1 now points to the BLOCKING status of `open-02-registry.md`; §3 is rewritten with the corrected construct counts. Updated by the fixer, round 2 (2026-12-01): §1 brought up to date (4 of 22, two more rows); §3 adds `>>=` in 02-06 and `∘`, `|>` in 02-03. Recorded 2026-12-01 by the chapter 02 integrator. This file adds no new request: it collects the open ones, with one verification run that the owners can repeat, so that the chapter can close as soon as they land. Site requests resolved 2026-12-01 by the site owner (2, 4; a note under each). §5 applied 2026-12-01 by the chapter 02 fixer, round 3 (note under §5): resolved.
 
 ## 1. Construct and constant rows (engine owner and schedule owner; blocking)
 
@@ -56,3 +56,7 @@ I21 exists (`chapters/02-data-you-define/figures/I21-inductive-types-as-trees.sv
 ## Chapter 05 fixer (2026-12-01)
 
 - **§6: resolved.** I21 is placed in 05-02 (after `#print Or`) and 05-03 (after `#print False`) and listed in both lessons' front matter; I9, I7 and I149 are placed in the same change (`open-05-integrator-requests.md`, "Chapter 05 fixer resolution"). The build no longer warns about 05 figure placements.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1 done (rows registered; `./prove dev constructs --check` clean). §2 done (quoted front-matter items parse). §5 done (Evaluation Stepper models through `./prove dev labs`). No engine item open.

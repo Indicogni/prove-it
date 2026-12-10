@@ -1,0 +1,11 @@
+40-02-ex2  SlotGet.lean  (theorem get_zero, theorem get_succ, theorem get_last, theorem get_replicate, theorem kills_getOrZero, theorem check_slot_zero, def Vec.get, statement ReadsCopies)
+elaborated: no errors
+chapters/40-dependent-types/exercises/02-ex2-read-a-slot/SlotGet.lean:27:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/02-ex2-read-a-slot/SlotGet.lean:32:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/02-ex2-read-a-slot/SlotGet.lean:39:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/02-ex2-read-a-slot/SlotGet.lean:46:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/02-ex2-read-a-slot/SlotGet.lean:53:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/02-ex2-read-a-slot/SlotGet.lean:58:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/02-ex2-read-a-slot/SlotGet.lean:64:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/exercises/02-ex2-read-a-slot/SlotGet.lean:76:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Rep 15 (the ε–N template), lesson 35-01, math package. Maintainer notes, if any, are in the
+# protected mirror: math/solutions/drills/reps/15-epsilon-n/.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["cools_to_room"]
+witness         = "none reason=the statement has no hypotheses"
+hypotheses      = "all-used"
+search          = true
+imports         = ["Init", "Mathlib.Basic.Real.Basic", "Mathlib.Algebra.Order.Archimedean.Real.Basic", "Mathlib.Tactic.Linarith", "Mathlib.Tactic.Positivity"]
+constructs_deny = ["Filter.Tendsto", "Filter.Eventually", "Metric.tendsto_atTop", "Metric.tendsto_nhds", "tendsto_one_div_add_atTop_nhds_zero_nat", "tendsto_const_div_atTop_nhds_zero_nat", "tendsto_of_tendsto_of_tendsto_of_le_of_le", "squeeze_zero", "tendsto_order", "tendsto_nhds_unique", "tendsto_one_div_atTop_nhds_zero_nat", "tendsto_inv_atTop_nhds_zero_nat"]
+constructs_deny_reason = "this rep asks for the threshold by hand; Mathlib's limit library skips the choice of N"
+banned          = "gate"

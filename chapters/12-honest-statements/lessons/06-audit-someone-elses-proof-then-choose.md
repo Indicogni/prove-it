@@ -320,7 +320,7 @@ This is milestone 5 of your own theorem. In {{lesson 03-04}} you wrote your clai
 
 Read the list for your theorem. `sorryAx` marks a hole you still owe; any name outside the standard three is a principle you assumed, and belongs in your notes.
 
-Write the audit in `my-proofs/DECISIONS.md`: the witness, each junk input with what your statement says there, and the axiom list. Then give your own theorem a verdict, `accept` or `reject`, with its evidence, as you would for a teammate. Keep your own work in a private repository, never in a public fork of this course.
+Write the audit in `my-proofs/DECISIONS.md`: the witness, each junk input with what your statement says there, and the axiom list. Then give your own theorem a verdict, `accept` or `reject`, with its evidence, as you would for a teammate. The witness and the junk inputs carry over to the capstone, milestone 8 (`capstones/your-theorem/`). On the Essentials path this is your last milestone before it: its `BRIEF.md` says which parts change when milestones 6 and 7 are not on your route. Keep your own work in a private repository, never in a public fork of this course.
 
 ## CARDS
 

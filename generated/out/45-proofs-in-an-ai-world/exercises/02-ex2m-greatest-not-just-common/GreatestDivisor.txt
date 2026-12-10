@@ -1,0 +1,12 @@
+45-02-ex2m  GreatestDivisor.lean  (theorem holds_ref, theorem kills_m1, theorem kills_m2, theorem kills_m3, theorem holds_family, theorem kills_family, theorem holds_scaled, theorem unique_ref, theorem unique_ref_witness, theorem exists_gcd, def IsGcd)
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/exercises/02-ex2m-greatest-not-just-common/GreatestDivisor.lean:14:4: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/02-ex2m-greatest-not-just-common/GreatestDivisor.lean:19:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/02-ex2m-greatest-not-just-common/GreatestDivisor.lean:24:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/02-ex2m-greatest-not-just-common/GreatestDivisor.lean:29:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/02-ex2m-greatest-not-just-common/GreatestDivisor.lean:34:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/02-ex2m-greatest-not-just-common/GreatestDivisor.lean:39:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/02-ex2m-greatest-not-just-common/GreatestDivisor.lean:44:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/02-ex2m-greatest-not-just-common/GreatestDivisor.lean:49:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/02-ex2m-greatest-not-just-common/GreatestDivisor.lean:54:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

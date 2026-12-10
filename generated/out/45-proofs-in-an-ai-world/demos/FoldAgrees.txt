@@ -1,0 +1,3 @@
+45-proofs-in-an-ai-world/demos/FoldAgrees  FoldAgrees.lean
+elaborated: no errors
+goal met: pass  (no sorry; axioms: propext, Classical.choice, Quot.sound)

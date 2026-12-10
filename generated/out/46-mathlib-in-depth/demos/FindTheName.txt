@@ -1,0 +1,3 @@
+46-mathlib-in-depth/demos/FindTheName  FindTheName.lean
+elaborated: no errors
+goal met: pass  (no sorry)

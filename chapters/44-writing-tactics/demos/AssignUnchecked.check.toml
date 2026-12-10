@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 44-03 (the life-cycle figure I128 and its misread) and 44-05 (M8 callout): MVarId.assign checks
+# nothing; the kernel refuses the declaration and Lean underlines the theorem name, not the tactic.
+# Kind `kernel-type-mismatch` since open-44-requests §3.
+expect = "error kernel-type-mismatch"

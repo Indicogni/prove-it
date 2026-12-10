@@ -1,0 +1,15 @@
+40-dependent-types/demos/AppendWrongOrder  AppendWrongOrder.lean
+elaborated: 2 errors (line 19: Type mismatch)
+chapters/40-dependent-types/demos/AppendWrongOrder.lean:19:2: error: Type mismatch
+  ys
+has type
+  Vec α m
+but is expected to have type
+  Vec α (0 + m)
+chapters/40-dependent-types/demos/AppendWrongOrder.lean:20:2: error: Type mismatch
+  cons a (append xs ys)
+has type
+  Vec α (n✝ + m + 1)
+but is expected to have type
+  Vec α (n✝ + 1 + m)
+as expected: error type-mismatch

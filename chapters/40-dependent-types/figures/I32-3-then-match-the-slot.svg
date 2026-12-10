@@ -1,0 +1,25 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 262" role="img">
+  <title>Matching the slot itself splits its number and keeps its proof, so the second case knows its number is below m plus 1</title>
+  <desc>Frame 3 of 5. In the cons case, the slot i is a number below m plus 1, shown in a box at the top. Matching the slot itself, number and proof together, gives two cases. Left box with a check mark: slot 0, which reads the first value a. Right box with a check mark: slot k plus 1, together with its proof that k plus 1 is below m plus 1; so k is below m, which makes k a slot of ys, the rest of the batch.</desc>
+  <defs>
+    <marker id="i32c" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="14" y="20">3 · THEN MATCH THE SLOT ITSELF</text>
+  <rect class="fig-fence" x="60" y="32" width="180" height="30" rx="8"/>
+  <text class="fig-goal" x="150" y="51" text-anchor="middle">slot i: below m + 1</text>
+  <path class="fig-arrow" d="M110 62 L76 96" marker-end="url(#i32c)"/>
+  <path class="fig-arrow" d="M190 62 L224 96" marker-end="url(#i32c)"/>
+  <g class="fig-card closed"><rect x="6" y="100" width="140" height="124" rx="4"/></g>
+  <text class="fig-goal" x="76" y="120" text-anchor="middle">slot 0</text>
+  <text class="fig-ink" x="76" y="142" text-anchor="middle">number: 0</text>
+  <text class="fig-ink" x="76" y="164" text-anchor="middle">value read: a</text>
+  <text class="fig-closed" x="76" y="186" text-anchor="middle">✓ done</text>
+  <g class="fig-card closed"><rect x="154" y="100" width="140" height="124" rx="4"/></g>
+  <text class="fig-goal" x="224" y="120" text-anchor="middle">slot k + 1</text>
+  <text class="fig-ink" x="224" y="142" text-anchor="middle">its proof:</text>
+  <text class="fig-ink" x="224" y="160" text-anchor="middle">k + 1 below m + 1</text>
+  <text class="fig-ink" x="224" y="182" text-anchor="middle">so k is below m</text>
+  <text class="fig-closed" x="224" y="204" text-anchor="middle">✓ a slot of ys</text>
+  <text class="fig-ink" x="150" y="250" text-anchor="middle">number and proof come apart together</text>
+</svg>

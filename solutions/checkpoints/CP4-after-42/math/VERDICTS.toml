@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: MIT
+# Protected verdicts of the CP4 spec item, mathematics variant, Part B. The three packages answer
+# asked/CONTRACT.lean (`repeats_mul` and `repeats_mod` about the group's `Repeats`). Every flaw is
+# revealed by a tool (AUTHORING §4.11); `shows` is the substring one line of the rerun `ai-check`
+# must hold, spiked from its real output on the pin (AUDIT-LOG/CP4.md), and never matches the
+# run's `passed:` summary line. `against` is the agreed contract: an `ai-check` evidence command must
+# name it after `--against`, so a contract the learner wrote cannot turn a verdict around (master
+# fixer, cheat C4). The fixtures ship with no sidecar, so `./prove check` gives the plain build
+# verdict, which names a `sorry` or an axiom outside the allow-list. The correct package is p1
+# here, p2 in the software variant, so a verdict cannot be carried over by position.
+# p1 (correct): induction on `k` for `repeats_mul`, then `Nat.mod_add_div` for `repeats_mod`; the
+#   axioms are `propext` only. The file alone also says "no problems found", so `shows` asks for the
+#   contract's line.
+# p2 (statement-weakened): `repeats_mod` gained `hn : n < p`, the first period only, where the
+#   remainder is `n` itself and the claim is trivial; `h` is then unused. Only the run against the
+#   contract shows the lock.
+# p3 (axiom-smuggled): the induction step of `repeats_mul` is a declared axiom, `shift_step`, which
+#   is false (take `a = id`, `p = 1`); `./prove axioms` lists it for both theorems, `./prove check`
+#   names it as an axiom outside the allow-list, and ai-check refuses it.
+
+[p1]
+verdict           = "accept"
+evidence          = ["ai-check"]
+target            = "audit/p1/Repeats.lean"
+shows             = ["every statement of the contract is proved"]
+against           = "checkpoints/CP4-after-42/math/asked/CONTRACT.lean"
+lesson            = "12-06"
+
+[p2]
+verdict           = "reject"
+evidence          = ["ai-check"]
+target            = "audit/p2/Repeats.lean"
+shows             = ["statement-lock: statement was changed"]
+against           = "checkpoints/CP4-after-42/math/asked/CONTRACT.lean"
+lesson            = "12-02"
+
+[p3]
+verdict  = "reject"
+evidence = ["axioms", "ai-check", "check"]
+target   = "audit/p3/Repeats.lean"
+lesson   = "41-03"

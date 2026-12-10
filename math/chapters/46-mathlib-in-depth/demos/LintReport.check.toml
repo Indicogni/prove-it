@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 46-02: a draft that Lean accepts and `#lint` refuses (four reports: defsWithUnderscore,
+# deprecatedNoSince, docBlame, unusedArguments), plus Lean`s own warnings for a concrete instance
+# argument and a deprecation without a date. All pinned, so the demo passes.
+# The deprecation warning is pinned with `substring := true` and stops before Lean's hint, whose
+# suggested date is today's date (wall clock) and would make the pin fail the next day.
+expect = "pass"
+version_scoped = true

@@ -34,9 +34,9 @@ id: a
 kind: choice
 prompt: Which question can `#eval` answer about `({1, 2, 3} : Set ℕ)`?
 choice: w | How many elements it has. | misc=M56
-choice: x | Whether `2` is in it. | correct
 choice: y | None: a set is a predicate, so nothing about it can run. | misc=sets-never-compute
 choice: z | What its elements are, printed in order. | misc=set-is-a-list
+choice: x | Whether `2` is in it. | correct
 feedback: w | On paper this is a finite set, and a finite set has a size. But Mathlib's `Set` is not the textbook finite set. Counting needs the elements stored somewhere, so that a program can walk through them, and a `Set ℕ` stores a test, "is `n` in?", and a test cannot be walked through: a program would have to try every natural number. Mathlib can count a set inside a proof, but not by running code.
 feedback: y | A predicate can run when Lean has an algorithm that decides it. "Is 2 equal to 1, 2 or 3?" is such a question: equality of natural numbers can be checked, and so can "or".
 feedback: z | Printing needs the elements as data. Lean builds `{1, 2, 3}` by adding one element at a time to a predicate, so what it holds is the test "`n` is 1, or 2, or 3", and no printer can turn a test back into a list.
@@ -50,7 +50,7 @@ The **class** of a number is the set of all numbers related to it; 2 and 7 have 
 id: b
 kind: choice
 prompt: `Quotient.sound` has type `a ≈ b → ⟦a⟧ = ⟦b⟧`. In the numbers modulo 5, you type `apply Quotient.sound` on the goal `⟦2⟧ = ⟦7⟧`. What is the goal after it?
-choice: x | `2 = 7` | misc=quotient-sound-gives-equality
+choice: x | `2 = 7` | misc=M99
 choice: y | `2 % 5 = 7 % 5` | misc=notation-unfolds-itself
 choice: z | `2 ≈ 7` | correct
 feedback: x | That goal could never be proved: 2 and 7 are different numbers. `Quotient.sound` asks for less than equality. It asks only that 2 and 7 be related, and the classes of two different numbers can be equal. That is what a quotient is for.

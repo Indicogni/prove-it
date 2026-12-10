@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-35 Gate tooling: the vacuity guard and `noncomputable def`; CI and math gate attacks
 
-Status: open (engine owner: §1; CI owner: §2). Not blocking: the chapter ships the workaround in each section. Recorded 2026-12-02 by the chapter 35 gate builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner: §1; CI owner: §2). Not blocking: the chapter ships the workaround in each section. Recorded 2026-12-02 by the chapter 35 gate builder.
 
 ## 1. The vacuity guard does not see objects declared with `noncomputable def`
 
@@ -33,3 +33,7 @@ and the same for `35-ai2` with `noncomputable def recip`. `Prove.referenceObject
 
 - §1: resolved: `noncomputable def` (and `protected def`) objects are found; real-valued objects need no `noncomputable section` any more.
 - Consequence applied by the engine owner: with `noncomputable def recip` now listed, the listing variant of `35-02-ex2` is `b = recip ∨ b = late`; `math/solutions/chapters/35-limits/exercises/02-ex2-the-squeeze/vacuity/ListsObjects.lean` refutes `holds_const` at x = 1 for both objects (`./prove dev vacuity 35-02-ex2`: every variant caught).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1 done. No engine item open.

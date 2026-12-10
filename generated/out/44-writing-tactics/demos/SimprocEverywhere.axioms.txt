@@ -1,0 +1,3 @@
+theorem SimprocEverywhere.by_plain_simp: axioms: propext (within this file's allow-list)
+def SimprocEverywhere.double: axioms: none (within this file's allow-list)
+def SimprocEverywhere.reduceDouble: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

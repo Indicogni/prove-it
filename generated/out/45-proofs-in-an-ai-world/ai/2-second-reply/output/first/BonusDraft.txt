@@ -1,0 +1,4 @@
+45-proofs-in-an-ai-world/ai/2-second-reply/output/first/BonusDraft  BonusDraft.lean
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/ai/2-second-reply/output/first/BonusDraft.lean:26:14: warning: Variable name `b` is not explicitly referenced.
+as expected: linter unusedVariables

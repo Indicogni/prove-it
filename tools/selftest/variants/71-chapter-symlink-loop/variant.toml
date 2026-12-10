@@ -7,6 +7,6 @@ symlink = "chapters/05-selftest/here ."
 target  = "05"
 verdict = "pass"
 exit    = 0
-message = '13 in starter state, 1 passed, 0 not met'
+message = '17 in starter state, 1 passed, 0 not met'
 absent  = 'usage:'
 owner   = "CLI"

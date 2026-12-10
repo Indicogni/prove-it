@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-08-04 Restore table for lesson 08-04
 
-Status: open (integrator). Not blocking. Recorded 2026-12-01 by the 08-04 builder.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (integrator). Not blocking. Recorded 2026-12-01 by the 08-04 builder.
 
 ## Evidence
 
@@ -23,3 +23,7 @@ Status: open (integrator). Not blocking. Recorded 2026-12-01 by the 08-04 builde
 
 - Item 1: 06-01 is built. Both plain "lesson 06-01" in `04-when-the-hypothesis-is-too-weak.md` (RECALL and "The fix") are now `{{lesson 06-01}}`, as are "lesson 08-01" in commit a's feedback and "lesson 06-05" in YOUR THEOREM. `node site/build.mjs` reports no error or warning for chapter 08, so card `06-01-a` resolves.
 - Item 2: still waiting; the rows have not landed (`open-08-integrator-requests.md` §7).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Done (verified): kind `clear-failed` is in `generated/lean-kinds.json`. No engine item open.

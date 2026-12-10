@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 42-01-ex1 · Model answer
+
+`simp?` reports the lemmas `simp` used, and `simp only` with exactly that list does the same rewriting without consulting the simp set. For `three_charges_bound` the list is `charge_charge` and `remaining_charge`: the three charges merge into one charge of `a + b + c`, and what remains after it is `q.remaining - (a + b + c)`. The goal left, `q.remaining ≤ q.remaining - (a + b + c) + a + b + c`, is truncated subtraction followed by addition, which `omega` proves. For `reset_then_charge`, `remaining_charge` and `remaining_reset` rewrite the left side to `q.limit - n`, and `simp only` closes the equation itself. Untagging any lemma in a later version changes nothing here; renaming `remaining_charge` would make the `simp only` line fail and name it, which is where the fix belongs.

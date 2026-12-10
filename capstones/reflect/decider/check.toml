@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Reflect capstone, part `decider` (CURRICULUM §4.12, `reflect/`:
+# "a `Formula` inductive, `eval`, a truth-table decider, the soundness theorem"), stage IV. The file
+# supplies the formula type with `¬`, `↔`, `True` and `False` beside the connectives of 44-04, its
+# meaning `Formula.eval` and the rows `assignments`; the learner writes the `Bool` reading
+# `Formula.evalB` and the decider `Formula.taut` (learner_defs), then proves the kills: `eval_iff`
+# pins `evalB` to `eval` on every connective, `sound` refuses a decider that says `true` too often,
+# `complete` one that says `false` too often. Each theorem with a hypothesis has a witness that
+# applies it. `search = true`: the `Bool` and list facts (`List.all_eq_true`, `List.mem_flatMap`, …)
+# are found, as in 44-04. Policy: the capstone's step of the Mastery paths. Attacks:
+# solutions/…/decider/mutants and cheats.
+expect             = "sorry Formula.evalB Formula.taut eval_iff mem_assignments sound complete peirce_by_hand deMorgan_by_hand em_complete"
+goal               = "pass"
+locked             = ["eval_iff", "mem_assignments", "sound", "complete"]
+learner_defs       = ["Formula.evalB", "Formula.taut"]
+kills              = ["eval_iff", "sound", "complete"]
+vocabulary         = ["Formula", "assignments", "Formula.evalB", "List", "List.getD", "List.all", "List.any", "List.foldr", "List.foldl", "List.map", "List.length", "Bool", "Nat", "and", "or", "not", "BEq.beq", "match", "constructors", "if"]
+witness            = ["peirce_by_hand", "deMorgan_by_hand", "em_complete"]
+witness_applies    = { peirce_by_hand = "sound", deMorgan_by_hand = "sound", em_complete = "complete" }
+hypotheses         = "all-used"
+axioms             = "standard"
+hidden             = "Hidden.lean"
+banned             = "gate"
+search             = true

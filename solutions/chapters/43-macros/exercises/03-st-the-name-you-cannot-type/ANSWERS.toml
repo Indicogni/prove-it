@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 43-03-st. The states are the ones `./prove goals … --anchors` prints for the
+# starter at t1 and t2.
+
+# 1. After the first `intro_h` (anchor t1), write the name Lean shows for the new hypothesis.
+[name_t1]
+answer = ["h✝", "h†"]
+lesson = "43-03"
+hint = "the name carries the mark of an inaccessible name (lesson 43-01): one no text you type can reach; here the macro wrote it (lesson 43-03, hygiene)."
+
+# 2. After the second `intro_h` (anchor t2), write the name Lean shows for the hypothesis of type `p`.
+[name_p_t2]
+answer = ["h✝¹", "h✝1", "h†¹", "h†1"]
+lesson = "43-03"
+hint = "two hypotheses now carry the same mark; Lean tells them apart with a small raised number on the older one."
+
+# 3. After t2, write the type of the hypothesis whose name has no raised number.
+[type_plain_t2]
+answer = "q"
+lesson = "43-03"
+
+# 4. At t2, is there a hypothesis that `exact h` can refer to? Write yes or no.
+[exact_h_t2]
+answer = ["no", "No"]
+lesson = "43-03"
+hint = "hygiene renamed the `h` that each use of the macro wrote; the name `h` itself is not in scope."

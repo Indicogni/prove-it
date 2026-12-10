@@ -1,0 +1,56 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 500" role="img">
+  <title>A green build is one gate in the middle of a Mathlib pull request's path: every revision goes back through the checks before review resumes, and a maintainer's approval and the merge queue come after</title>
+  <desc>A column of steps, top to bottom, joined by arrows. Step 1, fork and branch: your own copy of Mathlib, and one line of work in it. Step 2, pull request: titled kind, then scope in brackets, colon, subject. Step 3, checks run: build, linters, tests and the title check; a line inside the card says a green build is a gate, not the end. Step 4, review, with a reader. An arrow from review to a card on the right, "author revises", is labelled "comments, awaiting-author". From that card an arrow labelled "new commits" runs up to the checks card, so every revision is checked again before review resumes. Step 5, a reviewer adds the label maintainer-merge and a maintainer approves. Step 6, merge queue: bors builds and lints the pull request again, in a batch with others; a new push takes it off the queue. The last card, outlined in the success style with a check mark: accepted, merged as one squashed commit.</desc>
+  <defs>
+    <marker id="ah161" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">a pull request to Mathlib</text>
+
+  <g class="fig-card"><rect x="10" y="30" width="170" height="44" rx="6"/></g>
+  <text class="fig-ink" x="20" y="47">1  fork and branch</text>
+  <text class="fig-muted" x="20" y="64">your copy; a branch</text>
+  <path class="fig-arrow" d="M60 74 L60 86" marker-end="url(#ah161)"/>
+
+  <g class="fig-card"><rect x="10" y="90" width="170" height="44" rx="6"/></g>
+  <text class="fig-ink" x="20" y="107">2  pull request</text>
+  <text class="fig-muted" x="20" y="124">kind(scope): subject</text>
+  <path class="fig-arrow" d="M60 134 L60 146" marker-end="url(#ah161)"/>
+
+  <g class="fig-card"><rect x="10" y="150" width="170" height="62" rx="6"/></g>
+  <text class="fig-ink" x="20" y="167">3  checks run</text>
+  <text class="fig-muted" x="20" y="184">build, lint, tests</text>
+  <text class="fig-label" x="20" y="202">green: not the end</text>
+  <path class="fig-arrow" d="M60 212 L60 240" marker-end="url(#ah161)"/>
+
+  <g class="fig-card"><rect x="10" y="244" width="170" height="44" rx="6"/></g>
+  <text class="fig-ink" x="20" y="261">4  review</text>
+  <text class="fig-muted" x="20" y="278">a reader, not a tool</text>
+
+  <path class="fig-arrow" d="M180 280 L214 280" marker-end="url(#ah161)"/>
+  <text class="fig-tag" x="197" y="296" text-anchor="middle">comments,</text>
+  <text class="fig-tag" x="197" y="307" text-anchor="middle">awaiting-author</text>
+  <g class="fig-card"><rect x="218" y="244" width="76" height="44" rx="6"/></g>
+  <text class="fig-ink" x="256" y="262" text-anchor="middle">author</text>
+  <text class="fig-muted" x="256" y="278" text-anchor="middle">revises</text>
+  <path class="fig-arrow" d="M256 244 L256 181 L184 181" marker-end="url(#ah161)"/>
+  <text class="fig-tag" x="250" y="222" text-anchor="end">new</text>
+  <text class="fig-tag" x="250" y="234" text-anchor="end">commits</text>
+
+  <path class="fig-arrow" d="M60 288 L60 324" marker-end="url(#ah161)"/>
+  <text class="fig-tag" x="70" y="321">nothing open</text>
+
+  <g class="fig-card"><rect x="10" y="328" width="280" height="44" rx="6"/></g>
+  <text class="fig-ink" x="20" y="345">5  label maintainer-merge</text>
+  <text class="fig-muted" x="20" y="362">a maintainer gives final approval</text>
+  <path class="fig-arrow" d="M60 372 L60 384" marker-end="url(#ah161)"/>
+
+  <g class="fig-card"><rect x="10" y="388" width="280" height="44" rx="6"/></g>
+  <text class="fig-ink" x="20" y="405">6  merge queue: bors builds again</text>
+  <text class="fig-muted" x="20" y="422">a new push takes it off the queue</text>
+  <path class="fig-arrow" d="M60 432 L60 444" marker-end="url(#ah161)"/>
+
+  <g class="fig-card closed"><rect x="10" y="448" width="280" height="44" rx="6"/></g>
+  <text class="fig-closed" x="150" y="466" text-anchor="middle">✓ accepted</text>
+  <text class="fig-muted" x="150" y="483" text-anchor="middle">merged as one squashed commit</text>
+</svg>

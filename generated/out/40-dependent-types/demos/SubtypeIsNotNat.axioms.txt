@@ -1,0 +1,1 @@
+def SubtypeIsNotNat.three: axioms: none (within the allow-list)

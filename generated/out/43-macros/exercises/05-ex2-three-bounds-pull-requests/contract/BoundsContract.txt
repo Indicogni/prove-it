@@ -1,0 +1,4 @@
+43-macros/exercises/05-ex2-three-bounds-pull-requests/contract/BoundsContract  BoundsContract.lean
+elaborated: no errors
+chapters/43-macros/exercises/05-ex2-three-bounds-pull-requests/contract/BoundsContract.lean:14:8: warning: declaration uses `sorry`
+as expected: sorry clamp_le_hi

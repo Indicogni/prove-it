@@ -35,10 +35,10 @@ Start with two everyday facts.
 id: a
 kind: choice
 prompt: You know two facts: it is raining, and it is cold. Must it then be true that it is cold and it is raining?
-choice: x | Yes, always: both facts hold, so they hold in either order. | correct
 choice: y | Not always: "and" can mean "and then", and the order of events matters. | misc=and-means-then
 choice: z | Only if we know more about the weather: whether the swap works depends on what the facts say. | misc=needs-facts-about-p
 choice: w | Yes, but only because rain and cold are about the same moment; for facts about different times it can fail. | misc=and-same-moment
+choice: x | Yes, always: both facts hold, so they hold in either order. | correct
 feedback: x | Right. "It is cold and it is raining" asks for the same two facts as "it is raining and it is cold", and you hold both. The proof in this lesson says exactly this, in a form that works for any two facts, not only facts about weather.
 feedback: y | In everyday speech "and" sometimes carries time: "she sat down and ate" is not the same story as "she ate and sat down". In logic, and in Lean, "and" never carries time. "Raining and cold" says only that both hold, so "cold and raining" says the same thing.
 feedback: z | The swap never looks inside the facts. Whatever "it is raining" and "it is cold" say, if both hold, then both hold. That is why one proof will cover every pair of facts, not only these two.

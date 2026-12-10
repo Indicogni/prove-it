@@ -1,0 +1,4 @@
+def SubtypeKeepsIndex.VecS: axioms: none (within this file's allow-list)
+theorem SubtypeKeepsIndex.append_nil: axioms: propext (within this file's allow-list)
+def SubtypeKeepsIndex.VecS.append: axioms: propext (within this file's allow-list)
+def SubtypeKeepsIndex.VecS.nil: axioms: none (within this file's allow-list)

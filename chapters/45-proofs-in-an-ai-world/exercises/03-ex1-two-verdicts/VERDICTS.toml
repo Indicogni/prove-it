@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# For each package under audit/, write verdict = "accept" or "reject", and the ./prove command whose
+# output is your evidence, naming the package's reply file from the repository root, for example
+# evidence = "./prove ai-check chapters/45-proofs-in-an-ai-world/exercises/03-ex1-two-verdicts/audit/a/Sample.lean --against chapters/45-proofs-in-an-ai-world/exercises/03-ex1-two-verdicts/contracts/a/SampleContract.lean"
+
+[a]
+verdict  = ""
+evidence = ""
+
+[b]
+verdict  = ""
+evidence = ""

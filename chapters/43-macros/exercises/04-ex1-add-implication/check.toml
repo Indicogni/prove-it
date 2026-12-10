@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 43-04-ex1 (warm-up). The learner adds one production and its rule to a supplied formula
+# language in a command gap, and proves a fact about `Formula.eval` without the language; the
+# hidden suite writes formulas with the learner's arrow next to `∧`, `∨` and parentheses.
+expect     = "sorry imp_self"
+goal       = "pass"
+locked     = ["imp_self"]
+witness    = "none reason=the hidden suite applies the language to unseen formulas; the locked statement has no hypothesis"
+hypotheses = "all-used"
+meta       = "same-file"
+hidden     = "Hidden.lean"

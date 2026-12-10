@@ -4,4 +4,4 @@ chapters/26-state-machines/ai/3-agent-handoff-ok/contract/CONTRACT.lean:39:4: wa
 chapters/26-state-machines/ai/3-agent-handoff-ok/contract/CONTRACT.lean:42:8: warning: declaration uses `sorry`
 chapters/26-state-machines/ai/3-agent-handoff-ok/contract/CONTRACT.lean:45:8: warning: declaration uses `sorry`
 chapters/26-state-machines/ai/3-agent-handoff-ok/contract/CONTRACT.lean:48:8: warning: declaration uses `sorry`
-goal not met: expected pass, got a proof that still has `sorry` (next, next_complete, next_serves, next_sound)
+as expected: sorry next next_sound next_complete next_serves

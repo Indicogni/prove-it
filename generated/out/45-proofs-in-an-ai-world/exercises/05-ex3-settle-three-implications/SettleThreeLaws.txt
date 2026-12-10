@@ -1,0 +1,9 @@
+45-05-ex3  SettleThreeLaws.lean  (theorem idem_comm, theorem idem_comm_neg, theorem leftProj_idem, theorem leftProj_idem_neg, theorem comm_idem, theorem comm_idem_neg)
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/exercises/05-ex3-settle-three-implications/SettleThreeLaws.lean:28:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/05-ex3-settle-three-implications/SettleThreeLaws.lean:34:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/05-ex3-settle-three-implications/SettleThreeLaws.lean:40:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/05-ex3-settle-three-implications/SettleThreeLaws.lean:46:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/05-ex3-settle-three-implications/SettleThreeLaws.lean:52:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/05-ex3-settle-three-implications/SettleThreeLaws.lean:58:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry idem_comm idem_comm_neg leftProj_idem leftProj_idem_neg comm_idem comm_idem_neg); fill the GAP regions next

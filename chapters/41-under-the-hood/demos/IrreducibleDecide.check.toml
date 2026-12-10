@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: MIT
+# 41-04 transparency table: decide cannot evaluate an irreducible definition.
+expect = "error decide-stuck"

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-23-gate Requests from the gate builder of chapter 23 (gate, twin, review, AI item, Mixed item)
 
-Status: open. Nothing here is new blocking work: the blocking requests are `open-23-integrator-requests.md` §1 (construct rows) and, for the wording of one mutant's message, `open-23-engine-requests.md` §3. §1 is for the 23-05 lesson builder or the integrator, §2 and §3 for the engine owner. Recorded 2026-12-02 by the chapter 23 gate builder.
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open. Nothing here is new blocking work: the blocking requests are `open-23-integrator-requests.md` §1 (construct rows) and, for the wording of one mutant's message, `open-23-engine-requests.md` §3. §1 is for the 23-05 lesson builder or the integrator, §2 and §3 for the engine owner. Recorded 2026-12-02 by the chapter 23 gate builder.
 
 ## 1. Lesson text that names these items (23-05 lesson builder, or integrator)
 
@@ -30,3 +30,7 @@ Status: open. Nothing here is new blocking work: the blocking requests are `open
 ## Chapter applied (integrator, 2026-12-02)
 
 §1 applied: 23-05 PRACTICE, "Off the clock", now names the Mixed item as "an 8-bit packet checksum, by induction over the payload" (the reference proves `checksum_toNat` by `induction bs`) and adds one sentence naming `23-review`. §2 and §3 stay open with the engine owner.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §3 done (`witness_applies` looks through `Iff.mp`, `Iff.mpr`, `Eq.mp`, `Eq.mpr`, `Eq.symm`, `Eq.trans`). §2 (a `survives` starter prints the surviving hand mutants' `WHAT.md` lines): **deferred, later**. Reason: wording only; the starter verdict is right, and no Mastery item uses `survives`.

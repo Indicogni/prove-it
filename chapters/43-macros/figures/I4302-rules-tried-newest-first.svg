@@ -1,0 +1,59 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 392" role="img">
+  <title>Rules for one tactic are tried newest first; the first that runs without an error is used, and the old rules stay</title>
+  <desc>A use of one tactic enters at the top. Below it is a stack of rule cards for that tactic, ordered by when each rule was declared: the newest rule is on top and is tried first; an older rule is below it; the oldest rule is at the bottom and is tried last. A card at the top right, labelled a new macro_rules, points into the top of the stack: a new rule goes on top, and the rules below it stay. From each rule card an arrow to the right leads to a card that says used, even if goals stay open. The first of these arrows is labelled no error above it and stop here below it: if that rule's expansion runs on the goal without an error, Lean uses it and stops, whether or not the goal is closed. From each rule card an arrow down labelled an error leads to the next older rule. Below the oldest rule, an arrow labelled all fail leads to a dashed failure card: Lean reports the error of the rule declared first.</desc>
+  <defs>
+    <marker id="i4302ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <g class="fig-card"><rect x="12" y="8" width="164" height="28" rx="6"/></g>
+  <text class="fig-goal" x="94" y="26" text-anchor="middle">one use of the tactic</text>
+  <path class="fig-arrow" d="M63 36 V66" marker-end="url(#i4302ah)"/>
+
+  <g class="fig-card"><rect x="196" y="8" width="92" height="44" rx="6"/></g>
+  <text class="fig-label" x="242" y="26" text-anchor="middle">a new</text>
+  <text class="fig-label" x="242" y="42" text-anchor="middle">macro_rules</text>
+  <path class="fig-arrow" d="M230 52 C220 62 140 58 108 67" marker-end="url(#i4302ah)"/>
+
+  <g class="fig-card"><rect x="14" y="70" width="98" height="42" rx="6"/></g>
+  <text class="fig-goal" x="63" y="87" text-anchor="middle">newest rule</text>
+  <text class="fig-muted" x="63" y="103" text-anchor="middle">tried first</text>
+
+  <g class="fig-card"><rect x="14" y="152" width="98" height="42" rx="6"/></g>
+  <text class="fig-goal" x="63" y="169" text-anchor="middle">an older rule</text>
+  <text class="fig-muted" x="63" y="185" text-anchor="middle">tried next</text>
+
+  <g class="fig-card"><rect x="14" y="234" width="98" height="42" rx="6"/></g>
+  <text class="fig-goal" x="63" y="251" text-anchor="middle">oldest rule</text>
+  <text class="fig-muted" x="63" y="267" text-anchor="middle">tried last</text>
+
+  <path class="fig-arrow" d="M63 112 V148" marker-end="url(#i4302ah)"/>
+  <text class="fig-muted" x="71" y="134">an error</text>
+  <path class="fig-arrow" d="M63 194 V230" marker-end="url(#i4302ah)"/>
+  <text class="fig-muted" x="71" y="216">an error</text>
+  <path class="fig-arrow dead" d="M63 276 V316" marker-end="url(#i4302ah)"/>
+  <text class="fig-failed" x="71" y="300">all fail</text>
+
+  <path class="fig-arrow" d="M112 91 H172" marker-end="url(#i4302ah)"/>
+  <text class="fig-muted" x="142" y="85" text-anchor="middle">no error</text>
+  <text class="fig-muted" x="142" y="105" text-anchor="middle">stop here</text>
+  <g class="fig-card"><rect x="176" y="72" width="118" height="38" rx="6"/></g>
+  <text class="fig-ink" x="235" y="88" text-anchor="middle">used, even if</text>
+  <text class="fig-muted" x="235" y="102" text-anchor="middle">goals stay open</text>
+
+  <path class="fig-arrow" d="M112 173 H172" marker-end="url(#i4302ah)"/>
+  <g class="fig-card"><rect x="176" y="154" width="118" height="38" rx="6"/></g>
+  <text class="fig-ink" x="235" y="170" text-anchor="middle">used, even if</text>
+  <text class="fig-muted" x="235" y="184" text-anchor="middle">goals stay open</text>
+
+  <path class="fig-arrow" d="M112 255 H172" marker-end="url(#i4302ah)"/>
+  <g class="fig-card"><rect x="176" y="236" width="118" height="38" rx="6"/></g>
+  <text class="fig-ink" x="235" y="252" text-anchor="middle">used, even if</text>
+  <text class="fig-muted" x="235" y="266" text-anchor="middle">goals stay open</text>
+
+  <g class="fig-card failed"><rect x="12" y="320" width="276" height="44" rx="6"/></g>
+  <text class="fig-failed" x="150" y="337" text-anchor="middle">✗ Lean reports the error</text>
+  <text class="fig-failed" x="150" y="355" text-anchor="middle">of the rule declared first</text>
+
+  <text class="fig-muted" x="150" y="384" text-anchor="middle">every rule stays; a new one goes on top</text>
+</svg>

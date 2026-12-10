@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 42-04-ex3 (Stretch, code lens, the chapter's one Stretch): two client facts, graded against two
+# versions of the quota library (check 19, `libs`): version 2 replaces two lemmas with ones whose
+# arguments differ (order; explicit to implicit) and keeps deprecated aliases marked +typeChanged,
+# version 3 deletes the aliases. The learner file writes `import QuotaLib`.
+expect     = "sorry charge_fits_exactly charge_stays_within charge_fits_exactly_witness charge_stays_within_witness"
+goal       = "pass"
+locked     = ["charge_fits_exactly", "charge_stays_within", "charge_fits_exactly_witness", "charge_stays_within_witness"]
+witness    = ["charge_fits_exactly_witness", "charge_stays_within_witness"]
+witness_applies = { charge_fits_exactly_witness = "charge_fits_exactly", charge_stays_within_witness = "charge_stays_within" }
+hypotheses = "all-used"
+libs       = ["QuotaLib.v2", "QuotaLib.v3"]
+names_used = { charge_fits_exactly = ["remaining_after"], charge_stays_within = ["charge_within"] }

@@ -49,8 +49,8 @@ Two predictions. You can answer both from earlier lessons, or from everyday sens
 id: a
 kind: choice
 prompt: The goal is canComment. The context holds `commentRule : canView → verified → canComment`, `hView : canView` and `hVerified : verified`. You type `exact commentRule`. What happens?
-choice: x | It closes the goal: the rule ends in canComment, which is the goal. | misc=M28
 choice: y | A type mismatch: `commentRule` is a function still waiting for two proofs. | correct
+choice: x | It closes the goal: the rule ends in canComment, which is the goal. | misc=M28
 choice: z | It fails, and so would any move that starts from the goal: a proof has to begin with the hypotheses and derive canComment from them. | misc=M21
 feedback: x | `exact` compares the whole type of the term with the goal, not its last part. The type of `commentRule` is an arrow, and the goal is not.
 feedback: y | Right. The rule turns two proofs into a proof of canComment, but nobody handed it the two proofs. `exact` wants a finished proof of the goal.

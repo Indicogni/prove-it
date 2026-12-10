@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 44-03 #check cards: the type of each library function lesson 44-03 introduces (AUTHORING §3.7
+# rule 6), pinned. `getLCtx` resolves to `Lean.MonadLCtx.getLCtx` (`Lean.getLCtx` is an export).
+expect = "pass"

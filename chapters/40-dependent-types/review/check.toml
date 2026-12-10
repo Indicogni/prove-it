@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text); the flaw and its fix are in the protected mirror
+# (solutions/chapters/40-dependent-types/review/REVIEW-ANSWER.md). Review 40 (AUTHORING §7.11): one
+# flaw, in the teammate's statement. The GAP region starts at the theorem header and is marked
+# `-- @shipped`, so in starter state the header is judged against itself (open-20-review-statement-
+# lock, resolved). As shipped, the course check below the region fails with the flaw's own
+# message. `search = true`: the fixed statement names `List.reverse`, which has no construct row;
+# check 12 refuses `List.reverse xs.toList` but not the reference's `xs.toList.reverse`, the same
+# term (DECISIONS/open-40-engine-requests.md, gate builder's note). Policy: lesson 40-05.
+expect          = "error rewrite-no-occurrence"
+goal            = "pass"
+locked          = ["reverse_correct"]
+hidden          = "Hidden.lean"
+witness         = ["reverse_correct_witness"]
+witness_applies = { reverse_correct_witness = "reverse_correct" }
+hypotheses      = "all-used"
+axioms          = "standard"
+search          = true

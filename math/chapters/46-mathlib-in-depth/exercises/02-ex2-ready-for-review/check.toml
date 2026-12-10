@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+# 46-02-ex2 core (math lens): a contributor's file brought to Mathlib's standard. The definition
+# ships in a `learner_defs` region (`-- @shipped`); `diffs_apply` pins its formula (kill). The
+# hidden fragment runs `#lint` (default declaration linters) on the whole file, helpers included.
+# Mathlib names are unregistered constructs, so `search = true` (DECISIONS/open-46-requests.md §3);
+# the vocabulary lists the constants the definition's elaborated body uses (reference run).
+# Statements stay locked at the end of the fade: CURRICULUM's Gate 46 row asks for "locked
+# statements unchanged" in a contribution fixture, and this item rehearses that gate.
+# The README's note on the one-line, possibly truncated lint report and its wrapper sentence:
+# DECISIONS/open-46-lint-failure-message.md.
+expect       = "sorry finrank_ker_diffs"
+goal         = "pass"
+locked       = ["diffs_apply", "diffs_surjective", "finrank_ker_diffs"]
+learner_defs = ["diffs"]
+kills        = ["diffs_apply"]
+vocabulary   = ["LinearMap.mk", "AddHom.mk", "DFunLike.coe", "HSMul.hSMul", "RingHom", "Matrix.vecCons",
+                "Matrix.vecEmpty", "Nat.succ", "NeZero", "Semiring.toMonoid", "Module.toDistribMulAction",
+                "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "SMulZeroClass.toSMul",
+                "AddCommMonoid.toAddMonoid", "AddCommMonoid.toAddCommSemigroup",
+                "AddCommSemigroup.toAddCommMagma", "AddMonoid.toAddZeroClass", "AddZeroClass.toAddZero"]
+witness      = "none reason=the locked theorems have no hypotheses"
+hypotheses   = "all-used"
+hidden       = "Hidden.lean"
+search       = true
+tactics_deny = ["exact?", "apply?", "rw?", "simp?", "hint", "show_term", "aesop"]
+constructs_deny        = ["Batteries.Tactic.Lint.nolint"]
+constructs_deny_reason = "write the docstring or fix what the linter reports: `@[nolint …]` is an exception a reviewer must accept, not a way to pass a review"

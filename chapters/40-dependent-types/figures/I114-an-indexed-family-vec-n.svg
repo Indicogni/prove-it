@@ -1,0 +1,52 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 436" role="img">
+  <title>Vec α is a family of types, one for each length; a value's length is fixed by the type it belongs to, and a wrong length is refused when Lean checks the file</title>
+  <desc>Four rows, one type per row, each type drawn as a dashed fence holding its values. Row one is the type of vectors of length 0, whose only value is nil. Row two is the type of vectors of length 1: cons 7 nil, cons 2 nil, and more. Row three is the type of vectors of length 2: cons 5 (cons 7 nil), highlighted, and more. Every value is written as the constructors build it, never as a list. Row four is the type of vectors of length 3, and dots below it say the rows go on, one type for every length. An arrow labelled cons 7 goes from nil in row one to the vector holding 7 in row two, and an arrow labelled cons 5 goes from there to the vector holding 5 then 7 in row three: each cons moves one row down. A panel at the bottom says that cons 1 nil, a vector of one value, written where a vector of length 2 is expected is refused while Lean checks the file, so no length check is left for run time.</desc>
+  <defs>
+    <marker id="i114a" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="14" y="20">ONE TYPE FOR EACH LENGTH</text>
+
+  <g class="fig-card"><rect x="8" y="46" width="72" height="28" rx="4"/></g>
+  <text class="fig-goal" x="44" y="64" text-anchor="middle">Vec α 0</text>
+  <rect class="fig-fence" x="88" y="32" width="204" height="56" rx="8"/>
+  <g class="fig-card"><rect x="104" y="48" width="56" height="24" rx="4"/></g>
+  <text class="fig-ink" x="132" y="64" text-anchor="middle">nil</text>
+  <text class="fig-muted" x="230" y="64" text-anchor="middle">its only value</text>
+
+  <path class="fig-arrow" d="M132 74 L132 122" marker-end="url(#i114a)"/>
+  <text class="fig-ink" x="142" y="102">cons 7</text>
+
+  <g class="fig-card"><rect x="8" y="122" width="72" height="28" rx="4"/></g>
+  <text class="fig-goal" x="44" y="140" text-anchor="middle">Vec α 1</text>
+  <rect class="fig-fence" x="88" y="108" width="204" height="56" rx="8"/>
+  <g class="fig-card"><rect x="96" y="124" width="76" height="24" rx="4"/></g>
+  <text class="fig-ink" x="134" y="140" text-anchor="middle">cons 7 nil</text>
+  <g class="fig-card"><rect x="180" y="124" width="76" height="24" rx="4"/></g>
+  <text class="fig-muted" x="218" y="140" text-anchor="middle">cons 2 nil</text>
+  <text class="fig-muted" x="274" y="140" text-anchor="middle">…</text>
+
+  <path class="fig-arrow" d="M132 150 L132 198" marker-end="url(#i114a)"/>
+  <text class="fig-ink" x="142" y="178">cons 5</text>
+
+  <g class="fig-card"><rect x="8" y="198" width="72" height="28" rx="4"/></g>
+  <text class="fig-goal" x="44" y="216" text-anchor="middle">Vec α 2</text>
+  <rect class="fig-fence" x="88" y="184" width="204" height="56" rx="8"/>
+  <g class="fig-card closed"><rect x="96" y="200" width="140" height="24" rx="4"/></g>
+  <text class="fig-mid" x="166" y="216" text-anchor="middle">cons 5 (cons 7 nil)</text>
+  <text class="fig-muted" x="264" y="216" text-anchor="middle">…</text>
+
+  <g class="fig-card"><rect x="8" y="274" width="72" height="28" rx="4"/></g>
+  <text class="fig-goal" x="44" y="292" text-anchor="middle">Vec α 3</text>
+  <rect class="fig-fence" x="88" y="260" width="204" height="56" rx="8"/>
+  <text class="fig-muted" x="190" y="292" text-anchor="middle">vectors of three values</text>
+
+  <text class="fig-muted" x="44" y="334" text-anchor="middle">⋮</text>
+  <text class="fig-muted" x="190" y="336" text-anchor="middle">one type for every length</text>
+
+  <rect class="fig-fill" x="4" y="348" width="292" height="84" rx="10"/>
+  <text class="fig-label" x="14" y="366">A WRONG LENGTH</text>
+  <text class="fig-ink" x="14" y="386">cons 1 nil where Vec α 2 is expected:</text>
+  <text class="fig-failed" x="14" y="404">✗ refused while Lean checks the file</text>
+  <text class="fig-ink" x="14" y="422">no length check is left for run time</text>
+</svg>

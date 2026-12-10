@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 44-03 (REASON, "hyp, line by line"): without `decl.isImplementationDetail`, the search finds the
+# theorem's own name, which Lean keeps in the local context while the proof is elaborated, and the
+# proof `selfie := selfie` is refused as a recursion that does not terminate. Both theorems fail
+# under their pins, so Lean records them with `sorry`: the outcome is `sorry selfie selfie_core`.
+expect = "sorry selfie selfie_core"

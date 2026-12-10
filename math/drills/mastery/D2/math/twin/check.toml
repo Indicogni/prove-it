@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Mastery drill D2, math variant, twin, graded like a gate. Maintainer notes (what each theorem is
+# built to catch) are in the protected mirror, never here, because this file ships to learners:
+# math/solutions/drills/mastery/D2/math/twin/Hidden.lean
+expect           = "sorry"
+goal             = "pass"
+locked           = ["steady_affine", "steady_flip", "steady_ramp", "not_steady_ramp_two", "not_steady_flip_one", "not_steady_squares", "nonneg_of_steady", "steady_mono", "steady_add", "steady_shift", "steady_far", "steady_uniform"]
+learner_defs     = ["Steady"]
+kills            = ["steady_affine", "steady_flip", "steady_ramp", "not_steady_ramp_two", "not_steady_flip_one", "not_steady_squares", "nonneg_of_steady", "steady_mono", "steady_add", "steady_shift"]
+vocabulary       = ["Int", "Nat", "abs", "HSub.hSub", "HAdd.hAdd", "HMul.hMul", "Neg.neg", "LE.le", "LT.lt", "Ne", "Nat.cast", "NatCast.natCast", "Int.instNatCastInt", "instNatCastInt"]
+witness          = ["nonneg_of_steady_witness", "steady_mono_witness", "steady_add_witness", "steady_shift_witness", "steady_far_witness", "steady_uniform_witness"]
+witness_applies  = { nonneg_of_steady_witness = "nonneg_of_steady", steady_mono_witness = "steady_mono", steady_add_witness = "steady_add", steady_shift_witness = "steady_shift", steady_far_witness = "steady_far", steady_uniform_witness = "steady_uniform" }
+hypotheses       = "all-used"
+axioms           = "standard"
+search           = true
+imports          = ["Init", "Mathlib.Tactic.Linarith", "Mathlib.Tactic.NormNum", "Mathlib.Tactic.Positivity", "Mathlib.Tactic.Ring"]
+hidden           = "Hidden.lean"
+banned           = "gate"

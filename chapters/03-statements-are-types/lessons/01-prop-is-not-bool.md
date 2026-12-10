@@ -33,10 +33,10 @@ In chapters 01 and 02 you computed: `#eval` ran an expression and printed a valu
 id: a
 kind: choice
 prompt: You type `#check 2 + 2 = 5` into Lean. `#check` prints the type of what follows it. What does it print?
+choice: w | `2 + 2 = 5 : Prop` | correct
 choice: x | `false`: the claim is wrong | misc=M3
 choice: y | An error: a false claim | misc=false-is-error
 choice: z | `2 + 2 = 5 : Bool` | misc=M4
-choice: w | `2 + 2 = 5 : Prop` | correct
 feedback: x | `false` is a value, the answer a computation gives. `#check` computes nothing: it reports a type. The claim `2 + 2 = 5` is wrong, but a wrong claim is not the same thing as the value `false`. The LAB shows which command does compute.
 feedback: y | Lean writes down a false claim without complaint. What it refuses is a proof of one, because none exists. "Is this a well-formed claim?" and "is this claim true?" are two different questions.
 feedback: z | A comparison that computes a `Bool` is written `==`, the operator from the class `BEq` ({{lesson 02-05}}). `=` is a different symbol with a different job. The LAB puts the two side by side.

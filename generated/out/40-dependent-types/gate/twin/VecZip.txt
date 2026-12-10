@@ -1,0 +1,12 @@
+40-gate-twin  VecZip.lean  (theorem unzip_zip, theorem get_zip, theorem get_transpose, theorem kills_spreadFirst, def Vec.zip, def Vec.unzip, def Vec.zipWith, def Vec.transpose, statement GetTranspose)
+elaborated: no errors
+chapters/40-dependent-types/gate/twin/VecZip.lean:52:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/gate/twin/VecZip.lean:58:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/gate/twin/VecZip.lean:64:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/gate/twin/VecZip.lean:71:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/gate/twin/VecZip.lean:77:4: warning: declaration uses `sorry`
+chapters/40-dependent-types/gate/twin/VecZip.lean:85:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/gate/twin/VecZip.lean:92:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/gate/twin/VecZip.lean:99:8: warning: declaration uses `sorry`
+chapters/40-dependent-types/gate/twin/VecZip.lean:105:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry Vec.zip Vec.unzip Vec.zipWith Vec.transpose GetTranspose unzip_zip get_zip get_transpose kills_spreadFirst); fill the GAP regions next

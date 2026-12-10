@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 45-04-ex2m core, math variant (stage IV: blank proofs from locked statements). A skeleton of the
+# classical irrationality proof of the square root of 2, over Nat: the main theorem is supplied and
+# proved from the three leaves, which are the GAPs. Sentence 2 must cite sentence 1 (an edge of the
+# blueprint). Witnesses: sentences 1 and 2 have satisfiable hypotheses (a = 6; a = b = 0). Sentence
+# 3 and the main theorem conclude `False` or `¬ ∃`: their hypotheses are meant never to hold
+# together, so they have no witness.
+expect          = "sorry no_root_two not_both_even two_dvd_of_two_dvd_sq two_dvd_right two_dvd_right_witness two_dvd_sq_witness"
+goal            = "pass"
+locked          = ["two_dvd_of_two_dvd_sq", "two_dvd_right", "not_both_even", "no_root_two", "two_dvd_sq_witness", "two_dvd_right_witness"]
+witness         = ["two_dvd_sq_witness", "two_dvd_right_witness"]
+witness_applies = { two_dvd_sq_witness = "two_dvd_of_two_dvd_sq", two_dvd_right_witness = "two_dvd_right" }
+names_used      = { two_dvd_right = ["two_dvd_of_two_dvd_sq"] }
+hypotheses      = "all-used"

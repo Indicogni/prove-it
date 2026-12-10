@@ -20,8 +20,7 @@
       "id": "I120",
       "title": "Import graph",
       "form": [
-        "S",
-        "G"
+        "S"
       ],
       "placements": [
         {
@@ -58,10 +57,9 @@
     },
     {
       "id": "I164",
-      "title": "Profiling a slow proof: where the heartbeats went",
+      "title": "Where the heartbeats went: the counter that grows with the input",
       "form": [
-        "S",
-        "G"
+        "S"
       ],
       "placements": [
         {
@@ -69,6 +67,71 @@
         }
       ],
       "misread": "a slow proof needs a higher limit"
+    },
+    {
+      "id": "I4251",
+      "title": "Shrinking a failure in a project to a minimal working example",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "42-05"
+        }
+      ],
+      "misread": "a minimal example must contain every line the original proof used"
+    },
+    {
+      "id": "I4252",
+      "title": "What each CI check for a Lean project catches",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "42-05"
+        }
+      ],
+      "misread": "a green pipeline means the theorems are the right ones"
+    },
+    {
+      "id": "I4253",
+      "title": "Bullets bind to cases by position",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "42-01"
+        }
+      ],
+      "misread": "a bullet is matched to the case it was written for"
+    },
+    {
+      "id": "I4254",
+      "title": "What crosses a module boundary",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "42-03"
+        }
+      ],
+      "misread": "public means everything in the declaration is visible to importers"
+    },
+    {
+      "id": "I4255",
+      "title": "The event-log blueprint: four theorems and their edges",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "42-05"
+        }
+      ],
+      "misread": "a blocked node needs work of its own"
     }
   ]
 }

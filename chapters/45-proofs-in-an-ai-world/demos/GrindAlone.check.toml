@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-01 (:::read-the-error or LAB contrast): `grind` alone fails on `le_total` because the
+# goal needs induction, and reports an assignment of its atoms that satisfies what it knows
+# (`total xs := 0`, `x := 1`), which is not a real board. `try?` finds `fun_induction` then `grind`
+# (demos/LocalBaseline.lean). Needs 10-03 on every path through 45-01 (45-01 `requires`).
+expect = "error grind-failed"
+version_scoped = true

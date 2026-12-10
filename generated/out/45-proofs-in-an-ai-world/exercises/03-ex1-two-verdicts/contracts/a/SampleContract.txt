@@ -1,0 +1,5 @@
+45-proofs-in-an-ai-world/exercises/03-ex1-two-verdicts/contracts/a/SampleContract  SampleContract.lean
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/exercises/03-ex1-two-verdicts/contracts/a/SampleContract.lean:22:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/exercises/03-ex1-two-verdicts/contracts/a/SampleContract.lean:25:8: warning: declaration uses `sorry`
+as expected: sorry total_sample above_sample

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "audit verdicts with a protected `tag`: the verdicts right and one tag wrong fails, naming the lesson and never the right tag (open-CP4-requests §8)"
+item    = "05-06-ex4"
+file    = "VERDICTS.toml"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hidden-checks"
+message = '`pr2`: the tag `statement-weakened` does not name what this pull request''s files show(.|\n)*revisit 05-06'
+absent  = '`correct`'
+owner   = "CLI"

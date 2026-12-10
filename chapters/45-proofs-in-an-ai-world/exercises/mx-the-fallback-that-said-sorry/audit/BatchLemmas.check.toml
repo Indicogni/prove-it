@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Course text, not part of the reply: a canned agent file for 45-mx, checked here as a file on its
+# own. Judge it with the `./prove` commands the item's README names.
+expect = "sorry length_toList_append"

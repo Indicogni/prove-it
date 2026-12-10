@@ -21,10 +21,10 @@ export function mount(fig, data, api) {
 
   const prevB = h('button', { type: 'button', class: 'btn', text: '← Earlier stage' });
   const nextB = h('button', { type: 'button', class: 'btn', text: 'Later stage →' });
-  const counter = h('span', { class: 'lbl bp-count' });
+  // each stage's own heading says "Stage k of n"; the controls add no second counter (Mastery review)
   const trend = h('p', { class: 'bp-trend muted small' });
   const panel = h('div', { class: 'bp-panel', 'aria-live': 'polite' });
-  const ctl = h('div', { class: 'lab-ctl' }, prevB, nextB, counter);
+  const ctl = h('div', { class: 'lab-ctl' }, prevB, nextB);
   stat.prepend(ctl, trend);
   stat.append(panel);
   stat.classList.add('bp-live');
@@ -86,13 +86,12 @@ export function mount(fig, data, api) {
     stages.forEach((s, j) => { s.hidden = j !== cur; });
     const st = data.stages[cur];
     if (chosen && !st.nodes.some((n) => n.name === chosen)) chosen = null;
-    counter.textContent = `Stage ${cur + 1} of ${data.stages.length}`;
     prevB.disabled = cur === 0;
     nextB.disabled = cur === data.stages.length - 1;
-    trend.replaceChildren('sorry by stage: ', ...data.stages.flatMap((s, j) => [j ? ' → ' : '', j === cur ? h('strong', { text: String(s.sorry) }) : String(s.sorry)]));
+    trend.replaceChildren('Written ', h('code', { text: 'sorry' }), ' by stage: ', ...data.stages.flatMap((s, j) => [j ? ' → ' : '', j === cur ? h('strong', { text: String(s.sorry) }) : String(s.sorry)]));
     mark();
     arrows();
-    if (speak) announce(fig, `Stage ${cur + 1} of ${data.stages.length}, ${st.file.split('/').pop()}: ${st.sorry} sorry, ${st.blocked} blocked.`);
+    if (speak) announce(fig, `Stage ${cur + 1} of ${data.stages.length}, ${st.file.split('/').pop()}: ${st.sorry} written sorry, ${st.blocked} blocked.`);
   }
 
   for (const box of stages) {

@@ -1,0 +1,71 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 540" role="img">
+  <title>An upgrade is a sequence of steps on a branch, guided by deprecation warnings, not one command; a renamed name keeps working with a warning for a release before it is deleted</title>
+  <desc>Top: a card with a solid muted border, labelled release-candidate job, non-blocking, and how a project would schedule it: it builds the project against each release candidate of the next Lean and reports what would break, without blocking anyone. Middle: eight numbered steps in a column. 1 branch, so the main line stays green. 2 bump the toolchain: lean-toolchain, the file that tells elan which Lean to run. 3 lake update, which may move every dependency and rewrites lake-manifest.json. 4 lake build, errors first. 5 read the warnings: deprecation warnings name the new name. 6 migrate: rename, re-prove, never weaken a statement. 7 rebuild, until no warning is left; an arrow loops from step 7 back to step 5 while warnings remain. 8 merge, drawn as a closed card with a check. Bottom: one name across three releases. Version 1: the name. Version 2: the lemma is renamed and the old name stays as an alias that still works and warns. Version 3: the alias is deleted, drawn dashed with a cross: unknown identifier. Note: migrate while the alias works. Bottom line: pin, bump on a branch, follow warnings.</desc>
+  <defs>
+    <marker id="ah121" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">an upgrade is a short project on a branch</text>
+
+  <g class="fig-card"><rect x="6" y="30" width="288" height="60" rx="10"/></g>
+  <text class="fig-label" x="16" y="48">RELEASE-CANDIDATE JOB</text>
+  <text class="fig-muted" x="284" y="48" text-anchor="end">non-blocking</text>
+  <text class="fig-muted" x="16" y="64">how a project would schedule it:</text>
+  <text class="fig-muted" x="16" y="80">build each candidate, report breaks</text>
+
+  <g class="fig-card"><rect x="14" y="104" width="136" height="26" rx="6"/></g>
+  <text class="fig-ink" x="22" y="121">1 branch</text>
+  <text class="fig-muted" x="158" y="121">main stays green</text>
+
+  <g class="fig-card"><rect x="14" y="138" width="136" height="26" rx="6"/></g>
+  <text class="fig-ink" x="22" y="155">2 bump toolchain</text>
+  <text class="fig-muted" x="158" y="150">lean-toolchain:</text>
+  <text class="fig-muted" x="158" y="163">elan runs that Lean</text>
+
+  <g class="fig-card"><rect x="14" y="180" width="136" height="26" rx="6"/></g>
+  <text class="fig-ink" x="22" y="197">3 lake update</text>
+  <text class="fig-muted" x="158" y="191">moves dependencies;</text>
+  <text class="fig-muted" x="158" y="204">rewrites</text>
+  <text class="fig-muted" x="158" y="217">lake-manifest.json</text>
+
+  <g class="fig-card"><rect x="14" y="230" width="136" height="26" rx="6"/></g>
+  <text class="fig-ink" x="22" y="247">4 lake build</text>
+  <text class="fig-muted" x="158" y="247">errors first</text>
+
+  <g class="fig-card"><rect x="14" y="264" width="136" height="26" rx="6"/></g>
+  <text class="fig-ink" x="22" y="281">5 read warnings</text>
+  <text class="fig-accent" x="158" y="277">deprecations name</text>
+  <text class="fig-accent" x="158" y="290">the new name</text>
+
+  <g class="fig-card"><rect x="14" y="302" width="136" height="26" rx="6"/></g>
+  <text class="fig-ink" x="22" y="319">6 migrate</text>
+  <text class="fig-muted" x="158" y="313">rename, re-prove;</text>
+  <text class="fig-muted" x="158" y="326">never weaken a</text>
+  <text class="fig-muted" x="158" y="339">statement</text>
+
+  <g class="fig-card"><rect x="14" y="352" width="136" height="26" rx="6"/></g>
+  <text class="fig-ink" x="22" y="369">7 rebuild</text>
+  <text class="fig-muted" x="158" y="369">until none is left</text>
+  <path class="fig-arrow" d="M14 365 C2 365 2 277 12 277" marker-end="url(#ah121)"/>
+
+  <g class="fig-card closed"><rect x="14" y="390" width="136" height="26" rx="6"/></g>
+  <text class="fig-ink" x="22" y="407">8 merge</text>
+  <text class="fig-closed" x="158" y="407">✓ the pin moves</text>
+
+  <rect class="fig-fill" x="6" y="428" width="288" height="80" rx="10"/>
+  <text class="fig-label" x="16" y="445">ONE NAME, THREE VERSIONS</text>
+  <g class="fig-card closed"><rect x="10" y="452" width="86" height="30" rx="6"/></g>
+  <text class="fig-ink" x="53" y="465" text-anchor="middle">version 1</text>
+  <text class="fig-muted" x="53" y="477" text-anchor="middle">the name</text>
+  <path class="fig-arrow" d="M97 467 L105 467" marker-end="url(#ah121)"/>
+  <g class="fig-card"><rect x="107" y="452" width="86" height="30" rx="6"/></g>
+  <text class="fig-ink" x="150" y="465" text-anchor="middle">version 2</text>
+  <text class="fig-accent" x="150" y="477" text-anchor="middle">alias warns</text>
+  <path class="fig-arrow" d="M194 467 L202 467" marker-end="url(#ah121)"/>
+  <g class="fig-card failed"><rect x="204" y="452" width="86" height="30" rx="6"/></g>
+  <text class="fig-ink" x="247" y="465" text-anchor="middle">version 3</text>
+  <text class="fig-failed" x="247" y="477" text-anchor="middle">✗ unknown</text>
+  <text class="fig-muted" x="150" y="499" text-anchor="middle">migrate while the alias works</text>
+
+  <text class="fig-goal" x="150" y="526" text-anchor="middle">pin, bump on a branch, follow warnings</text>
+</svg>

@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 42-04 Stretch (42-04-ex3): version 2 of the Stretch library inline, with the teammate's
+# version-1 proofs pinned with their deprecation warnings. Both aliases are marked +typeChanged, so
+# each warning prints the new type. Version-scoped: the +typeChanged note is a fact about this Lean.
+expect = "pass"
+version_scoped = true

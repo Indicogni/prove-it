@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# AI item 45-ai1 (contract, flawed: statement-weakened, axiom-smuggled, and soundness-only or
+# spec-incomplete for the third flaw; revealed by the statement lock). The agent's three definitions sit outside the GAP regions (the overlay rule
+# locks their text). The learner proves the contract's `=` version of above_append, the statement
+# the agent declared as an axiom, and the kill of the agent's `best` against `best_le`, "the top
+# score is at most any number that bounds every score" (fixer round 1: lesson 45-02 kills the total
+# against "one of the scores" in demos/SumMeetsContract, so the item asks for the other clause). No locked theorem has a hypothesis, so there is nothing to witness.
+expect     = "sorry above_append_eq above_succ_le_thm best_not_least"
+goal       = "pass"
+locked     = ["above_append_eq", "above_succ_le_thm", "best_not_least"]
+witness    = "none reason=no locked theorem has a hypothesis: two are laws over every board and threshold, one is a closed refutation"
+hypotheses = "all-used"

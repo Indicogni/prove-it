@@ -1,0 +1,6 @@
+45-ai3  CapReview.lean  (theorem fits_flagged_clash, theorem above_cap_eq_zero_fixed)
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/ai/3-harmless-note/CapReview.lean:37:5: warning: Variable name `hcap` is not explicitly referenced.
+chapters/45-proofs-in-an-ai-world/ai/3-harmless-note/CapReview.lean:44:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/ai/3-harmless-note/CapReview.lean:51:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

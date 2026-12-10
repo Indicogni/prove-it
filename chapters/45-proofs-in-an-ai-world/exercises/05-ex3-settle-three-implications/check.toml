@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 45-05-ex3 stretch: three prove-or-refute pairs about magma laws. Exactly one slot of each pair
+# is true; the protected solution proves it and keeps the other slot as shipped.
+expect     = "sorry idem_comm idem_comm_neg leftProj_idem leftProj_idem_neg comm_idem comm_idem_neg"
+goal       = "pass"
+locked     = ["idem_comm", "idem_comm_neg", "leftProj_idem", "leftProj_idem_neg", "comm_idem", "comm_idem_neg"]
+either     = [["idem_comm", "idem_comm_neg"], ["leftProj_idem", "leftProj_idem_neg"], ["comm_idem", "comm_idem_neg"]]
+witness    = "none reason=no statement has hypotheses before its colon; each one quantifies over every magma"
+hypotheses = "all-used"

@@ -1,0 +1,4 @@
+45-05-st  MagmaStateReading.lean  (theorem nand_not_assoc)
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/exercises/05-st-read-the-magma-states/MagmaStateReading.lean:20:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry nand_not_assoc); fill the GAP regions next

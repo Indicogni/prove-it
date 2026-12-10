@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 40-00 core, math lens (fade stage IV, blank page including the definition and a statement): the
+# learner writes `addRes` from its docstring and `OrderFree` from its meaning, and proves the locked
+# theorems; `kills_subRes` refuses a statement every operation satisfies, and the hidden fragment
+# applies it at every divisor and pair. The two evaluations refuse a sum that
+# never wraps, a product, and an `addRes` that returns one of its arguments.
+expect          = "sorry addRes addRes_val addRes_3_4_mod_5 addRes_2_3_mod_7 OrderFree addRes_comm kills_subRes"
+goal            = "pass"
+learner_defs    = ["addRes"]
+locked          = ["addRes_val", "addRes_3_4_mod_5", "addRes_2_3_mod_7", "addRes_comm", "kills_subRes"]
+learner_statements = ["OrderFree"]
+kills           = ["addRes_val", "addRes_3_4_mod_5", "addRes_2_3_mod_7", "addRes_comm", "kills_subRes"]
+vocabulary      = ["Fin.val", "Fin.mk", "Fin.isLt", "Subtype.val", "Nat.mod_lt"]
+witness         = "none reason=addRes_val and addRes_comm hold for every divisor and residues and have no hypotheses; the two evaluations and the kill are closed"
+hypotheses      = "all-used"
+hidden          = "Hidden.lean"
+names_used      = { addRes = ["Nat.mod_lt"] }

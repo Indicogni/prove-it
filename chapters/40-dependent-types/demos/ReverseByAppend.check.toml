@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 40-05. `reverse` through `append`: the `cons` case builds `Vec α (0 + 1 + n✝)` where the type asks
+# for `Vec α (n✝ + 1)`; equal for every `n✝`, and not by computation. `snoc` computes the length
+# instead (`demos/ReverseWellTyped.lean`).
+expect = "error type-mismatch"

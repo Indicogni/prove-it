@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# README hook and 44-01 opening: a library tactic closes the hook in one line. Read-only: shown in
+# the chapter hook and the lesson's opening only.
+expect = "pass"

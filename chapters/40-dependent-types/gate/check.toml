@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Gate 40, stage IV: the file supplies the interface (`Ty`,
+# `Ty.denote`, `Term`, two wrong folders of earlier attempts, the types of `Term.eval` and
+# `Term.fold`, the parameters of the two statements and the locked theorems about them). The
+# learner writes both definitions and both statements (`learner_statements`, no mutation: they are
+# not decidable). The kills refute an always-true statement with the wrong folders; the protected
+# hidden fragment pins the definitions on small terms and applies each statement at every term, so
+# a narrower statement fails check 16. The vocabulary admits the constants a dependent
+# `match` on `Term` elaborates to (`Eq.ndrec`, `HEq`), which the learner does not write.
+# Policy: lesson 40-05 on both Mastery paths. Design record and attacks: AUDIT-LOG/40.md.
+expect             = "sorry Term.eval Term.fold KeepsValue TwiceIsOnce eval_fold fold_fold kills_keepLeft kills_padZero"
+goal               = "pass"
+locked             = ["eval_fold", "fold_fold", "kills_keepLeft", "kills_padZero"]
+learner_defs       = ["Term.eval", "Term.fold"]
+learner_statements = ["KeepsValue", "TwiceIsOnce"]
+kills              = ["eval_fold", "fold_fold", "kills_keepLeft", "kills_padZero"]
+vocabulary         = ["Ty", "Term", "Term.eval", "Term.fold", "Nat", "Bool", "match", "if", "constructors", "Eq.refl", "Eq.ndrec", "HEq", "HEq.refl"]
+hidden             = "Hidden.lean"
+witness            = ["eval_fold_witness", "fold_fold_witness"]
+hypotheses         = "all-used"
+axioms             = "standard"
+banned             = "gate"
+tactics_deny       = ["grind", "try?"]

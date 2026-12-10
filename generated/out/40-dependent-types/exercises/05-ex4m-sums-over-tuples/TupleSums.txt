@@ -1,0 +1,8 @@
+40-05-ex4m  TupleSums.lean  (theorem scaleT_at, theorem scaleT_at_zero, theorem sum_scaleT, theorem sum_snoc, def scaleT)
+elaborated: no errors
+math/chapters/40-dependent-types/exercises/05-ex4m-sums-over-tuples/TupleSums.lean:17:4: warning: declaration uses `sorry`
+math/chapters/40-dependent-types/exercises/05-ex4m-sums-over-tuples/TupleSums.lean:22:8: warning: declaration uses `sorry`
+math/chapters/40-dependent-types/exercises/05-ex4m-sums-over-tuples/TupleSums.lean:28:8: warning: declaration uses `sorry`
+math/chapters/40-dependent-types/exercises/05-ex4m-sums-over-tuples/TupleSums.lean:34:8: warning: declaration uses `sorry`
+math/chapters/40-dependent-types/exercises/05-ex4m-sums-over-tuples/TupleSums.lean:41:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry scaleT scaleT_at scaleT_at_zero sum_scaleT sum_snoc); fill the GAP regions next

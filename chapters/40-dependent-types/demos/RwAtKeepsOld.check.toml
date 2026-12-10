@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 40-03, M29 (final placement). `rw [h] at xs` builds a new `xs : Vec Nat 2`; the goal still mentions
+# the old vector, so it stays, renamed `xs✝`. The new hypothesis is unrelated to the goal. Kept with
+# `sorry` so the state after the anchor can be shown.
+expect = "sorry two_values"

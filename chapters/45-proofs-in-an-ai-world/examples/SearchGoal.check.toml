@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 45-01 (LAB, IN YOUR EDITOR, 45-01-st): the Tactic Predictor model
+# labs/models/tactic-predictor/45-proofs-in-an-ai-world/examples/SearchGoal.json runs candidates at
+# s1 (the first step) and s2 (the first step of the cons case). The proof stays inside the 45-01
+# policy on every Mastery path.
+expect = "pass"

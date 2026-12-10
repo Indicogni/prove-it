@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 40-04-st: read the state after each `cases` line of the supplied start of `cons_heq`, answer in
+# ANSWERS.toml, then finish the proof. The witness applies the theorem to a real batch.
+expect          = "sorry cons_heq cons_heq_witness"
+goal            = "pass"
+locked          = ["cons_heq"]
+witness         = ["cons_heq_witness"]
+witness_applies = { cons_heq_witness = "cons_heq" }
+hypotheses      = "all-used"
+tactics_deny    = ["grind", "simp_all", "try?"]

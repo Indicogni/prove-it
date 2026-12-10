@@ -1,0 +1,6 @@
+43-review  BoundsTactic.lean  (theorem clamp_le_hi, theorem lo_le_clamp, theorem clamp_of_mem, theorem clamp_mono, theorem level_le_hi, theorem clamp_add_le)
+elaborated: no errors
+chapters/43-macros/review/BoundsTactic.lean:52:8: warning: declaration uses `sorry`
+chapters/43-macros/review/BoundsTactic.lean:52:35: warning: Variable name `h` is not explicitly referenced.
+chapters/43-macros/review/BoundsTactic.lean:52:61: warning: Variable name `hacc` is not explicitly referenced.
+starter state: as shipped, as expected (sorry level_le_hi); fill the GAP regions next

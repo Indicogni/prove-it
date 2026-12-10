@@ -1,0 +1,6 @@
+42-01-ex2  SurviveVersionTwo.lean  (theorem charges_after_reset_bound, theorem limit_apply, theorem limit_replay)
+elaborated: no errors
+chapters/42-proof-engineering/exercises/01-ex2-survive-version-two/SurviveVersionTwo.lean:15:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/exercises/01-ex2-survive-version-two/SurviveVersionTwo.lean:22:8: warning: declaration uses `sorry`
+chapters/42-proof-engineering/exercises/01-ex2-survive-version-two/SurviveVersionTwo.lean:28:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry charges_after_reset_bound limit_apply limit_replay); fill the GAP regions next

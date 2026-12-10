@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 46-01 search ladder in an unfamiliar area, the stop-early case of I160: `exact?` names
+# `LinearMap.ker_ne_bot_of_finrank_lt` for the hook's consequence of rank–nullity. No text of the
+# chapter before this demo (README hook, LAB, REASON) prints that name.
+expect = "pass"
+version_scoped = true

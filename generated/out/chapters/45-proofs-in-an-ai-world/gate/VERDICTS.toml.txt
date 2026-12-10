@@ -1,0 +1,2 @@
+45-gate  VERDICTS.toml  (p1, p2, p3, p4, p5, p6)
+starter state: no verdict yet; write `accept` or `reject` and the evidence command for p1, p2, p3, p4, p5, p6

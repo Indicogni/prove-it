@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 45-04-ex1 warm-up (stage IV: a blank proof from a locked statement). The top-down step of a
+# skeleton: the main theorem from its two lemmas, which are supplied and proved. names_used makes
+# the proof cite both lemmas; the witness applies the main theorem to one board. Fixer round 2: the
+# main theorem is `best_is_top` (the upper bound first, then "some score is the top score"), not the
+# lesson's `best_is_max`, whose proof the stage files and CONCEPTS show.
+expect          = "sorry best_is_top best_is_top_witness"
+goal            = "pass"
+locked          = ["le_best", "best_mem", "best_is_top", "best_is_top_witness"]
+witness         = ["best_is_top_witness"]
+witness_applies = { best_is_top_witness = "best_is_top" }
+names_used      = { best_is_top = ["le_best", "best_mem"] }
+hypotheses      = "all-used"

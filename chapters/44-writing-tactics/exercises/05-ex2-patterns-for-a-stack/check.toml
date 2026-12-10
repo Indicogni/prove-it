@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 44-05-ex2 (core, code). The learner writes `grind_pattern` lines in the helpers region for two
+# supplied stack lemmas, then proves four stack facts with one `grind` each. The hidden suite calls
+# `grind` on stack facts the file does not state. `meta = "same-file"`: the hidden suite calls a bare
+# `grind` that depends on the learner's patterns (§7.10 allows this only in meta items).
+# Open request: DECISIONS/open-44-requests.md §2 (registry entry and row for `grind_pattern`).
+expect          = "sorry size_push_push size_push_of_three pop_pop_push_push size_pop_of_eq size_push_of_three_witness size_pop_of_eq_witness"
+goal            = "pass"
+locked          = ["size_push_push", "size_push_of_three", "pop_pop_push_push", "size_pop_of_eq"]
+witness         = ["size_push_of_three_witness", "size_pop_of_eq_witness"]
+witness_applies = { size_push_of_three_witness = "size_push_of_three", size_pop_of_eq_witness = "size_pop_of_eq" }
+hypotheses      = "all-used"
+meta            = "same-file"
+banned          = "default"
+axioms          = "standard"
+hidden          = "Hidden.lean"

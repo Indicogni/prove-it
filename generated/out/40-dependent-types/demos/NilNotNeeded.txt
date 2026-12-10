@@ -1,0 +1,4 @@
+40-dependent-types/demos/NilNotNeeded  NilNotNeeded.lean
+elaborated: 1 error (line 26: Alternative `nil` is not needed)
+chapters/40-dependent-types/demos/NilNotNeeded.lean:26:2: error: Alternative `nil` is not needed
+as expected: error alternative-missing

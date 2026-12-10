@@ -1,0 +1,6 @@
+36-structures-and-blueprints/ai/1-blueprint-gap/contract/CONTRACT  CONTRACT.lean
+elaborated: no errors
+math/chapters/36-structures-and-blueprints/ai/1-blueprint-gap/contract/CONTRACT.lean:18:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/ai/1-blueprint-gap/contract/CONTRACT.lean:22:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/ai/1-blueprint-gap/contract/CONTRACT.lean:26:8: warning: declaration uses `sorry`
+as expected: sorry card_zpowers_dvd pow_card_zpowers pow_card_eq_one_of_finite

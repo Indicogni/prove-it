@@ -1,0 +1,6 @@
+45-proofs-in-an-ai-world/gate/twin/asked/t1/CONTRACT  CONTRACT.lean
+elaborated: no errors
+chapters/45-proofs-in-an-ai-world/gate/twin/asked/t1/CONTRACT.lean:27:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/twin/asked/t1/CONTRACT.lean:31:8: warning: declaration uses `sorry`
+chapters/45-proofs-in-an-ai-world/gate/twin/asked/t1/CONTRACT.lean:34:8: warning: declaration uses `sorry`
+as expected: sorry step_goal run_heats run_witness

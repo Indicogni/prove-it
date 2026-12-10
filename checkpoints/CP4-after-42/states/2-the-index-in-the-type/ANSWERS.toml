@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the teammate's attempt,
+# checkpoints/CP4-after-42/states/2-the-index-in-the-type/attempt/FrameAttempt.lean, first.
+
+# The line number of the tactic Lean refuses: the number the editor and `./prove goals` show for
+# that line, digits only.
+[error_line]
+answer = ""
+
+# The name of the variable whose type mentions `n`, which stops that tactic.
+[blocker]
+answer = ""
+
+# One tactic that, in place of the refused line and everything after it, finishes the proof from the
+# hypotheses as they stand after the last line that ran. Write it as you would type it.
+[enough_after]
+answer = ""

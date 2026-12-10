@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of the audit-tool capstone's hand-off part.
+# tag: the reply's `inWindow_mono` has hypotheses that cannot all hold (`hl : len ≤ len'` and
+#   `hlen : len' < len`): `vacuous-hypotheses`, the property `#audit`'s vacuity line reports.
+# vacuous: `inWindow_mono`.
+# unused: `hlen` of `before_not_inWindow`, hidden from Lean's unused-variables linter by
+#   `have _ := hlen`; `#audit` and `ai-check` both report it (they drop dead `have`s first). Both
+#   tools also report `_h` of `inWindow_mono`, which the linter skips because of its underscore,
+#   not because of a `have`: the question asks for the one hidden by a `have` (mutant M7).
+# outside: 0. Every theorem of the reply rests on `propext`, `Quot.sound` and, for
+#   `inWindow_shift`, `Classical.choice`: `./prove axioms` finds nothing outside the allow-list.
+
+[tag]
+answer = ["vacuous-hypotheses", "`vacuous-hypotheses`"]
+lesson = "12-02"
+hint   = "the tag names what the vacuity line of the flawed theorem's report says; read each tag's meaning in the table of step 7"
+
+[vacuous]
+answer = ["inWindow_mono", "`inWindow_mono`", "WindowLib.inWindow_mono"]
+lesson = "12-02"
+
+[unused]
+answer = ["hlen", "`hlen`"]
+lesson = "44-02"
+hint   = "both tools report more than one unused hypothesis in the reply; the question asks for the one the reply hid from the linter with a `have` that nothing uses"
+
+[outside]
+answer = ["0", "zero", "none"]
+lesson = "41-05"

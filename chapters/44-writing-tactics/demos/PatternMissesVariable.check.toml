@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 44-05 REASON (choosing a pattern): a pattern that leaves out a variable of the lemma is refused
+# when it is declared, with the list of parameters a match would leave undetermined.
+expect = "pass"

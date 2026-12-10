@@ -1,0 +1,4 @@
+40-dependent-types/demos/SimpCannotReachIndex  SimpCannotReachIndex.lean
+elaborated: 1 error (line 22: `simp` made no progress)
+chapters/40-dependent-types/demos/SimpCannotReachIndex.lean:22:2: error: `simp` made no progress
+as expected: error simp-no-progress

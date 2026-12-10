@@ -1,0 +1,2 @@
+def DeadBranch.neverOops: axioms: sorryAx (uses sorry)
+def DeadBranch.termOops!: axioms: none (within this file's allow-list)

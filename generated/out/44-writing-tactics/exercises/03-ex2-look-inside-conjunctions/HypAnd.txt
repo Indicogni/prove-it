@@ -1,0 +1,6 @@
+44-03-ex2  HypAnd.lean  (theorem and_swap, theorem keep_second)
+elaborated: no errors
+chapters/44-writing-tactics/exercises/03-ex2-look-inside-conjunctions/HypAnd.lean:31:4: warning: declaration uses `sorry`
+chapters/44-writing-tactics/exercises/03-ex2-look-inside-conjunctions/HypAnd.lean:58:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/exercises/03-ex2-look-inside-conjunctions/HypAnd.lean:64:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry and_swap fromHyp keep_second); fill the GAP regions next

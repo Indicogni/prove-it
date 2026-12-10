@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 42-03 :::read-the-error. In a module, a plain `import` is private: its names may be used in
+# proofs and private definitions, but not in the type of a public declaration. Lean's note names
+# the fix, `public import Std.Data.HashMap.Basic`.
+expect = "error unknown-identifier"

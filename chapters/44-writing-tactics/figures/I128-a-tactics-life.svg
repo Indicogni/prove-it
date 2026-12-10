@@ -1,0 +1,63 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 548" role="img">
+  <title>A tactic checks a term against the hole's type, fills the hole and puts the new holes on the goal list; the proof text never changes</title>
+  <desc>Five steps of one tactic, top to bottom. Step 1, getMainGoal: the goal list holds one dotted card, an open hole named ?g, with the hypotheses hp : p and hq : q and the line goal: q ∧ p. An arrow from the card leads to a small box holding ?g, the hole's id, which is all the tactic gets. Step 2, check: a card asks whether the type of the term the tactic built, And.intro ?left ?right, matches the hole's type q ∧ p, with isDefEq, before anything is assigned. A dashed arrow leads from it to a dashed card: if not, the tactic stops with an error on the tactic line. Step 3, assign: the hole ?g is filled with the term, And.intro applied to two new dotted holes, ?left of type q and ?right of type p. Step 4, replaceMainGoal: the goal list now holds two dotted cards, ?left with goal: q on top and ?right with goal: p below it; the next tactic acts on the top card. Step 5: when every hole is filled, the pieces make one term, And.intro hq hp, and the kernel checks the whole term. A note at the bottom says the proof text is never edited.</desc>
+  <defs>
+    <marker id="i128ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <text class="fig-label" x="12" y="18">1  getMainGoal</text>
+  <g class="fig-card open"><rect x="24" y="28" width="150" height="70" rx="6"/></g>
+  <text class="fig-muted" x="34" y="44">?g</text>
+  <text x="34" y="60">hp : p, hq : q</text>
+  <path class="fig-line" d="M34 67 H164"/>
+  <text class="fig-goal" x="34" y="86">goal: q ∧ p</text>
+  <path class="fig-arrow" d="M174 63 H206" marker-end="url(#i128ah)"/>
+  <g class="fig-card"><rect x="210" y="48" width="78" height="30" rx="6"/></g>
+  <text class="fig-goal" x="249" y="67" text-anchor="middle">?g</text>
+  <text class="fig-muted" x="249" y="94" text-anchor="middle">the hole's id</text>
+
+  <text class="fig-label" x="12" y="126">2  check, then assign</text>
+  <g class="fig-card"><rect x="12" y="136" width="172" height="44" rx="6"/></g>
+  <text class="fig-goal" x="98" y="154" text-anchor="middle">term's type =?= q ∧ p</text>
+  <text class="fig-muted" x="98" y="170" text-anchor="middle">isDefEq, before assign</text>
+  <path class="fig-arrow dead" d="M184 158 H198" marker-end="url(#i128ah)"/>
+  <g class="fig-card failed"><rect x="202" y="134" width="92" height="50" rx="6"/></g>
+  <text class="fig-failed" x="248" y="150" text-anchor="middle">✗ no:</text>
+  <text class="fig-muted" x="248" y="164" text-anchor="middle">error at the</text>
+  <text class="fig-muted" x="248" y="178" text-anchor="middle">tactic line</text>
+
+  <text class="fig-label" x="12" y="210">3  assign ?g := And.intro ?left ?right</text>
+  <g class="fig-card"><rect x="100" y="220" width="100" height="28" rx="6"/></g>
+  <text class="fig-goal" x="150" y="238" text-anchor="middle">And.intro</text>
+  <path class="fig-line" d="M130 248 L90 270"/>
+  <path class="fig-line" d="M170 248 L210 270"/>
+  <g class="fig-card open"><rect x="40" y="270" width="100" height="28" rx="6"/></g>
+  <text x="90" y="288" text-anchor="middle">?left : q</text>
+  <g class="fig-card open"><rect x="160" y="270" width="100" height="28" rx="6"/></g>
+  <text x="210" y="288" text-anchor="middle">?right : p</text>
+  <text class="fig-muted" x="150" y="314" text-anchor="middle">?g is filled; the term holds new holes</text>
+
+  <text class="fig-label" x="12" y="342">4  replaceMainGoal [?left, ?right]</text>
+  <g class="fig-card open"><rect x="34" y="396" width="150" height="40" rx="6"/></g>
+  <text class="fig-muted" x="44" y="412">?right</text>
+  <text class="fig-goal" x="44" y="428">goal: p</text>
+  <g class="fig-card open"><rect x="24" y="352" width="150" height="40" rx="6"/></g>
+  <text class="fig-muted" x="34" y="368">?left</text>
+  <text class="fig-goal" x="34" y="384">goal: q</text>
+  <path class="fig-arrow" d="M208 372 H178" marker-end="url(#i128ah)"/>
+  <text class="fig-muted" x="250" y="362" text-anchor="middle">the next</text>
+  <text class="fig-muted" x="250" y="376" text-anchor="middle">tactic acts</text>
+  <text class="fig-muted" x="250" y="390" text-anchor="middle">on the top</text>
+  <text class="fig-muted" x="250" y="404" text-anchor="middle">card</text>
+
+  <text class="fig-label" x="12" y="464">5  every hole filled: one term</text>
+  <g class="fig-card closed"><rect x="12" y="476" width="120" height="30" rx="6"/></g>
+  <text class="fig-goal" x="72" y="495" text-anchor="middle">And.intro hq hp</text>
+  <path class="fig-arrow" d="M132 491 H146" marker-end="url(#i128ah)"/>
+  <g class="fig-card"><rect x="150" y="470" width="144" height="42" rx="6"/></g>
+  <text class="fig-goal" x="222" y="487" text-anchor="middle">the kernel checks</text>
+  <text class="fig-goal" x="222" y="503" text-anchor="middle">the whole term</text>
+
+  <text class="fig-muted" x="150" y="536" text-anchor="middle">the proof text is never edited</text>
+</svg>

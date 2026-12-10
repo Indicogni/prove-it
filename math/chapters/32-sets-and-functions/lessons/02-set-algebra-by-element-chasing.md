@@ -35,9 +35,9 @@ The new tactic is {{tactic tauto}}. It proves any goal whose written connectives
 id: a
 kind: choice
 prompt: `tauto` proves any goal that follows by propositional logic. On `s ∩ (t ∪ u) = (s ∩ t) ∪ (s ∩ u)` you run `ext x`, then `tauto`. What happens?
-choice: x | It fails: to `tauto`, `x ∈ s ∩ (t ∪ u)` is one statement, not an `∧`. | correct
 choice: y | It succeeds: `tauto` reads `x ∈ s ∩ t` as `x ∈ s ∧ x ∈ t`, as `exact` does. | misc=tauto-sees-through
 choice: z | It succeeds: `ext x` turns each `∩` and `∪` into `∧` and `∨` for it. | misc=ext-unfolds-membership
+choice: x | It fails: to `tauto`, `x ∈ s ∩ (t ∪ u)` is one statement, not an `∧`. | correct
 choice: w | It fails: the law needs a classical step, and `tauto` takes none. | misc=tauto-avoids-classical
 feedback: x | Right. `tauto` works on the connectives it can see in the written goal. Membership in `s ∩ (t ∪ u)` is an `∧` and an `∨` only after a lemma rewrites it into one; REASON shows that lemma and the line that applies it.
 feedback: y | On paper you read `x ∈ s ∩ t` as "x is in s and x is in t" without noticing, and `exact` does the same when it checks a term. `tauto` does not unfold the definition of `∩`: it sees one statement about `x` with no connective in it, and an "iff" between two such statements is not a tautology it can find.

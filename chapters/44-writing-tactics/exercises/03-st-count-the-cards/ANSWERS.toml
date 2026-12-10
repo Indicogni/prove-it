@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. After the first `split_and` (anchor r1), how many goals are open? Write a number.
+[goals_r1]
+answer = ""
+
+# 2. After r1, what is the case name of the main goal (the first one)? Write the name.
+[case_r1]
+answer = ""
+
+# 3. After r1, write the target of the main goal exactly as Lean prints it, without the ⊢.
+[target_r1]
+answer = ""
+
+# 4. After the second `split_and` (anchor r2), how many goals are open? Write a number.
+[goals_r2]
+answer = ""
+
+# 5. After r2, how many of the open goals have the case name `right`? Write a number.
+[right_r2]
+answer = ""
+
+# 6. After r2, which hypothesis closes the last goal in the list? Write its name.
+[closes_last]
+answer = ""
+
+# 7. In chapters/44-writing-tactics/demos/GoalListBookkeeping.lean, `assign_only` fills the goal but never calls `replaceMainGoal`. How many unsolved goals does Lean report for the proof that uses it? Write a number.
+[assign_only]
+answer = ""

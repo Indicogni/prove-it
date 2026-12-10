@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 40-03. `generalize n + m = k at xs` with no `h :` name keeps no equation, so in the `nil` case
+# nothing connects `k = 0` back to `n + m`; `h : 0 < n + m` alone does not clash and omega fails.
+# Writing `generalize hk : n + m = k at xs` keeps `hk`, and omega closes the case.
+expect = "error omega-failed"

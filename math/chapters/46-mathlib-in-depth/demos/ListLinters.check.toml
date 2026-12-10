@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 46-02: the declaration linters `#lint` knows with linear algebra imported, and the default set.
+# The list depends on the imported files (each linter is registered by a Mathlib or Batteries file).
+expect = "pass"
+version_scoped = true

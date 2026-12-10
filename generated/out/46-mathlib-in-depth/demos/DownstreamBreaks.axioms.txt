@@ -1,0 +1,5 @@
+theorem DownstreamBreaks.finrank_ker_pairSums: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem DownstreamBreaks.kernel_is_a_line: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)
+def DownstreamBreaks.pairSums: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem DownstreamBreaks.pairSums_apply: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem DownstreamBreaks.pairSums_surjective: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

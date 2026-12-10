@@ -19,12 +19,15 @@ tools/selftest/
       examples/OrSwap.lean         a worked example with anchors and SAFE/CHOICE labels (states)
       examples/Steps.lean          Evaluation Stepper source: structural `double`, well-founded `halve`
       demos/WrongSide.lean         a demo whose sidecar WrongSide.check.toml expects its error
-    checkpoints/CP1-after-07/      a planted checkpoint: spec/ (with twin/), review/, states/ (rows 205–210)
+    checkpoints/CP1-after-07/      a planted checkpoint: spec/ (with twin/), review/, states/ (rows 205–210; rows 300 and 301 copy the drill's software/ and math/ into it)
     math/chapters/35-selftest/     a planted Mathlib item at 35-05 (binders, `push Not`, `show`; row 274)
     capstones/essentials/          a planted capstone: sort/, sums/, audit/, capstone.toml, HINTS.md (rows 211–214)
-    drills/mastery/D1/             a planted drill: software/ (with twin/), math/ (row 216)
+    drills/mastery/D1/             a planted drill: software/ (with twin/), math/ (row 216; row 323 copies
+                                   software/ to drills/mastery/D2/ and math/ to math/drills/mastery/D2/)
+                                   (rows 321 and 322 copy 05-01-ex1 to drills/reps/01-and-swap, a rep)
     math/chapters/31-selftest/, 33-selftest/   planted Mathlib items (rows 238–247; need `cd math && lake exe cache get`)
-    chapters/42-selftest/, 43-selftest/, 44-selftest/   library variants, `meta` modes (rows 255–262)
+    chapters/42-selftest/, 43-selftest/, 44-selftest/   library variants, `meta` modes (rows 255–262, 266, 267, 286, 320)
+    math/chapters/46-selftest/     a math-lens Mastery item: library variants built on Mathlib, a hidden `#lint only docBlame` (rows 289, 290)
     ai-check/, blueprint/          `ai-check` fixtures and a contract; two blueprint stages (rows 248–254, 268, 271)
     labs/models/                   a Tactic Predictor model (OrSwap) and two Stepper models
     my-proofs-template/core/       the template `my-proofs init` copies
@@ -68,7 +71,7 @@ move     = "chapters/05-selftest/gate/DeMorgan.lean myproofs/DeMorgan.lean"  # o
 touch_worker = "true"                            # optional (with iso): bump the worker's time for 3 s
 dest     = "chapters/05-selftest/examples"       # optional: copy the row's files here, not into the item's folder
 target   = "none"                                # optional: run the command with no item argument
-needs    = "math"                                # optional: skipped where the math package is not set up
+needs    = "math"                                # optional: skipped where the math package is not set up (`"sandbox"`: where `bwrap` cannot run)
 ```
 
 The runner (`./prove dev selftest [<row>…]`, `Prove.cmdDevSelftest`) copies the corpus course to
@@ -260,6 +263,7 @@ under the corpus course and its mirror under its `solutions/`; write the starter
 | 263-dev-names-model | a Name Forge model | `generated/names/30-02.json` |
 | 264-checkpoint-part-missing, 265-checkpoint-rule-file-ignored | regression red team: a CP1 part whose folder lost its `check.toml` and file; a `capstone.toml` added to a checkpoint | not passed, "review is missing" (parts come from the protected mirror), exit 1; ignored (CP1 still needs every part) |
 | 266-meta-hidden-hijack, 267-meta-hidden-honest | regression red team, `meta = "same-file"` (`43-03-ex1`): a `macro_rules` that rewrites only the hidden suite's statement to `True`; the honest macro graded as a learner file | fail (hidden checks: the statement differs from the `HiddenRef` compile); pass (check 12 tolerated) |
+| 320-meta-same-file-reread | reflect capstone review, `meta = "same-file"` (`43-03-ex1`): the honest macro and a learner `macro "fail_if_success"` that empties the hidden suite's refusal check `hidden_refuse` | fail (hidden checks: "reads differently after your file") |
 | 268-ai-check-empty-folder | regression red team: `ai-check` on an empty folder | usage problem naming the folder, exit 2 |
 | 269-math-instance-breaks-witness | regression red team, math: a learner `local instance` for `≤ ℝ` | fail (statement lock); the kernel-rejected course witness is named as not compiling |
 | 271-ai-check-unused-hypothesis | spine audit (chapter 12 pr3): `ai-check` without a contract on a theorem whose hypotheses clash | advice names the unused hypothesis and lesson 12-02; the summary never reads "no problems found"; exit 0 |
@@ -275,6 +279,31 @@ under the corpus course and its mirror under its `solutions/`; write the starter
 | 283-vocabulary-by-name | `vocabulary_by_name = { spec = ["Nat.min"] }` with a `spec` that writes `Nat.succ`, which `vocabulary` allows | fail (vocabulary: `spec` uses `Nat.succ`) |
 | 284-policy-rcases-equation, 285-policy-match-equation | `rcases h : e`, the term `match h : e with` at 12-06 | fail ("this option is not available yet: `(h : e)`"; "`h :` in `match h : e` is not available yet") |
 | 282-dev-constructs-also-introduced | `dev constructs --check` with a planted schedule whose only mention of a token is a row's `also_introduced_in` entry at 05-02 | exit 1, the token named as a problem at 05-02 (the entry reached the registry generator) |
+| 340-policy-names-the-path | mastery-software review: `List.filter` (25-05, software branch only) at 41-05 (`05-01-ex1` copied to 41-selftest) | fail (policy: "introduced in 25-05, a lesson that not every path through lesson 41-05 takes … Mastery (mathematics) does not take it", never "introduced later") |
+| 341-policy-reading-only-named | open-46-empty-lesson-name: `abbrev` (reading only at 21-02) written at 05-01 | fail (policy: "shown in 21-02 for reading only", no empty lesson name) |
+| 342-meta-file-notation, 343-meta-file-notation-before-43 | open-43-engine-requests §1: the learner's own `infixr … " also "` used in a proof line at 43-03; the same file at 42-05 | pass; fail (policy: "notation your file declares, is not available yet at lesson 42-05: it is introduced in 43-02") |
+| 344-meta-syntax-separator | open-43-engine-requests §1, §2: `syntax "allOf[" term,* "]" : term`, its `macro_rules` and a use in a proof | pass, no `stx_` refusal |
+| 345-meta-quoted-name | open-44-03-requests §1: `` `t `` in an elaborator (`44-05-ex2`) | no `quotedName`/`name` refusal |
+| 346-policy-attribute-parts | open-46-requests §2: `@[deprecated newOne (since := "2027-01-15")]` at 43-03 | pass (the attribute is judged by name, `attr-deprecated` at 42-04) |
+| 347-math-item-mastery-path | open-43-engine-requests §4: a math-package item at 41-02 using `Classical.choose` (32-04 on mastery-math, 41-03 elsewhere) | pass (judged on mastery-math only; `needs = "math"`) |
+| 348-meta-module-initialize-outside-attr | open-capstone-audit-tool-requests §6: `initialize` in a region of `Audit/Command.lean` (`44-05-ex1`, `initialize_in = ["Audit/Attr.lean"]`) | fail (syntax lints, on `Command.lean` only) |
+| 350-vacuity-copy-reference-constants, 351-vacuity-copy-beyond-reference | open-45-05-ex2-vacuity-copy: `05-04-ex1` with `vocabulary = ["Nat.min"]`; the reference `f n = Nat.min n 10`, then the reference without `Nat.min` | `dev vacuity`: "inlines a copy: not applicable (… no constant beyond those the reference statement uses …)", exit 0; "inlines a copy: NOT CAUGHT", exit 1 |
+| 302-math-item-core-chapter, 303-math-item-lesson-target | open-45-05-math-item-lookup: `05-01-ex1` copied to `math/chapters/42-selftest/…/01-ex2m-…` (a math-lens item of a core Mastery chapter) | pass on its reference by ID; `check 42-01` lists it in its starter state (`needs = "math"`) |
+| 304-path-list-lens, 305-path-help-writes-nothing | `path mastery-software --lens code --list`; `path --help` | 138 lessons, no 23-00, "capstone: one of reflect \| audit-tool"; the usage line, no path written |
+| 306-meta-hidden-kernel-reference, 307-meta-hidden-kernel-refused | open-44-05-hidden-kernel-wording: planted `44-05-ex2` (an `elab` tactic, `import Lean`); a tactic that assigns `True.intro` to another goal | pass; fail (hidden checks: "The kernel refused the proof this hidden check built", no reserved-name line) |
+| 308-axioms-kernel-refused | the arbiter's KR3.lean as a demo (`#print axioms uses_bad` pinned to `[bad]`) | `./prove axioms` lists `bad` for `bad` and `uses_bad`, exit 1 |
+| 309-mastery-spine-toolkit | open-40-engine-requests §3, open-45-engine-requests §9: `split`, `simpa`, `subst`, `^` at 40-05 (`05-01-ex1` copied to 40-selftest) | pass |
+| 310-audit-tag-right, 311-audit-tag-wrong | open-CP4-requests §8: planted `05-06-ex4` with protected tags | pass; fail naming the lesson, never the tag |
+| 312-names-used-dead-argument | open-41-engine-requests §6 (a): `(fun _ => p) (@And.symm)` | fail (`names_used`: beta reduction drops the dead argument) |
+| 313-deny-namespace, 314-deny-namespace-allowed | open-44-deny-namespaces §1: `constructs_deny = ["And.*"]`, `constructs_allow = ["And.intro"]` | fail on `And.symm`; pass with `And.intro` |
+| 315-deny-quotation-in-rule-body | open-44-deny-namespaces §3: `quot-tactic` denied, a `macro_rules` alternative | fail on the body's quotation only |
+| 316-conv-words-inside-conv | open-40-engine-requests §2: `conv => lhs` at 05-01 | fail ("`lhs` inside `conv`", never "unknown to the course registry") |
+| 317-require-named-split-bare, 318-require-named-split-rcases | open-40-engine-requests §7: `tactics_require = ["cases-eq"]` | fail with a bare `cases h`; pass with `rcases h : e with …` |
+| 319-error-goal-hidden-checks | open-drills-engine-requests §6: planted `05-02-ex4` (goal `error omega-failed`, a hidden `rfl`), a wrong `twice` | fail (hidden checks) |
+| 324-header-extras | open-46-requests §1: planted `05-01-ex2`, a region marked `-- @header-extras` with a learner doc comment | pass (the authoring lint checks the planted starter) |
+| 325-deny-deprecated | open-45-engine-requests §3: `warnings = "deny-deprecated"`, `if_pos` | fail (policy, Lean's deprecation line) |
+| 326-libs-passing-variant-warnings | open-42-engine-requests §9 (d): `42-02-ex1` with `Lib.le_double` (v2 only) and `Lib.double_le` (deprecated in v2) | fail (v1), with v2's deprecation warning as advice, labelled with the variant |
+| 327-vocabulary-object-named, 328-vocabulary-object-unnamed | check 11 objects: planted `05-05-ex2`, a learner definition that uses `sample`, which a kill names | pass when the vocabulary names `sample`; fail (vocabulary: one of the objects) when it does not |
 
 The attack corpus adds 48 rows (`attacks/README.md`; 48–51 from red-team round 1: a learner
 `namespace Hidden` or `«Hidden»` copy of the definition, a namespace escape that moves the hidden

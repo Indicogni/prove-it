@@ -1,0 +1,4 @@
+theorem MinImports.dvd_sum: axioms: propext (within the allow-list)
+theorem MinImports.dvd_sum': axioms: propext (within the allow-list)
+theorem MinImports.sum_range_doubled: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem MinImports.two_le_prime: axioms: propext (within the allow-list)

@@ -1,0 +1,18 @@
+42-proof-engineering/demos/GrindApi  GrindApi.lean
+elaborated: 1 error (line 30: `grind` failed)
+chapters/42-proof-engineering/demos/GrindApi.lean:30:2: error: `grind` failed
+case grind
+q : Quota
+n : Nat
+h : q.remaining + 1 ≤ (charge n q).remaining
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] q.remaining + 1 ≤ (charge n q).remaining
+  [eqc] True propositions
+    [prop] q.remaining + 1 ≤ (charge n q).remaining
+  [cutsat] Assignment satisfying linear constraints
+    [assign] n := 2
+    [assign] q.remaining := 0
+    [assign] (charge n q).remaining := 1
+as expected: error grind-failed

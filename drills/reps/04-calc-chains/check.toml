@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Rep 04 (calc chains), lesson 07-05. Maintainer notes, if any, are in the protected
+# mirror: solutions/drills/reps/04-calc-chains/.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["cm_of_km", "fits_on_shelf"]
+witness         = ["cm_of_km_witness", "fits_on_shelf_witness"]
+witness_applies = { cm_of_km_witness = "cm_of_km", fits_on_shelf_witness = "fits_on_shelf" }
+hypotheses      = "all-used"
+tactics_deny    = ["omega", "simp", "simp_all", "decide", "grind"]
+tactics_require = { cm_of_km = ["calc"], fits_on_shelf = ["calc"] }
+banned          = "gate"

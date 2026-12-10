@@ -1,0 +1,1 @@
+theorem LinearHook.no_injection: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

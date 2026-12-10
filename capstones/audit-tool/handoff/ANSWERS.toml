@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Audit-tool capstone, hand-off part. handoff/README.md, step 7, asks the four questions.
+# tag: one tag of the course's AI taxonomy, in lower case and spelled as in the README's table.
+# vacuous: the name of a theorem of the reply, as the reply writes it, for example "inWindow_start".
+# unused: the name of a hypothesis, as the reply writes it, for example "h".
+# outside: a number, written as digits.
+
+[tag]
+answer = ""
+
+[vacuous]
+answer = ""
+
+[unused]
+answer = ""
+
+[outside]
+answer = ""

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 44-05 (testing tactics with #guard_msgs, including their axioms; M8): a test that drops warnings and
+# checks only for errors passes a tactic that admits goals; #print axioms names sorryAx.
+expect = "sorry looks_fine"

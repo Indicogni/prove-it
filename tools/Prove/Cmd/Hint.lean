@@ -32,7 +32,8 @@ def cmdHint (c : Ctx) (args : List String) : IO UInt32 := do
   let recorded := ((← loadProgress c).find? (·.id == sid)).map (·.hint) |>.getD 0
   let level := (args[1]? >>= String.toNat?).getD (min 4 (recorded + 1))
   unless 1 ≤ level && level ≤ 4 do throw <| IO.userError "usage: a hint level is 1, 2, 3 or 4"
-  -- a capstone's or drill's hints sit in its set folder; a checkpoint has none on purpose
+  -- a capstone's or drill's hints sit in its set folder, a rep's in its `drills/reps` folder; a
+  -- checkpoint has none on purpose
   let dir ← match id.kind with
     | .part scope path => do
       let some (_, d, _) ← setDir? c.layout scope path | throw <| IO.userError s!"usage: no folder for {sid}"
@@ -42,7 +43,10 @@ def cmdHint (c : Ctx) (args : List String) : IO UInt32 := do
       pure d
   let hints := dir / "HINTS.md"
   unless ← hints.pathExists do
-    if id.isPart then throw <| IO.userError s!"usage: {sid} is part of a checkpoint, which has no hints on purpose (its README says why); the answer keys under solutions/ name the lesson to reread once you have finished"
+    if let .part scope _ := id.kind then
+      -- a mastery drill has no hints on purpose either, but it is not a checkpoint (open-drills-engine-requests §4)
+      let what := if scope.startsWith "CP" then "a checkpoint" else if scope == "capstone" then "a capstone" else "a mastery drill"
+      throw <| IO.userError s!"usage: {sid} is part of {what}, which has no hints on purpose (its README says why); the answer keys under solutions/ name the lesson to reread once you have finished"
     throw <| IO.userError s!"course problem: {relativeTo? c.layout.root hints |>.getD ""} is missing"
   let some body := sectionUnder (← IO.FS.readFile hints) s!"### {sid} hint {level}"
     | throw <| IO.userError s!"course problem: no `### {sid} hint {level}` in HINTS.md"

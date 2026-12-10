@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 45-01-ex2m model answer
+
+I proved that coprime divisors `a` and `b` of `n` multiply to a divisor of `n`, by the library's `Nat.Coprime.mul_dvd_of_dvd_of_dvd hab ha hb`, which `exact?` found in one search. The assistant's mathematics was right; its last step asked `omega` to show `n = a * b * j` from `n = a * k` and `k = b * j`, and `omega` treats each product of variables as an unknown, so it could not see the equation; `rw [hk, hj, Nat.mul_assoc]` repairs that line by hand. Coprimality is the hypothesis that matters: without it, 2 and 2 divide 2 but 4 does not. The witness applies the theorem at 2, 3 and 6, so the hypotheses can all hold. The proof rests on a library lemma whose own proof the kernel checked when the library was built; it says nothing about integers or other rings.

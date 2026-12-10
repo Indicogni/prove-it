@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-35 `names_used` should require an applied occurrence
 
-Status: open (engine owner). Not blocking: recorded as a known gap of 35-02-ex1. Recorded 2026-12-02 by the chapter 35 fixer (round 1).
+Status: engine side triaged 2026-12-08, engine requests resolved 2026-12-08 (Mastery pre-flight) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner). Not blocking: recorded as a known gap of 35-02-ex1. Recorded 2026-12-02 by the chapter 35 fixer (round 1).
 
 ## Evidence
 
@@ -22,3 +22,8 @@ Nothing changes in the item; the gap is recorded in `AUDIT-LOG/35.md` (fixer rou
 **What the chapter does now.** The deny list adds `ge_antisymm`, `le_antisymm_iff`, `ciSup_le'`, `ciSup_le_iff`, `le_ciSup_of_le`, `le_of_tendsto`, `le_of_tendsto'`, `ge_of_tendsto`, `ge_of_tendsto'`, `csSup_le`, `le_csSup`, `csSup_le_iff`; the attack (unused `have` plus `ge_antisymm`, `le_of_tendsto'`, `ciSup_le_iff`) is refused on a scratch copy. The README says that the card's theorem is required. The unused-`have` gap itself remains.
 
 **Request (in addition to the applied-occurrence request above).** Let `names_used` accept alternatives, for example `names_used = { rise_sup = [["tendsto_atTop_ciSup", "tendsto_atTop_isLUB"]] }` (an inner list means "one of these"), so that an honest second route is not refused.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- **Resolved 2026-12-08**: `names_used` counts a name only when it is in the elaborated proof after dead `have`/`let` bindings are removed (rows 291, 292), and an inner list gives alternatives: `names_used = { rise_sup = [["tendsto_atTop_ciSup", "tendsto_atTop_isLUB"]] }` is met by either (`CheckConfig.namesUsed`, `Grade.skillProblems`). Every one of the 46 items that set `names_used` or `constructs_deny_by_name` still passes `--reference`.
+- Restore step (chapter 35): 35-05-ex2 may take the alternative list and drop the deny names that only closed the unused-`have` route; rerun `--reference` and the recorded attacks.

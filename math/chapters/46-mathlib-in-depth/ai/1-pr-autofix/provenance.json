@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for lesson 46-02. Asked to fix the linter warnings on a small contribution, the assistant renamed a public lemma from `coordSum__apply` (flagged by Mathlib's nameCheck style linter for its double underscore) to `coordSum_apply` and kept no deprecated alias. The patched file builds and passes #lint, as the message says; a downstream use of the old name no longer compiles."
+}

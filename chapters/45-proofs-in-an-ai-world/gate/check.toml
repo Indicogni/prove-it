@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Gate 45, stage IV. Part A: VERDICTS.toml (verdict and
+# evidence per package) and ANSWERS.toml (one taxonomy tag per package) are graded against the
+# protected copies in the solutions mirror, which hold the reasons. Part B is one file:
+# `spec` is a mutation statement (AUTHORING §5.1 kind 4), decided on Hidden.inputs against the
+# hand mutants in the solutions mirror and the killable systematic mutants of `roundUp`; `div`
+# and `mod` are denied in `spec` only (its vocabulary already leaves out `HDiv` and `HMod`), so that
+# a copy of the implementation cannot stand in for the statement, while a proof of
+# `triple_rem_clash` may use `%` (accept A2). `triple_rem_clash` is locked. Part B mentions no
+# audit package (fixer round 2): `roundUp` and the remainder clash appear in no package.
+# Policy: lesson 45-05 on every Mastery path. Design record and attacks: AUDIT-LOG/45.md.
+expect                  = "sorry spec spec_ref triple_rem_clash"
+goal                    = "pass"
+locked                  = ["spec_ref", "triple_rem_clash"]
+learner_statements      = ["spec"]
+vocabulary              = ["HAdd.hAdd", "HMul.hMul", "LE.le", "LT.lt", "Dvd.dvd"]
+mutation                = { spec = "spec", impl = "roundUp", inputs = "Hidden.inputs", max = 12 }
+hidden                  = "Hidden.lean"
+witness                 = "none reason=spec_ref has no hypothesis (mutation decides the statement on Hidden.inputs), and triple_rem_clash proves that its hypotheses cannot hold"
+hypotheses              = "all-used"
+axioms                  = "standard"
+banned                  = "gate"
+constructs_deny_by_name = { spec = ["div", "mod"] }

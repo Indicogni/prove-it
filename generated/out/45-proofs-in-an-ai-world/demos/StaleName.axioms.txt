@@ -1,0 +1,1 @@
+theorem StaleName.board_length_pos: axioms: sorryAx (uses sorry)

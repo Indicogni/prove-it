@@ -1,0 +1,97 @@
+-- SPDX-License-Identifier: MIT
+-- Copyright (c) 2026 Indicogni LLC
+/-!
+# Departures
+Mastery drill D2, software variant, twin. A station's departure board lists each train by the
+hour, minute and second it leaves. A traveller names a span of time, and the board shows the last
+train that leaves inside it. The README says when one time is earlier than another. Write that
+order, prove the facts a caller relies on, state what the picking function must return, and prove
+that the supplied one does.
+-/
+namespace Departures
+
+/-- A departure time: the hour (0 to 23), the minute (0 to 59) and the second (0 to 59). -/
+structure Time where
+  hour : Nat
+  minute : Nat
+  second : Nat
+  deriving DecidableEq, Repr
+
+/-- `a.earlier b`: time `a` is strictly earlier than time `b`, in the sense of the README. -/
+-- >>> GAP s1 (gate): the order of times, from the README's prose.
+def Time.earlier (a b : Time) : Bool :=
+  sorry -- GAP
+-- <<< GAP s1
+
+/-- A span of time: from `opens`, included, up to `closes`, left out. -/
+structure Span where
+  opens : Time
+  closes : Time
+  deriving DecidableEq, Repr
+
+/-- The span allows a time that is not earlier than its opening, and is earlier than its closing. -/
+def Span.allows (w : Span) (s : Time) : Bool := !(s.earlier w.opens) && s.earlier w.closes
+
+/-- The train to show: the last time in the list that the span allows, if there is one. -/
+def lastTrain (w : Span) (ss : List Time) : Option Time :=
+  match ss with
+  | [] => none
+  | s :: rest => match lastTrain w rest with
+    | none => if w.allows s then some s else none
+    | some t => if w.allows s && t.earlier s then some s else some t
+
+/-- What any picking function `f` must return, for every span and every list of times. -/
+-- >>> GAP s2 (statement): what the picked train must satisfy, for every span and list.
+def spec (f : Span → List Time → Option Time) : Prop :=
+  sorry -- GAP
+-- <<< GAP s2
+
+-- >>> GAP helpers (gate): your own definitions and lemmas; you may leave this region empty.
+-- <<< GAP helpers
+
+/-- No time is earlier than itself. -/
+theorem earlier_irrefl (a : Time) : a.earlier a = false := by
+  -- >>> GAP g1 (gate): prove it for every time.
+  sorry -- GAP
+  -- <<< GAP g1
+
+/-- If `a` is earlier than `b` and `b` than `c`, then `a` is earlier than `c`. -/
+theorem earlier_trans (a b c : Time) (hab : a.earlier b = true) (hbc : b.earlier c = true) :
+    a.earlier c = true := by
+  -- >>> GAP g2 (gate): prove it for every three times.
+  sorry -- GAP
+  -- <<< GAP g2
+
+/-- Of two times, one is earlier than the other, or they are the same time. -/
+theorem earlier_total (a b : Time) : a.earlier b = true ∨ a = b ∨ b.earlier a = true := by
+  -- >>> GAP g3 (gate): prove it for every two times.
+  sorry -- GAP
+  -- <<< GAP g3
+
+/-- An earlier hour comes first, whatever the minutes and seconds. -/
+theorem earlier_of_hour (a b : Time) (h : a.hour < b.hour) : a.earlier b = true := by
+  -- >>> GAP g4 (gate): prove it.
+  sorry -- GAP
+  -- <<< GAP g4
+
+/-- In the same hour, an earlier minute comes first, whatever the seconds. -/
+theorem earlier_of_minute (a b : Time) (hd : a.hour = b.hour) (hh : a.minute < b.minute) :
+    a.earlier b = true := by
+  -- >>> GAP g5 (gate): prove it.
+  sorry -- GAP
+  -- <<< GAP g5
+
+/-- In the same hour and minute, an earlier second comes first. -/
+theorem earlier_of_second (a b : Time) (hd : a.hour = b.hour) (hh : a.minute = b.minute)
+    (hm : a.second < b.second) : a.earlier b = true := by
+  -- >>> GAP g6 (gate): prove it.
+  sorry -- GAP
+  -- <<< GAP g6
+
+/-- The supplied `lastTrain` does what `spec` asks. -/
+theorem spec_lastTrain : spec lastTrain := by
+  -- >>> GAP g7 (gate): prove it for every span and every list.
+  sorry -- GAP
+  -- <<< GAP g7
+
+end Departures

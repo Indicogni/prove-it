@@ -1,0 +1,3 @@
+theorem SelfInContext.selfie: axioms: sorryAx (uses sorry)
+theorem SelfInContext.selfie_core: axioms: sorryAx (uses sorry)
+def SelfInContext.tacticHyp: axioms: none (within this file's allow-list)

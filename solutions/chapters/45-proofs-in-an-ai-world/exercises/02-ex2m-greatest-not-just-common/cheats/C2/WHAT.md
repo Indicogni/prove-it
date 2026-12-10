@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+Reads "greatest" as "largest": `g ∣ a ∧ g ∣ b ∧ ∀ d, d ∣ a → d ∣ b → d ≤ g`. It agrees with the reference on 12 and 18 and on every pair of positive numbers. Refused: `holds_family` cannot be proved for it, because at `n = 0` every number divides 0 and no number is at least all of them, so its proof stays `sorry` (and so does `holds_scaled`, whose `n = 0` case is the same pair).

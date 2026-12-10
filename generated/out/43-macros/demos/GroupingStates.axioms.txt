@@ -1,0 +1,5 @@
+theorem GroupingStates.chain_left: axioms: none (within the allow-list)
+theorem GroupingStates.chain_right: axioms: none (within the allow-list)
+def GroupingStates.implies: axioms: none (within the allow-list)
+def GroupingStates.«term_==>_»: axioms: none (within the allow-list)
+def GroupingStates.«term_==>__1»: axioms: none (within the allow-list)

@@ -7,6 +7,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Tauto
 import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linter.Lint
 /-!
 # Kinds (math package)
 Probe file for the math package's message kinds in `generated/lean-kinds.json` (AUTHORING §9.3),
@@ -30,5 +31,10 @@ example (p q : Prop) (hp : p) : q := by tauto
 
 -- @kind interval-cases-failed | interval_cases failed
 example (n : ℕ) : n < 3 := by interval_cases n
+
+def undocumented : Nat := 0
+
+-- @kind lint-failed | -- Found
+#lint only docBlame in KindsMath
 
 end KindsMath

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-07 Engine requests from the chapter 07 lead
 
-Status: §6 and the chapter half of §2 resolved 2026-12-01 by the chapter 07 fixer ("Chapter 07 fixer resolution", below); engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Recorded 2026-12-01 by the chapter 07 lead. Not blocking: every item has a workaround in the chapter files. The chapter does not edit `tools/`.
+Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: §6 and the chapter half of §2 resolved 2026-12-01 by the chapter 07 fixer ("Chapter 07 fixer resolution", below); engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Recorded 2026-12-01 by the chapter 07 lead. Not blocking: every item has a workaround in the chapter files. The chapter does not edit `tools/`.
 
 ## 1. Message kinds for rewriting, `change` and `calc`
 
@@ -77,3 +77,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 - **§6: resolved.** `07-ai1` now ships the assistant's line `rw [Nat.add_zero]` (starter `ZeroPlusRule.lean` and `output/Proof.lean.txt`), and `check.toml` says `expect = "error rewrite-no-occurrence"`. `output/MESSAGE.md`, `provenance.json`, the README (step 1 reads "Did not find an occurrence of the pattern" and "in the target expression"), HINTS 2 and `ANSWER.md` follow the new first error; the repair (`rw [Nat.zero_add]`) is unchanged. `./prove check 07-ai1`: "starter state: the AI item as shipped"; `--reference`: "goal met: pass". `generated/out/07-equality/ai/1-hallucinated-lemma/ZeroPlusRule.txt` shows "Tactic `rewrite` failed: Did not find an occurrence of the pattern ?n + 0 in the target expression 0 + e.eval = e.eval".
 - **§2: applied (the recorded deviation is withdrawn).** Gate 07 and its twin now set `tactics_deny_by_name` with `omega` on the three part A theorems (`eval_mul_comm`, `eval_distrib`, `eval_factor`; `append_nil_mid`, `regroup`, `length_comm`), as CURRICULUM.md asks. Both READMEs say "Part A: rewrite only, no `omega`", and "What the grader checks" names it. Both `--reference` runs pass; on a scratch copy, `rw [Nat.add_mul]` then `omega` in `eval_factor` gives "policy: `omega` is not allowed in this exercise (line 49, OptimiserRules.eval_factor)". AUTHORING §7.8 does not list the key yet (owner or integrator, as the engine resolution says).
 - **§1:** the kinds exist. The optional unpinned copies (`RwSeesSyntaxError.lean`, `BinderFenceError.lean`) that would let 07-02 and 07-04 show the rewrite failure in a `:::read-the-error` are not added in this round; the pinned demos stay correct. §3 stays deferred with the engine owner.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §1 done (kinds exist). §3 (one Proof Theater step per `calc` link, about 40 lines in `Worker.States`): **deferred, later**. Reason: not needed by any Mastery chapter (40 to 46 plan no `calc` lab), and 07-05 ships on `SquareOfSum` as it is; it goes with the consolidation pass after Release 3.

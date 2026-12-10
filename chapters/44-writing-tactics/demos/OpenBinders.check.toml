@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 44-04 :::deeper "Opening binders inside a tactic" (the binder step the Stretch 44-04-ex3 needs):
+# `goal.intro n` returns the new hypothesis's id and the new goal; the report runs in the new
+# goal's context (`next.withContext`), and the new goal replaces the old one on the list.
+expect = "pass"

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row      = "a separator in a `syntax` signature (`term,*`) is judged with the command, and a term form the file declares may be matched in `macro_rules` and used in a proof (open-43-engine-requests §1, §2)"
+item     = "43-03-ex1"
+file     = "Both.lean"
+command  = "check"
+verdict  = "pass"
+exit     = 0
+message  = 'tactics within the 43-03 policy'
+absent   = 'stx_|not part of the course yet'
+owner    = "GRADE"

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 43-01-ex2m · Model answer
+
+`7 * k + 3 ≡ 3 [MOD 7]` is the term `ModEq 7 (7 * k + 3) 3`: the notation was replaced before any tactic ran, and `omega` does not look inside the definition `ModEq`, so it reports "No usable constraints found". After `unfold ModEq` the goal is `(7 * k + 3) % 7 = 3 % 7`, which is linear arithmetic with a remainder by a numeral, and `omega` proves it. In `add_two_mod` the hypothesis hides the same definition, so `unfold ModEq at h ⊢` opens both, and `omega` derives `(a + 2) % 5 = (b + 2) % 5` from `a % 5 = b % 5`. If the notation line wrote `ModEq n b a`, or `ModEq` compared `a / n` with `b / n`, the text would read the same and the theorems would say something else (the second change makes `seven_mul_add` false). Nothing here covers the modulus 0, where `%` returns its left argument, or negative numbers.

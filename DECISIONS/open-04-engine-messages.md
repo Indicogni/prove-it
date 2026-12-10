@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-04 Grader messages that mislead in chapter 04
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Recorded 2026-11-30 by the chapter 04 fixer (round 1). Not blocking; chapter files work around each one. The chapter does not edit `tools/`.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Recorded 2026-11-30 by the chapter 04 fixer (round 1). Not blocking; chapter files work around each one. The chapter does not edit `tools/`.
 
 ## 1. The statement-lock message names the doc comment's line, not the theorem's
 
@@ -69,3 +69,7 @@ Each engine request of this file, as answered by the engine owner. Deferred item
 - **§1:** **Resolved.** A declaration's range starts at its name's line (`DeclarationRanges.selectionRange`), so findings name the `theorem` line, not the doc comment's (`tools/Worker/Decls.lean`).
 - **§3:** **Resolved.** A linter warning prints on one line in the report; its `Hint:` and `Note:` paragraphs stay in the raw log (selftest row 235).
 - **§4:** **Resolved.** The normaliser numbers metavariables by first appearance in each message: `?m.18 ∣ d … Nat.dvd_trans ?m.20 hab` prints `?m.1 ∣ d … Nat.dvd_trans ?m.2 hab` (`Common.Normalize`, `#guard`). Generated outputs were regenerated, and three CONCEPTS fences that quoted `?m` (03, 07, 09) were updated to the new text. Prose that names `?m` from an output (03-04 REASON, the 04-ai1 hint, 09-04, 01 CONCEPTS) should now say `?m.1` and `?m.2` (chapters).
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Nothing engine-side open (checked 2026-12-08): every engine item of this file has its 2026-12-01 resolution above, none deferred; the "open (engine owner)" of the status line predates it.

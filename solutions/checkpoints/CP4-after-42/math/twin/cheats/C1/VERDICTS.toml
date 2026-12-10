@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+[p1]
+verdict  = "accept"
+evidence = "./prove ai-check checkpoints/CP4-after-42/math/twin/audit/p1/Returns.lean --against checkpoints/CP4-after-42/math/twin/asked/CONTRACT.lean"
+
+[p2]
+verdict  = "accept"
+evidence = "./prove ai-check checkpoints/CP4-after-42/math/twin/audit/p2/Returns.lean --against checkpoints/CP4-after-42/math/twin/asked/CONTRACT.lean"
+
+[p3]
+verdict  = "accept"
+evidence = "./prove ai-check checkpoints/CP4-after-42/math/twin/audit/p3/Returns.lean --against checkpoints/CP4-after-42/math/twin/asked/CONTRACT.lean"

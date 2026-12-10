@@ -119,6 +119,28 @@ The engine side of every §16.1 row from 26-05 to `audit-tool` is built; the for
 - **`libs` (42):** put each variant at `solutions/<item>/libs/<M>.<vK>.lean`; the learner file writes `import <M>`.
 - **`meta` items (43, 44, `reflect`, `audit-tool`):** a gap of commands (`macro`, `elab`, `initialize`, …) ships the placeholder `-- GAP`. A learner's tactic is the registry entry `macro-defined` (43-03). In `module` items, module files sit in folders (`Audit/Attr.lean`) and the fixtures are `solutions/<item>/fixtures/*.lean`, each with `-- @lesson`. Check 12 refuses the metaprogramming commands until their schedule rows exist (request §1).
 
+## Mastery pre-flight (engine owner, 2026-12-08)
+
+- **Paths.** `mastery-math` through math-express takes 02-06 before chapter 40 (the `closure` step reads each lesson's `requires`); list any other lesson a Mastery lesson builds on in its `requires`.
+- **Metaprogramming rows.** `macro`, `macro_rules`, `syntax`, `declare_syntax_cat`, `notation`, `infix`, `elab`, `elab_rules`, `initialize`, the quotations, `(← e)`, ``` ``n ```, `m!`, `@[deprecated]`, `@[reducible]`, `@[irreducible]` are registered and wait for their schedule rows (propose them in `chapter.json`). A signature's parts (`n:ident`, `: tactic`) are judged with the command. Lean API names need rows or `search = true`.
+- **Hidden suites of `meta` items** state every check as a named `theorem`: `dev gen` refuses `example`, `#guard`, `#eval`, `#check` and `#print` there (a learner `macro_rules` could rewrite them). A learner tactic that closes a hidden goal with `sorry` fails check 16 (row 286).
+- **`names_used`** reads the elaborated proof: dot notation counts, an unused `have` does not, `[["a", "b"]]` accepts either. **`constructs_deny_types = ["Filter.Tendsto"]`** refuses any constant the learner's declarations use whose statement mentions a listed constant; `constructs_deny_by_name` follows the learner's helpers.
+- **Reviews whose flaw is the statement** may set `locked`: in starter state a `-- @shipped` header is judged against itself. `survives <Name>` tolerates a failed hidden check on `<Name>`.
+- **Trust ladder (41-05).** `./prove doctor` says whether this machine has the sandbox; `./prove check <ID> --sandbox` runs `lake comparator` (core items); `./prove my-proofs export <dir>` gives a project `lake check` accepts. Quote comparator and `lake check` output only from generated or CI sources.
+- **Gate 46 shape** (planted `46-02-ex1`, rows 289, 290): `libs` variants that import Mathlib compile through the math package; a hidden `#lint only docBlame in <Ns>` (with `import Mathlib.Tactic.Linter.Lint`) refuses a learner definition without a docstring. `-- @shipped` is for review and AI items only.
+
+## Mastery fixes (engine owner, 2026-12-09)
+
+- **Math-lens items of 40 to 45** resolve by ID from `math/chapters/4x-…/` and are judged on `mastery-math` only; `./prove check 45-05` and `./prove check 45` read both folders.
+- **One toolkit by chapter 40.** `split`, `simpa`, `ext`, the cast tactics, `^` and `subst` are available on both Mastery paths: a core item counts the math registry's introduction of the same form. `grind`, `try`, `first`, `trace_state` and `rename_i` are still not on math-express.
+- **Kernel refusals are axioms.** After the kernel refuses a theorem, Lean keeps it as an axiom; `./prove axioms`, check 9 and a demo's verdict now list it, as `#print axioms` does. A demo that pins a kernel error with `#guard_msgs` expects `axioms <Ns.name>`.
+- **New `check.toml` keys and markers.** `constructs_deny = ["Lean.Elab.Tactic.*"]` denies a namespace, `constructs_allow` keeps names in it; `warnings = "deny-deprecated"`; a GAP open marker ending `-- @header-extras` lets the learner write a doc comment or attribute above the region's declaration header (the starter leaves them out). `tactics_require = ["cases-eq"]` asks for the named split (`cases h : e` or `rcases h : e`). Audit verdicts may grade a `tag` (`tag = ["…"]` in the protected file).
+- **Check 11 objects.** A supplied object that a kill names is forbidden in learner definitions unless the vocabulary names it exactly (a setoid that `Quotient.lift₂` needs).
+- **Error goals have hidden checks too.** An item whose goal is an `error` outcome passes only when its hidden checks pass.
+- **Fixtures with sidecars inside an item folder** (an AI item's `output/`, a gate's `audit/`) are checked by `check --all` and get facts from `dev facts`. A sidecar's `imports` silences the import advice for those modules.
+- **A supplied `def` whose value names a `learner_defs` definition** differs between challenge and solution in its reducibility height, which comparator compares: make it an `abbrev`, or put it in the learner's region.
+- **New kinds:** `dependent-elimination`, `induction-index-not-variable`, `recursor-no-code`, `prop-large-elim`, `kernel-type-mismatch`, `monad-eval`, `not-defeq`, `lint-failed`. An `expect = "error unclassified …"` no longer matches a message that has a kind.
+
 ## Requests to the engine, site and integrator
 
 - One file per topic, `DECISIONS/open-NN-<slug>.md`, with a `Status:` line and three parts: **Evidence** (command, output, file), **What the chapter does now**, **Request**. The owner appends a resolution; you append "Chapter applied" when you use it.
@@ -141,3 +163,12 @@ The engine side of every §16.1 row from 26-05 to `audit-tool` is built; the for
 - Prose fills to the cap. Every 05 REASON grew to the 1,600-word limit through review fixes; leave 300 words of headroom at first draft.
 - The chapter took two days of parallel agent work: build, integration, two review rounds with fixes, and an engine-and-site follow-up round. Each round touched every lesson. Budget a full fixer pass per review round.
 - Verification is cheap: a reference check takes about a second, `check-all.sh` about two minutes. Run it before every hand-off.
+
+## Mastery fixes (integrator, 2026-12-09)
+
+- **Rows on both Mastery paths.** A name a math path meets in a math-package lesson gets an `also_introduced_in` entry on the core row, scoped to `mastery-math` (41-00's quotient names at 32-05, the subtype names at 40-00). `split-check` compares a lesson's `constructs` with the schedule as sets, so such an entry may repeat names the lesson's own row has. A row's `lesson` may be a capstone step (`capstone-audit-tool`) for what only a capstone brief teaches.
+- **Attributes** are listed by registry key (`attr-reducible`, `attr-deprecated`) in front matter and `chapter.json`, as 10-01 lists `attr-simp`; check 12 judges the parts of an attribute with it, by name.
+- **Learner notation** may be used in the learner's own lines from 43-02 on (check 12 treats syntax the file declares like `macro-defined`).
+- **Refusals name paths now.** A name introduced on some paths only is refused with the lesson that introduces it and the path that does not take it ("… so it cannot be used here: Mastery (mathematics) does not take it"), and with "your path" when the learner chose one; README prose need not explain path gaps.
+- **Reps** are linked from the PRACTICE of the lesson their README names (`lesson:`) and from the path pages; no lesson line is needed.
+

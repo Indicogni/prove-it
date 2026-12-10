@@ -1,0 +1,6 @@
+44-03-ex3  Glue.lean  (theorem and_swap, theorem and_assoc', theorem curry_both)
+elaborated: no errors
+chapters/44-writing-tactics/exercises/03-ex3-glue/Glue.lean:21:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/exercises/03-ex3-glue/Glue.lean:27:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/exercises/03-ex3-glue/Glue.lean:33:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry and_swap and_assoc' curry_both); fill the GAP regions next

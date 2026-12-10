@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Course text, not part of the project: a supplied file of Gate 41's audit (part B), checked here as a
+# file on its own. Judge the project with `./prove axioms`, as the gate README says.
+expect = "sorry quarters_le fee_le"

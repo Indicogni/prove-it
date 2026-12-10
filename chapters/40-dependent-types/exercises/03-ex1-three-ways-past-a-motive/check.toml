@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 40-03 warm-up: three blank proofs, one per kind of dependency the lesson sorts (a proof that
+# mentions the term, a type that mentions it, an index that is an expression). Each witness applies
+# its theorem to a real batch. `simp_all` is refused: it would rewrite every hypothesis into every
+# other and hide which move meets which dependency. `paired_nonempty` must use `generalize`, the
+# tool the lesson introduces for an index that is not a variable.
+expect          = "sorry same_slot doubled_length paired_nonempty same_slot_witness doubled_length_witness paired_nonempty_witness"
+goal            = "pass"
+locked          = ["same_slot", "doubled_length", "paired_nonempty"]
+witness         = ["same_slot_witness", "doubled_length_witness", "paired_nonempty_witness"]
+witness_applies = { same_slot_witness = "same_slot", doubled_length_witness = "doubled_length", paired_nonempty_witness = "paired_nonempty" }
+hypotheses      = "all-used"
+tactics_deny    = ["simp_all", "grind", "try?"]
+tactics_require = { paired_nonempty = ["generalize"] }
+

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Mastery drill D1, math variant, twin, graded like a gate. Maintainer notes (what each theorem is
+# built to catch) are in the protected mirror, never here, because this file ships to learners:
+# math/solutions/drills/mastery/D1/math/twin/Hidden.lean
+expect           = "sorry"
+goal             = "pass"
+locked           = ["productFree_twoModThree", "productFree_twoModFour", "productFree_upper", "not_productFree_evens", "not_productFree_two_four", "not_productFree_two_three_six", "not_productFree_multiples", "one_not_mem", "square_not_mem", "productFree_mono", "split_four", "split_five"]
+learner_defs     = ["ProductFree"]
+kills            = ["productFree_twoModThree", "productFree_twoModFour", "productFree_upper", "not_productFree_evens", "not_productFree_two_four", "not_productFree_two_three_six", "not_productFree_multiples", "one_not_mem", "square_not_mem", "productFree_mono"]
+vocabulary       = ["Membership.mem", "Set", "Set.instMembership", "HMul.hMul", "HDiv.hDiv", "Dvd.dvd", "LT.lt", "LE.le", "Ne"]
+witness          = ["one_not_mem_witness", "square_not_mem_witness", "productFree_mono_witness", "not_productFree_multiples_witness", "split_five_witness"]
+witness_applies  = { one_not_mem_witness = "one_not_mem", square_not_mem_witness = "square_not_mem", productFree_mono_witness = "productFree_mono", not_productFree_multiples_witness = "not_productFree_multiples", split_five_witness = "split_five" }
+hypotheses       = "all-used"
+axioms           = "standard"
+search           = true
+imports          = ["Init", "Mathlib.Order.Interval.Set.Basic", "Mathlib.Tactic.Linarith"]
+hidden           = "Hidden.lean"
+banned           = "gate"

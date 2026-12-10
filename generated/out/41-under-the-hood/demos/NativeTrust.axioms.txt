@@ -1,0 +1,1 @@
+theorem NativeTrust.sum_below_1000: axioms: NativeTrust.sum_below_1000._native.native_decide.ax_1 (outside this file's allow-list (propext, Quot.sound, Classical.choice): NativeTrust.sum_below_1000._native.native_decide.ax_1)

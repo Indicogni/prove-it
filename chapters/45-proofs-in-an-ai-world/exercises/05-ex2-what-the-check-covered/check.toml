@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 45-05-ex2 core (code): three answers in ANSWERS.toml, graded against the protected copy, and one
+# locked witness whose proof is the learner's. Fixer round 1 (the model gap for the code lens): the
+# learner also states `PageClaim`, the theorem the leaderboard page relies on and the release never
+# proves, decided by mutation against wrong page models, and proves it for the team's model. Fixer
+# round 2 added the hand mutants M3-M5 (the total, the largest plus one, 1 on the empty board), so a
+# statement with only the upper-bound clause, or none for the empty board, is refused.
+expect             = "sorry"
+goal            = "pass"
+locked             = ["le_best", "best_le", "best_mem", "best_is_max", "best_is_max_witness", "pageClaim_model"]
+learner_statements = ["PageClaim"]
+vocabulary         = ["ReleaseCoverage.best", "LE.le", "Membership.mem", "List.nil"]
+mutation           = { spec = "PageClaim", impl = "pageShows", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness         = ["best_is_max_witness"]
+witness_applies = { best_is_max_witness = "best_is_max" }
+hypotheses      = "all-used"

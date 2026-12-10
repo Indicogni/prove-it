@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: [def main : IO Unit, IO.println, Array, "#[…]", "a[i]?", "a[i]!", lake new, lake build, lake exe, IO.getStdin, IO.FS.Stream.lines, String.toNat?, List.filterMap, Array.toList, List.toArray, Array.push, Array.size]
+constructs: [def main : IO Unit, IO.println, Array, "#[…]", "a[i]?", "a[i]!", lake new, lake build, lake exe, IO.getStdin, IO.FS.Stream.lines, String.toNat?, List.filterMap, Array.toList, List.toArray, Array.push, Array.size, Nat.dvd_gcd]
 requires: []
 lens: both
 lab: none
@@ -32,8 +32,8 @@ So far every function in this course ran inside Lean, through `#eval`, `#guard` 
 id: a
 kind: choice
 prompt: What is the value of `#[10, 20, 30][5]?`?
-choice: x | An error that stops the program, since index 5 does not exist. | misc=index-throws
 choice: y | `none`. | correct
+choice: x | An error that stops the program, since index 5 does not exist. | misc=index-throws
 choice: z | `0`, the default number. | misc=index-bare-default
 choice: w | `some 0`. | misc=index-some-default
 feedback: x | Stopping is what many languages do on a bad index. The `?` asks for the other behaviour: an answer that says "nothing there", which the program must then handle.
@@ -291,6 +291,14 @@ theorem gcdOfPair_isGcd (p : Nat × Nat) : IsGcd (gcdOfPair p) p.1 p.2 :=
 ```
 
 `examples/GcdTool.lean` reads lines such as `12 18`, keeps those that hold two numbers (its `parsePair`), and prints `gcdOfPair` of each pair. `IsGcd` is the divisibility spec of {{lesson 09-01}}, and the proof is that lesson's three library facts, at `p.1` and `p.2`: {{name Nat.gcd_dvd_left}} (the gcd divides the first number), {{name Nat.gcd_dvd_right}} (it divides the second) and {{name Nat.dvd_gcd}} (a number that divides both divides the gcd). On `#["12 18", "7 x", "0 0", "1071 462"]` the tool's pure part gives {{fact 09-recursion-and-specs/examples/GcdTool#run1 eval}}. Nothing in the proof mentions how a line becomes a pair, so nothing in the theorem does either.
+
+The card of the third fact, which the Core uses again:
+
+```lean
+/-- info: Nat.dvd_gcd {k m n : Nat} : k ∣ m → k ∣ n → k ∣ m.gcd n -/
+#guard_msgs in
+#check Nat.dvd_gcd
+```
 :::
 
 :::fold Write something before opening: which edit to the file would break sortNumbers_sorted, and which would not?

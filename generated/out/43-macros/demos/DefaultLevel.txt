@@ -1,0 +1,5 @@
+43-macros/demos/DefaultLevel  DefaultLevel.lean
+elaborated: 2 errors (line 40, column 17: unexpected token at this precedence level; consider parenthesizing the term)
+chapters/43-macros/demos/DefaultLevel.lean:40:17: error: unexpected token at this precedence level; consider parenthesizing the term
+chapters/43-macros/demos/DefaultLevel.lean:41:17: error: unexpected token at this precedence level; consider parenthesizing the term
+as expected: parse-error

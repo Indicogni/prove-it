@@ -1,0 +1,11 @@
+40-dependent-types/demos/FilterNoLength  FilterNoLength.lean
+elaborated: 1 error (line 19: Application type mismatch: The argument)
+chapters/40-dependent-types/demos/FilterNoLength.lean:19:55: error: Application type mismatch: The argument
+  filter p xs
+has type
+  Vec α n✝
+but is expected to have type
+  Vec α (n✝ + 1)
+in the application
+  if p a = true then cons a (filter p xs) else filter p xs
+as expected: error app-type-mismatch

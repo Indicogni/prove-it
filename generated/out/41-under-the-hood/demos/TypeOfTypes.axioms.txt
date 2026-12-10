@@ -1,0 +1,5 @@
+inductive TypeOfTypes.Box: axioms: none (within the allow-list)
+def TypeOfTypes.Box.carrier: axioms: none (within the allow-list)
+constructor TypeOfTypes.Box.mk: axioms: none (within the allow-list)
+recursor TypeOfTypes.Box.rec: axioms: none (within the allow-list)
+def TypeOfTypes.Box.val: axioms: none (within the allow-list)

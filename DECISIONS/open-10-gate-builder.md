@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-10 Gate 10, twin, review, AI item and mixed item: what waits on others
 
-Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (integrator, lesson builders). §1 blocks the policy part of §16.2 for four
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (integrator, lesson builders). §1 blocks the policy part of §16.2 for four
 references until the global rows land; the rest is not blocking. Recorded 2026-12-01 by the
 chapter 10 gate builder. Items: `10-gate`, `10-gate-twin`, `10-review`, `10-ai1`, `10-mx`.
 
@@ -114,3 +114,7 @@ A1 of the twin is now `mod_five_of_mod_ten`. A second run reports no leak.
 
 - **§1: resolved.** `--gate 10 --reference` and `--gate 10 --twin --reference` pass on the real tree.
 - **§3.3: resolved.** `node scripts/ci/evidence-check.mjs` runs `./prove check` on every `solutions/**/residue/*.lean` and `solutions/**/*Evidence.lean` file and requires "goal met: pass"; `proofs.yml` and `check-all.sh` run it. `ResiduePin.lean` passes. That is where such evidence belongs (BUILDER-NOTES, "Schedule, checkpoint and CI conventions").
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- §4's engine request (the gate-leak lint also reads exercise solutions) is done (`Prove.Dev.Facts.chapterFacts`). No engine item open.

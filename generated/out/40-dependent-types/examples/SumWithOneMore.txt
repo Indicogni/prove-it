@@ -1,0 +1,3 @@
+40-dependent-types/examples/SumWithOneMore  SumWithOneMore.lean
+elaborated: no errors
+goal met: pass  (no sorry; axioms: propext, Quot.sound)

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 44-03 worked examples and LAB (Proof Theater lab_model 44-writing-tactics/examples/SplitAndHyp):
+# hyp and split_and; pair_swap uses both.
+expect = "pass"

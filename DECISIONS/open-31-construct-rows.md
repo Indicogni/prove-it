@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-31 Construct rows the chapter needs: `^`, `↑`, and the cast and field lemmas
 
-Status: open (integrator: schedule rows; engine owner: registry demos). **§1 is BLOCKING for chapter 31's definition of done** (fixer round 1, 2026-12-02): without a `^` row the lessons cannot show learner-copyable proofs in the notation the statements use. Recorded 2026-12-01 by the chapter 31 lead.
+Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (integrator: schedule rows; engine owner: registry demos). **§1 is BLOCKING for chapter 31's definition of done** (fixer round 1, 2026-12-02): without a `^` row the lessons cannot show learner-copyable proofs in the notation the statements use. Recorded 2026-12-01 by the chapter 31 lead.
 
 ## §1 `^` on the math paths (BLOCKING)
 
@@ -68,3 +68,7 @@ Site request of §3 landed: `{{name X}}` resolves in a Mathlib-branch lesson whe
 ## Integrator, branch fixes (2026-12-02)
 
 §1 resolved: `^` (`«term_^_»`) now has a math-package row at 30-01 on `math`, `math-express` and `mastery-math` (`generated/schedule.constructs.json`, registry entry `pow-math` with its demo in `tools/registry/math/Constructs.lean`), so check 12 accepts it in learner lines from 30-01 on every math path; the core paths keep 23-00/23-01. Learner walk: `30-03-ex2` with `rw [add_comm (b ^ 2) (a ^ 2)]` passes ("tactics within the 30-03 policy"). §2: `↑` gets an `also_introduced_in` entry at 31-02 on `math`, `math-express` and `mastery-math` (the generated registry now honours `also_introduced_in`, `tools/Prove/Dev/Registry.lean` `rowsWithAlso`). §3: rows at 31-02 (the eight cast lemmas), 31-04 (`div_zero`, `div_self`, `div_mul_cancel₀`, `add_div`, `sub_ne_zero`), 31-05 (`mul_le_mul_of_nonneg_right`, `pow_le_pow_left₀`, `div_le_div_iff₀`); `sq_nonneg` and `mul_comm` at 30-02. Restore applied: the `^` warnings are gone from the 04/05 READMEs, HINTS hint 2s, the 04 fold and the 05 PRACTICE clause; the 05 fold now says either form works. Not applied: `examples/AmGmCalc.lean` keeps its product form (it is correct; switching it needs a facts regeneration and a lesson re-read by the chapter owner). Code spans of the registered names became `{{name …}}` at their first prose mention. Chapter applied.
+
+## Engine owner triage (Mastery pre-flight, 2026-12-08)
+
+- Engine part done: `^` has its math registry entry `pow-math` and a row at 30-01 on every math path. No engine item open.

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Course text, not part of the reply: `./prove dev facts` runs `./prove ai-check` on this reply
+# against the item's contract and writes generated/out/<key>.aicheck.txt (open-41-engine-requests §4).
+against = "chapters/41-under-the-hood/ai/1-skip-kernel/contract/CONTRACT.lean"

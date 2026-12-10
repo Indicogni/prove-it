@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 41-05-st fixture (course text): a teammate's pull request that builds with no error and no
+# warning, and rests on a declared axiom.
+expect = "axioms TallyPR.tally_step_le"

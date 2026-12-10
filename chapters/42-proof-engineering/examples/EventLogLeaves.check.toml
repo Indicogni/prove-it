@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 42-05 Blueprint Viewer stage 2: the leaves proved, the middle lemma sorry, the main theorem
+# proved from it and therefore blocked (sorryAx in its axioms without a warning of its own).
+expect = "sorry limit_replay remaining_replay_le"

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 41-03-ex1 · Model answer
+
+`not_not_em` needs no axiom: a refutation `h` of `p ∨ ¬p` refutes `p` too (give it `Or.inl`), and that refutation of `p` is itself the right side of the disjunction, so `h` refutes itself. Excluded middle needs choice; its double negation does not. `restate_or` knows nothing about `P`, so the only way to move `h` is an equation and `rw`: the commutativity of `∨` is an equivalence, and `propext` turns it into `(a ∨ b) = (b ∨ a)`; its footprint is `propext`. `refactor_add` does the same with functions: `funext n` reduces the equation to one input, `omega` proves `n + 1 = 1 + n`, and the footprint is `propext` and `Quot.sound`. A proof by `Classical.em` would also be correct mathematics, and the item refuses it because its footprint lists `Classical.choice`. Nothing here says anything about `P`; the theorems hold because `P` is arbitrary.

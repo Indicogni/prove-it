@@ -133,7 +133,7 @@ the GAP regions of `either` slots left alone (their markers are not "left"). Ret
 and the progress line. -/
 def refineFindings (scan? : Option Gap.GapScan) (w : WorkerOutput) (learnerLines : Array String)
     (starter : Bool) (findings : Array Finding) (shippedPass : Bool := false)
-    (exempt : Array String := #[]) :
+    (exempt : Array String := #[]) (errorGoal : Bool := false) :
     Array Finding × Option String := Id.run do
   let errDecls := declsWithErrors w
   let errLines := (w.errors .learner).map (·.range.line)
@@ -211,7 +211,9 @@ def refineFindings (scan? : Option Gap.GapScan) (w : WorkerOutput) (learnerLines
   -- fragment that failed to elaborate inherits errors and statements; an unproved one also
   -- inherits the learner's `sorry` and disallowed axioms
   let overlayFails := fs.any fun f => f.check == .overlay && f.status == .fail
-  let breaks := !errLines.isEmpty || statementFails || progress.isSome || overlayFails
+  -- (an item whose goal is an error has that error on purpose: its hidden checks are still judged,
+  -- open-drills-engine-requests §6)
+  let breaks := (!errLines.isEmpty && !errorGoal) || statementFails || progress.isSome || overlayFails
   let derived := fun (f : Finding) => f.check == .hiddenChecks && f.status == .fail &&
     ((f.message.startsWith "a hidden check failed" || (f.message.splitOn "something in your file stopped Lean").length > 1 ||
       (f.message.splitOn "did not run: it ran as").length > 1) && breaks ||
