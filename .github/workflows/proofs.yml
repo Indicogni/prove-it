@@ -18,7 +18,8 @@
 #                         is refused (scripts/ci/gate-attacks.mjs) and every item a lesson names
 #                         passes its reference on policy and axioms (scripts/ci/referenced-items.mjs),
 #                         each split by `--shard K/3`.
-#   core scripts          the lab cross-checks, the AI taxonomy, the protected evidence files, the
+#   core scripts          the lab cross-checks, the AI taxonomy, the protected evidence files (with
+#                         Mathlib: the math package's evidence files are checked here too), the
 #                         capstone hand-off replies and the audit-tool oracle.
 # Math package (required status check "math package", which waits for every math job), one Mathlib
 # elaboration at a time (PROVE_MATH_JOBS=1; a Mathlib check peaks near 7 GB):
@@ -288,6 +289,8 @@ jobs:
     name: core scripts
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      PROVE_MATH_JOBS: '1'
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -302,10 +305,21 @@ jobs:
           restore-keys: |
             engine-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-
 
+      - name: Restore the Mathlib build (keyed by the math package's manifest and toolchain)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: math/.lake
+          key: mathlib-${{ runner.os }}-${{ hashFiles('math/lake-manifest.json', 'math/lean-toolchain', 'math/lakefile.toml') }}
+
       - name: Fetch elan and the pinned Lean toolchain (SHA-256 checked against tools.lock)
         run: |
           scripts/get-tools.sh
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch the Mathlib cache (lake exe cache get)
+        run: |
+          cd math
+          lake exe cache get
 
       - name: Build the engine (no warnings allowed in tools/)
         run: |
