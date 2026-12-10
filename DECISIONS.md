@@ -21,7 +21,7 @@ The complete design the rules were split from is kept as [`DECISIONS/AUTHORING.f
 
 ## Open-question files
 
-Builders and owners file questions as `DECISIONS/open-*.md` and answer them in later sections of the same file. The first clause of each Status line says where the file stands: 138 resolved, 38 backlog (not release blockers), 11 open, and 132 in another state (a record, a ruling, or a list of parts). `--check` fails when a Status line says open and the file does not back it.
+Builders and owners file questions as `DECISIONS/open-*.md` and answer them in later sections of the same file. The first clause of each Status line says where the file stands: 138 resolved, 38 backlog (not release blockers), 12 open, and 132 in another state (a record, a ruling, or a list of parts). `--check` fails when a Status line says open and the file does not back it.
 
 | File | Title | Status |
 |---|---|---|
@@ -327,6 +327,7 @@ Builders and owners file questions as `DECISIONS/open-*.md` and answer them in l
 | [open-capstone-reflect-requests](DECISIONS/open-capstone-reflect-requests.md) | open-capstone-reflect Requests from the reflect capstone | resolved 2026-12-09 ("Capstone applied (capstone fixer, reflect and audit-tool, 2026-12-09)") |
 | [open-capstone-stack-vm-requests](DECISIONS/open-capstone-stack-vm-requests.md) | open-capstone-stack-vm Requests from the stack-VM capstone builder | engine side triaged 2026-12-08, engine requests resolved 2026-12-08 (Mastery pre-flight) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below) |
 | [open-capstone-your-theorem-requests](DECISIONS/open-capstone-your-theorem-requests.md) | open-capstone-your-theorem Requests from the your-theorem capstone | resolved 2026-12-09 ("Integrator resolution (Mastery fixes, 2026-12-09)") |
+| [open-ci-comparator-gaps](DECISIONS/open-ci-comparator-gaps.md) | open-ci-comparator-gaps The comparator jobs cannot pass yet: 22 core references comparator rejects, and math items are not supported | open: "Requests", engine owner |
 | [open-drills-engine-requests](DECISIONS/open-drills-engine-requests.md) | open-drills Engine requests for the drills (engine owner) | engine sections resolved 2026-12-09 (see the last section) |
 | [open-drills-integrator-requests](DECISIONS/open-drills-integrator-requests.md) | open-drills Integrator and chapter-owner requests for the drills | resolved 2026-12-09 ("Integrator resolution (Mastery fixes, 2026-12-09)") |
 | [open-drills-site-requests](DECISIONS/open-drills-site-requests.md) | open-drills Site requests for the drills (site owner) | resolved 2026-12-09 ("§2 The grader line for reps" |
