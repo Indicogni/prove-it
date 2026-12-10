@@ -245,7 +245,9 @@ def cmdDevSelftest (c : Ctx) (args : List String) : IO UInt32 := do
   let needsMath := fun (d : FilePath) => do
     return ((parseVariant (← IO.FS.readFile (d / "variant.toml"))).find? (·.1 == "needs")).map (·.2) == some "math"
   -- a Mathlib row holds several GB while it runs: those run one at a time (`PROVE_MATH_JOBS`,
-  -- default 1), after the others, which run eight at a time
+  -- default 1), after the others, which run eight at a time, or one per hardware thread where
+  -- there are fewer (each row starts two workers: eight rows on a 4-core CI runner pushed row 42's
+  -- crashing `#eval` past its 60 s limit)
   let mut mathRows : Array (Corpus × FilePath) := #[]
   let mut coreRows : Array (Corpus × FilePath) := #[]
   for r in rows do
@@ -254,7 +256,8 @@ def cmdDevSelftest (c : Ctx) (args : List String) : IO UInt32 := do
   let mathJobs := ((← IO.getEnv "PROVE_MATH_JOBS").bind String.toNat?).getD 1
   -- `needs = "sandbox"`: a row that runs `lake comparator` runs only where `bwrap` works
   let sandbox := (← sandboxProblem?).isNone
-  let rs ← parMap 8 coreRows fun (k, d) => do
+  let coreJobs := min 8 (max 1 (System.Platform.Internal.getHardwareConcurrency ()).toNat)
+  let rs ← parMap coreJobs coreRows fun (k, d) => do
     let needs := ((parseVariant (← IO.FS.readFile (d / "variant.toml"))).find? (·.1 == "needs")).map (·.2)
     if needs == some "sandbox" && !sandbox then return some "@skip-sandbox" else runVariant c k d
   let rs := rs ++ (← parMap (max 1 mathJobs) mathRows fun (k, d) => do
