@@ -179,14 +179,15 @@ jobs:
 
       - name: First hour through the launcher (Windows, prove.cmd)
         if: runner.os == 'Windows'
-        shell: cmd
+        shell: pwsh
+        # pwsh drives the CMD launcher through cmd.exe, so prove.cmd itself is what runs.
         run: |
-          call prove.cmd doctor || exit /b 1
-          call prove.cmd check 00-01-ex1 || exit /b 1
-          call prove.cmd check 00-01-ex1 --reference || exit /b 1
-          call prove.cmd my-proofs init || exit /b 1
-          call prove.cmd my-proofs export .prove-out\smoke-export || exit /b 1
-          if not exist .prove-out\smoke-export\lakefile.toml exit /b 1
+          $steps = @('doctor', 'check 00-01-ex1', 'check 00-01-ex1 --reference', 'my-proofs init', 'my-proofs export .prove-out\smoke-export')
+          foreach ($s in $steps) {
+            cmd.exe /d /c "prove.cmd $s"
+            if ($LASTEXITCODE -ne 0) { throw "prove.cmd $s failed with exit code $LASTEXITCODE" }
+          }
+          if (-not (Test-Path .prove-out\smoke-export\lakefile.toml)) { throw 'my-proofs export wrote no lakefile.toml' }
 
       - name: First hour through the launcher (macOS, ./prove)
         if: runner.os == 'macOS'
