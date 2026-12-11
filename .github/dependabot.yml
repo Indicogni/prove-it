@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Indicogni LLC
+#
+# Version updates for the GitHub Actions the workflows pin by commit SHA (CONTRIBUTING.md,
+# repository settings checklist). Monthly, grouped into one pull request, with a cooldown so a
+# release is a week old before it is proposed.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

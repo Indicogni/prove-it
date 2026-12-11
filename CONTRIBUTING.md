@@ -45,12 +45,12 @@ Exit codes: 0 passed or expected outcome met, 1 the file does not do what its he
 
 ## Repository settings checklist (for the owner, at publish)
 
-- [ ] Private vulnerability reporting on.
-- [ ] Secret scanning with push protection on.
-- [ ] Branch protection on `main`, requiring the `integrity`, `proofs`, `math`, `labs` and `site` checks.
-- [ ] Branch protection on `main`: "Require review from Code Owners" on. Without it, `.github/CODEOWNERS` does not bind.
-- [ ] The `@Indicogni/maintainers` team exists and owns the protected paths in `.github/CODEOWNERS`.
-- [ ] Dependabot version updates for GitHub Actions.
+- [x] Private vulnerability reporting on.
+- [x] Secret scanning with push protection on (Dependabot alerts on too).
+- [x] Branch protection on `main`, requiring the `integrity`, `site`, `proofs` and `math package` checks (`proofs` and `math package` are the aggregate jobs over the shards of `proofs.yml`); no force pushes or deletion.
+- [x] Branch protection on `main`: "Require review from Code Owners" on. Without it, `.github/CODEOWNERS` does not bind.
+- [x] The `@Indicogni/maintainers` team exists and owns the protected paths in `.github/CODEOWNERS`.
+- [x] Dependabot version updates for GitHub Actions (`.github/dependabot.yml`, monthly, grouped).
 - [ ] Environment `name-denylist` created, with deployment branches limited to `main`, holding the secret `NAME_DENYLIST` for the weekly scan. No repository secret of that name (any branch could read it). The list is never committed.
-- [ ] Tag protection and immutable releases on.
-- [ ] "Template repository" on (Settings > General), so that the repository page offers **Use this template**, which `START.md` tells learners to use for their private copy. Until then, `START.md` gives the clone-and-push fallback.
+- [x] Tag protection (ruleset "protect release tags" on `v*`) and immutable releases on.
+- [x] "Template repository" on (Settings > General), so that the repository page offers **Use this template**, which `START.md` tells learners to use for their private copy. Until then, `START.md` gives the clone-and-push fallback.
