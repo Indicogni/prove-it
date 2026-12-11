@@ -1476,7 +1476,7 @@ The cure for the old course's hand-written fake proof states (R1 D1).
 - **Headers** (`dist/_headers`, for `/learn/prove-it/*`), copied from the TLA course:
 
   ```
-  Strict-Transport-Security: max-age=31536000
+  Strict-Transport-Security: max-age=15552000
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

@@ -30,3 +30,7 @@ Source: `open-45-05-ex2-vacuity-copy.md`. Ruling 0006 #14 is extended: `./prove 
 Source: `open-engine-ceiling-phase5.md`. Option 1: the ceiling is raised to 17,500 lines for Release 3 (the engine measures 17,193 after the Phase 5 and CI fixes). The consolidation pass after Release 3 is now required before any further engine feature, and it must bring the engine back under 17,000; the head-symbol suggestions for check 12 are built in that pass.
 
 Branch ruling amended: the owner asked to publish once Phase 4 passed its final gate, so `main` was fast-forwarded to `v2` and deployed on 2026-12-09, before Phase 5. Phase 5 then validated the published course and its fixes were deployed on 2026-12-10. From 2026-12-10 `main` is the working branch; `v2` is kept as history and no longer pushed.
+
+## Addendum 2026-12-11: HSTS max-age
+
+The owner keeps the indicogni.com Cloudflare zone's HSTS setting of 6 months (`max-age=15552000`), as Cloudflare recommends. The zone setting governs the live header, so AUTHORING §10.8 and `site/build.mjs` (`dist/_headers`) now ask for the same value instead of one year.

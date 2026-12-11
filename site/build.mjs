@@ -3079,7 +3079,7 @@ if (TIMES_OUT) {
 
 // _headers (§10.8), copied from the TLA course.
 write(join(OUT, '_headers'), `${BASE}*
-  Strict-Transport-Security: max-age=31536000
+  Strict-Transport-Security: max-age=15552000
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

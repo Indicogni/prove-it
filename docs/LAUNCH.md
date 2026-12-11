@@ -40,7 +40,7 @@ Version 2 is published at [indicogni.com/learn/prove-it/](https://indicogni.com/
 
 - [x] `wrangler.jsonc`: Worker `indicogni-prove-it`, route `indicogni.com/learn/prove-it*`, assets from `dist/`, no script, no bindings, no secrets. Evidence: the file as committed.
 - [x] `node site/build.mjs && npx wrangler deploy`. Evidence: the live site serves the current build. Still open, with the release tag below: deploy from a clean checkout of that tag.
-- [ ] The response headers on a lesson page match AUTHORING §10.8. CSP, `X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy` match (checked on `/learn/prove-it/start/`). HSTS does not: `dist/_headers` asks for `max-age=31536000`, and the live page sends `max-age=15552000`, which the zone's own HSTS setting sets. Open, owner: the course owner (the zone setting in Cloudflare).
+- [x] The response headers on a lesson page match AUTHORING §10.8: CSP, `X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and HSTS `max-age=15552000` (6 months), the value the indicogni.com Cloudflare zone sets and Cloudflare recommends (owner ruling 0000, addendum 2026-12-11).
 - [x] No broken internal links. Evidence: the Phase 5 link crawl of `dist/` (2026-12-09): 18,601 links in 1,426 pages, 0 broken links and 0 bad anchors; its one hit is the skip link `#main` of `/404.html`, which the crawl counts as outside the base path.
 
 ## Repository (from `CONTRIBUTING.md`)
